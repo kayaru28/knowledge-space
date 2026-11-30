@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Git のブランチ戦略の主な4つについて、長く残るブランチ、作業のブランチ、リリースの出し方、本番の急ぎの修正、向く場面を、各流れの原典と公式の文書から比べる。">
+<title>ブランチ戦略：Git フロー、GitHub フロー、GitLab フロー、トランクベース開発の比較 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">開発</p><h1>ブランチ戦略：Git フロー、GitHub フロー、GitLab フロー、トランクベース開発の比較</h1><p class="summary">Git のブランチ戦略の主な4つについて、長く残るブランチ、作業のブランチ、リリースの出し方、本番の急ぎの修正、向く場面を、各流れの原典と公式の文書から比べる。</p><p class="meta">初回公開 2026-12-01 ／ 更新日 2026-12-01</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p><strong>ブランチ戦略</strong>は、Git のブランチをどう整理して、どうマージするかを決めた、チームの運用の型です（GitLab の公式文書の定義にもとづく）。マージやリベースのような個々の操作と違い、残すブランチ、取り込み方、リリースの出し方をまとめて決めます（違いの説明は、筆者の整理）。</p>
+</section>
+<h2>含まれるもの</h2>
+<ul>
+<li><strong>Git フロー</strong>：master と develop の2本を長く残し、機能、リリース、緊急修正のブランチを使い分ける流れ。Vincent Driessen が2010年に公開しました。</li>
+<li><strong>GitHub フロー</strong>：常に配備できる1本のブランチから作業ごとにブランチを作り、プルリクエストでレビューを受けてマージする流れ。</li>
+<li><strong>GitLab フロー</strong>：機能ブランチと Issue の管理を組み合わせ、main に加えて、本番や環境、版のためのブランチを持てる流れ。</li>
+<li><strong>トランクベース開発</strong>：全員が1本のトランクで共同開発し、ほかの長く続く開発ブランチを作らない流れ。<a href="trunk-based-development.html">個別のまとめ</a>があります。</li>
+</ul>
+<p>この4つは、主なものに絞ったものです（筆者の整理）。ほかにも提案されている流れがありますが、扱いません。</p>
+<figure class="viz">
+<p class="viz-title">4つの流れのブランチの形</p>
+<p class="viz-sub">各資料をもとにした模式図（描き方は筆者の整理）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 470" role="img" aria-label="4つの流れのブランチの形。Git フローは master と develop の2本が長く残り、機能、リリース、ホットフィックスのブランチを使う。GitHub フローは master の1本から作業ブランチを作り、プルリクエストを経てマージする。GitLab フローは main と本番ブランチが長く残り、機能ブランチを main に取り込んで本番へ流す。トランクベース開発はトランクの1本で、短命のブランチや直接のコミットで取り込み、必要ならリリースブランチを切る。">
+<defs><marker id="arrow-branch-shapes" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10" y="10" width="420" height="220" rx="6"></rect>
+<text class="t-strong" x="220" y="34" text-anchor="middle">Git フロー</text>
+<rect class="box" x="450" y="10" width="420" height="220" rx="6"></rect>
+<text class="t-strong" x="660" y="34" text-anchor="middle">GitHub フロー</text>
+<rect class="box" x="10" y="240" width="420" height="220" rx="6"></rect>
+<text class="t-strong" x="220" y="264" text-anchor="middle">GitLab フロー</text>
+<rect class="box" x="450" y="240" width="420" height="220" rx="6"></rect>
+<text class="t-strong" x="660" y="264" text-anchor="middle">トランクベース開発</text>
+<text class="t-small" x="22" y="64" text-anchor="start">ホットフィックス</text>
+<text class="t-small" x="22" y="94" text-anchor="start">master</text>
+<text class="t-small" x="22" y="128" text-anchor="start">リリース</text>
+<text class="t-small" x="22" y="162" text-anchor="start">develop</text>
+<text class="t-small" x="22" y="200" text-anchor="start">機能</text>
+<line class="line-main" x1="124" y1="90" x2="416" y2="90"/>
+<line class="line-main" x1="124" y1="158" x2="416" y2="158"/>
+<path class="arrow" d="M140,90 L156,60 L204,60 L220,90" marker-end="url(#arrow-branch-shapes)"/>
+<path class="arrow dashed" d="M204,60 L240,155" marker-end="url(#arrow-branch-shapes)"/>
+<path class="arrow" d="M258,158 L274,124 L342,124 L358,90" marker-end="url(#arrow-branch-shapes)"/>
+<path class="arrow dashed" d="M342,124 L386,155" marker-end="url(#arrow-branch-shapes)"/>
+<path class="arrow" d="M140,158 L156,196 L234,196 L250,158" marker-end="url(#arrow-branch-shapes)"/>
+<text class="t-small" x="462" y="94" text-anchor="start">作業</text>
+<text class="t-small" x="462" y="144" text-anchor="start">master</text>
+<line class="line-main" x1="564" y1="140" x2="856" y2="140"/>
+<path class="arrow" d="M580,140 L596,90 L664,90 L680,140" marker-end="url(#arrow-branch-shapes)"/>
+<path class="arrow" d="M704,140 L720,90 L824,90 L840,140" marker-end="url(#arrow-branch-shapes)"/>
+<text class="t-small" x="660" y="76" text-anchor="middle">プルリクエストでレビュー</text>
+<text class="t-small" x="710" y="182" text-anchor="middle">マージしたら、配備する（2011年の記事）</text>
+<text class="t-small" x="22" y="294" text-anchor="start">機能</text>
+<text class="t-small" x="22" y="344" text-anchor="start">main</text>
+<text class="t-small" x="22" y="408" text-anchor="start">本番</text>
+<line class="line-main" x1="124" y1="340" x2="416" y2="340"/>
+<line class="line-main" x1="124" y1="404" x2="416" y2="404"/>
+<path class="arrow" d="M140,340 L156,290 L224,290 L240,340" marker-end="url(#arrow-branch-shapes)"/>
+<path class="arrow" d="M256,340 L272,290 L364,290 L380,340" marker-end="url(#arrow-branch-shapes)"/>
+<path class="arrow" d="M262,342 L262,400" marker-end="url(#arrow-branch-shapes)"/>
+<path class="arrow" d="M396,342 L396,400" marker-end="url(#arrow-branch-shapes)"/>
+<text class="t-small" x="210" y="442" text-anchor="middle">必要なら、本番前や版ごとのブランチも持つ</text>
+<text class="t-small" x="462" y="294" text-anchor="start">短命（任意）</text>
+<text class="t-small" x="462" y="348" text-anchor="start">トランク</text>
+<text class="t-small" x="462" y="408" text-anchor="start">リリース（任意）</text>
+<line class="line-main" x1="564" y1="344" x2="856" y2="344"/>
+<path class="arrow" d="M576,344 L592,290 L614,290 L630,344" marker-end="url(#arrow-branch-shapes)"/>
+<path class="arrow" d="M646,344 L662,290 L684,290 L700,344" marker-end="url(#arrow-branch-shapes)"/>
+<path class="arrow" d="M716,344 L732,290 L754,290 L770,344" marker-end="url(#arrow-branch-shapes)"/>
+<circle class="dot-new" cx="794" cy="344" r="5"/>
+<circle class="dot-new" cx="820" cy="344" r="5"/>
+<circle class="dot-new" cx="846" cy="344" r="5"/>
+<path class="arrow" d="M760,344 L778,404 L850,404" marker-end="url(#arrow-branch-shapes)"/>
+<text class="t-small" x="660" y="442" text-anchor="middle">取り込みは、少なくとも1日1回</text>
+</svg>
+</div>
+<figcaption>違いは、長く残るブランチ（太い緑の線）の数と、作業のブランチの長さに出ます。点線は、もう一方の線へも戻すマージです。</figcaption>
+</figure>
+<h2>項目の比較</h2>
+<p>比べる軸は、筆者の整理です。各欄の事実は、各流れの資料によります。優劣は示しません。</p>
+<div class="table-wrap">
+<table>
+<caption>各流れの資料より（比べる軸は筆者の整理）</caption>
+<thead><tr><th>流れ</th><th>長く残るブランチ</th><th>作業のブランチ</th><th>リリースの出し方</th><th>本番の急ぎの修正</th><th>資料が挙げる向く場面</th></tr></thead>
+<tbody>
+<tr><td>Git フロー</td><td>master と develop の2本</td><td>機能ブランチは develop から分かれて develop へ戻す。開発が続く間は残る</td><td>develop からリリースブランチを切り、master にマージしてタグを付け、develop にも戻す</td><td>master からホットフィックスブランチを切り、master と develop の両方に戻す（リリースブランチがあるときは、develop の代わりにそこへ）</td><td>版を明示するソフトウェアや、複数の版を支える必要があるもの（著者の2020年の注記）</td></tr>
+<tr><td>GitHub フロー</td><td>特定の意味を持つのは master の1本（2011年の記事）</td><td>master から作業ごとに作り、レビューのあとにマージする。10分で終わるものから、2週間かかるものまで</td><td>master にマージしたら、すぐ配備する（2011年の記事）</td><td>小さな機能と同じ手順</td><td>毎日のように本番へ配備するチーム（2011年の記事）</td></tr>
+<tr><td>GitLab フロー</td><td>main と本番ブランチ。必要なら本番前や版ごとのブランチ</td><td>main から機能ブランチを作り、main に向ける。長く残さない</td><td>main が配備できる状態になったら本番ブランチへマージする。リリースはタグを元にする</td><td>先に main で直し、次にリリースブランチへチェリーピックする</td><td>複数の環境や、複数の版を保つチーム</td></tr>
+<tr><td>トランクベース開発</td><td>トランクの1本</td><td>直接コミットするか、短命のブランチ（推進サイトは長くても2日ほど、DORA は通常数時間まで）。少なくとも1日1回取り込む</td><td>トランクから直接出すか、直前にリリースブランチを切る</td><td>トランクで直してリリースブランチへチェリーピックするか、トランクで直して出し直す</td><td>継続的インテグレーションを行うチーム（DORA は必須の実践とする）</td></tr>
+</tbody>
+</table>
+</div>
+<h2>選ぶときに見ること</h2>
+<ul>
+<li><strong>複雑にしすぎない</strong>：GitLab の公式文書は、製品の事情より複雑な戦略を使わないよう書きます。Git フローの著者は2020年の注記で、万能の流れはなく、自分の文脈で決めるよう書きます。</li>
+<li><strong>本番で支える版の数</strong>：Fowler は、Git フローと GitHub フローの本質的な違いは、前提にする製品の違いだと見ます。Git フローは複数の版が本番にある製品を、GitHub フローは本番の版が1つで、頻繁に統合する製品を前提にします。</li>
+<li><strong>配備の頻度</strong>：GitHub フローを紹介した2011年の記事は、数週間から数か月おきに正式なリリースをするチームには Git フローを、毎日配備するチームには GitHub フローを勧めます。</li>
+<li><strong>名前より実態</strong>：Fowler は、Git フローを使うと言うチームの実際のやり方が、GitHub フローに近いことがよくあると書きます。</li>
+<li><strong>DORA の分析</strong>：2016年と2017年のデータでは、有効なブランチが3本以下、1日1回以上のトランクへのマージ、コード凍結と統合の期間がないこと、を守るチームは、速さ、安定性、可用性の成績が高いとされます。</li>
+</ul>
+<h2>読むときの注意</h2>
+<ul>
+<li>2026年12月1日時点の資料にもとづきます。</li>
+<li>比較の軸と、項目の選び方は、筆者の整理です。</li>
+<li>GitHub フローは、2011年の記事と、現行の公式文書で、書かれている範囲が違います。現行の公式文書の手順には、配備の記述がありません。</li>
+<li>GitLab の公式文書の現行の「ブランチ戦略」のページは、「GitLab Flow」の名前を使わず、Web サービス、長く続くリリースブランチ、環境ごとのブランチに分けて説明します。GitLab フローの欄は、GitLab の解説ページによります。公開された年は未確認です。</li>
+<li>トランクベース開発を勧めるサイトは、Git フローは両立しないと主張します。推進する立場の記述です。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>ブランチ</dt><dd>変更の履歴を枝分かれさせて、並行して作業できるようにする仕組み。</dd>
+<dt>マージ</dt><dd>分かれた変更を、1つにまとめること。</dd>
+<dt>プルリクエスト</dt><dd>ブランチの変更を取り込む前に、レビューを依頼する仕組み。GitLab ではマージリクエストと呼ぶ。</dd>
+<dt>配備（デプロイ）</dt><dd>作ったソフトウェアを、動かす環境に置いて使えるようにすること。</dd>
+<dt>ホットフィックス</dt><dd>本番の急ぎの不具合を直すこと。</dd>
+<dt>チェリーピック</dt><dd>特定のコミットだけを、別のブランチに取り込むこと。</dd>
+<dt>トランク</dt><dd>開発の中心になる1本のブランチ。main と呼ぶことも多い。</dd>
+<dt>継続的インテグレーション（CI）</dt><dd>各自の変更を少なくとも毎日取り込み、自動のビルドとテストで確かめる実践。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月1日時点の情報です。内容は、Git フローの著者の記事、GitHub フローを紹介した記事と GitHub の公式文書、GitLab の解説ページと公式文書、トランクベース開発を勧めるサイト、DORA の解説、Martin Fowler の記事をもとに、独自に整理したものです。</p>
+<p>数字は資料のままで、再計算や検証はしていません。この記事をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-01</span>初回公開</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

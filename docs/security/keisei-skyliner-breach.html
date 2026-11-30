@@ -156,6 +156,16 @@ dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
 .index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
 .index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
 
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
 @media (max-width: 600px) {
   body { font-size: 15px; }
   main > h2 { margin-top: 56px; font-size: 22px; }
