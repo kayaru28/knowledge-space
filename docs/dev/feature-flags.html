@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="機能フラグについて、一言での説明、中身と仕組み、4種類の違い、使う前の条件と使った結果、代表例と使いどころ、限界と注意を整理する。">
+<title>機能フラグ：コードを変えずに振る舞いを切り替え、配備と公開を分ける技法 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">開発</p><h1>機能フラグ：コードを変えずに振る舞いを切り替え、配備と公開を分ける技法</h1><p class="summary">機能フラグについて、一言での説明、中身と仕組み、4種類の違い、使う前の条件と使った結果、代表例と使いどころ、限界と注意を整理する。</p><p class="meta">初回公開 2026-12-01 ／ 更新日 2026-12-01</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p><strong>機能フラグ</strong>は、システムの振る舞いを変える技法の一種で、コードを書き換えずに、実行時の設定でコードの道を選ぶ点が違います。</p>
+</section>
+<h2>中身と仕組み</h2>
+<h3>何でできているか</h3>
+<ul>
+<li><strong>トグルポイント</strong>：コードの中で、道が分かれる場所です。</li>
+<li><strong>トグルルーター</strong>：どちらの道を使うかを判断する部品です。</li>
+<li><strong>トグルの設定</strong>：機能のオンとオフなど、判断のもとになる値です。</li>
+<li><strong>判断の文脈</strong>：利用者などの、リクエストごとに変わる情報です（使わない場合もあります）。</li>
+</ul>
+<h3>どんな形か</h3>
+<ul>
+<li>機能トグル、機能ビット、機能フリッパーとも呼ばれます。</li>
+<li>設定の置き場は、コードに直接書く形から、コマンドの引数や環境変数、設定ファイル、アプリのデータベース、分散した設定の仕組みまであります。</li>
+<li>寿命と、判断がどれだけ動的かで、4つの種類に分けられます。</li>
+</ul>
+<figure class="viz">
+<p class="viz-title">4種類のフラグの位置</p>
+<p class="viz-sub">Hodgson の2つの軸をもとにした模式図（置き方は目安）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 236" role="img" aria-label="寿命と判断の動的さの2軸。リリースは短命で静的、実験は短めで動的、運用は短命と長命があり素早い切り替えが要る、権限は長命で動的。">
+<defs><marker id="arrow-flag-kinds" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<path class="arrow" d="M60,200 L840,200" marker-end="url(#arrow-flag-kinds)"/>
+<path class="arrow" d="M60,200 L60,16" marker-end="url(#arrow-flag-kinds)"/>
+<text class="t-small" x="840" y="222" text-anchor="end">寿命が長い</text>
+<text class="t-small" x="66" y="24" text-anchor="start">判断が動的</text>
+<rect class="box-key" x="100" y="140" width="220" height="48" rx="6"></rect><text class="t-strong" x="210" y="169" text-anchor="middle">リリースのフラグ</text>
+<rect class="box" x="160" y="40" width="220" height="48" rx="6"></rect><text class="t-strong" x="270" y="69" text-anchor="middle">実験のフラグ</text>
+<rect class="box" x="390" y="92" width="220" height="48" rx="6"></rect><text class="t-strong" x="500" y="121" text-anchor="middle">運用のフラグ</text>
+<rect class="box" x="600" y="40" width="220" height="48" rx="6"></rect><text class="t-strong" x="710" y="69" text-anchor="middle">権限のフラグ</text>
+</svg>
+</div>
+<figcaption>種類によって、置き場所や切り替え方、消すまでの期間が変わります。</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<caption>各資料より（比べる軸は筆者の整理）</caption>
+<thead><tr><th>種類</th><th>目的</th><th>寿命の目安</th><th>判断</th></tr></thead>
+<tbody>
+<tr><td>リリースのフラグ</td><td>未完成のコードを本線に入れ、隠したまま配備する</td><td>一般に1〜2週間を大きく超えない</td><td>ほぼ静的</td></tr>
+<tr><td>実験のフラグ</td><td>A/B テストなど、道ごとの効果を比べる</td><td>有意な結果が出るまで（数時間から数週間）</td><td>リクエストごとに動的</td></tr>
+<tr><td>運用のフラグ</td><td>性能の不安や障害のときに、機能を弱めたり止めたりする</td><td>多くは短命。少数は長く残る</td><td>すぐ切り替えられる必要がある</td></tr>
+<tr><td>権限のフラグ</td><td>有料会員や社内の利用者など、特定の人にだけ見せる</td><td>年単位になることもある</td><td>リクエストごとに動的</td></tr>
+</tbody>
+</table>
+</div>
+<h3>どう作られたか</h3>
+<ul>
+<li>昔からある手法の延長です。Trunk Based Development のサイトは、1990年代の研究などを前身に挙げます。</li>
+<li>製品ではないので、提供元やライセンスは該当しません（筆者の整理）。</li>
+</ul>
+<h3>どう動くか</h3>
+<figure class="viz">
+<p class="viz-title">判断が道を選ぶまで</p>
+<p class="viz-sub">Hodgson の説明をもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="トグルポイントがトグルルーターに尋ね、ルーターは設定と文脈をもとに、新しい道か今までの道を選ぶ。">
+<defs><marker id="arrow-flag-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10" y="70" width="220" height="70" rx="6"></rect><text class="t-strong" x="120" y="101" text-anchor="middle">トグルポイント</text><text class="t-small" x="120" y="121" text-anchor="middle">道が分かれる場所</text>
+<rect class="box-key" x="330" y="70" width="220" height="70" rx="6"></rect><text class="t-strong" x="440" y="101" text-anchor="middle">トグルルーター</text><text class="t-small" x="440" y="121" text-anchor="middle">どちらかを判断する</text>
+<rect class="box" x="330" y="160" width="220" height="44" rx="6"></rect><text class="t-strong" x="440" y="187" text-anchor="middle">設定と文脈</text>
+<rect class="box" x="650" y="20" width="220" height="60" rx="6"></rect><text class="t-strong" x="760" y="46" text-anchor="middle">新しい道</text><text class="t-small" x="760" y="66" text-anchor="middle">オンのとき</text>
+<rect class="box" x="650" y="130" width="220" height="60" rx="6"></rect><text class="t-strong" x="760" y="156" text-anchor="middle">今までの道</text><text class="t-small" x="760" y="176" text-anchor="middle">オフのとき</text>
+<path class="arrow" d="M232,105 L328,105" marker-end="url(#arrow-flag-flow)"/>
+<path class="arrow" d="M440,158 L440,142" marker-end="url(#arrow-flag-flow)"/>
+<path class="arrow" d="M552,90 L648,55" marker-end="url(#arrow-flag-flow)"/>
+<path class="arrow" d="M552,120 L648,155" marker-end="url(#arrow-flag-flow)"/>
+</svg>
+</div>
+<figcaption>分かれる場所と、判断の理由を分けておくと、理由が変わっても直す場所が少なくて済みます。</figcaption>
+</figure>
+<ul>
+<li>トグルポイントがトグルルーターに尋ね、ルーターが設定や文脈から道を選びます。</li>
+<li>分岐する場所と、判断の理由を分けます。判断を1か所にまとめると、理由が変わっても、直す場所が少なくて済みます。</li>
+<li>部品がフラグの仕組みを知らずに済むように、判断の結果を外から渡す形にもできます。</li>
+<li>短命で簡単なフラグは if 文で足ります。長く残るものや、多くの場所に現れるものは、実装を差し替える形（ストラテジー）が勧められます。</li>
+<li>設定は、種類の性質が許すなら、版管理に置いて配備の流れに載せる静的な形が望ましいとされます。運用のフラグのように、すぐ切り替える必要があるものは、動的な形にします。</li>
+</ul>
+<h3>何のためか</h3>
+<ul>
+<li>作りかけの機能を本線に入れたまま、いつでも配備できる状態を保ちます。</li>
+<li>コードの配備と、機能の公開を分けます。</li>
+<li>一部の利用者だけに出す、実験する、障害のときに機能を止める、といった使い方もできます。</li>
+</ul>
+<h2>似ているものと、違い</h2>
+<p>比べる軸は、筆者の整理です。各欄の事実は、各資料によります。</p>
+<div class="table-wrap">
+<table>
+<caption>各資料より（比べる軸は筆者の整理）</caption>
+<thead><tr><th>比べる相手</th><th>何を分けるか</th><th>機能フラグとの違い</th></tr></thead>
+<tbody>
+<tr><td>長く続く機能ブランチ</td><td>作りかけのコードを、別のブランチに置く</td><td>機能フラグは、作りかけを本線に置いて無効にする</td></tr>
+<tr><td>抽象化によるブランチ</td><td>大きな置き換えを、抽象を挟んで本線で少しずつ進める</td><td>コードの構造を使う技法。切り替えに機能フラグを使うこともできる（筆者の整理）</td></tr>
+<tr><td>カナリアリリース</td><td>新しい動きを、無作為に選んだ少数の利用者に出す</td><td>機能フラグの仕組みで実現する使い方の1つ</td></tr>
+<tr><td>社内向けの先行公開</td><td>新しい動きを、決まった人にだけ出す</td><td>無作為ではなく、特定の利用者を選ぶ</td></tr>
+</tbody>
+</table>
+</div>
+<h2>使う前の条件と、使った結果</h2>
+<h3>使う前の条件</h3>
+<ul>
+<li>フラグの両方の状態を確かめるテストが要ります。</li>
+<li>「オフは今までの動き、オンは新しい動き」という約束をそろえます。</li>
+<li>配備の候補は、本番で使う予定の設定（今の本番の設定に、出す予定のフラグをオンにしたもの）と、そのフラグをオフに戻した設定の両方を試すのが勧められます。すべての組み合わせを試す必要はありません。</li>
+</ul>
+<h3>使った結果</h3>
+<ul>
+<li>長く続くブランチを作らずに、時間のかかる変更を本線で進められます。</li>
+<li>コードの分岐や抽象化と、テストする状態が増えます。</li>
+</ul>
+<h2>具体例と、使いどころ・限界</h2>
+<h3>代表例</h3>
+<ul>
+<li>記事の作例は、町づくりのゲームの計算方法を、数週間かけて置き換える話です。チームは本線で作業を続け、新しい方法をフラグで隠し、社内の利用者で試してから、少数の利用者、全員へと広げます。</li>
+<li>高い負荷のときに、作るのが重い「おすすめ」の欄を止める使い方が挙げられています。</li>
+<li>Google は、新しい機能を作るとき、新旧のコードの道を条件のフラグで切り替えます（2016年の論文記事）。</li>
+</ul>
+<h3>使いどころ</h3>
+<ul>
+<li>作りかけの機能を、毎日本線に取り込みたいとき。</li>
+<li>出す時期を、配備と別に決めたいとき。</li>
+<li>利用者ごとの判断が要るフラグ（実験、権限）は、利用者に近い外側のサービスに置きます。内部の実装を切り替えるフラグは、その部品の中に置きます。</li>
+</ul>
+<h3>限界と注意</h3>
+<ul>
+<li>フラグには、持っているだけでかかる費用があります。条件分岐や抽象化が増え、テストの負担も大きくなるので、数を少なく保つよう勧められています。</li>
+<li>消し忘れを防ぐには、追加と同時に削除の作業を予定に入れる、期限を付ける、期限を過ぎたらテストを失敗させる、数に上限を決める、などの方法があります。</li>
+<li>記事は、フラグの管理に失敗した例として、ある金融の会社の大きな損失を挙げます（詳細は確認していません）。</li>
+<li>リクエストごとに設定を上書きする仕組みは強力ですが、共有の環境で誤って使うと混乱します。自動テストや手作業の確認に限るよう勧められています。</li>
+</ul>
+<h2>読むときの注意</h2>
+<ul>
+<li>2026年12月1日時点で読んだ資料にもとづきます。中心の記事は2017年のものです。</li>
+<li>比較の表の軸は、筆者の整理です。</li>
+<li>性能への影響や、移行の手順は確認していません。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>トグルポイント</dt><dd>コードの中で、フラグによって道が分かれる場所。</dd>
+<dt>トグルルーター</dt><dd>どの道を使うかを判断する部品。</dd>
+<dt>A/B テスト</dt><dd>利用者を分けて、違う道の効果を比べる方法。</dd>
+<dt>キルスイッチ</dt><dd>負荷や障害のときに、機能を止めるためのフラグ。</dd>
+<dt>カナリアリリース</dt><dd>少数の利用者に先に出して、問題がないかを確かめる出し方。</dd>
+<dt>ストラテジー</dt><dd>同じ呼び出し方で、実装を差し替えられるようにする設計の型。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月1日時点の情報です。内容は、Pete Hodgson の記事、Trunk Based Development のサイト、Google の論文記事をもとに、独自に整理したものです。</p>
+<p>数字は資料のままで、再計算や検証はしていません。この記事をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-01</span>初回公開（コンセプトの型の版2）</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

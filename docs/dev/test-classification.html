@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="テストレベル、テストタイプ、テスト技法について、何で分けるかと区分を、テスト技術者資格のシラバスから比べる。">
+<title>テストの分類：テストレベル、テストタイプ、テスト技法の違い | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">開発</p><h1>テストの分類：テストレベル、テストタイプ、テスト技法の違い</h1><p class="summary">テストレベル、テストタイプ、テスト技法について、何で分けるかと区分を、テスト技術者資格のシラバスから比べる。</p><p class="meta">初回公開 2026-12-01 ／ 更新日 2026-12-01</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p><strong>テストの分類</strong>は、テストを「どの段階のものを対象にするか」「どの品質を確かめるか」「どうやってテストケースを作るか」の別々の見方で分けたものです（3つの組み合わせ方は、筆者の整理）。</p>
+</section>
+<h2>含まれるもの</h2>
+<ul>
+<li><strong>テストレベル</strong>：部品からシステム全体まで、開発の段階に対応して、まとめて管理するテストのまとまり。</li>
+<li><strong>テストタイプ</strong>：確かめる品質の特性ごとのテストのまとまり。</li>
+<li><strong>テスト技法</strong>：何をどうテストするかを決め、少なくても十分なテストケースを作るための方法。</li>
+</ul>
+<p>シラバスの基礎レベルの分類をもとにしています。</p>
+<figure class="viz">
+<p class="viz-title">テストを分ける3つの見方</p>
+<p class="viz-sub">シラバスをもとにした模式図（3つの並べ方は筆者の整理）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 222" role="img" aria-label="テストレベルはどの範囲を対象にするか、テストタイプはどの品質を確かめるか、テスト技法はどうテストケースを作るか。">
+<defs><marker id="arrow-test-axes" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10.0" y="14" width="273" height="196" rx="6"></rect><text class="t-strong" x="146.5" y="63" text-anchor="middle">テストレベル</text><text class="t-small" x="146.5" y="83" text-anchor="middle">どの範囲を対象にするか</text><text class="t-small" x="146.5" y="101" text-anchor="middle">コンポーネント</text><text class="t-small" x="146.5" y="119" text-anchor="middle">コンポーネント統合</text><text class="t-small" x="146.5" y="137" text-anchor="middle">システム</text><text class="t-small" x="146.5" y="155" text-anchor="middle">システム統合</text><text class="t-small" x="146.5" y="173" text-anchor="middle">受け入れ</text>
+<rect class="box" x="303.3333333333333" y="14" width="273" height="196" rx="6"></rect><text class="t-strong" x="439.833" y="63" text-anchor="middle">テストタイプ</text><text class="t-small" x="439.833" y="83" text-anchor="middle">何を確かめるか</text><text class="t-small" x="439.833" y="101" text-anchor="middle">機能</text><text class="t-small" x="439.833" y="119" text-anchor="middle">非機能</text><text class="t-small" x="439.833" y="137" text-anchor="middle">ブラックボックス</text><text class="t-small" x="439.833" y="155" text-anchor="middle">ホワイトボックス</text><text class="t-small" x="439.833" y="173" text-anchor="middle"></text>
+<rect class="box" x="596.6666666666666" y="14" width="273" height="196" rx="6"></rect><text class="t-strong" x="733.167" y="63" text-anchor="middle">テスト技法</text><text class="t-small" x="733.167" y="83" text-anchor="middle">どうケースを作るか</text><text class="t-small" x="733.167" y="101" text-anchor="middle">ブラックボックス</text><text class="t-small" x="733.167" y="119" text-anchor="middle">ホワイトボックス</text><text class="t-small" x="733.167" y="137" text-anchor="middle">経験ベース</text><text class="t-small" x="733.167" y="155" text-anchor="middle"></text><text class="t-small" x="733.167" y="173" text-anchor="middle"></text>
+</svg>
+</div>
+<figcaption>3つは別々の見方で、組み合わせて使います。</figcaption>
+</figure>
+<h2>項目の比較</h2>
+<p>比べる軸は、筆者の整理です。各欄の事実は、シラバスによります。</p>
+<div class="table-wrap">
+<table>
+<caption>各資料より（比べる軸は筆者の整理）</caption>
+<thead><tr><th>分類</th><th>何で分けるか</th><th>区分</th><th>ほかとの関係</th></tr></thead>
+<tbody>
+<tr><td>テストレベル</td><td>テストの対象の範囲と、開発の段階</td><td>コンポーネント、コンポーネント統合、システム、システム統合、受け入れの5つ</td><td>多くのテストタイプは、どのレベルでも行える</td></tr>
+<tr><td>テストタイプ</td><td>確かめる品質の特性</td><td>機能、非機能、ブラックボックス、ホワイトボックスの4つ</td><td>どのレベルでも行えるが、重みは違う。確認テストと回帰テストも、直しや変更があるレベルで必要</td></tr>
+<tr><td>テスト技法</td><td>テストケースの作り方のもと</td><td>ブラックボックス、ホワイトボックス、経験ベースの3つ</td><td>どのテストタイプでも、テストケースを作るために使える。3つは補い合う</td></tr>
+</tbody>
+</table>
+</div>
+<h2>5つのテストレベル</h2>
+<ul>
+<li><strong>コンポーネントテスト（単体テスト）</strong>：部品を切り離して確かめます。テストの土台となる道具やフレームワークが要ることが多く、通常は開発者が開発の環境で行います。</li>
+<li><strong>コンポーネント統合テスト</strong>：部品どうしの接点とやり取りを確かめます。組み上げる順番の方針に大きく左右されます。</li>
+<li><strong>システムテスト</strong>：システムや製品の全体の振る舞いと能力を確かめます。一連の業務の流れの機能テストや、非機能テストを含むことが多いです。</li>
+<li><strong>システム統合テスト</strong>：ほかのシステムや外部のサービスとの接点を確かめます。本番に似た環境が望まれます。</li>
+<li><strong>受け入れテスト</strong>：利用者の業務の要求を満たし、使い始める準備ができていることを示します。想定する利用者が行うのが理想です。</li>
+<li>レベルは、テストの対象、目的、もとにする資料、見つかる欠陥、進め方と責任などで区別します。</li>
+</ul>
+<h2>4つのテストタイプと、確認・回帰</h2>
+<ul>
+<li><strong>機能テスト</strong>：対象が「何をするか」を確かめます。機能の漏れ、正しさ、適切さが目的です。</li>
+<li><strong>非機能テスト</strong>：「どれだけうまく振る舞うか」を確かめます。性能、互換性、使いやすさ、信頼性、セキュリティ、保守性、移植性、安全性などです。</li>
+<li><strong>ブラックボックステスト</strong>：内部の構造によらず、仕様などの文書からテストを作り、仕様どおりの振る舞いを確かめます。</li>
+<li><strong>ホワイトボックステスト</strong>：コードや構成などの内部の構造からテストを作り、構造を十分に網羅することを目指します。</li>
+<li><strong>確認テスト</strong>：直した欠陥が、本当に直ったことを確かめます。</li>
+<li><strong>回帰テスト</strong>：直しを含む変更が、ほかに悪い影響を出していないことを確かめます。繰り返し実行し、数が増えていくので、自動化の有力な候補です。</li>
+</ul>
+<h2>3つの技法の分類</h2>
+<ul>
+<li>ブラックボックス技法は、仕様の振る舞いを分析します。実装が変わっても、求める振る舞いが同じなら、テストケースは使えます。</li>
+<li><strong>同値分割</strong>：同じように処理されると考えられる値の区分に分け、区分ごとに1つ以上を試します。</li>
+<li><strong>境界値分析</strong>：順序のある区分の境界を試します。境界の値と隣の1つを試す2値の方法と、両隣を含む3値の方法があります。</li>
+<li>3値の方法の例です。「x が10以下」を「x が10と等しい」と誤って実装すると、2値の10と11では見つからず、3値で加わる9で見つかる見込みがあります。</li>
+<li>デシジョンテーブルテストは条件の組み合わせを、状態遷移テストは状態と移り変わりを試します。</li>
+<li>ホワイトボックス技法の代表は、文を網羅するステートメントテストと、分岐を網羅するブランチテストです。分岐を100%網羅すれば文も100%網羅しますが、逆は成り立ちません。</li>
+<li>網羅が100%でも、すべての欠陥を見つけられるわけではありません。実装されていない要件の欠陥は、見つけにくいとされます。</li>
+<li>経験ベースの技法は、テストする人の知識と経験を使います。起こりそうな誤りを予想するエラー推測、学びながら設計と実行と評価を同時に進める探索的テスト、チェックリストにもとづくテストがあります。</li>
+</ul>
+<h2>読むときの注意</h2>
+<ul>
+<li>2026年12月1日時点で読んだ、シラバス v4.0.1 にもとづきます。</li>
+<li>比較の軸と、3つを並べるまとめ方は、筆者の整理です。</li>
+<li>用語の分け方は、組織や資料で違います。ここの区分は、このシラバスのものです。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>テストケース</dt><dd>入力、前提、期待する結果などをまとめた、テストの1件。</dd>
+<dt>欠陥</dt><dd>ソフトウェアの中の誤り。</dd>
+<dt>網羅（カバレッジ）</dt><dd>テストで確かめた対象の割合。</dd>
+<dt>妥当性の確認</dt><dd>利用者の必要を満たしているかを確かめること。</dd>
+<dt>ISTQB</dt><dd>ソフトウェアテストの資格を定める国際的な団体。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月1日時点の情報です。内容は、ISTQB のテスト技術者資格 基礎レベルのシラバスをもとに、独自に整理したものです。</p>
+<p>数字は資料のままで、再計算や検証はしていません。この記事をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-01</span>初回公開</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

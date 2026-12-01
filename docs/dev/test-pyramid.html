@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="テストピラミッドについて、一言での説明、中身と仕組み、ほかの配分の形との違い、使う前の条件と使った結果、代表例と使いどころ、限界と注意を整理する。">
+<title>テストピラミッド：小さく速いテストを多く、広いテストを少なく組み合わせる考え方 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">開発</p><h1>テストピラミッド：小さく速いテストを多く、広いテストを少なく組み合わせる考え方</h1><p class="summary">テストピラミッドについて、一言での説明、中身と仕組み、ほかの配分の形との違い、使う前の条件と使った結果、代表例と使いどころ、限界と注意を整理する。</p><p class="meta">初回公開 2026-12-01 ／ 更新日 2026-12-01</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p><strong>テストピラミッド</strong>は、テストの組み合わせ方を考える型の一種で、小さく速いテストを多く、広い範囲を通すテストを少なくする点が違います。</p>
+</section>
+<h2>中身と仕組み</h2>
+<figure class="viz">
+<p class="viz-title">ピラミッドの形</p>
+<p class="viz-sub">Cohn の3層を、各資料の説明で描いた模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 230" role="img" aria-label="下から単体テスト、サービステスト、画面のテスト。下ほど数が多く速く、上ほど広い範囲で遅く数が少ない。">
+<defs><marker id="arrow-pyramid-shape" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="300" y="14" width="180" height="52" rx="6"></rect><text class="t-strong" x="390" y="45" text-anchor="middle">画面（UI）テスト</text>
+<rect class="box" x="220" y="80" width="340" height="52" rx="6"></rect><text class="t-strong" x="390" y="111" text-anchor="middle">サービステスト</text>
+<rect class="box-key" x="100" y="146" width="580" height="52" rx="6"></rect><text class="t-strong" x="390" y="177" text-anchor="middle">単体テスト</text>
+<path class="arrow" d="M760,198 L760,24" marker-end="url(#arrow-pyramid-shape)"/>
+<text class="t-small" x="770" y="40" text-anchor="start">広い範囲</text>
+<text class="t-small" x="770" y="58" text-anchor="start">遅い</text>
+<text class="t-small" x="770" y="76" text-anchor="start">少なく</text>
+<text class="t-small" x="770" y="164" text-anchor="start">小さい</text>
+<text class="t-small" x="770" y="182" text-anchor="start">速い</text>
+<text class="t-small" x="770" y="200" text-anchor="start">多く</text>
+</svg>
+</div>
+<figcaption>上へ行くほど範囲が広く遅くなるので、数を少なくします。緑の枠が土台です。</figcaption>
+</figure>
+<h3>何でできているか</h3>
+<ul>
+<li>粒度の違うテストの層です。Mike Cohn の元の形は、下から単体テスト、サービステスト、画面（UI）テストの3層です。</li>
+<li>単体、統合、E2E（利用者の操作をたどって全体を通すテスト）という呼び方もよく使われます。層の数と名前は、資料やチームで違います。</li>
+</ul>
+<h3>どんな形か</h3>
+<ul>
+<li>下の層ほど、小さな機能を切り離して確かめ、速く終わるので、数を多くします。</li>
+<li>上の層ほど、広い範囲をまとめて確かめ、実行に時間がかかるので、数を少なくします。</li>
+<li>Google は、最初の目安として、単体70%、統合20%、E2E 10%を挙げます。ちょうどよい配分はチームで違いますが、ピラミッドの形は保つべきだとします。</li>
+</ul>
+<h3>どう作られたか</h3>
+<ul>
+<li>Fowler によれば、多くの人は Mike Cohn の2009年の本で知りました。Cohn は2003年から2004年ごろに Lisa Crispin との会話で描き、2004年の集まりで説明しました。Jason Huggins も、2006年ごろに独立に同じ考えに至ったとされます。</li>
+<li>製品ではないので、提供元やライセンスは該当しません（筆者の整理）。</li>
+</ul>
+<h3>どう動くか</h3>
+<figure class="viz">
+<p class="viz-title">速いテストを前に置く</p>
+<p class="viz-sub">Vocke の説明をもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="パイプラインの前の段階に速いテスト、後の段階に時間のかかる広いテストを置く。">
+<defs><marker id="arrow-pyramid-pipeline" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="10" y="14" width="264" height="80" rx="6"></rect><text class="t-strong" x="142" y="41" text-anchor="middle">前の段階</text><text class="t-small" x="142" y="61" text-anchor="middle">速いテスト</text><text class="t-small" x="142" y="79" text-anchor="middle">すぐに結果が返る</text>
+<path class="arrow" d="M277,54 L305,54" marker-end="url(#arrow-pyramid-pipeline)"/>
+<rect class="box" x="308" y="14" width="264" height="80" rx="6"></rect><text class="t-strong" x="440" y="41" text-anchor="middle">後の段階</text><text class="t-small" x="440" y="61" text-anchor="middle">時間のかかるテスト</text><text class="t-small" x="440" y="79" text-anchor="middle">範囲が広い</text>
+<path class="arrow" d="M575,54 L603,54" marker-end="url(#arrow-pyramid-pipeline)"/>
+<rect class="box" x="606" y="14" width="264" height="80" rx="6"></rect><text class="t-strong" x="738" y="50" text-anchor="middle">本番へ</text><text class="t-small" x="738" y="70" text-anchor="middle">確信が増えてから</text>
+</svg>
+</div>
+<figcaption>段階は、テストの名前ではなく、速さと範囲で決めます。</figcaption>
+</figure>
+<ul>
+<li>速いテストを配備の流れ（パイプライン）の前の段階に、時間のかかるテストを後の段階に置きます。段階は、テストの種類の名前ではなく、速さと範囲で決めます。</li>
+<li>上の層で欠陥が見つかり、下の層のテストがどれも失敗していなければ、下の層のテストを足します。Fowler は、直す前に単体テストで再現するよう勧めます。</li>
+<li>テストはできるだけ下の層に寄せ、下で十分に確かめた内容を上で繰り返さないようにします。</li>
+</ul>
+<h3>何のためか</h3>
+<ul>
+<li>偏りのないテストの組み合わせを作り、自動化と労力の配分を決める助けにします。</li>
+<li>よいテストは、結果がすぐ返り、信頼でき、失敗した場所を絞れます。Google は、小さなテストほど、この3つを満たしやすいと説明します。</li>
+</ul>
+<h2>似ているものと、違い</h2>
+<p>比べる軸は、筆者の整理です。各欄の事実は、各資料によります。</p>
+<figure class="viz">
+<p class="viz-title">避けたい形との違い</p>
+<p class="viz-sub">Google と Fowler の説明をもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 176" role="img" aria-label="ピラミッドは単体が多い。逆ピラミッドは広いテストが多い。砂時計は単体と全体を通すテストが多く、統合が少ない。">
+<defs><marker id="arrow-pyramid-shapes" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<text class="t-strong" x="150" y="24" text-anchor="middle">ピラミッド</text>
+<rect class="box-key" x="115" y="40" width="70" height="28" rx="4"></rect><text class="t-small" x="150" y="59" text-anchor="middle">E2E</text>
+<rect class="box-key" x="80" y="74" width="140" height="28" rx="4"></rect><text class="t-small" x="150" y="93" text-anchor="middle">統合</text>
+<rect class="box-key" x="40" y="108" width="220" height="28" rx="4"></rect><text class="t-small" x="150" y="127" text-anchor="middle">単体</text>
+<text class="t-strong" x="440" y="24" text-anchor="middle">逆ピラミッド</text>
+<rect class="box" x="330" y="40" width="220" height="28" rx="4"></rect><text class="t-small" x="440" y="59" text-anchor="middle">E2E</text>
+<rect class="box" x="370" y="74" width="140" height="28" rx="4"></rect><text class="t-small" x="440" y="93" text-anchor="middle">統合</text>
+<rect class="box" x="405" y="108" width="70" height="28" rx="4"></rect><text class="t-small" x="440" y="127" text-anchor="middle">単体</text>
+<text class="t-strong" x="730" y="24" text-anchor="middle">砂時計</text>
+<rect class="box" x="630" y="40" width="200" height="28" rx="4"></rect><text class="t-small" x="730" y="59" text-anchor="middle">E2E</text>
+<rect class="box" x="695" y="74" width="70" height="28" rx="4"></rect><text class="t-small" x="730" y="93" text-anchor="middle">統合</text>
+<rect class="box" x="620" y="108" width="220" height="28" rx="4"></rect><text class="t-small" x="730" y="127" text-anchor="middle">単体</text>
+</svg>
+</div>
+<figcaption>ピラミッドは、下ほど幅が広い形です。</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<caption>各資料より（比べる軸は筆者の整理）</caption>
+<thead><tr><th>テストの配分の形</th><th>多いテスト</th><th>起きること</th></tr></thead>
+<tbody>
+<tr><td>ピラミッド</td><td>単体テスト</td><td>小さなテストが土台になり、広いテストは少数</td></tr>
+<tr><td>逆ピラミッド（アイスクリームコーン）</td><td>広い範囲のテスト（E2E、画面）</td><td>Fowler は、遅く、壊れやすく、費用がかかる形だとする</td></tr>
+<tr><td>砂時計</td><td>単体と E2E。統合が少ない</td><td>Google は、避けるべき形に挙げる</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>E2E テスト、画面を通すテスト、利用者向けのテストは、別々の性質です。Fowler は、これらを混同しがちだと書きます。画面の多くの振る舞いは、画面の部品の単体テストで確かめられます。</li>
+</ul>
+<h2>使う前の条件と、使った結果</h2>
+<h3>使う前の条件</h3>
+<ul>
+<li>テストを自動で実行できることが前提です。</li>
+<li>「単体」「統合」などの言葉の意味はチームや資料で違うので、チームの中で呼び方と範囲をそろえます（Vocke）。</li>
+</ul>
+<h3>使った結果</h3>
+<ul>
+<li>速いテストで早く問題に気づき、失敗の場所を絞りやすくなります。</li>
+<li>重複したテストを減らすと、テスト全体が遅くなるのを防げて、振る舞いを変えるときに直すテストも減ります（Vocke）。</li>
+</ul>
+<h2>具体例と、使いどころ・限界</h2>
+<h3>代表例</h3>
+<ul>
+<li>Google の記事の例は、実際の経験をもとにした合成の話です。文書の編集サービスを作るチームが、毎晩の E2E テストに頼ると、どこで壊れたかの特定に時間がかかり、連携先や環境の障害で結果が崩れ、開発の区切りが1週間遅れます。</li>
+<li>Fowler は、画面の下のサービスの窓口（API）を通すテストを、中間の層として挙げます。画面の道具の難しさを避けながら、広い範囲を確かめられます。</li>
+</ul>
+<h3>使いどころ</h3>
+<ul>
+<li>自動テストをこれから増やすとき、どの層に力を入れるかを決める場面。</li>
+<li>テストが遅い、不安定だという問題が出て、配分を見直す場面。</li>
+</ul>
+<h3>限界と注意</h3>
+<ul>
+<li>Vocke は、元の形は単純すぎて、誤解を招くことがあると指摘します。覚えておくべき点は、粒度の違うテストを書くことと、上の層ほど少なくすることだとします。</li>
+<li>ピラミッドは、広い範囲のテストは高くて遅く壊れやすい、という前提に立ちます。Fowler は、高い層のテストが速く、信頼でき、直しやすいなら、下の層は要らないと注に書きます。</li>
+<li>単体テストより統合テストを多くすべきだという主張もあります。Fowler は、「単体テスト」の定義の違いによる見かけの差かもしれないと書きます。</li>
+<li>配分の目安の効果を測った数字は、確認していません。</li>
+</ul>
+<h2>読むときの注意</h2>
+<ul>
+<li>2026年12月1日時点で読んだ資料にもとづきます。資料の時期は2012年から2024年です。</li>
+<li>比較の表の軸は、筆者の整理です。</li>
+<li>Google の記事の例は、合成の話です。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>単体テスト</dt><dd>小さな単位を切り離して確かめるテスト。</dd>
+<dt>統合テスト</dt><dd>いくつかの部品やサービスが、合わせて正しく動くかを確かめるテスト。</dd>
+<dt>E2E テスト</dt><dd>利用者の操作をたどって、システム全体を通すテスト。</dd>
+<dt>不安定なテスト</dt><dd>同じ内容でも、成功したり失敗したりするテスト。</dd>
+<dt>パイプライン</dt><dd>ビルドから本番までを段階に分けた流れ。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月1日時点の情報です。内容は、Martin Fowler と Ham Vocke の記事、Google のテストのブログ、ISTQB のシラバスをもとに、独自に整理したものです。</p>
+<p>数字は資料のままで、再計算や検証はしていません。この記事をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-01</span>初回公開（コンセプトの型の版2）</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

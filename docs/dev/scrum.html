@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="スクラムについて、一言での説明、中身と仕組み、カンバンやウォーターフォールとの違い、使う前の条件と使った結果、代表例と使いどころ、限界と注意を、公式のガイドから整理する。">
+<title>スクラム：1か月以内のスプリントで、確かめて調整しながら価値を作る軽量な枠組み | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">開発</p><h1>スクラム：1か月以内のスプリントで、確かめて調整しながら価値を作る軽量な枠組み</h1><p class="summary">スクラムについて、一言での説明、中身と仕組み、カンバンやウォーターフォールとの違い、使う前の条件と使った結果、代表例と使いどころ、限界と注意を、公式のガイドから整理する。</p><p class="meta">初回公開 2026-12-01 ／ 更新日 2026-12-01</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p><strong>スクラム</strong>は、複雑な問題に取り組むための軽量な枠組みの一種で、固定の短い期間（スプリント）の中で、決まった役割、イベント、作成物を使って確かめて調整する点が違います。</p>
+</section>
+<h2>中身と仕組み</h2>
+<figure class="viz">
+<p class="viz-title">スクラムを構成する3つ</p>
+<p class="viz-sub">スクラムガイドをもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 190" role="img" aria-label="役割は3つ、イベントはスプリントを含む5つ、作成物は3つでそれぞれに約束がある。">
+<defs><marker id="arrow-scrum-parts" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10.0" y="14" width="273" height="164" rx="6"></rect><text class="t-strong" x="146.5" y="56" text-anchor="middle">役割（3つ）</text><text class="t-small" x="146.5" y="76" text-anchor="middle">プロダクトオーナー</text><text class="t-small" x="146.5" y="94" text-anchor="middle">スクラムマスター</text><text class="t-small" x="146.5" y="112" text-anchor="middle">開発者</text><text class="t-small" x="146.5" y="130" text-anchor="middle"></text><text class="t-small" x="146.5" y="148" text-anchor="middle"></text>
+<rect class="box-key" x="303.3333333333333" y="14" width="273" height="164" rx="6"></rect><text class="t-strong" x="439.833" y="56" text-anchor="middle">イベント（5つ）</text><text class="t-small" x="439.833" y="76" text-anchor="middle">スプリント</text><text class="t-small" x="439.833" y="94" text-anchor="middle">プランニング</text><text class="t-small" x="439.833" y="112" text-anchor="middle">デイリースクラム</text><text class="t-small" x="439.833" y="130" text-anchor="middle">レビュー</text><text class="t-small" x="439.833" y="148" text-anchor="middle">レトロスペクティブ</text>
+<rect class="box" x="596.6666666666666" y="14" width="273" height="164" rx="6"></rect><text class="t-strong" x="733.167" y="56" text-anchor="middle">作成物と約束</text><text class="t-small" x="733.167" y="76" text-anchor="middle">バックログ：ゴール</text><text class="t-small" x="733.167" y="94" text-anchor="middle">スプリントバックログ：ゴール</text><text class="t-small" x="733.167" y="112" text-anchor="middle">インクリメント：完成の定義</text><text class="t-small" x="733.167" y="130" text-anchor="middle"></text><text class="t-small" x="733.167" y="148" text-anchor="middle"></text>
+</svg>
+</div>
+<figcaption>イベントは、スプリントの中で行います。</figcaption>
+</figure>
+<h3>何でできているか</h3>
+<ul>
+<li><strong>3つの役割</strong>：プロダクトオーナー（1人）、スクラムマスター（1人）、開発者。合わせてスクラムチームです。</li>
+<li><strong>5つのイベント</strong>：スプリントと、その中のスプリントプランニング、デイリースクラム、スプリントレビュー、スプリントレトロスペクティブ。</li>
+<li><strong>3つの作成物と、それぞれの約束</strong>：プロダクトバックログとプロダクトゴール、スプリントバックログとスプリントゴール、インクリメントと完成の定義。</li>
+</ul>
+<div class="table-wrap">
+<table>
+<caption>各資料より（比べる軸は筆者の整理）</caption>
+<thead><tr><th>役割</th><th>責任を持つこと</th></tr></thead>
+<tbody>
+<tr><td>プロダクトオーナー</td><td>製品の価値を最大にすること。プロダクトバックログの管理</td></tr>
+<tr><td>スクラムマスター</td><td>スクラムを定義どおりに根づかせること。チームの効果</td></tr>
+<tr><td>開発者</td><td>スプリントの計画を作り、完成の定義を満たす使える成果を作ること</td></tr>
+</tbody>
+</table>
+</div>
+<h3>どんな形か</h3>
+<ul>
+<li>スプリントは、1か月以内の固定の長さです。終わると、すぐ次が始まります。</li>
+<li>チームは通常10人以下で、下位のチームや階層はありません。必要な技能がそろい（機能横断）、誰が何をいつどう行うかを自分たちで決めます。</li>
+<li>イベントには時間の上限があります。1か月のスプリントでは、計画が8時間、レビューが4時間、振り返りが3時間までで、毎日の確認は15分です。</li>
+</ul>
+<h3>どう作られたか</h3>
+<ul>
+<li>Ken Schwaber と Jeff Sutherland が、1990年代の初めに作りました。1995年に初めて公に発表し、2010年にガイドの初版を書きました。</li>
+<li>提供元は著者の2人で、ガイドは無償です。クリエイティブ・コモンズの表示・継承ライセンスで公開されています。</li>
+</ul>
+<h3>どう動くか</h3>
+<figure class="viz">
+<p class="viz-title">1つのスプリントの流れ</p>
+<p class="viz-sub">スクラムガイドをもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 190" role="img" aria-label="プロダクトバックログから計画を立て、毎日確認しながら作り、インクリメントをレビューし、振り返って次のスプリントへ進む。">
+<defs><marker id="arrow-scrum-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10" y="20" width="145" height="80" rx="6"></rect><text class="t-strong" x="82.5" y="56" text-anchor="middle">バックログ</text><text class="t-small" x="82.5" y="76" text-anchor="middle">順に並んだ仕事</text>
+<path class="arrow" d="M158,60 L186,60" marker-end="url(#arrow-scrum-flow)"/>
+<rect class="box" x="189" y="20" width="145" height="80" rx="6"></rect><text class="t-strong" x="261.5" y="56" text-anchor="middle">計画</text><text class="t-small" x="261.5" y="76" text-anchor="middle">なぜ、何を、どう</text>
+<path class="arrow" d="M337,60 L365,60" marker-end="url(#arrow-scrum-flow)"/>
+<rect class="box" x="368" y="20" width="145" height="80" rx="6"></rect><text class="t-strong" x="440.5" y="56" text-anchor="middle">毎日の確認</text><text class="t-small" x="440.5" y="76" text-anchor="middle">15分</text>
+<path class="arrow" d="M515,60 L543,60" marker-end="url(#arrow-scrum-flow)"/>
+<rect class="box-key" x="546" y="20" width="145" height="80" rx="6"></rect><text class="t-strong" x="618.5" y="56" text-anchor="middle">成果</text><text class="t-small" x="618.5" y="76" text-anchor="middle">完成の定義を満たす</text>
+<path class="arrow" d="M694,60 L722,60" marker-end="url(#arrow-scrum-flow)"/>
+<rect class="box" x="725" y="20" width="145" height="80" rx="6"></rect><text class="t-strong" x="797.5" y="56" text-anchor="middle">レビュー</text><text class="t-small" x="797.5" y="76" text-anchor="middle">次を考える</text>
+<path class="arrow" d="M790,102 L790,150 L90,150 L90,104" marker-end="url(#arrow-scrum-flow)"/>
+<text class="t-small" x="440" y="174" text-anchor="middle">振り返りで改善を決め、すぐ次のスプリントを始める</text>
+</svg>
+</div>
+<figcaption>短い周期で、確かめて調整します。緑の枠が、使える成果です。</figcaption>
+</figure>
+<ul>
+<li>プロダクトオーナーが、プロダクトバックログに仕事を順に並べます。</li>
+<li>スプリントプランニングで、このスプリントがなぜ価値があるか、何を完成できるか、どう進めるかを決めます。</li>
+<li>開発者は毎日のデイリースクラムで、スプリントゴールへの進みを確かめ、計画を直します。</li>
+<li>完成の定義を満たした項目が、インクリメントになります。満たさない項目は、出せず、レビューにも出せません。</li>
+<li>スプリントレビューで、成果を利害関係者と確かめて次を考え、レトロスペクティブで、質と効果を高める改善を計画します。</li>
+<li>スプリントを中止できるのは、プロダクトオーナーだけです。</li>
+</ul>
+<h3>何のためか</h3>
+<ul>
+<li>複雑な問題に、適応しながら価値を生むためです。</li>
+<li>経験から学び、観察にもとづいて決める考え（経験主義）と、無駄を減らすリーン思考にもとづきます。透明性、検査、適応の3つが柱です。</li>
+<li>反復して少しずつ積み上げることで、予測しやすくし、リスクを抑えます。</li>
+<li>確約、集中、公開、尊敬、勇気の5つの価値を大事にします。</li>
+</ul>
+<h2>似ているものと、違い</h2>
+<p>比べる軸は、筆者の整理です。各欄の事実は、各資料によります。</p>
+<figure class="viz">
+<p class="viz-title">区切り方の違い</p>
+<p class="viz-sub">各資料をもとにした模式図（比べ方は筆者の整理）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 120" role="img" aria-label="スクラムは固定の長さのスプリントを繰り返す。カンバンは仕事が流れ、空きができたら引き取る。ウォーターフォールは段階を順に進む。">
+<defs><marker id="arrow-scrum-compare" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="10.0" y="14" width="273" height="92" rx="6"></rect><text class="t-strong" x="146.5" y="47" text-anchor="middle">スクラム</text><text class="t-small" x="146.5" y="67" text-anchor="middle">固定の期間を</text><text class="t-small" x="146.5" y="85" text-anchor="middle">繰り返す</text>
+<rect class="box" x="303.3333333333333" y="14" width="273" height="92" rx="6"></rect><text class="t-strong" x="439.833" y="47" text-anchor="middle">カンバン</text><text class="t-small" x="439.833" y="67" text-anchor="middle">仕事が流れ、</text><text class="t-small" x="439.833" y="85" text-anchor="middle">空きができたら引き取る</text>
+<rect class="box" x="596.6666666666666" y="14" width="273" height="92" rx="6"></rect><text class="t-strong" x="733.167" y="47" text-anchor="middle">ウォーターフォール</text><text class="t-small" x="733.167" y="67" text-anchor="middle">段階を</text><text class="t-small" x="733.167" y="85" text-anchor="middle">順に進む</text>
+</svg>
+</div>
+<figcaption>区切りの置き方が違います。</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<caption>各資料より（比べる軸は筆者の整理）</caption>
+<thead><tr><th>比べる相手</th><th>区切り</th><th>役割</th><th>スクラムとの関係</th></tr></thead>
+<tbody>
+<tr><td>スクラム</td><td>1か月以内の固定のスプリント</td><td>3つ</td><td>本体</td></tr>
+<tr><td>カンバン</td><td>決まった期間は定めない</td><td>定めない</td><td>ほかの進め方を補うために使えるとされる</td></tr>
+<tr><td>ウォーターフォール</td><td>要件などの段階を順に進む</td><td>読んだ範囲に定めはない</td><td>段階の完了を区切りにするモデル</td></tr>
+</tbody>
+</table>
+</div>
+<h2>使う前の条件と、使った結果</h2>
+<h3>使う前の条件</h3>
+<ul>
+<li>枠組みを、そのまま使うこと。核の考えを変えたり、要素を省いたりすると、問題が隠れて効果が限られる、とされます。</li>
+<li>仕事の進み方と作成物が、見える状態であること。</li>
+<li>組織全体が、プロダクトオーナーの決定を尊重すること。</li>
+<li>チームが、自分たちで進め方を決められること。</li>
+<li>完成の定義があること。</li>
+</ul>
+<h3>使った結果</h3>
+<ul>
+<li>少なくとも毎月、ゴールへの進み方を検査して、調整する機会ができます。</li>
+<li>スプリントごとに、使える状態のインクリメントができます。</li>
+</ul>
+<h2>具体例と、使いどころ・限界</h2>
+<h3>代表例</h3>
+<ul>
+<li>ガイドは、最初に試して実証した場所として、Individual Inc.、Newspage、Fidelity Investments、IDX の4つを挙げます。</li>
+<li>ソフトウェアの製品開発が出発点ですが、研究や分析など、複雑な仕事のさまざまな分野で使われるようになったと書いています。</li>
+</ul>
+<h3>使いどころ</h3>
+<ul>
+<li>何が起こるかを先に見通しにくい、複雑な問題に取り組むとき。</li>
+<li>短い間隔で成果を確かめ、方向を直したいとき。</li>
+</ul>
+<h3>限界と注意</h3>
+<ul>
+<li>一部だけを実施することはできますが、それはスクラムではない、とされます。</li>
+<li>枠組みは意図して不完全です。細かい手順や手法は定めず、使う人が足します。</li>
+<li>スプリントが長すぎると、ゴールが古くなり、複雑さとリスクが増えます。</li>
+<li>進みを予測する手法は役に立ちますが、経験にもとづく判断の代わりにはなりません。</li>
+<li>スプリントレビューは、価値を出すための関門ではありません。スプリントの途中で届けてもかまいません。</li>
+<li>効果を測った数字は確認していません。</li>
+</ul>
+<h2>読むときの注意</h2>
+<ul>
+<li>2026年12月1日時点で読んだ、2020年11月版のガイドにもとづきます。</li>
+<li>比較の表の軸は、筆者の整理です。</li>
+<li>安全面に固有の注意と、移行の手順は確認していません。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>スプリント</dt><dd>1か月以内の固定の長さの期間。</dd>
+<dt>プロダクトバックログ</dt><dd>製品の改善に必要なものを、順に並べた一覧。</dd>
+<dt>インクリメント</dt><dd>プロダクトゴールに向けた、使える状態の成果。</dd>
+<dt>完成の定義</dt><dd>インクリメントが満たすべき品質の状態を述べたもの。</dd>
+<dt>経験主義</dt><dd>知識は経験から生まれ、観察にもとづいて決める、という考え方。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月1日時点の情報です。内容は、スクラムガイド、カンバンガイド、スパイラルモデルの論文をもとに、独自に整理したものです。</p>
+<p>数字は資料のままで、再計算や検証はしていません。この記事をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-01</span>初回公開（コンセプトの型の版2）</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>
