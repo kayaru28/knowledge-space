@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="ウォーターフォール、スパイラルモデル、スクラム、カンバンについて、何か、繰り返し方、区切りと確認、役割、向く場面と注意を、原典の論文と公式のガイドから比べる。">
+<title>開発の進め方：ウォーターフォール、スパイラルモデル、スクラム、カンバンの比較 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">開発</p><h1>開発の進め方：ウォーターフォール、スパイラルモデル、スクラム、カンバンの比較</h1><p class="summary">ウォーターフォール、スパイラルモデル、スクラム、カンバンについて、何か、繰り返し方、区切りと確認、役割、向く場面と注意を、原典の論文と公式のガイドから比べる。</p><p class="meta">初回公開 2026-12-01 ／ 更新日 2026-12-01</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p><strong>開発の進め方</strong>は、ソフトウェアを作る仕事を、どんな順番と区切りで進めるかを決めた型のまとまりです。ここでは、順に進めるもの、周回を重ねるもの、固定の期間を繰り返すもの、仕事の流れを管理するものを比べます（このまとめ方は、筆者の整理）。</p>
+</section>
+<h2>含まれるもの</h2>
+<ul>
+<li><strong>ウォーターフォール</strong>：要件から運用までの段階を順に進め、戻りはなるべく隣の段階に抑えるモデル。</li>
+<li><strong>スパイラルモデル</strong>：周回を重ねながら、リスクの大きさに応じて、次にやることを決めるモデル。</li>
+<li><strong>スクラム</strong>：1か月以内の固定の期間（スプリント）を繰り返し、成果を確かめて調整する軽量な枠組み。</li>
+<li><strong>カンバン</strong>：仕事の流れを定めて見える化し、進行中の数を抑えて、価値の流れを良くする戦略。</li>
+</ul>
+<p>この4つは、主なものに絞ったものです（筆者の整理）。</p>
+<figure class="viz">
+<p class="viz-title">4つの進め方の形</p>
+<p class="viz-sub">各資料をもとにした模式図（描き方は筆者の整理）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 520" role="img" aria-label="4つの進め方の形。ウォーターフォールは要件、設計、コーディング、テスト、運用を階段状に進み、隣の段階へ戻る。スパイラルモデルは、目的と代替案、リスクの解決、作成と確認、次の計画を周回する。スクラムは、バックログから1か月以内のスプリントを経て成果を出し、レビューと振り返りで次へ進む。カンバンは未着手、数の上限がある進行中、完了のボードで、空きができたら次を引き取る。">
+<defs><marker id="arrow-process" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10" y="10" width="420" height="250" rx="6"></rect>
+<text class="t-strong" x="220" y="34" text-anchor="middle">ウォーターフォール</text>
+<rect class="box" x="450" y="10" width="420" height="250" rx="6"></rect>
+<text class="t-strong" x="660" y="34" text-anchor="middle">スパイラルモデル</text>
+<rect class="box" x="10" y="270" width="420" height="250" rx="6"></rect>
+<text class="t-strong" x="220" y="294" text-anchor="middle">スクラム</text>
+<rect class="box" x="450" y="270" width="420" height="250" rx="6"></rect>
+<text class="t-strong" x="660" y="294" text-anchor="middle">カンバン</text>
+<rect class="box" x="26" y="48" width="108" height="28" rx="6"></rect><text class="t-strong" x="80" y="67" text-anchor="middle">要件</text>
+<path class="arrow" d="M134,62 L150,62 L150,86" marker-end="url(#arrow-process)"/>
+<path class="arrow dashed" d="M96,100 L76,100 L76,78" marker-end="url(#arrow-process)"/>
+<rect class="box" x="96" y="86" width="108" height="28" rx="6"></rect><text class="t-strong" x="150" y="105" text-anchor="middle">設計</text>
+<path class="arrow" d="M204,100 L220,100 L220,124" marker-end="url(#arrow-process)"/>
+<path class="arrow dashed" d="M166,138 L146,138 L146,116" marker-end="url(#arrow-process)"/>
+<rect class="box" x="166" y="124" width="108" height="28" rx="6"></rect><text class="t-strong" x="220" y="143" text-anchor="middle">コーディング</text>
+<path class="arrow" d="M274,138 L290,138 L290,162" marker-end="url(#arrow-process)"/>
+<path class="arrow dashed" d="M236,176 L216,176 L216,154" marker-end="url(#arrow-process)"/>
+<rect class="box" x="236" y="162" width="108" height="28" rx="6"></rect><text class="t-strong" x="290" y="181" text-anchor="middle">テスト</text>
+<path class="arrow" d="M344,176 L360,176 L360,200" marker-end="url(#arrow-process)"/>
+<path class="arrow dashed" d="M306,214 L286,214 L286,192" marker-end="url(#arrow-process)"/>
+<rect class="box" x="306" y="200" width="108" height="28" rx="6"></rect><text class="t-strong" x="360" y="219" text-anchor="middle">運用</text>
+<rect class="box" x="466" y="52" width="180" height="56" rx="6"></rect><text class="t-strong" x="556" y="76" text-anchor="middle">1. 目的と代替案</text><text class="t-small" x="556" y="96" text-anchor="middle">制約も定める</text>
+<rect class="box-key" x="674" y="52" width="180" height="56" rx="6"></rect><text class="t-strong" x="764" y="76" text-anchor="middle">2. リスクを解く</text><text class="t-small" x="764" y="96" text-anchor="middle">試作などで調べる</text>
+<rect class="box" x="674" y="156" width="180" height="56" rx="6"></rect><text class="t-strong" x="764" y="180" text-anchor="middle">3. 作って確かめる</text><text class="t-small" x="764" y="200" text-anchor="middle">残るリスクで選ぶ</text>
+<rect class="box" x="466" y="156" width="180" height="56" rx="6"></rect><text class="t-strong" x="556" y="180" text-anchor="middle">4. 次を計画する</text><text class="t-small" x="556" y="200" text-anchor="middle">関係者が見直す</text>
+<path class="arrow" d="M648,80 L672,80" marker-end="url(#arrow-process)"/>
+<path class="arrow" d="M764,110 L764,154" marker-end="url(#arrow-process)"/>
+<path class="arrow" d="M672,184 L648,184" marker-end="url(#arrow-process)"/>
+<path class="arrow" d="M556,154 L556,110" marker-end="url(#arrow-process)"/>
+<text class="t-small" x="660" y="240" text-anchor="middle">周回を重ねて、作るものを広げる</text>
+<rect class="box" x="24" y="330" width="112" height="70" rx="6"></rect><text class="t-strong" x="80" y="352" text-anchor="middle">バックログ</text><text class="t-small" x="80" y="372" text-anchor="middle">順に並んだ</text><text class="t-small" x="80" y="390" text-anchor="middle">やること</text>
+<rect class="box-key" x="162" y="330" width="130" height="70" rx="6"></rect><text class="t-strong" x="227" y="352" text-anchor="middle">スプリント</text><text class="t-small" x="227" y="372" text-anchor="middle">1か月以内</text><text class="t-small" x="227" y="390" text-anchor="middle">毎日の確認</text>
+<rect class="box" x="318" y="330" width="100" height="70" rx="6"></rect><text class="t-strong" x="368" y="352" text-anchor="middle">成果</text><text class="t-small" x="368" y="372" text-anchor="middle">使える状態</text><text class="t-small" x="368" y="390" text-anchor="middle">の増分</text>
+<path class="arrow" d="M138,365 L160,365" marker-end="url(#arrow-process)"/>
+<path class="arrow" d="M294,365 L316,365" marker-end="url(#arrow-process)"/>
+<path class="arrow" d="M368,402 L368,444 L80,444 L80,404" marker-end="url(#arrow-process)"/>
+<text class="t-small" x="224" y="466" text-anchor="middle">レビューと振り返りで調整し、次のスプリントへ</text>
+<rect class="box" x="466" y="312" width="120" height="164" rx="6"></rect>
+<text class="t-small" x="526" y="332" text-anchor="middle">未着手</text>
+<rect class="box" x="480" y="346" width="92" height="30" rx="4"></rect>
+<rect class="box" x="480" y="386" width="92" height="30" rx="4"></rect>
+<rect class="box" x="480" y="426" width="92" height="30" rx="4"></rect>
+<rect class="box" x="602" y="312" width="120" height="164" rx="6"></rect>
+<text class="t-small" x="662" y="332" text-anchor="middle">進行中（上限あり）</text>
+<rect class="box-key" x="616" y="346" width="92" height="30" rx="4"></rect>
+<rect class="box-key" x="616" y="386" width="92" height="30" rx="4"></rect>
+<rect class="box" x="738" y="312" width="120" height="164" rx="6"></rect>
+<text class="t-small" x="798" y="332" text-anchor="middle">完了</text>
+<rect class="box" x="752" y="346" width="92" height="30" rx="4"></rect>
+<rect class="box" x="752" y="386" width="92" height="30" rx="4"></rect>
+<rect class="box" x="752" y="426" width="92" height="30" rx="4"></rect>
+<path class="arrow" d="M588,361 L612,361" marker-end="url(#arrow-process)"/>
+<path class="arrow" d="M724,361 L748,361" marker-end="url(#arrow-process)"/>
+<text class="t-small" x="660" y="504" text-anchor="middle">空きができたら、次を引き取る</text>
+</svg>
+</div>
+<figcaption>違いは、仕事をどこで区切り、いつ次を決めるかに出ます。ウォーターフォールの点線は、隣の段階への戻りです。</figcaption>
+</figure>
+<h2>項目の比較</h2>
+<p>比べる軸は、筆者の整理です。各欄の事実は、各資料によります。優劣は示しません。</p>
+<div class="table-wrap">
+<table>
+<caption>各資料より（比べる軸は筆者の整理）</caption>
+<thead><tr><th>進め方</th><th>何か</th><th>繰り返し方</th><th>区切りと確認</th><th>定める役割</th><th>資料が挙げる向く場面と注意</th></tr></thead>
+<tbody>
+<tr><td>ウォーターフォール</td><td>段階を順に進めるプロセスのモデル</td><td>段階を順に進む。戻りは認めるが、隣の段階に抑える指針</td><td>要件や設計の段階の完了を、詳しい文書で判断する（1988年の論文が難しさの元として挙げる）</td><td>確認した資料に定めはない</td><td>コンパイラや安全な OS のような一部の分野では最も有効。対話型の利用者向けアプリなど、多くの分野ではうまくいかない（1988年の論文）</td></tr>
+<tr><td>スパイラルモデル</td><td>リスク主導で、プロセスのモデルを組み立てるもの</td><td>周回を重ねて、定義と実装を広げ、リスクを減らす</td><td>周回ごとに関係者が見直して次に合意する。2000年の報告は3つの節目を置く</td><td>成功に重要な利害関係者が、各周に参加する</td><td>リスクの型で、ほかのモデルと同じ形にもなる。契約による開発との適合と、リスクを評価する力が課題（1988年の論文）</td></tr>
+<tr><td>スクラム</td><td>軽量な枠組み</td><td>1か月以内の固定の長さのスプリントを繰り返す</td><td>スプリントの中の4つのイベントで、確かめて調整する</td><td>プロダクトオーナー、スクラムマスター、開発者。通常10人以下</td><td>複雑な問題に適応して価値を生むためのもの。一部だけの実施は、スクラムではない</td></tr>
+<tr><td>カンバン</td><td>価値の流れを良くする戦略</td><td>仕事の項目が流れ、余力ができたら次を引き取る。決まった期間の区切りは定めない</td><td>進行中の数の上限と、4つの流れの指標で管理する</td><td>役割は定めない</td><td>ほぼどんな流れにも使え、ほかの進め方を補える</td></tr>
+</tbody>
+</table>
+</div>
+<h2>それぞれの中身</h2>
+<h3>ウォーターフォールと1970年の論文</h3>
+<ul>
+<li><strong>名前と位置づけ</strong>：1988年の論文は、1970年の Royce の論文の考えをウォーターフォールモデルと呼び、段階的なモデルに、隣の段階へ抑える戻りと、試作の段階を加えた改良と位置づけます。</li>
+<li><strong>元の論文の主張</strong>：1970年の論文は、順に進める段階の図を示したうえで、図のとおりの実装は危険で失敗を招くと書きます。テストが最後なので問題がそこで初めて現れ、大きな設計し直しになるためです。</li>
+<li><strong>足すべき5つ</strong>：基本は健全だとして、分析とコーディングの前に設計を終える、文書を最新で完全に保つ、できれば2回作る、テストを計画して管理する、顧客を巻き込む、を勧めます。</li>
+</ul>
+<h3>スパイラルモデルの1周</h3>
+<ul>
+<li>その周で扱う部分の目的、代替案、制約を定めます。</li>
+<li>代替案を評価して、大きなリスクの元を見つけ、試作やシミュレーションなどで解きます。</li>
+<li>残るリスクに応じて、次の成果物を作って確かめます。試作を重ねることも、順に仕様を詰めることもあります。</li>
+<li>次の周の計画を立て、関係者の見直しで、次へ進むことに合意します。</li>
+<li>2000年の報告は、ウォーターフォールの繰り返しにすぎない、図の要素を順にすべて通る、前の決定に戻れない、といった理解は誤りだとします。</li>
+</ul>
+<h3>スクラムの決まり</h3>
+<ul>
+<li><strong>イベント</strong>：スプリントプランニング、毎日15分のデイリースクラム、スプリントレビュー、スプリントレトロスペクティブ。すべてスプリントの中で行います。</li>
+<li><strong>作成物と約束</strong>：プロダクトバックログとプロダクトゴール、スプリントバックログとスプリントゴール、インクリメントと完成の定義。</li>
+<li><strong>役割</strong>：プロダクトオーナーは価値の最大化とバックログに、スクラムマスターはスクラムの確立とチームの効果に、開発者は使える成果を作ることに責任を持ちます。</li>
+</ul>
+<h3>カンバンの実践と指標</h3>
+<ul>
+<li><strong>3つの実践</strong>：ワークフローを定めて見える化する、流れる項目を積極的に管理する、ワークフローを改善する。</li>
+<li><strong>仕掛かりを抑える</strong>：始めて終わっていない仕事（WIP）の数を明示的に抑え、余力があるときだけ次を引き取ります。</li>
+<li><strong>4つの指標</strong>：仕掛かりの数、スループット、仕掛かりの経過時間、サイクルタイム。</li>
+</ul>
+<h2>経緯と、アジャイル宣言</h2>
+<ul>
+<li>ウォーターフォールの元の論文は1970年、スパイラルモデルの論文は1988年です。</li>
+<li>スクラムは1990年代の初めに開発され、1995年に初めて公に発表されました。ガイドの初版は2010年です。</li>
+<li>カンバンは、トヨタ生産方式などにさかのぼり、知識労働向けの実践は、主に2006年の1つのチームで生まれました。</li>
+<li>2001年のアジャイルソフトウェア開発宣言は、プロセスやツールより個人と対話、包括的な文書より動くソフトウェア、契約交渉より顧客との協調、計画に従うことより変化への対応を重んじます。右側の項目にも価値があるとしたうえでの優先です。</li>
+<li>原則の1つは、数週間から数か月の間隔（短いほどよい）で、動くソフトウェアを頻繁に届けることです。署名者には、スクラムガイドの著者の2人が含まれます。読んだ2つのガイドは、この宣言との関係を述べていません。</li>
+</ul>
+<h2>選ぶときに見ること</h2>
+<ul>
+<li><strong>大きなリスクは何か</strong>：1988年の論文は、画面や性能のリスクが低く、予算と日程の見通しのリスクが高いと、スパイラルはウォーターフォールと同じ形になり、画面や利用者の要求のリスクが高いと、試作を重ねる形になるとします。</li>
+<li><strong>期間で区切るか、流れで管理するか</strong>：スクラムは固定の長さの期間を持ち、カンバンは持ちません（筆者の整理）。</li>
+<li><strong>併用できるか</strong>：カンバンガイドは、ほかの進め方を補うために使えるとします。スクラムガイドは、枠組みの中でさまざまな手法を使えるとします。</li>
+</ul>
+<h2>読むときの注意</h2>
+<ul>
+<li>2026年12月1日時点の資料にもとづきます。</li>
+<li>比較の軸と、項目の選び方は、筆者の整理です。</li>
+<li>資料は、書かれた時期が1970年から2025年まで離れています。</li>
+<li>1970年の論文は、冒頭の4ページと、まとめの図を読みました。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>プロセスモデル</dt><dd>次に何をするか、いつまで続けるかを決める型。</dd>
+<dt>フィードバック</dt><dd>後の段階で分かったことを、前の段階に戻すこと。</dd>
+<dt>リスク</dt><dd>目標の達成を失敗させうる状況や出来事。</dd>
+<dt>スプリント</dt><dd>スクラムの、1か月以内の固定の長さの期間。</dd>
+<dt>プロダクトバックログ</dt><dd>製品の改善に必要なものを、順に並べた一覧。</dd>
+<dt>インクリメント</dt><dd>製品の目標に向けた、使える状態の成果。</dd>
+<dt>完成の定義</dt><dd>インクリメントが満たすべき品質の状態を述べたもの。</dd>
+<dt>仕掛かり（WIP）</dt><dd>始めて、まだ終わっていない仕事の項目の数。</dd>
+<dt>スループット</dt><dd>一定の時間に終えた項目の数。</dd>
+<dt>サイクルタイム</dt><dd>項目を始めてから終えるまでの時間。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月1日時点の情報です。内容は、ウォーターフォールの元とされる1970年の論文、スパイラルモデルの1988年の論文と2000年の報告、スクラムガイド、カンバンガイド、アジャイルソフトウェア開発宣言をもとに、独自に整理したものです。</p>
+<p>数字は資料のままで、再計算や検証はしていません。この記事をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-01</span>初回公開</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>
