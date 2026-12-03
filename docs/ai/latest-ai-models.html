@@ -202,7 +202,7 @@ dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
 <div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
 </header>
 <main class="wrap">
-<header class="page-head"><p class="eyebrow">AI</p><h1>10月の最新AIモデル3つを比べる：Gemini 4 Argon、Muse Spark Open、DeepSeek V4.1-Flash</h1><p class="summary">Google、Meta、DeepSeek の公式発表をもとに、2026年9月〜10月に出た3つのAIモデルを、提供形態、価格、動かすのに必要なもの、ライセンスの観点で整理する。性能の数字は各社の自己申告で、互いに比べられない。10月21日に、米国土安全保障省の DeepSeek 排除の命令と、DeepSeek の推論フレームワーク DeepInfer の公開を追記。</p><p class="meta">初回公開 2026-10-19 ／ 更新日 2026-11-28</p></header><section class="lede">
+<header class="page-head"><p class="eyebrow">AI</p><h1>10月の最新AIモデル3つを比べる：Gemini 4 Argon、Muse Spark Open、DeepSeek V4.1-Flash</h1><p class="summary">Google、Meta、DeepSeek の公式発表をもとに、2026年9月〜10月に出た3つのAIモデルを、提供形態、価格、動かすのに必要なもの、ライセンスの観点で整理する。性能の数字は各社の自己申告で、互いに比べられない。10月21日に、米国土安全保障省の DeepSeek 排除の命令と、DeepSeek の推論フレームワーク DeepInfer の公開を追記。</p><p class="meta">初回公開 2026-10-19 ／ 更新日 2026-12-03</p></header><section class="lede">
 <h2>ひとことで言うと</h2>
 <p>2026年9月10日から10月17日にかけて、Google、Meta、DeepSeek がそれぞれ新しいAIモデルを出しました。<strong>Gemini 4 Argon は API で使うモデル、Muse Spark Open と DeepSeek V4.1-Flash は重みが公開されたモデル</strong>で、提供形態が違います。</p>
 <p>性能の数字（ベンチマーク）は、各社が自社で公表したもので、条件も指標も違うため、<strong>横に並べて順位をつけることはできません</strong>。選ぶときは、提供形態、価格、動かすのに必要なもの、ライセンスを見ます。</p>
@@ -490,7 +490,7 @@ dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
 <li>GPT-6.2 では、サイバーと自己改善の評価の区分が、公式の資料に書かれている。「Critical」「High」は、OpenAI の Preparedness Framework の区分で、他社の評価と、同じ尺度ではない。</li>
 <li>3社とも、費用あたりの成績（1タスクあたりの費用）を前面に出している。ただし、指標も、比べる相手も、各社で違う。</li>
 </ul>
-<p>この追記の時点で、マイクロソフトの MAI Code 2・MAI Code 2 Flash（11月17日、Ignite で発表と報じられた）は、公式のページが自動取得を制限していて、読めなかったため、載せていない。</p>
+<p>この追記の時点で、マイクロソフトの MAI Code 2・MAI Code 2 Flash（11月17日、Ignite で発表と報じられた）は、公式のページが自動取得を制限していて、読めなかったため、載せていない。（12月3日の追記で、公式のページを読み、反映しました。）</p>
 <h2>11月28日の追記：Gemini 4 Hydrogen（11月12日に発表）</h2>
 <p>Google の公式ブログ「Introducing Gemini 4 Hydrogen」（11月12日の発表。ページの最終更新は11月16日）と、Google DeepMind のモデルカードをもとに整理しました。性能の数字は、Google の自己申告です。</p>
 <ul>
@@ -503,6 +503,31 @@ dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
 <li><strong>知識の区切り：</strong>2026年3月です。分野によっては古い場合がある、とモデルカードに書かれています。</li>
 </ul>
 
+<h2>12月3日の追記：Gemini 4 Neon（11月18日に発表）と、MAI Code 2・MAI Code 2 Flash（11月17日に発表）</h2>
+<p>Google の公式ブログ「Introducing Gemini 4 Neon」（11月18日の発表。ページの最終更新は11月23日）と、Google DeepMind のモデルカード、Microsoft AI の公式ブログ「MAI Code 2 and MAI Code 2 Flash」（11月17日）と、そのモデルのページをもとに整理しました。性能と費用の数字は、各社の自己申告で、第三者の検証ではありません。</p>
+<h3>Gemini 4 Neon（Google。11/18）</h3>
+<ul>
+<li><strong>位置づけ：</strong>Gemini 4 Carbon をもとに作ったモデルです。ブログは、Carbon を最も難しい長期の仕事、Hydrogen を日常の速い実行向けとし、Neon は、その間で深さと効率のバランスを取るモデルと書いています。</li>
+<li><strong>提供：</strong>Gemini API（Google AI Studio と Android Studio の有料枠）、企業向けの Gemini for business（API とモデルの選択）、Google Antigravity（有料の Google AI Pro と Ultra の契約者）、Gemini アプリ（Pro と Ultra の契約者）。サイバー防御者向けの版（Neon for cyber）は、Fairwind プログラムの会員に、数日以内に順次提供します。</li>
+<li><strong>価格：</strong>100万トークンあたり、入力 $3、出力 $15。キャッシュされた入力は $0.15（95%の割引）です。</li>
+<li><strong>コンテキストと出力：</strong>入力と出力を合わせて100万トークン。出力は、通常の呼び出しで既定の上限が 64K、バックグラウンドの長い生成で最大100万トークンです。入力は、文字・画像・音声・動画。知識の区切りは2026年3月です。</li>
+<li><strong>性能（自己申告）：</strong>Artificial Analysis Intelligence Index は、思考の最大の段階（xhigh）で61（全体の3位とする）。Terminal-Bench 4.1 は65.2%、FrontierCode 2.0 は既定の high で46.2%。既定の high で、1タスクあたりの費用が Carbon より32%低い、としています。</li>
+<li><strong>安全面（自己申告）：</strong>間接プロンプトインジェクション（ウェブページやメールなどに仕込まれた指示）の評価で、最高の思考の段階とリアルタイムの防御を合わせると、攻撃がすべて失敗した（成功率0.0%）としています。</li>
+</ul>
+<h3>MAI Code 2 と MAI Code 2 Flash（Microsoft AI。11/17）</h3>
+<ul>
+<li><strong>位置づけ：</strong>MAI Code 2 は、日常の企業のコーディング（本番に出す、深いデバッグ、複数ファイルの実装、リポジトリ全体の推論、画面）向けです。Flash は、コードの説明、狭い修正、定型の直し、素早い反復のような、大量の作業向けです。基礎科学の研究や、とても長い時間のエージェント作業のような、より難しい問題には、まだ調整していない、と明記しています。</li>
+<li><strong>性能と費用（自己申告）：</strong>GitHub Copilot で見る日常の作業の4つの指標（DeepSWE 1.1、Terminal Bench 2.1、SWE-Atlas、FrontierCode v1.1）の平均で、MAI Code 2 は、GPT-6.1 Sol の性能の98%を費用の40%で、Claude Opus 5.5 の性能の96%を費用の5%で出す、としています。Flash は、3つの指標で、GPT-6 Luna や Claude Haiku 5.5 と同程度の性能を、費用の65%と20%で出す、としています。費用は、MAI Code 2 と Flash の50%の導入価格で示した値です。</li>
+<li><strong>画面のコーディング（自己申告）：</strong>盲検の比較（注釈者258人）で、開発者が、MAI Code 2 の結果を GPT-6 Sol より好んだ割合は64%です。</li>
+<li><strong>提供：</strong>MAI Code 2 と Flash は GitHub Copilot で使えます。Flash は、Microsoft Foundry で限定公開のプレビューです。OpenRouter、Vercel、Hermes、OpenCode、Kilo には、近く出す、としています。読んだページからは、1トークンあたりの単価は確認できませんでした。</li>
+<li><strong>ほかの製品での利用：</strong>Flash をさらに調整した MAI Work Flash が、Microsoft 365 と FabricIQ の複数の製品を支える、としています。Excel、PowerPoint、Teams では、GPT-6 Luna と同程度か上回る、Word では GPT-6.1 Sol と同程度（入力のトークンは約42%少ない）、としています（社内の評価）。</li>
+</ul>
+<h3>ここから見えること（12月3日追記。筆者の整理）</h3>
+<ul>
+<li>Neon の単価は、Hydrogen（入力 $1.50・出力 $7.50）の2倍です。Carbon と Argon の導入期間の単価（入力 $2・出力 $10。導入期間は11月30日まで）より高くなっています。12月以降の価格は、各社の最新の発表を確認してください。</li>
+<li>Neon も MAI Code 2 も、費用あたりの性能を前面に出しています。ただし、指標も、比べる相手も、各社で違います。MAI Code 2 の費用は、50%の導入価格での値です。</li>
+<li>MAI Code 2 は、公式のページに、得意でない用途（基礎科学の研究、とても長いエージェント作業）が書かれています。</li>
+</ul>
 <h2>選ぶときの観点</h2>
 <div class="note">
 <p>各社の発表を並べて読んだ上での、筆者の整理です。各社がそう述べているわけではありません。</p>
@@ -530,12 +555,13 @@ dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
 
 <h2>この記事について</h2>
 <div class="note">
-<p>2026年11月28日時点の情報です（11月28日に Gemini 4 Hydrogen を追加。11月20日に、Gemini 4 Carbon の一般提供・Muse Ember・GPT-6.2 Astra と Sol を追加。10月31日に Gemini 4 Carbon、10月21日に続報を追加）。各社の公式ページと、米国の連邦官報の記述に基づいていて、状況は更新されます。</p>
+<p>2026年12月3日時点の情報です（12月3日に Gemini 4 Neon と MAI Code 2・MAI Code 2 Flash を追加。11月28日に Gemini 4 Hydrogen を追加。11月20日に、Gemini 4 Carbon の一般提供・Muse Ember・GPT-6.2 Astra と Sol を追加。10月31日に Gemini 4 Carbon、10月21日に続報を追加）。各社の公式ページと、米国の連邦官報の記述に基づいていて、状況は更新されます。</p>
 <p>ベンチマークの数字は、各社の自己申告で、独自に検証したものではありません。ここでは、横並びの順位づけはしていません。</p>
+<p>Gemini 4 Neon の安全性の報告（Safety and Security Report）と、MAI Code 2 の評価の脚注の元のデータは、読んでいません。</p>
 <p>DeepSeek V4.1-Flash の具体的な単価、コンテキスト長、ライセンスは、確認できなかったため扱っていません。Google の発表にあるモデルカード（PDF）は読んでいません。</p>
 <p>内容は、各社の公式ページをもとに、独自に整理したものです。関連する話題として、<a href="ai-coding-productivity.html">AIコーディングで生産性は上がったか</a>があります。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-11-28</span>11月12日に発表された Gemini 4 Hydrogen（提供先、価格、コンテキスト、自社報告の評価）を追記</li><li><span class="date">2026-11-20</span>11月20日の追記。Gemini 4 Carbon の一般提供（11/10。API は Argon と同じ導入価格、Ultra 契約者へ順次）、Meta の Muse Ember（入力0.10ドル・出力0.50ドル、自社の比較表）、OpenAI の GPT-6.2 Astra と Sol（11/17。価格、提供範囲、システムカードの区分）を追加。MAI Code 2 は公式のページを読めず未掲載として明記</li><li><span class="date">2026-10-31</span>10月28日に発表された Gemini 4 Carbon（段階的な提供、価格、自社報告の評価）を追記</li><li><span class="date">2026-10-21</span>米国土安全保障省の DeepSeek 排除の命令（図）、DeepInfer の公開、Meta の Muse Wonder を追加</li><li><span class="date">2026-10-19</span>初回公開（3つのモデルの提供形態・価格・ライセンス・日程の整理）</li></ul>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-03</span>12月3日の追記。Gemini 4 Neon（11/18。提供先、価格、コンテキスト、自社報告の評価）と、MAI Code 2・Code 2 Flash（11/17。位置づけ、自社報告の性能と費用、提供先）を追加。MAI Code 2 の未掲載の注記に、反映した旨を足した</li><li><span class="date">2026-11-28</span>11月12日に発表された Gemini 4 Hydrogen（提供先、価格、コンテキスト、自社報告の評価）を追記</li><li><span class="date">2026-11-20</span>11月20日の追記。Gemini 4 Carbon の一般提供（11/10。API は Argon と同じ導入価格、Ultra 契約者へ順次）、Meta の Muse Ember（入力0.10ドル・出力0.50ドル、自社の比較表）、OpenAI の GPT-6.2 Astra と Sol（11/17。価格、提供範囲、システムカードの区分）を追加。MAI Code 2 は公式のページを読めず未掲載として明記</li><li><span class="date">2026-10-31</span>10月28日に発表された Gemini 4 Carbon（段階的な提供、価格、自社報告の評価）を追記</li><li><span class="date">2026-10-21</span>米国土安全保障省の DeepSeek 排除の命令（図）、DeepInfer の公開、Meta の Muse Wonder を追加</li><li><span class="date">2026-10-19</span>初回公開（3つのモデルの提供形態・価格・ライセンス・日程の整理）</li></ul>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
