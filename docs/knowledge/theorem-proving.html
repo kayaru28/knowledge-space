@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="定理証明について、一言での説明、中身と仕組み（構成、形、来歴、動き方、目的）、テストや AI の自然言語の証明との違い、使う前の条件と使った結果、代表例と使いどころ、限界と注意を、公式の文書と論文、各社の発表から整理する。">
+<title>定理証明：数学やプログラムの証明を、機械で作り、機械で検査する技術 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">一般知識</p><h1>定理証明：数学やプログラムの証明を、機械で作り、機械で検査する技術</h1><p class="summary">定理証明について、一言での説明、中身と仕組み（構成、形、来歴、動き方、目的）、テストや AI の自然言語の証明との違い、使う前の条件と使った結果、代表例と使いどころ、限界と注意を、公式の文書と論文、各社の発表から整理する。</p><p class="meta">初回公開 2026-12-04 ／ 更新日 2026-12-04</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p><strong>定理証明</strong>は、形式手法の一種で、数学の定理やプログラムの性質を形式言語で述べ、その証明の正しさを、人の目ではなく、小さな検査器が機械的に確かめる点が違います。近年は、AI が証明の候補を作り、検査器が正しいものだけを通す組み合わせが、注目されています。</p>
+</section>
+<h2>中身と仕組み</h2>
+<p>調査メモの項目（構成要素、外から見た形、成り立ち、仕組み、使う目的）の順に、公式の文書と論文で確認したことを書きます。</p>
+<h3>何でできているか</h3>
+<figure class="viz">
+<p class="viz-title">定理証明の道具の構成</p>
+<p class="viz-sub">Rocq の公式の説明と、Isabelle の公式の概要をもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 340" role="img" aria-label="定理証明の処理系の構成。左の利用者が、定理と証明を、処理系の戦術と自動化に渡す。戦術と自動化は、証明の各段階をカーネルに渡して検査させる。カーネルの検査の結果は、利用者に戻る。ライブラリは、既存の定理を戦術と自動化に提供する。外部の自動証明器は、戦術と自動化から探索を任される。">
+<defs><marker id="arrow-tp-parts" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10" y="84" width="140" height="80" rx="6"></rect>
+<text class="t-strong" x="80.0" y="119.0" text-anchor="middle">利用者</text>
+<text class="t-small" x="80.0" y="139.0" text-anchor="middle">定理と証明を書く</text>
+<rect class="box-key" x="200" y="20" width="490" height="304" rx="6"><title>処理系</title></rect>
+<text class="t-strong" x="445" y="46" text-anchor="middle">処理系（Rocq・Lean・Isabelle など）</text>
+<text class="t-small" x="445" y="66" text-anchor="middle">形式言語で、定理と証明を書く</text>
+<rect class="box" x="220" y="84" width="190" height="80" rx="6"></rect>
+<text class="t-strong" x="315.0" y="119.0" text-anchor="middle">戦術と自動化</text>
+<text class="t-small" x="315.0" y="139.0" text-anchor="middle">証明を組み立てる命令</text>
+<rect class="box" x="490" y="84" width="180" height="80" rx="6"></rect>
+<text class="t-strong" x="580.0" y="119.0" text-anchor="middle">カーネル（検査器）</text>
+<text class="t-small" x="580.0" y="139.0" text-anchor="middle">各段階を機械的に検査</text>
+<rect class="box" x="220" y="224" width="190" height="80" rx="6"></rect>
+<text class="t-strong" x="315.0" y="259.0" text-anchor="middle">ライブラリ</text>
+<text class="t-small" x="315.0" y="279.0" text-anchor="middle">形式化済みの数学や部品</text>
+<rect class="box dashed" x="490" y="224" width="180" height="80" rx="6"></rect>
+<text class="t-strong" x="580.0" y="259.0" text-anchor="middle">外部の自動証明器</text>
+<text class="t-small" x="580.0" y="279.0" text-anchor="middle">Vampire・Z3 など（連携）</text>
+<line class="arrow" x1="152" y1="110" x2="218" y2="110" marker-end="url(#arrow-tp-parts)"/>
+<text class="t-small" x="185" y="102" text-anchor="middle">指示</text>
+<line class="arrow" x1="412" y1="124" x2="488" y2="124" marker-end="url(#arrow-tp-parts)"/>
+<text class="t-small" x="450" y="116" text-anchor="middle">各段階</text>
+<line class="arrow" x1="315" y1="222" x2="315" y2="166" marker-end="url(#arrow-tp-parts)"/>
+<text class="t-small" x="308" y="176" text-anchor="end">既存の定理</text>
+<line class="arrow dashed" x1="490" y1="246" x2="412" y2="150" marker-end="url(#arrow-tp-parts)"/>
+<text class="t-small" x="500" y="214" text-anchor="start">探索を任せる</text>
+<polyline class="arrow dashed" points="580,166 580,184 80,184 80,166" marker-end="url(#arrow-tp-parts)"/>
+<text class="t-small" x="210" y="204" text-anchor="start">検査の結果</text>
+</svg>
+</div>
+<figcaption>証明は、戦術と自動化が組み立て、小さなカーネルだけが、正しさを機械的に検査する。</figcaption>
+</figure>
+<p>カーネルは、証明が、決められた推論規則だけで組み立てられているかを、1つずつ確かめる小さなプログラムです。処理系の信頼は、この小さな部分に集める設計になっています。Lean では、Mathlib が、コミュニティで保守する、形式化された数学のライブラリにあたります。</p>
+<p>道具は、大きく2系統に分かれます。人が証明を導く対話型（Rocq、Lean、Isabelle）と、機械が証明を探す自動型（Vampire、Z3 など）です。現在は、両者を組み合わせて使うことが多いと、複数の二次情報が一致して述べています。Isabelle の Sledgehammer は、複数の自動証明器を並行で走らせる機能です。</p>
+<h3>どんな形か</h3>
+<ul>
+<li>利用者が書くもの：形式言語で書いた定理の述べ方と、証明（戦術の並び、または探索で見つかった証明の記録）。</li>
+<li>処理系が返すもの：カーネルが通したか、通さなかったか。通らなければ、どこで止まったかが示されます。</li>
+<li>作業の環境：Isabelle は、jEdit と Visual Studio Code に対応します。Lean は、Visual Studio Code の開発環境が広く導入されていると、Lean FRO の年表は記しています。</li>
+</ul>
+<p>Rocq は、検査を通した証明から、OCaml、Haskell、Scheme のプログラムを取り出す機能も持ちます。検査済みのプログラムを得るための仕組みです。</p>
+<h3>どう作られたか</h3>
+<figure class="viz">
+<p class="viz-title">主な処理系の来歴</p>
+<p class="viz-sub">Rocq の公式の説明と、Lean FRO の公式の説明をもとにした年表（横軸は年に比例）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 230" role="img" aria-label="処理系の来歴の年表。1984年に Rocq（旧 Coq）の開発が始まる。1991年に帰納的構成の計算に拡張される。2013年に Lean が作られる。2023年7月に Lean FRO が発足する。">
+<defs><marker id="arrow-tp-history" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<line class="axis" x1="40" y1="110" x2="840" y2="110"/>
+<line class="line-thin" x1="40" y1="104" x2="40" y2="116"/>
+<text class="t-muted" x="40" y="134" text-anchor="middle">1980</text>
+<line class="line-thin" x1="200" y1="104" x2="200" y2="116"/>
+<text class="t-muted" x="200" y="134" text-anchor="middle">1990</text>
+<line class="line-thin" x1="360" y1="104" x2="360" y2="116"/>
+<text class="t-muted" x="360" y="134" text-anchor="middle">2000</text>
+<line class="line-thin" x1="520" y1="104" x2="520" y2="116"/>
+<text class="t-muted" x="520" y="134" text-anchor="middle">2010</text>
+<line class="line-thin" x1="680" y1="104" x2="680" y2="116"/>
+<text class="t-muted" x="680" y="134" text-anchor="middle">2020</text>
+<line class="line-thin" x1="840" y1="104" x2="840" y2="116"/>
+<text class="t-muted" x="840" y="134" text-anchor="middle">2030</text>
+<circle class="mk-announce" cx="104" cy="110" r="6"><title>1984年</title></circle>
+<text class="t-strong" x="104" y="36" text-anchor="middle">1984年</text>
+<text class="t-small" x="104" y="56" text-anchor="middle">Rocq（旧 Coq）の</text>
+<text class="t-small" x="104" y="74" text-anchor="middle">開発が始まる</text>
+<circle class="mk-announce" cx="216" cy="110" r="6"><title>1991年</title></circle>
+<text class="t-strong" x="216" y="164" text-anchor="middle">1991年</text>
+<text class="t-small" x="216" y="184" text-anchor="middle">帰納的構成の計算に</text>
+<text class="t-small" x="216" y="202" text-anchor="middle">拡張される</text>
+<circle class="mk-announce" cx="568" cy="110" r="6"><title>2013年</title></circle>
+<text class="t-strong" x="568" y="36" text-anchor="middle">2013年</text>
+<text class="t-small" x="568" y="56" text-anchor="middle">Lean が作られる</text>
+<circle class="mk-announce" cx="736" cy="110" r="6"><title>2023年7月</title></circle>
+<text class="t-strong" x="736" y="164" text-anchor="middle">2023年7月</text>
+<text class="t-small" x="736" y="184" text-anchor="middle">Lean FRO が</text>
+<text class="t-small" x="736" y="202" text-anchor="middle">発足する</text>
+</svg>
+</div>
+<figcaption>Rocq は1984年から、Lean は2013年から。Lean FRO は2023年に発足した。</figcaption>
+</figure>
+<ul>
+<li>Rocq Prover：1984年に、フランスの INRIA-Rocquencourt で、構成の計算の実装として始まり、1991年に、帰納的構成の計算に拡張されました。40年以上の研究の結果で、200人を超える人が開発に関わっています。以前の名前は Coq で、新しい名前は、元の研究拠点に由来します。OCaml で書かれ、LGPL 2.1 で配布されます。</li>
+<li>Lean：2013年に作られました。作者は、Microsoft Research と SRI International で自動推論と定理証明を扱った経歴を持ち、現在は Amazon Web Services に所属します。Lean FRO は、拡張のしやすさ、使いやすさ、文書、証明の自動化を改善する非営利組織です。</li>
+<li>Isabelle：ケンブリッジ大学とミュンヘン工科大学で始まり、現在は世界の機関と個人の貢献を含みます。始まった年は、確かめていません。2026年10月に、Isabelle2026 が公開されました。</li>
+</ul>
+<h3>どう動くか</h3>
+<figure class="viz">
+<p class="viz-title">対話型で、1つの定理を証明する流れ</p>
+<p class="viz-sub">Rocq の公式の説明をもとにした流れ図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="対話型の処理系で定理を証明する流れ。1、定理を形式言語で述べる。2、戦術で証明を組み立てる。3、カーネルが各段階を検査する。4、すべて通れば証明済みになる。3で通らなければ、2に戻って直す。">
+<defs><marker id="arrow-tp-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10" y="40" width="180" height="84" rx="6"></rect>
+<text class="t-strong" x="100.0" y="77.0" text-anchor="middle">1. 定理を述べる</text>
+<text class="t-small" x="100.0" y="97.0" text-anchor="middle">形式言語で書く</text>
+<rect class="box" x="230" y="40" width="180" height="84" rx="6"></rect>
+<text class="t-strong" x="320.0" y="77.0" text-anchor="middle">2. 証明を組み立てる</text>
+<text class="t-small" x="320.0" y="97.0" text-anchor="middle">戦術で組み立てる</text>
+<rect class="box" x="450" y="40" width="180" height="84" rx="6"></rect>
+<text class="t-strong" x="540.0" y="77.0" text-anchor="middle">3. カーネルが検査</text>
+<text class="t-small" x="540.0" y="97.0" text-anchor="middle">各段階を確かめる</text>
+<rect class="box" x="670" y="40" width="180" height="84" rx="6"></rect>
+<text class="t-strong" x="760.0" y="77.0" text-anchor="middle">4. 通れば、証明済み</text>
+<text class="t-small" x="760.0" y="97.0" text-anchor="middle">定理が確定する</text>
+<line class="arrow" x1="190" y1="82" x2="228" y2="82" marker-end="url(#arrow-tp-flow)"/>
+<line class="arrow" x1="410" y1="82" x2="448" y2="82" marker-end="url(#arrow-tp-flow)"/>
+<line class="arrow" x1="630" y1="82" x2="668" y2="82" marker-end="url(#arrow-tp-flow)"/>
+<polyline class="arrow dashed" points="540,126 540,164 320,164 320,128" marker-end="url(#arrow-tp-flow)"/>
+<text class="t-small" x="430" y="186" text-anchor="middle">通らなければ、直す</text>
+</svg>
+</div>
+<figcaption>検査を通らなければ、証明を組み立て直す。すべての段階が通って、はじめて証明済みになる。</figcaption>
+</figure>
+<p>自動型は、命題論理の探索（SAT）、算術などの理論を含めた探索（SMT）、一階述語論理の探索などで、機械が証明を探します。探索の結果を、対話型の処理系の検査にかけて確かめる使い方もあります。Isabelle の2026年版は、SMT の結果の再構成（cvc5）の改善を、更新点に挙げています。</p>
+<figure class="viz">
+<p class="viz-title">AI が証明を作るときの流れ</p>
+<p class="viz-sub">Google DeepMind の AlphaProof の記事をもとにした流れ図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="AlphaProof の流れ。1、言語モデルが解の候補を作る。2、Lean の上で、候補の証明または反証を探索し、検査する。3、検査に通った証明を、モデルの強化学習に使う。3から1に戻って繰り返す。">
+<defs><marker id="arrow-tp-ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10" y="40" width="230" height="84" rx="6"></rect>
+<text class="t-strong" x="125.0" y="77.0" text-anchor="middle">1. 言語モデルが候補を作る</text>
+<text class="t-small" x="125.0" y="97.0" text-anchor="middle">解の候補を出す</text>
+<rect class="box" x="325" y="40" width="230" height="84" rx="6"></rect>
+<text class="t-strong" x="440.0" y="77.0" text-anchor="middle">2. Lean で探索し、検査する</text>
+<text class="t-small" x="440.0" y="97.0" text-anchor="middle">証明または反証を探す</text>
+<rect class="box" x="640" y="40" width="230" height="84" rx="6"></rect>
+<text class="t-strong" x="755.0" y="77.0" text-anchor="middle">3. 通った証明を学習に使う</text>
+<text class="t-small" x="755.0" y="97.0" text-anchor="middle">強化学習で次に生かす</text>
+<line class="arrow" x1="242" y1="82" x2="323" y2="82" marker-end="url(#arrow-tp-ai)"/>
+<line class="arrow" x1="557" y1="82" x2="638" y2="82" marker-end="url(#arrow-tp-ai)"/>
+<polyline class="arrow dashed" points="755,126 755,170 125,170 125,128" marker-end="url(#arrow-tp-ai)"/>
+<text class="t-small" x="440" y="192" text-anchor="middle">繰り返す</text>
+</svg>
+</div>
+<figcaption>検査に通った証明だけが、学習に使われる。検査器が、正しさの判定を引き受ける。</figcaption>
+</figure>
+<p>AlphaProof は、この繰り返しで、IMO の前の数週間に、数百万の問題を証明または反証して訓練された、と DeepMind は述べています。</p>
+<h3>何のためか</h3>
+<div class="cards">
+<div class="card"><p><strong>数学の証明の検査</strong></p><p>人の目で確かめるには、非常に時間がかかる証明を、機械で確かめます。</p></div>
+<div class="card"><p><strong>ソフトウェアとハードウェアの検証</strong></p><p>プログラムが、仕様どおりに動くことを、証明で示します。完全な形式検証は、誤りがないことを保証する唯一の既知の方法だと、seL4 の論文は述べています。</p></div>
+<div class="card"><p><strong>AI が作った証明の検査</strong></p><p>形式言語の証明は、正しさを機械で検査できます。自然言語の方法は、もっともらしいが誤った途中の推論を作りうる、と DeepMind は述べています。</p></div>
+</div>
+<h2>似ているものと、違い</h2>
+<figure class="viz">
+<p class="viz-title">証明を作る主体と、確かめる主体</p>
+<p class="viz-sub">筆者の整理による位置づけ（位置は目安）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 380" role="img" aria-label="証明を作る主体を横軸、正しさを確かめる主体を縦軸にした配置。対話型の証明支援系は、左上で、人が導き、カーネルが機械的に検査する。自動型の定理証明器は、右上で、機械が探索する。AI の自然言語の証明は、右下で、モデルが書き、人が読んで確かめる。">
+<defs><marker id="arrow-tp-position" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<line class="axis" x1="120" y1="320" x2="840" y2="320"/>
+<line class="axis" x1="120" y1="30" x2="120" y2="320"/>
+<text class="t-small" x="120" y="346" text-anchor="start">人が導く</text>
+<text class="t-small" x="840" y="346" text-anchor="end">機械が探す</text>
+<text class="t-strong" x="480" y="366" text-anchor="middle">証明を作るのは</text>
+<text class="t-small" x="112" y="44" text-anchor="end">機械的に検査</text>
+<text class="t-small" x="112" y="316" text-anchor="end">人が読む</text>
+<text class="t-muted t-small" x="840" y="22" text-anchor="end">位置は目安（筆者の整理）</text>
+<circle class="bar" cx="250" cy="90" r="14"><title>対話型の証明支援系</title></circle>
+<text class="t-strong" x="274" y="86" text-anchor="start">対話型の証明支援系</text>
+<text class="t-small" x="274" y="106" text-anchor="start">Rocq・Lean・Isabelle</text>
+<circle class="bar" cx="640" cy="90" r="14"><title>自動型の定理証明器</title></circle>
+<text class="t-strong" x="664" y="86" text-anchor="start">自動型の定理証明器</text>
+<text class="t-small" x="664" y="106" text-anchor="start">Vampire・Z3 など</text>
+<circle class="bar" cx="700" cy="250" r="14"><title>AI の自然言語の証明</title></circle>
+<text class="t-strong" x="676" y="246" text-anchor="end">AI の自然言語の証明</text>
+<text class="t-small" x="676" y="266" text-anchor="end">Gemini Deep Think（IMO 2025）</text>
+</svg>
+</div>
+<figcaption>対話型は人が導いて機械が検査し、AI の自然言語の証明は、機械が書いて人が読む。</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<caption>各公式の文書と論文より（比べる軸は筆者の整理。優劣は示さない）</caption>
+<thead><tr><th>項目</th><th>対話型の証明支援系</th><th>自動型の定理証明器</th><th>テスト</th><th>AI の自然言語の証明</th></tr></thead>
+<tbody>
+<tr><td>証明（確認）を作るのは</td><td>人が導く（AI が補助することもある）</td><td>機械が探索する</td><td>人が選んだ入力を、実行する</td><td>モデルが、自然言語で書く</td></tr>
+<tr><td>正しさを確かめるのは</td><td>小さなカーネルが機械的に検査する</td><td>探索の結果。対話型の検査にかける使い方もある</td><td>実行した入力についてだけ、結果を見る</td><td>人（採点者）が読んで採点する</td></tr>
+<tr><td>向く場面</td><td>大きな定理、OS やコンパイラの検証</td><td>範囲の決まった問題（算術、一階述語論理など）</td><td>日常の開発の確認</td><td>人が読める証明を、短い時間で出す</td></tr>
+<tr><td>例</td><td>Rocq、Lean、Isabelle</td><td>Vampire、Z3</td><td>単体テスト、プロパティベーステスト</td><td>IMO 2025 の Gemini Deep Think</td></tr>
+</tbody>
+</table>
+</div>
+<p>言葉の上で、紛らわしいものがあります。</p>
+<ul>
+<li>Coq と Rocq：同じ処理系です。Coq は以前の名前で、9.0 から Rocq Prover になりました。</li>
+<li>「AI が証明した」：自然言語の証明なのか、形式言語で検査された証明なのかで、意味が変わります。</li>
+<li>形式検証とテスト：テストは、実行した入力についてしか確かめません。形式検証は、定理が述べるすべての場合を対象にします。ただし、保証するのは、述べた定理が成り立つことで、定理の述べ方自体が正しいかは、別の確認が要ります。</li>
+</ul>
+<h2>使う前の条件と、使った結果</h2>
+<h3>使う前の条件</h3>
+<figure class="viz">
+<p class="viz-title">IMO の問題を解くまでの流れの違い</p>
+<p class="viz-sub">Google DeepMind の2つの記事（2024年7月、2025年7月）をもとにした流れ図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 272" role="img" aria-label="IMO 2024 と 2025 の流れの違い。問題は自然言語で出される。2024年の AlphaProof は、人が手作業で形式言語に翻訳し、Lean で探索と検査をして、検査済みの解を出した。2025年の Gemini Deep Think は、自然言語のまま解き、人が読んで採点した。">
+<defs><marker id="arrow-tp-translate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10" y="110" width="150" height="70" rx="6"></rect>
+<text class="t-strong" x="85.0" y="140.0" text-anchor="middle">問題</text>
+<text class="t-small" x="85.0" y="160.0" text-anchor="middle">自然言語で出される</text>
+<text class="t-strong" x="230" y="26" text-anchor="start">IMO 2024：AlphaProof（人の翻訳あり）</text>
+<rect class="box" x="230" y="36" width="190" height="70" rx="6"></rect>
+<text class="t-strong" x="325.0" y="66.0" text-anchor="middle">人が形式言語に翻訳</text>
+<text class="t-small" x="325.0" y="86.0" text-anchor="middle">手作業</text>
+<rect class="box" x="470" y="36" width="190" height="70" rx="6"></rect>
+<text class="t-strong" x="565.0" y="66.0" text-anchor="middle">Lean で探索・検査</text>
+<text class="t-small" x="565.0" y="86.0" text-anchor="middle">証明を探し、確かめる</text>
+<rect class="box" x="710" y="36" width="160" height="70" rx="6"></rect>
+<text class="t-strong" x="790.0" y="66.0" text-anchor="middle">解</text>
+<text class="t-small" x="790.0" y="86.0" text-anchor="middle">Lean で検査済み</text>
+<text class="t-strong" x="230" y="176" text-anchor="start">IMO 2025：Gemini Deep Think（自然言語のまま）</text>
+<rect class="box" x="230" y="186" width="430" height="70" rx="6"></rect>
+<text class="t-strong" x="445.0" y="216.0" text-anchor="middle">モデルが自然言語で解く</text>
+<text class="t-small" x="445.0" y="236.0" text-anchor="middle">形式言語は使わず、人の翻訳も要らない</text>
+<rect class="box" x="710" y="186" width="160" height="70" rx="6"></rect>
+<text class="t-strong" x="790.0" y="216.0" text-anchor="middle">解</text>
+<text class="t-small" x="790.0" y="236.0" text-anchor="middle">人が読んで採点する</text>
+<line class="arrow" x1="162" y1="130" x2="228" y2="71" marker-end="url(#arrow-tp-translate)"/>
+<line class="arrow" x1="162" y1="160" x2="228" y2="221" marker-end="url(#arrow-tp-translate)"/>
+<line class="arrow" x1="422" y1="71" x2="468" y2="71" marker-end="url(#arrow-tp-translate)"/>
+<line class="arrow" x1="662" y1="71" x2="708" y2="71" marker-end="url(#arrow-tp-translate)"/>
+<line class="arrow" x1="662" y1="221" x2="708" y2="221" marker-end="url(#arrow-tp-translate)"/>
+</svg>
+</div>
+<figcaption>2024年は、人の翻訳と Lean の検査を通った。2025年は、翻訳も形式言語も使わず、人が読んで採点した。</figcaption>
+</figure>
+<ul>
+<li>計算機の要件：Isabelle は、小さな実験で 4 GB のメモリと 2 コア、中くらいの案件で 8 GB と 4 コア、大きな案件で 16〜32 GB と 8 コアを示しています。</li>
+<li>版の組み合わせ：検証した成果物は、処理系とライブラリの版に依存します。CompCert は、3.16 が Rocq 9.0、3.17 が 9.1、3.18 が 9.2 に対応します。</li>
+<li>述べた定理を、人が確かめること：証明が通っても、定理の述べ方が意図どおりかは、機械には判定できません。</li>
+<li>習得に必要な時間：確かめていません。</li>
+</ul>
+<h3>使った結果</h3>
+<div class="cards">
+<div class="card"><p><strong>四色定理（2005年）</strong></p><p>Microsoft Research の研究者らが、Coq で、形式証明を完成させました。</p></div>
+<div class="card"><p><strong>Feit-Thompson 定理</strong></p><p>奇数位数の有限群は可解である、という定理。同じグループが、6年以上かけて、Coq で形式証明しました。</p></div>
+<div class="card"><p><strong>seL4（OS カーネル）</strong></p><p>抽象的な仕様から、C の実装まで、機械で検査した証明を作りました。論文は、汎用の OS カーネルの機能の正しさの、最初の形式証明だと述べています。</p></div>
+<div class="card"><p><strong>CompCert（C コンパイラ）</strong></p><p>ISO C 2011 のほぼすべてを対象とする、検証済みのコンパイラ。2026年3月に、航空機（ATR 42/72）の制御計算機の認定を通し、DO-178C などの認証の根拠を使えた、と公式サイトは報告しています。</p></div>
+</div>
+<h2>具体例と、使いどころ・限界</h2>
+<h3>代表例</h3>
+<p>処理系は Lean（Mathlib とあわせて）、Rocq Prover、Isabelle。自動型は、一階述語論理の Vampire と、SMT ソルバーの Z3 です。AI に関わる主な例を、確かめた範囲で、発表の順に並べます。条件が違うので、成績どうしは比べません。</p>
+<div class="table-wrap">
+<table>
+<caption>各社の記事と論文の要旨より（成績は、各社と各論文が自ら報告した数字）</caption>
+<thead><tr><th>名前</th><th>発表</th><th>形式言語</th><th>問題の形式化</th><th>成績</th></tr></thead>
+<tbody>
+<tr><td>DeepSeek-Prover-V2</td><td>2025年4月（論文）</td><td>Lean 4</td><td>問題集は、形式化済み</td><td>miniF2F の test で 88.9%、PutnamBench で 658問中49問</td></tr>
+<tr><td>AlphaProof と AlphaGeometry 2（DeepMind）</td><td>2024年7月</td><td>Lean（AlphaProof）</td><td>人が手作業で翻訳</td><td>IMO 2024：42点中28点（6問中4問）。最長3日。論文は2025年11月に Nature に掲載</td></tr>
+<tr><td>Gemini Deep Think（DeepMind）</td><td>2025年7月</td><td>使わない（自然言語）</td><td>不要</td><td>IMO 2025：42点中35点（6問中5問）。4.5時間。IMO の運営側が採点と認定</td></tr>
+<tr><td>Aristotle（Harmonic）</td><td>2025年10月（論文）</td><td>Lean</td><td>非形式の推論が、補題を形式化する</td><td>IMO 2025：金メダル相当と、論文が報告（運営側の認定は未確認）</td></tr>
+</tbody>
+</table>
+</div>
+<figure class="viz">
+<p class="viz-title">DeepSeek-Prover-V2-671B の成績</p>
+<p class="viz-sub">論文の要旨の数字（比率は、問題集ごとの正答の割合）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 190" role="img" aria-label="DeepSeek-Prover-V2-671B の成績の横棒。miniF2F の test は 88.9%。PutnamBench は、658問中49問で、約7.4%。">
+<defs><marker id="arrow-tp-bars" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<line class="axis" x1="260" y1="30" x2="260" y2="132"/>
+<line class="axis" x1="260" y1="132" x2="860" y2="132"/>
+<text class="t-strong" x="250" y="66" text-anchor="end">miniF2F（test）</text>
+<rect class="bar" x="260" y="48" width="533.4" height="24" rx="4"><title>88.9%</title></rect>
+<text class="t-strong" x="801.4" y="66" text-anchor="start">88.9%</text>
+<text class="t-strong" x="250" y="112" text-anchor="end">PutnamBench</text>
+<rect class="bar" x="260" y="94" width="44.7" height="24" rx="4"><title>49 / 658 問</title></rect>
+<text class="t-strong" x="312.7" y="112" text-anchor="start">49 / 658 問（約7.4%）</text>
+<text class="t-muted" x="260" y="154" text-anchor="middle">0%</text>
+<text class="t-muted" x="560" y="154" text-anchor="middle">50%</text>
+<text class="t-muted" x="860" y="154" text-anchor="middle">100%</text>
+</svg>
+</div>
+<figcaption>同じモデルでも、問題集で大きく違う。PutnamBench は 49 ÷ 658 ≒ 7.4%（筆者の計算）。問題集ごとに難しさが違い、試行回数の条件は確かめていない。</figcaption>
+</figure>
+<ul>
+<li>AlphaProof は、2つの代数と1つの整数論を、答えを決めて、その正しさを証明する形で解きました。幾何は AlphaGeometry 2 が解き、組合せ論の2問は解けませんでした。</li>
+<li>フェルマーの最終定理の形式化（Anthropic の報告）：Claude が、約11日で、ほぼ自律的に、1,300万行の Lean を書き、29,500の中間の定理を証明して、最初から最後まで機械で検査された証明を作った、と Anthropic は述べています。Anthropic の記事は、新しいのは新しい数学ではなく、検査（形式化）だと位置づけています。報告の当事者は Anthropic で、独立した検証は、確かめていません。</li>
+<li>Lean 公式の年表には、2026年11月に、リーマン予想の、Lean で検査された証明が公開された、という記載があります。確かめられたのは、公式の年表にその記載があることだけで、証明の中身は確かめていません。</li>
+</ul>
+<h3>使いどころ</h3>
+<p>筆者の整理として、公式の説明から、使いどころを3つにまとめます。</p>
+<ul>
+<li>誤りが許されない基盤の部品：OS のカーネル（seL4）や、コンパイラ（CompCert）。CompCert は、航空機の制御計算機の認定で、実際に使われました。</li>
+<li>人の目では確かめきれない、長い証明：四色定理や、Feit-Thompson 定理。</li>
+<li>AI の出力の検査：AI が大量の証明を作る場合に、検査器が、正しいものだけを通します。</li>
+</ul>
+<h3>限界と注意</h3>
+<figure class="viz">
+<p class="viz-title">seL4 の証明が扱う範囲</p>
+<p class="viz-sub">seL4 の論文（SOSP 2009）の記述をもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 190" role="img" aria-label="seL4 の証明の範囲。抽象的な仕様から、C の実装まで、機械で検査した証明で結ぶ（機能の正しさ）。コンパイラ、アセンブリのコード、ハードウェアの正しさは、証明に含まれず、仮定になっている。">
+<defs><marker id="arrow-tp-sel4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10" y="70" width="190" height="80" rx="6"></rect>
+<text class="t-strong" x="105.0" y="105.0" text-anchor="middle">抽象的な仕様</text>
+<text class="t-small" x="105.0" y="125.0" text-anchor="middle">OS の振る舞いを定めた記述</text>
+<rect class="box-key" x="330" y="70" width="200" height="80" rx="6"></rect>
+<text class="t-strong" x="430.0" y="105.0" text-anchor="middle">C の実装</text>
+<text class="t-small" x="430.0" y="125.0" text-anchor="middle">OS カーネルのコード</text>
+<line class="arrow" x1="202" y1="110" x2="328" y2="110" marker-end="url(#arrow-tp-sel4)"/>
+<text class="t-small" x="265" y="96" text-anchor="middle">検査済みの証明</text>
+<text class="t-small" x="265" y="134" text-anchor="middle">機能の正しさ</text>
+<rect class="box dashed" x="600" y="30" width="270" height="130" rx="6"><title>証明に含まれない仮定</title></rect>
+<text class="t-strong" x="735" y="62" text-anchor="middle">証明に含まれない（仮定）</text>
+<text class="t-small" x="625" y="106" text-anchor="start">・コンパイラの正しさ</text>
+<text class="t-small" x="625" y="136" text-anchor="start">・アセンブリのコードの正しさ</text>
+<text class="t-small" x="625" y="166" text-anchor="start">・ハードウェアの正しさ</text>
+<line class="arrow dashed" x1="532" y1="110" x2="598" y2="110" marker-end="url(#arrow-tp-sel4)"/>
+<text class="t-small" x="565" y="96" text-anchor="middle">前提にする</text>
+</svg>
+</div>
+<figcaption>証明が結ぶのは、仕様と C の実装まで。コンパイラ、アセンブリのコード、ハードウェアは、仮定になっている。</figcaption>
+</figure>
+<ul>
+<li>定理の述べ方は、機械が判定できません。証明が通っても、述べた定理が、意図した内容かどうかは、人が確かめます。</li>
+<li>形式化の手間：2024年は、問題の形式言語への翻訳が、人の手作業でした。2025年以降は、AI が形式化まで行う例が出ていますが、成果の多くは、各社と各論文の自己申告です。</li>
+<li>AI の成績は、条件が違います。AlphaProof は最長3日、Gemini Deep Think は4.5時間で、形式言語を使うかどうかも違います。DeepSeek-Prover-V2 の通過率は、試行の回数によって変わると考えられますが、論文の表で、条件を確かめていません。</li>
+<li>年表や発表は、当事者の記述です。Lean の年表は Lean FRO 自身の記載で、Anthropic の記事の当事者は Anthropic です。いずれも、独立した検証は、確かめていません。</li>
+</ul>
+<h2>読むときの注意</h2>
+<ul>
+<li>2026年12月4日時点の、公式の文書、論文、発表にもとづきます。処理系の版や、AI の成績は、変わります。</li>
+<li>比較の図と表の軸、「使いどころ」は、筆者の整理です。</li>
+<li>次の項目は、確認できていません：Lean と CompCert のライセンス、Lean の最新の版、習得に必要な時間、DeepSeek-Prover-V2 の通過率の試行回数の条件、Aristotle の IMO の運営側の認定、Lean 公式の年表の2026年の成果（リーマン予想など）の中身、AMS の Notices にある四色定理の記事（取得を拒否されました）。</li>
+<li>AI の成績は、各社と各論文が、自ら報告した数字で、独自に検証したものではありません。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>定理証明</dt><dd>定理や性質を、形式言語で述べ、その証明を、機械で作る、または検査する技術。</dd>
+<dt>形式手法</dt><dd>システムの仕様や性質を、数学的な言語で書き、正しさを確かめる技術の総称。</dd>
+<dt>証明支援系（対話型）</dt><dd>人が証明を導き、処理系が各段階を検査する道具。Rocq、Lean、Isabelle など。</dd>
+<dt>自動定理証明</dt><dd>機械が、証明を探す方式。Vampire など。</dd>
+<dt>形式言語</dt><dd>定理と証明を、機械が検査できる決まりで書くための言語。</dd>
+<dt>カーネル</dt><dd>証明が、決められた推論規則だけで組み立てられているかを検査する、小さなプログラム。</dd>
+<dt>戦術</dt><dd>証明を組み立てる命令。</dd>
+<dt>型理論</dt><dd>型を持つ言語の仕組みをもとにした、論理の体系。Rocq は、その一種に基づく。</dd>
+<dt>Mathlib</dt><dd>Lean の、形式化された数学の、コミュニティで保守するライブラリ。</dd>
+<dt>Rocq</dt><dd>Coq から名前が変わった処理系。</dd>
+<dt>Lean FRO</dt><dd>Lean を改善する非営利組織。2023年7月に発足した。</dd>
+<dt>Isabelle</dt><dd>汎用の証明支援系。</dd>
+<dt>SAT、SMT</dt><dd>式を満たす値の割り当てが存在するかを判定する問題（SAT）と、算術などの理論を含めた同じ問題（SMT）。</dd>
+<dt>Sledgehammer</dt><dd>Isabelle が、複数の自動証明器を並行で走らせて、証明を探す機能。</dd>
+<dt>IMO</dt><dd>国際数学オリンピック。AI の数学の能力の、評価に使われる。</dd>
+<dt>miniF2F、PutnamBench</dt><dd>数学の問題を、形式言語で書いた、評価用の問題集。</dd>
+<dt>DO-178C</dt><dd>航空機の搭載ソフトウェアの認証に関する基準。CompCert の公式サイトが挙げる。</dd>
+<dt>形式検証</dt><dd>システムが、仕様を満たすことを、数学的に確かめること。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月4日時点の情報です。内容は、Rocq、Lean、Isabelle、CompCert の公式サイト、seL4 の論文、Microsoft Research の記事、Google DeepMind の2つの記事、DeepSeek-Prover-V2 と Aristotle の論文の要旨、Anthropic の記事をもとに、独自に整理したものです。</p>
+<p>数字は資料のままで、再計算や検証はしていません。この記事をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-04</span>初回公開（コンセプトの型の版2：一言、中身と仕組み、似ているものと違い、使う前の条件と使った結果、具体例と使いどころ・限界）</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>
