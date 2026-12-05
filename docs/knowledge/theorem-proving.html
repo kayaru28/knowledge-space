@@ -244,13 +244,14 @@ main.wrap { padding-top: 32px; }
 <div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
 </header>
 <main class="wrap">
-<header class="page-head"><p class="eyebrow">一般知識</p><h1>定理証明：数学やプログラムの証明を、機械で作り、機械で検査する技術</h1><p class="summary">定理証明について、一言での説明、中身と仕組み（構成、形、来歴、動き方、目的）、テストや AI の自然言語の証明との違い、使う前の条件と使った結果、代表例と使いどころ、限界と注意を、公式の文書と論文、各社の発表から整理する。</p><p class="meta">初回公開 2026-12-04 ／ 更新日 2026-12-04</p></header><section class="lede">
+<header class="page-head"><p class="eyebrow">一般知識</p><h1>定理証明：数学やプログラムの証明を、機械で作り、機械で検査する技術</h1><p class="summary">定理証明について、一言での説明、中身と仕組み（構成、形、来歴、動き方、目的）、テストや AI の自然言語の証明との違い、使う前の条件と使った結果、代表例と使いどころ、限界と注意を、公式の文書と論文、各社の発表から整理する。</p><p class="meta">初回公開 2026-12-04 ／ 更新日 2026-12-05</p></header><section class="lede">
 <h2>一言で言うと</h2>
 <p><strong>定理証明</strong>は、形式手法の一種で、数学の定理やプログラムの性質を形式言語で述べ、その証明の正しさを、人の目ではなく、小さな検査器が機械的に確かめる点が違います。近年は、AI が証明の候補を作り、検査器が正しいものだけを通す組み合わせが、注目されています。</p>
 </section>
 <h2>中身と仕組み</h2>
 <p>調査メモの項目（構成要素、外から見た形、成り立ち、仕組み、使う目的）の順に、公式の文書と論文で確認したことを書きます。</p>
 <h3>何でできているか</h3>
+<p class="slide-claim">処理系の信頼は、証明を1つずつ確かめる小さなカーネルに集める設計で、道具は対話型と自動型の2系統に分かれます。</p>
 <figure class="viz">
 <p class="viz-title">定理証明の道具の構成</p>
 <p class="viz-sub">Rocq の公式の説明と、Isabelle の公式の概要をもとにした模式図</p>
@@ -289,16 +290,12 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>証明は、戦術と自動化が組み立て、小さなカーネルだけが、正しさを機械的に検査する。</figcaption>
 </figure>
-<p>カーネルは、証明が、決められた推論規則だけで組み立てられているかを、1つずつ確かめる小さなプログラムです。処理系の信頼は、この小さな部分に集める設計になっています。Lean では、Mathlib が、コミュニティで保守する、形式化された数学のライブラリにあたります。</p>
-<p>道具は、大きく2系統に分かれます。人が証明を導く対話型（Rocq、Lean、Isabelle）と、機械が証明を探す自動型（Vampire、Z3 など）です。現在は、両者を組み合わせて使うことが多いと、複数の二次情報が一致して述べています。Isabelle の Sledgehammer は、複数の自動証明器を並行で走らせる機能です。</p>
+<div class="cards"><div class="card"><h4>カーネル</h4><p>カーネルは、証明が、決められた推論規則だけで組み立てられているかを、1つずつ確かめる小さなプログラムです。処理系の信頼は、この小さな部分に集める設計になっています。Lean では、Mathlib が、コミュニティで保守する、形式化された数学のライブラリにあたります。</p></div><div class="card"><h4>2系統</h4><p>道具は、大きく2系統に分かれます。人が証明を導く対話型（Rocq、Lean、Isabelle）と、機械が証明を探す自動型（Vampire、Z3 など）です。現在は、両者を組み合わせて使うことが多いと、複数の二次情報が一致して述べています。Isabelle の Sledgehammer は、複数の自動証明器を並行で走らせる機能です。</p></div></div>
 <h3>どんな形か</h3>
-<ul>
-<li>利用者が書くもの：形式言語で書いた定理の述べ方と、証明（戦術の並び、または探索で見つかった証明の記録）。</li>
-<li>処理系が返すもの：カーネルが通したか、通さなかったか。通らなければ、どこで止まったかが示されます。</li>
-<li>作業の環境：Isabelle は、jEdit と Visual Studio Code に対応します。Lean は、Visual Studio Code の開発環境が広く導入されていると、Lean FRO の年表は記しています。</li>
-</ul>
-<p>Rocq は、検査を通した証明から、OCaml、Haskell、Scheme のプログラムを取り出す機能も持ちます。検査済みのプログラムを得るための仕組みです。</p>
+<p class="slide-claim">利用者は形式言語で定理と証明を書き、処理系は、カーネルが通したかどうかを返します。</p>
+<div class="cards"><div class="card"><h4>利用者が書くもの</h4><p>形式言語で書いた定理の述べ方と、証明です（戦術の並び、または探索で見つかった証明の記録）。</p></div><div class="card"><h4>処理系が返すもの</h4><p>カーネルが通したか、通さなかったかを返します。通らなければ、どこで止まったかが示されます。</p></div><div class="card"><h4>作業の環境</h4><p>Isabelle は、jEdit と Visual Studio Code に対応します。Lean は、Visual Studio Code の開発環境が広く導入されていると、Lean FRO の年表は記しています。</p></div><div class="card"><h4>プログラムの取り出し（Rocq）</h4><p>検査を通した証明から、OCaml、Haskell、Scheme のプログラムを取り出す機能も持ちます。検査済みのプログラムを得るための仕組みです。</p></div></div>
 <h3>どう作られたか</h3>
+<p class="slide-claim">Rocq は1984年、Lean は2013年に始まり、Isabelle はケンブリッジ大学とミュンヘン工科大学で始まりました。</p>
 <figure class="viz">
 <p class="viz-title">主な処理系の来歴</p>
 <p class="viz-sub">Rocq の公式の説明と、Lean FRO の公式の説明をもとにした年表（横軸は年に比例）</p>
@@ -337,12 +334,9 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>Rocq は1984年から、Lean は2013年から。Lean FRO は2023年に発足した。</figcaption>
 </figure>
-<ul>
-<li>Rocq Prover：1984年に、フランスの INRIA-Rocquencourt で、構成の計算の実装として始まり、1991年に、帰納的構成の計算に拡張されました。40年以上の研究の結果で、200人を超える人が開発に関わっています。以前の名前は Coq で、新しい名前は、元の研究拠点に由来します。OCaml で書かれ、LGPL 2.1 で配布されます。</li>
-<li>Lean：2013年に作られました。作者は、Microsoft Research と SRI International で自動推論と定理証明を扱った経歴を持ち、現在は Amazon Web Services に所属します。Lean FRO は、拡張のしやすさ、使いやすさ、文書、証明の自動化を改善する非営利組織です。</li>
-<li>Isabelle：ケンブリッジ大学とミュンヘン工科大学で始まり、現在は世界の機関と個人の貢献を含みます。始まった年は、確かめていません。2026年10月に、Isabelle2026 が公開されました。</li>
-</ul>
+<div class="cards"><div class="card"><h4>Rocq Prover</h4><p>1984年に、フランスの INRIA-Rocquencourt で、構成の計算の実装として始まり、1991年に、帰納的構成の計算に拡張されました。40年以上の研究の結果で、200人を超える人が開発に関わっています。以前の名前は Coq で、新しい名前は、元の研究拠点に由来します。OCaml で書かれ、LGPL 2.1 で配布されます。</p></div><div class="card"><h4>Lean</h4><p>2013年に作られました。作者は、Microsoft Research と SRI International で自動推論と定理証明を扱った経歴を持ち、現在は Amazon Web Services に所属します。Lean FRO は、拡張のしやすさ、使いやすさ、文書、証明の自動化を改善する非営利組織です。</p></div><div class="card"><h4>Isabelle</h4><p>ケンブリッジ大学とミュンヘン工科大学で始まり、現在は世界の機関と個人の貢献を含みます。始まった年は、確かめていません。2026年10月に、Isabelle2026 が公開されました。</p></div></div>
 <h3>どう動くか</h3>
+<p class="slide-claim">対話型は、人が証明を導いて検査にかけ、自動型は、機械が証明を探し、AI が作った証明も、検査にかけて確かめます。</p>
 <figure class="viz">
 <p class="viz-title">対話型で、1つの定理を証明する流れ</p>
 <p class="viz-sub">Rocq の公式の説明をもとにした流れ図</p>
@@ -370,7 +364,6 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>検査を通らなければ、証明を組み立て直す。すべての段階が通って、はじめて証明済みになる。</figcaption>
 </figure>
-<p>自動型は、命題論理の探索（SAT）、算術などの理論を含めた探索（SMT）、一階述語論理の探索などで、機械が証明を探します。探索の結果を、対話型の処理系の検査にかけて確かめる使い方もあります。Isabelle の2026年版は、SMT の結果の再構成（cvc5）の改善を、更新点に挙げています。</p>
 <figure class="viz">
 <p class="viz-title">AI が証明を作るときの流れ</p>
 <p class="viz-sub">Google DeepMind の AlphaProof の記事をもとにした流れ図</p>
@@ -394,14 +387,12 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>検査に通った証明だけが、学習に使われる。検査器が、正しさの判定を引き受ける。</figcaption>
 </figure>
-<p>AlphaProof は、この繰り返しで、IMO の前の数週間に、数百万の問題を証明または反証して訓練された、と DeepMind は述べています。</p>
+<details class="slide-detail"><summary>自動型の探索の種類（SAT・SMT・一階述語論理）と、AlphaProof の訓練の数字を開く</summary><p>自動型は、命題論理の探索（SAT）、算術などの理論を含めた探索（SMT）、一階述語論理の探索などで、機械が証明を探します。探索の結果を、対話型の処理系の検査にかけて確かめる使い方もあります。Isabelle の2026年版は、SMT の結果の再構成（cvc5）の改善を、更新点に挙げています。</p><p>AlphaProof は、この繰り返しで、IMO の前の数週間に、数百万の問題を証明または反証して訓練された、と DeepMind は述べています。</p></details>
 <h3>何のためか</h3>
-<div class="cards">
-<div class="card"><p><strong>数学の証明の検査</strong></p><p>人の目で確かめるには、非常に時間がかかる証明を、機械で確かめます。</p></div>
-<div class="card"><p><strong>ソフトウェアとハードウェアの検証</strong></p><p>プログラムが、仕様どおりに動くことを、証明で示します。完全な形式検証は、誤りがないことを保証する唯一の既知の方法だと、seL4 の論文は述べています。</p></div>
-<div class="card"><p><strong>AI が作った証明の検査</strong></p><p>形式言語の証明は、正しさを機械で検査できます。自然言語の方法は、もっともらしいが誤った途中の推論を作りうる、と DeepMind は述べています。</p></div>
-</div>
+<p class="slide-claim">数学の証明の検査、ソフトウェアとハードウェアの検証、AI が作った証明の検査のために使います。</p>
+<div class="cards"><div class="card"><h4>数学の証明の検査</h4><p>人の目で確かめるには、非常に時間がかかる証明を、機械で確かめます。</p></div><div class="card"><h4>ソフトウェアとハードウェアの検証</h4><p>プログラムが、仕様どおりに動くことを、証明で示します。完全な形式検証は、誤りがないことを保証する唯一の既知の方法だと、seL4 の論文は述べています。</p></div><div class="card"><h4>AI が作った証明の検査</h4><p>形式言語の証明は、正しさを機械で検査できます。自然言語の方法は、もっともらしいが誤った途中の推論を作りうる、と DeepMind は述べています。</p></div></div>
 <h2>似ているものと、違い</h2>
+<p class="slide-claim">証明を作る主体と、正しさを確かめる主体が、対話型・自動型・テスト・AI の自然言語の証明で違います（位置づけは筆者の整理）。</p>
 <figure class="viz">
 <p class="viz-title">証明を作る主体と、確かめる主体</p>
 <p class="viz-sub">筆者の整理による位置づけ（位置は目安）</p>
@@ -429,7 +420,9 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>対話型は人が導いて機械が検査し、AI の自然言語の証明は、機械が書いて人が読む。</figcaption>
 </figure>
-<div class="table-wrap">
+<p>言葉の上で、紛らわしいものがあります。</p>
+<div class="cards"><div class="card"><h4>Coq と Rocq</h4><p>同じ処理系です。Coq は以前の名前で、9.0 から Rocq Prover になりました。</p></div><div class="card"><h4>「AI が証明した」</h4><p>自然言語の証明なのか、形式言語で検査された証明なのかで、意味が変わります。</p></div><div class="card"><h4>形式検証とテスト</h4><p>テストは、実行した入力についてしか確かめません。形式検証は、定理が述べるすべての場合を対象にします。ただし、保証するのは、述べた定理が成り立つことで、定理の述べ方自体が正しいかは、別の確認が要ります。</p></div></div>
+<details class="slide-detail"><summary>比較表（対話型・自動型・テスト・AI の自然言語の証明。軸は筆者の整理）を開く</summary><div class="table-wrap">
 <table>
 <caption>各公式の文書と論文より（比べる軸は筆者の整理。優劣は示さない）</caption>
 <thead><tr><th>項目</th><th>対話型の証明支援系</th><th>自動型の定理証明器</th><th>テスト</th><th>AI の自然言語の証明</th></tr></thead>
@@ -440,15 +433,10 @@ main.wrap { padding-top: 32px; }
 <tr><td>例</td><td>Rocq、Lean、Isabelle</td><td>Vampire、Z3</td><td>単体テスト、プロパティベーステスト</td><td>IMO 2025 の Gemini Deep Think</td></tr>
 </tbody>
 </table>
-</div>
-<p>言葉の上で、紛らわしいものがあります。</p>
-<ul>
-<li>Coq と Rocq：同じ処理系です。Coq は以前の名前で、9.0 から Rocq Prover になりました。</li>
-<li>「AI が証明した」：自然言語の証明なのか、形式言語で検査された証明なのかで、意味が変わります。</li>
-<li>形式検証とテスト：テストは、実行した入力についてしか確かめません。形式検証は、定理が述べるすべての場合を対象にします。ただし、保証するのは、述べた定理が成り立つことで、定理の述べ方自体が正しいかは、別の確認が要ります。</li>
-</ul>
+</div></details>
 <h2>使う前の条件と、使った結果</h2>
 <h3>使う前の条件</h3>
+<p class="slide-claim">計算機の要件と処理系の版の組み合わせがあり、述べた定理は、人が確かめる必要があります。</p>
 <figure class="viz">
 <p class="viz-title">IMO の問題を解くまでの流れの違い</p>
 <p class="viz-sub">Google DeepMind の2つの記事（2024年7月、2025年7月）をもとにした流れ図</p>
@@ -484,34 +472,13 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>2024年は、人の翻訳と Lean の検査を通った。2025年は、翻訳も形式言語も使わず、人が読んで採点した。</figcaption>
 </figure>
-<ul>
-<li>計算機の要件：Isabelle は、小さな実験で 4 GB のメモリと 2 コア、中くらいの案件で 8 GB と 4 コア、大きな案件で 16〜32 GB と 8 コアを示しています。</li>
-<li>版の組み合わせ：検証した成果物は、処理系とライブラリの版に依存します。CompCert は、3.16 が Rocq 9.0、3.17 が 9.1、3.18 が 9.2 に対応します。</li>
-<li>述べた定理を、人が確かめること：証明が通っても、定理の述べ方が意図どおりかは、機械には判定できません。</li>
-<li>習得に必要な時間：確かめていません。</li>
-</ul>
+<div class="cards"><div class="card"><h4>計算機の要件</h4><p>Isabelle は、小さな実験で 4 GB のメモリと 2 コア、中くらいの案件で 8 GB と 4 コア、大きな案件で 16〜32 GB と 8 コアを示しています。</p></div><div class="card"><h4>版の組み合わせ</h4><p>検証した成果物は、処理系とライブラリの版に依存します。CompCert は、3.16 が Rocq 9.0、3.17 が 9.1、3.18 が 9.2 に対応します。</p></div><div class="card"><h4>述べた定理を、人が確かめること</h4><p>証明が通っても、定理の述べ方が意図どおりかは、機械には判定できません。</p></div><div class="card"><h4>習得に必要な時間</h4><p>確かめていません。</p></div></div>
 <h3>使った結果</h3>
-<div class="cards">
-<div class="card"><p><strong>四色定理（2005年）</strong></p><p>Microsoft Research の研究者らが、Coq で、形式証明を完成させました。</p></div>
-<div class="card"><p><strong>Feit-Thompson 定理</strong></p><p>奇数位数の有限群は可解である、という定理。同じグループが、6年以上かけて、Coq で形式証明しました。</p></div>
-<div class="card"><p><strong>seL4（OS カーネル）</strong></p><p>抽象的な仕様から、C の実装まで、機械で検査した証明を作りました。論文は、汎用の OS カーネルの機能の正しさの、最初の形式証明だと述べています。</p></div>
-<div class="card"><p><strong>CompCert（C コンパイラ）</strong></p><p>ISO C 2011 のほぼすべてを対象とする、検証済みのコンパイラ。2026年3月に、航空機（ATR 42/72）の制御計算機の認定を通し、DO-178C などの認証の根拠を使えた、と公式サイトは報告しています。</p></div>
-</div>
+<p class="slide-claim">四色定理、Feit-Thompson 定理、seL4、CompCert で、機械で検査した証明が完成しています。</p>
+<div class="cards"><div class="card"><h4>四色定理（2005年）</h4><p>Microsoft Research の研究者らが、Coq で、形式証明を完成させました。</p></div><div class="card"><h4>Feit-Thompson 定理</h4><p>奇数位数の有限群は可解である、という定理です。同じグループが、6年以上かけて、Coq で形式証明しました。</p></div><div class="card"><h4>seL4（OS カーネル）</h4><p>抽象的な仕様から、C の実装まで、機械で検査した証明を作りました。論文は、汎用の OS カーネルの機能の正しさの、最初の形式証明だと述べています。</p></div><div class="card"><h4>CompCert（C コンパイラ）</h4><p>ISO C 2011 のほぼすべてを対象とする、検証済みのコンパイラです。2026年3月に、航空機（ATR 42/72）の制御計算機の認定を通し、DO-178C などの認証の根拠を使えた、と公式サイトは報告しています。</p></div></div>
 <h2>具体例と、使いどころ・限界</h2>
 <h3>代表例</h3>
-<p>処理系は Lean（Mathlib とあわせて）、Rocq Prover、Isabelle。自動型は、一階述語論理の Vampire と、SMT ソルバーの Z3 です。AI に関わる主な例を、確かめた範囲で、発表の順に並べます。条件が違うので、成績どうしは比べません。</p>
-<div class="table-wrap">
-<table>
-<caption>各社の記事と論文の要旨より（成績は、各社と各論文が自ら報告した数字）</caption>
-<thead><tr><th>名前</th><th>発表</th><th>形式言語</th><th>問題の形式化</th><th>成績</th></tr></thead>
-<tbody>
-<tr><td>DeepSeek-Prover-V2</td><td>2025年4月（論文）</td><td>Lean 4</td><td>問題集は、形式化済み</td><td>miniF2F の test で 88.9%、PutnamBench で 658問中49問</td></tr>
-<tr><td>AlphaProof と AlphaGeometry 2（DeepMind）</td><td>2024年7月</td><td>Lean（AlphaProof）</td><td>人が手作業で翻訳</td><td>IMO 2024：42点中28点（6問中4問）。最長3日。論文は2025年11月に Nature に掲載</td></tr>
-<tr><td>Gemini Deep Think（DeepMind）</td><td>2025年7月</td><td>使わない（自然言語）</td><td>不要</td><td>IMO 2025：42点中35点（6問中5問）。4.5時間。IMO の運営側が採点と認定</td></tr>
-<tr><td>Aristotle（Harmonic）</td><td>2025年10月（論文）</td><td>Lean</td><td>非形式の推論が、補題を形式化する</td><td>IMO 2025：金メダル相当と、論文が報告（運営側の認定は未確認）</td></tr>
-</tbody>
-</table>
-</div>
+<p class="slide-claim">処理系は Lean・Rocq Prover・Isabelle、自動型は Vampire と Z3 で、AI に関わる主な例を、発表の順に3つ挙げます。</p>
 <figure class="viz">
 <p class="viz-title">DeepSeek-Prover-V2-671B の成績</p>
 <p class="viz-sub">論文の要旨の数字（比率は、問題集ごとの正答の割合）</p>
@@ -533,19 +500,24 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>同じモデルでも、問題集で大きく違う。PutnamBench は 49 ÷ 658 ≒ 7.4%（筆者の計算）。問題集ごとに難しさが違い、試行回数の条件は確かめていない。</figcaption>
 </figure>
-<ul>
-<li>AlphaProof は、2つの代数と1つの整数論を、答えを決めて、その正しさを証明する形で解きました。幾何は AlphaGeometry 2 が解き、組合せ論の2問は解けませんでした。</li>
-<li>フェルマーの最終定理の形式化（Anthropic の報告）：Claude が、約11日で、ほぼ自律的に、1,300万行の Lean を書き、29,500の中間の定理を証明して、最初から最後まで機械で検査された証明を作った、と Anthropic は述べています。Anthropic の記事は、新しいのは新しい数学ではなく、検査（形式化）だと位置づけています。報告の当事者は Anthropic で、独立した検証は、確かめていません。</li>
-<li>Lean 公式の年表には、2026年11月に、リーマン予想の、Lean で検査された証明が公開された、という記載があります。確かめられたのは、公式の年表にその記載があることだけで、証明の中身は確かめていません。</li>
-</ul>
+<div class="cards"><div class="card"><h4>AlphaProof</h4><p>2つの代数と1つの整数論を、答えを決めて、その正しさを証明する形で解きました。幾何は AlphaGeometry 2 が解き、組合せ論の2問は解けませんでした。</p></div><div class="card"><h4>フェルマーの最終定理の形式化（Anthropic の報告）</h4><p>Claude が、約11日で、ほぼ自律的に、1,300万行の Lean を書き、29,500の中間の定理を証明して、最初から最後まで機械で検査された証明を作った、と Anthropic は述べています。Anthropic の記事は、新しいのは新しい数学ではなく、検査（形式化）だと位置づけています。報告の当事者は Anthropic で、独立した検証は、確かめていません。</p></div><div class="card"><h4>リーマン予想（Lean 公式の年表）</h4><p>2026年11月に、リーマン予想の、Lean で検査された証明が公開された、という記載があります。確かめられたのは、公式の年表にその記載があることだけで、証明の中身は確かめていません。</p></div></div>
+<details class="slide-detail"><summary>AI の例の比較表（各社と各論文が自ら報告した成績）を開く</summary><p>処理系は Lean（Mathlib とあわせて）、Rocq Prover、Isabelle。自動型は、一階述語論理の Vampire と、SMT ソルバーの Z3 です。AI に関わる主な例を、確かめた範囲で、発表の順に並べます。条件が違うので、成績どうしは比べません。</p><div class="table-wrap">
+<table>
+<caption>各社の記事と論文の要旨より（成績は、各社と各論文が自ら報告した数字）</caption>
+<thead><tr><th>名前</th><th>発表</th><th>形式言語</th><th>問題の形式化</th><th>成績</th></tr></thead>
+<tbody>
+<tr><td>DeepSeek-Prover-V2</td><td>2025年4月（論文）</td><td>Lean 4</td><td>問題集は、形式化済み</td><td>miniF2F の test で 88.9%、PutnamBench で 658問中49問</td></tr>
+<tr><td>AlphaProof と AlphaGeometry 2（DeepMind）</td><td>2024年7月</td><td>Lean（AlphaProof）</td><td>人が手作業で翻訳</td><td>IMO 2024：42点中28点（6問中4問）。最長3日。論文は2025年11月に Nature に掲載</td></tr>
+<tr><td>Gemini Deep Think（DeepMind）</td><td>2025年7月</td><td>使わない（自然言語）</td><td>不要</td><td>IMO 2025：42点中35点（6問中5問）。4.5時間。IMO の運営側が採点と認定</td></tr>
+<tr><td>Aristotle（Harmonic）</td><td>2025年10月（論文）</td><td>Lean</td><td>非形式の推論が、補題を形式化する</td><td>IMO 2025：金メダル相当と、論文が報告（運営側の認定は未確認）</td></tr>
+</tbody>
+</table>
+</div></details>
 <h3>使いどころ</h3>
-<p>筆者の整理として、公式の説明から、使いどころを3つにまとめます。</p>
-<ul>
-<li>誤りが許されない基盤の部品：OS のカーネル（seL4）や、コンパイラ（CompCert）。CompCert は、航空機の制御計算機の認定で、実際に使われました。</li>
-<li>人の目では確かめきれない、長い証明：四色定理や、Feit-Thompson 定理。</li>
-<li>AI の出力の検査：AI が大量の証明を作る場合に、検査器が、正しいものだけを通します。</li>
-</ul>
+<p class="slide-claim">誤りが許されない基盤の部品、人の目では確かめきれない長い証明、AI の出力の検査に向きます（筆者の整理）。</p>
+<div class="cards"><div class="card"><h4>誤りが許されない基盤の部品</h4><p>OS のカーネル（seL4）や、コンパイラです（CompCert）。CompCert は、航空機の制御計算機の認定で、実際に使われました。</p></div><div class="card"><h4>長い証明</h4><p>人の目では確かめきれない、四色定理や、Feit-Thompson 定理です。</p></div><div class="card"><h4>AI の出力の検査</h4><p>AI が大量の証明を作る場合に、検査器が、正しいものだけを通します。</p></div></div>
 <h3>限界と注意</h3>
+<p class="slide-claim">証明が通っても、定理の述べ方が意図どおりかは、機械には判定できず、AI の成績は条件が違い、当事者の記述は独立には検証されていません。</p>
 <figure class="viz">
 <p class="viz-title">seL4 の証明が扱う範囲</p>
 <p class="viz-sub">seL4 の論文（SOSP 2009）の記述をもとにした模式図</p>
@@ -572,12 +544,7 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>証明が結ぶのは、仕様と C の実装まで。コンパイラ、アセンブリのコード、ハードウェアは、仮定になっている。</figcaption>
 </figure>
-<ul>
-<li>定理の述べ方は、機械が判定できません。証明が通っても、述べた定理が、意図した内容かどうかは、人が確かめます。</li>
-<li>形式化の手間：2024年は、問題の形式言語への翻訳が、人の手作業でした。2025年以降は、AI が形式化まで行う例が出ていますが、成果の多くは、各社と各論文の自己申告です。</li>
-<li>AI の成績は、条件が違います。AlphaProof は最長3日、Gemini Deep Think は4.5時間で、形式言語を使うかどうかも違います。DeepSeek-Prover-V2 の通過率は、試行の回数によって変わると考えられますが、論文の表で、条件を確かめていません。</li>
-<li>年表や発表は、当事者の記述です。Lean の年表は Lean FRO 自身の記載で、Anthropic の記事の当事者は Anthropic です。いずれも、独立した検証は、確かめていません。</li>
-</ul>
+<div class="cards"><div class="card"><h4>定理の述べ方</h4><p>機械が判定できません。証明が通っても、述べた定理が、意図した内容かどうかは、人が確かめます。</p></div><div class="card"><h4>形式化の手間</h4><p>2024年は、問題の形式言語への翻訳が、人の手作業でした。2025年以降は、AI が形式化まで行う例が出ていますが、成果の多くは、各社と各論文の自己申告です。</p></div><div class="card"><h4>AI の成績の条件</h4><p>AlphaProof は最長3日、Gemini Deep Think は4.5時間で、形式言語を使うかどうかも違います。DeepSeek-Prover-V2 の通過率は、試行の回数によって変わると考えられますが、論文の表で、条件を確かめていません。</p></div><div class="card"><h4>当事者の記述</h4><p>Lean の年表は Lean FRO 自身の記載で、Anthropic の記事の当事者は Anthropic です。いずれも、独立した検証は、確かめていません。</p></div></div>
 <h2>読むときの注意</h2>
 <ul>
 <li>2026年12月4日時点の、公式の文書、論文、発表にもとづきます。処理系の版や、AI の成績は、変わります。</li>
@@ -610,7 +577,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年12月4日時点の情報です。内容は、Rocq、Lean、Isabelle、CompCert の公式サイト、seL4 の論文、Microsoft Research の記事、Google DeepMind の2つの記事、DeepSeek-Prover-V2 と Aristotle の論文の要旨、Anthropic の記事をもとに、独自に整理したものです。</p>
 <p>数字は資料のままで、再計算や検証はしていません。この記事をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-04</span>初回公開（コンセプトの型の版2：一言、中身と仕組み、似ているものと違い、使う前の条件と使った結果、具体例と使いどころ・限界）</li></ul>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-05</span>表示をスライドモードに変更（内容は変えていない）。小見出しごとに、主張の1文・図またはカード・閉じた解説を置いた</li><li><span class="date">2026-12-04</span>初回公開（コンセプトの型の版2：一言、中身と仕組み、似ているものと違い、使う前の条件と使った結果、具体例と使いどころ・限界）</li></ul>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

@@ -251,13 +251,13 @@ main.wrap { padding-top: 32px; }
 <h2>中身と仕組み</h2>
 <h3>何でできているか</h3>
 <p class="slide-claim">ファジングは、ターゲット・エンジン・コーパス・網羅の情報・サニタイザの5つでできています。</p>
-<div class="cards"><div class="card"><h4>ファズターゲット</h4><p>入力（多くはバイトの列）を受け取り、調べたいコードを呼ぶ関数。</p></div><div class="card"><h4>ファジングのエンジン</h4><p>入力を作って、ターゲットを何度も呼ぶ。</p></div><div class="card"><h4>コーパス</h4><p>もとになる入力の集まり。</p></div><div class="card"><h4>網羅の情報</h4><p>どのコードを通ったかの記録で、次の入力を選ぶ手がかりにする。</p></div><div class="card"><h4>サニタイザ</h4><p>メモリの誤りなどを、その場で検出する仕組み。</p></div></div>
+<div class="cards"><div class="card"><h4>ファズターゲット</h4><p>入力（多くはバイトの列）を受け取り、調べたいコードを呼ぶ関数です。</p></div><div class="card"><h4>ファジングのエンジン</h4><p>入力を作って、ターゲットを何度も呼びます。</p></div><div class="card"><h4>コーパス</h4><p>もとになる入力の集まりです。</p></div><div class="card"><h4>網羅の情報</h4><p>どのコードを通ったかの記録で、次の入力を選ぶ手がかりにします。</p></div><div class="card"><h4>サニタイザ</h4><p>メモリの誤りなどを、その場で検出する仕組みです。</p></div></div>
 <h3>どんな形か</h3>
 <p class="slide-claim">libFuzzer はコンパイラの指定で組み込み、Go は標準の道具で、決まった形の関数を書いて動かします。</p>
-<div class="cards"><div class="card"><h4>libFuzzer</h4><p>コンパイラ（Clang）の指定で、調べるライブラリと一緒に組み込む。</p></div><div class="card"><h4>Go</h4><p>バージョン1.18から標準の道具で対応。決まった形の名前の関数を書き、テストの命令にファジングの指定を付けて動かす。</p></div></div>
+<div class="cards"><div class="card"><h4>libFuzzer</h4><p>コンパイラ（Clang）の指定で、調べるライブラリと一緒に組み込みます。</p></div><div class="card"><h4>Go</h4><p>バージョン1.18から標準の道具で対応です。決まった形の名前の関数を書き、テストの命令にファジングの指定を付けて動かします。</p></div></div>
 <h3>どう作られたか</h3>
 <p class="slide-claim">1988年の大学院の授業の課題が始まりで、提供元やライセンスは道具ごとに違います（筆者の整理）。</p>
-<div class="cards"><div class="card"><h4>1988年</h4><p>大学院の授業の課題が始まり（Miller のページによる）。</p></div><div class="card"><h4>1990年</h4><p>UNIX の道具の信頼性を調べた研究を発表。</p></div><div class="card"><h4>2020年</h4><p>この年にも調査している。</p></div></div>
+<div class="cards"><div class="card"><h4>1988年</h4><p>大学院の授業の課題が始まりです（Miller のページによる）。</p></div><div class="card"><h4>1990年</h4><p>UNIX の道具の信頼性を調べた研究を発表しました。</p></div><div class="card"><h4>2020年</h4><p>この年にも調査しています。</p></div></div>
 <details class="slide-detail"><summary>ほかの調査の年（1995・2000・2006）と、道具ごとの違いを開く</summary><ul><li>調査は、1995年、2000年（Windows）、2006年（Mac）、2020年にも行われています。</li><li>手法なので、提供元やライセンスは道具ごとに違います（筆者の整理）。</li></ul></details>
 <h3>どう動くか</h3>
 <p class="slide-claim">入力を少し変えて試し、まだ通っていない道を通った入力を次の元にして、問題が見つかるまで繰り返します。</p>
@@ -313,7 +313,7 @@ main.wrap { padding-top: 32px; }
 <h2>使う前の条件と、使った結果</h2>
 <h3>使う前の条件</h3>
 <p class="slide-claim">対象の関数に条件があり、Go の網羅を使う場合は、動かせる処理装置も限られます。</p>
-<div class="cards"><div class="card"><h4>速さと再現性</h4><p>対象の関数は、速く、同じ入力で同じ結果になること。呼び出しをまたいで状態を残さないこと。</p></div><div class="card"><h4>どんな入力も</h4><p>空、巨大、壊れた形など、どんな入力も受け付け、勝手に終了しないこと。</p></div><div class="card"><h4>対象は狭く</h4><p>複数の形式を読む場合は、形式ごとに分ける。</p></div><div class="card"><h4>処理装置（Go）</h4><p>網羅を使うファジングは、対応する処理装置（AMD64 と ARM64）で動かす。</p></div></div>
+<div class="cards"><div class="card"><h4>速さと再現性</h4><p>対象の関数は、速く、同じ入力で同じ結果になることです。呼び出しをまたいで状態を残さないことです。</p></div><div class="card"><h4>どんな入力も</h4><p>空、巨大、壊れた形など、どんな入力も受け付け、勝手に終了しないことです。</p></div><div class="card"><h4>対象は狭く</h4><p>複数の形式を読む場合は、形式ごとに分けます。</p></div><div class="card"><h4>処理装置（Go）</h4><p>網羅を使うファジングは、対応する処理装置（AMD64 と ARM64）で動かします。</p></div></div>
 <h3>使った結果</h3>
 <p class="slide-claim">問題を起こした入力が残って同じ失敗を再現でき、Go ではそのまま回帰テストになります。</p>
 <h2>具体例と、使いどころ・限界</h2>
@@ -325,7 +325,7 @@ main.wrap { padding-top: 32px; }
 <p class="slide-claim">外から来る入力を解析する処理（ファイルの形式や通信の内容など）と、メモリの誤りが安全の問題につながるコードに向きます。</p>
 <h3>限界と注意</h3>
 <p class="slide-claim">止めどきを自分で決める必要があり、入力の見本・実行の重さ・エンジンの動向に左右されます。</p>
-<div class="cards"><div class="card"><h4>終わりがない</h4><p>失敗が見つからなければ終わらないので、どれだけ動かすかは自分で決める。</p></div><div class="card"><h4>入力の見本</h4><p>構造の複雑な入力を受け付ける対象は、見本がないと効率が落ちる。</p></div><div class="card"><h4>古典的な形</h4><p>落ちる、止まる以外の誤りを見ない。</p></div><div class="card"><h4>サニタイザ</h4><p>実行を遅くし、メモリも多く使う。</p></div><div class="card"><h4>libFuzzer</h4><p>作者は、開発の中心を別のエンジンに移している。重要な不具合は直すとしている。</p></div></div>
+<div class="cards"><div class="card"><h4>終わりがない</h4><p>失敗が見つからなければ終わらないので、どれだけ動かすかは自分で決めます。</p></div><div class="card"><h4>入力の見本</h4><p>構造の複雑な入力を受け付ける対象は、見本がないと効率が落ちます。</p></div><div class="card"><h4>古典的な形</h4><p>落ちる、止まる以外の誤りを見ません。</p></div><div class="card"><h4>サニタイザ</h4><p>実行を遅くし、メモリも多く使います。</p></div><div class="card"><h4>libFuzzer</h4><p>作者は、開発の中心を別のエンジンに移しています。重要な不具合は直すとしています。</p></div></div>
 <h2>読むときの注意</h2>
 <ul>
 <li>2026年12月1日時点で読んだ資料にもとづきます。</li>

@@ -244,13 +244,14 @@ main.wrap { padding-top: 32px; }
 <div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
 </header>
 <main class="wrap">
-<header class="page-head"><p class="eyebrow">開発</p><h1>Temporal：失敗しても続きから再開する、耐久実行のワークフロー実行基盤</h1><p class="summary">Temporal について、一言での説明、中身と仕組み（構成、形、成り立ち、動き方、目的）、AWS Step Functions や Apache Airflow との違い、使う前の条件と使った結果、代表例と使いどころ、限界と注意を、公式の文書から整理する。</p><p class="meta">初回公開 2026-11-26 ／ 更新日 2026-11-26</p></header><section class="lede">
+<header class="page-head"><p class="eyebrow">開発</p><h1>Temporal：失敗しても続きから再開する、耐久実行のワークフロー実行基盤</h1><p class="summary">Temporal について、一言での説明、中身と仕組み（構成、形、成り立ち、動き方、目的）、AWS Step Functions や Apache Airflow との違い、使う前の条件と使った結果、代表例と使いどころ、限界と注意を、公式の文書から整理する。</p><p class="meta">初回公開 2026-11-26 ／ 更新日 2026-12-05</p></header><section class="lede">
 <h2>一言で言うと</h2>
 <p><strong>Temporal</strong> は、ワークフロー実行基盤の一種で、アプリのコードの実行を、履歴に記録し、失敗のあとに、続きから再開させる点（耐久実行）が違います。</p>
 </section>
 <h2>中身と仕組み</h2>
 <p>調査メモの項目（構成要素、外から見た形、成り立ち、仕組み、使う目的）の順に、公式の文書で確認したことを書きます。</p>
 <h3>何でできているか</h3>
+<p class="slide-claim">サーバーとデータベースからなる Temporal Service と、利用者が運用する Worker でできています。</p>
 <figure class="viz">
 <p class="viz-title">Temporal の構成</p>
 <p class="viz-sub">公式のドキュメントとアーキテクチャの文書をもとにした模式図</p>
@@ -297,26 +298,16 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>Temporal Service は、サーバーと、データベースからなります。利用者のコードは、利用者が運用する Worker Process で動き、サービスは、利用者のコードを自分では実行しません。緑の枠が、Temporal Service です。</figcaption>
 </figure>
-<ul>
-<li><strong>Temporal Service</strong>：Temporal Server（Go で書かれている）と、データベースからなります。公式の用語では、以前の Temporal Cluster を、いまは Temporal Service と呼びます。</li>
-<li><strong>Temporal Server の内部サービス</strong>：Frontend、History、Matching、Internal Workers。History が Workflow Execution を管理して状態を保存し、Matching が、Worker がポーリングする Task Queue を管理します。</li>
-<li><strong>データベース</strong>：実行の状態と履歴を保存する永続化ストアと、実行の一覧や検索のための可視性（Visibility）ストア。</li>
-<li><strong>Worker Process</strong>：利用者が運用し、SDK を使って、Workflow と Activity のコードを動かします。</li>
-</ul>
+<div class="cards"><div class="card"><h4>Temporal Service</h4><p>Temporal Server（Go で書かれている）と、データベースからなります。公式の用語では、以前の Temporal Cluster を、いまは Temporal Service と呼びます。</p></div><div class="card"><h4>Temporal Server の内部サービス</h4><p>Frontend、History、Matching、Internal Workers です。History が Workflow Execution を管理して状態を保存し、Matching が、Worker がポーリングする Task Queue を管理します。</p></div><div class="card"><h4>データベース</h4><p>実行の状態と履歴を保存する永続化ストアと、実行の一覧や検索のための可視性（Visibility）ストアです。</p></div><div class="card"><h4>Worker Process</h4><p>利用者が運用し、SDK を使って、Workflow と Activity のコードを動かします。</p></div></div>
 <h3>どんな形か</h3>
-<ul>
-<li>利用者のアプリは、SDK を gRPC のクライアントとして使い、Workflow の開始、取り消し、操作をします。</li>
-<li>操作の窓口は、SDK、Web UI、CLI（temporal コマンド）です。動いている Workflow には、Signal、Update、Query を送れます。</li>
-<li>Workflow と Activity は、汎用言語のコードで書きます。SDK は8つ（Go、Java、.NET、PHP、Python、Ruby、Rust、TypeScript）あり、言語の違う Workflow どうしが、互いに呼び出せます。</li>
-<li>公式の開発ガイドの表示（2026年11月25日に取得）は、Go v1.51.0、Java v1.41.1、.NET v1.22.0、PHP v2.20、Python v1.36.1、Ruby v1.11.0、Rust v1.3.0、TypeScript v1.26.0 です。</li>
-</ul>
+<p class="slide-claim">利用者のアプリは、SDK を gRPC のクライアントとして使い、操作の窓口は、SDK、Web UI、CLI の3つです。</p>
+<div class="cards"><div class="card"><h4>アプリから</h4><p>利用者のアプリは、SDK を gRPC のクライアントとして使い、Workflow の開始、取り消し、操作をします。</p></div><div class="card"><h4>操作の窓口</h4><p>SDK、Web UI、CLI です（temporal コマンド）。動いている Workflow には、Signal、Update、Query を送れます。</p></div><div class="card"><h4>書く言語</h4><p>Workflow と Activity は、汎用言語のコードで書きます。SDK は8つ（Go、Java、.NET、PHP、Python、Ruby、Rust、TypeScript）あり、言語の違う Workflow どうしが、互いに呼び出せます。</p></div></div>
+<details class="slide-detail"><summary>SDK 8つの版（公式の開発ガイドの表示。2026年11月25日に取得）を開く</summary><p>Go v1.51.0、Java v1.41.1、.NET v1.22.0、PHP v2.20、Python v1.36.1、Ruby v1.11.0、Rust v1.3.0、TypeScript v1.26.0 です。</p></details>
 <h3>どう作られたか</h3>
-<ul>
-<li>Uber の Cadence から分かれて作られました。開発元の Temporal Technologies は、Cadence の作者たちのスタートアップです。会社の紹介によれば、創業者の2人は、2015年に Uber で Cadence を共同で作りました。ライセンスに、Uber Technologies（2020年）の著作権表示が残ります。</li>
-<li>提供元は Temporal Technologies Inc. で、サーバーは MIT ライセンスです。SDK は、Java が Apache License 2.0、Go、TypeScript、Python、.NET、Ruby、PHP、コアが MIT です。</li>
-<li>提供の形は2つあります。利用者がサーバーとデータベースを運用する形と、提供元が運用するクラウド版（Temporal Cloud）です。クラウド版は従量課金で、Actions と Storage の消費と、サポートプランの組み合わせです。</li>
-</ul>
+<p class="slide-claim">Uber の Cadence から分かれて作られ、サーバーは MIT ライセンスで、提供の形は、自前運用とクラウド版の2つです。</p>
+<div class="cards"><div class="card"><h4>成り立ち</h4><p>Uber の Cadence から分かれて作られました。開発元の Temporal Technologies は、Cadence の作者たちのスタートアップです。会社の紹介によれば、創業者の2人は、2015年に Uber で Cadence を共同で作りました。ライセンスに、Uber Technologies（2020年）の著作権表示が残ります。</p></div><div class="card"><h4>提供元・ライセンス</h4><p>提供元は Temporal Technologies Inc. で、サーバーは MIT ライセンスです。SDK は、Java が Apache License 2.0、Go、TypeScript、Python、.NET、Ruby、PHP、コアが MIT です。</p></div><div class="card"><h4>提供の形</h4><p>利用者がサーバーとデータベースを運用する形と、提供元が運用するクラウド版（Temporal Cloud）の2つです。クラウド版は従量課金で、Actions と Storage の消費と、サポートプランの組み合わせです。</p></div></div>
 <h3>どう動くか</h3>
+<p class="slide-claim">実行の履歴を記録し、失敗のあとは、コードを最初から実行して、履歴で以前の状態に戻します（リプレイ）。</p>
 <figure class="viz">
 <p class="viz-title">失敗のあとに、続きから再開する流れ</p>
 <p class="viz-sub">公式のドキュメントとアーキテクチャの文書をもとにした模式図</p>
@@ -361,20 +352,12 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>実行のたびに、起きたことを履歴に追記します。Worker が止まっても、別の Worker が、履歴を使ってコードを最初から実行し、以前の状態に戻して、続きから再開します。緑の枠が、再開の元になる部分です。</figcaption>
 </figure>
-<ul>
-<li><strong>イベントソーシング</strong>：Workflow Execution ごとに、イベントの履歴（Event History）を追記します。</li>
-<li><strong>失敗のあと</strong>：Workflow のコードを最初から実行し、履歴を使って、以前の状態に戻します（リプレイ）。履歴に記録済みの結果を使うので、記録済みの Activity は再実行しません。</li>
-<li><strong>決定的であること</strong>：リプレイのため、Workflow のコードは、同じ履歴で、同じ判断をする必要があります。時刻、乱数、ネットワーク呼び出しなど、実行のたびに変わりうるものは、Workflow のコードに直接書かず、SDK の機能や Activity で扱います。</li>
-<li><strong>Worker の動き</strong>：Task Queue をポーリングして、Workflow Task と Activity Task を受け取ります。Workflow Task は、コードが止まるところまで進め、続きの指示（コマンド）をサービスに返します。Activity Task は、Activity を実行して、結果を返します。</li>
-<li><strong>再試行</strong>：Activity が失敗すると、再試行の方針（Retry Policy）に従って、自動で再試行されます。再試行に備えて、Activity のコードは、冪等にすることが勧められています。</li>
-</ul>
+<details class="slide-detail"><summary>イベントソーシング、リプレイ、決定的であること、Worker の動き、再試行（5項目）を開く</summary><ul><li><strong>イベントソーシング</strong>：Workflow Execution ごとに、イベントの履歴（Event History）を追記します。</li><li><strong>失敗のあと</strong>：Workflow のコードを最初から実行し、履歴を使って、以前の状態に戻します（リプレイ）。履歴に記録済みの結果を使うので、記録済みの Activity は再実行しません。</li><li><strong>決定的であること</strong>：リプレイのため、Workflow のコードは、同じ履歴で、同じ判断をする必要があります。時刻、乱数、ネットワーク呼び出しなど、実行のたびに変わりうるものは、Workflow のコードに直接書かず、SDK の機能や Activity で扱います。</li><li><strong>Worker の動き</strong>：Task Queue をポーリングして、Workflow Task と Activity Task を受け取ります。Workflow Task は、コードが止まるところまで進め、続きの指示（コマンド）をサービスに返します。Activity Task は、Activity を実行して、結果を返します。</li><li><strong>再試行</strong>：Activity が失敗すると、再試行の方針（Retry Policy）に従って、自動で再試行されます。再試行に備えて、Activity のコードは、冪等にすることが勧められています。</li></ul></details>
 <h3>何のためか</h3>
-<ul>
-<li>公式は、再試行のループ、状態の表、スケジューラ、人の承認を待つ受け口、取り消しの処理、バックグラウンドジョブ、AI エージェントの長い処理を、アプリのコードから基盤に移すことを、目的に挙げます。</li>
-<li>数秒から数か月（Workflows のページは、数年）にわたる処理を、クラッシュやネットワーク断があっても、完了まで実行することを狙います。</li>
-</ul>
+<p class="slide-claim">再試行や状態の管理などの処理を、アプリのコードから基盤に移し、長い処理を完了まで実行するためです。</p>
+<div class="cards"><div class="card"><h4>基盤に移すもの</h4><p>公式は、再試行のループ、状態の表、スケジューラ、人の承認を待つ受け口、取り消しの処理、バックグラウンドジョブ、AI エージェントの長い処理を、アプリのコードから基盤に移すことを、目的に挙げます。</p></div><div class="card"><h4>狙い</h4><p>数秒から数か月（Workflows のページは、数年）にわたる処理を、クラッシュやネットワーク断があっても、完了まで実行することを狙います。</p></div></div>
 <h2>似ているものと、違い</h2>
-<p>横のつながりです。どれも、複数の段階からなる処理を、順に動かす仕組みです。比べる軸は、筆者の整理で、各製品の事実は、各公式の文書によります。優劣は示しません。</p>
+<p class="slide-claim">AWS Step Functions や Apache Airflow とは、書き方、動かす場所、実行の保証が違います（比べる軸は筆者の整理）。</p>
 <figure class="viz">
 <p class="viz-title">書き方と、動かす場所の違い</p>
 <p class="viz-sub">各公式の文書をもとにした模式図（比べる軸は筆者の整理）</p>
@@ -411,7 +394,8 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>3つとも、ワークフローを動かす仕組みですが、書き方と、動かす場所が違います。Temporal は、汎用言語のコードで書き、Worker を利用者が運用します。緑の枠が、Temporal です。</figcaption>
 </figure>
-<div class="table-wrap">
+<div class="cards"><div class="card"><h4>Cadence</h4><p>Temporal の元になったものです。Temporal は、Cadence のフォークとして始まりました。</p></div><div class="card"><h4>JavaScript の日時 API の Temporal</h4><p>名前が同じですが、別のものです。ECMAScript の提案で、日付と時刻を扱う API です。</p></div><div class="card"><h4>Temporal Cloud</h4><p>同じ製品を、提供元が運用するクラウド版です。Worker は、利用者の環境で動きます。</p></div></div>
+<details class="slide-detail"><summary>比較表（AWS Step Functions、Apache Airflow との違い。軸は筆者の整理）を開く</summary><p>横のつながりです。どれも、複数の段階からなる処理を、順に動かす仕組みです。比べる軸は、筆者の整理で、各製品の事実は、各公式の文書によります。優劣は示しません。</p><div class="table-wrap">
 <table>
 <caption>各公式の文書より（比べる軸は筆者の整理）</caption>
 <thead><tr><th>項目</th><th>Temporal</th><th>AWS Step Functions</th><th>Apache Airflow</th></tr></thead>
@@ -425,14 +409,10 @@ main.wrap { padding-top: 32px; }
 <tr><td>典型の用途</td><td>長い業務処理、人の承認待ち、補償処理、バックグラウンドジョブ、AI エージェント</td><td>分散アプリ、プロセスの自動化、マイクロサービスの連携、データや機械学習のパイプライン</td><td>時間やイベントで動くバッチ型のデータパイプライン、機械学習、LLM を使う処理</td></tr>
 </tbody>
 </table>
-</div>
-<ul>
-<li><strong>Cadence</strong>：Temporal の元になったものです。Temporal は、Cadence のフォークとして始まりました。</li>
-<li><strong>JavaScript の日時 API の Temporal</strong>：名前が同じですが、別のものです。ECMAScript の提案で、日付と時刻を扱う API です。</li>
-<li><strong>Temporal Cloud</strong>：同じ製品を、提供元が運用するクラウド版です。Worker は、利用者の環境で動きます。</li>
-</ul>
+</div></details>
 <h2>使う前の条件と、使った結果</h2>
 <h3>使う前の条件</h3>
+<p class="slide-claim">データベースと可視性ストア、Worker の運用が要り、サーバーの更新は minor の版を1つずつ上げます。</p>
 <figure class="viz">
 <p class="viz-title">動かすために必要なもの</p>
 <p class="viz-sub">公式の自前運用のガイドと、データベースの文書をもとにした模式図</p>
@@ -465,43 +445,20 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>Temporal を動かすには、永続化のデータベースが必須です。Worker は、利用者が運用します。ローカルの開発は、開発用のサーバーを1つの実行ファイルで動かせます。緑の枠が、Temporal Service です。</figcaption>
 </figure>
-<ul>
-<li><strong>データベース</strong>：永続化のデータベースが必須です。テストされているのは、Cassandra（v3.11、v4.0、5.0.4 以降）、PostgreSQL（13.18、14.15、15.10、16.6）、MySQL（v5.7、v8.0。8.0.19 以降）です。SQLite は、開発とテストだけです。</li>
-<li><strong>可視性ストア</strong>：本番では、Elasticsearch が推奨されます。1.20 以降は、MySQL 8.0.17 以降、PostgreSQL 12 以降、SQLite 3.31.0 以降でも、高度な可視性が使えます。</li>
-<li><strong>Worker</strong>：利用者が自分で運用します。SDK で、Workflow と Activity のコードを書きます。</li>
-<li><strong>互換と移行</strong>：サーバーのアップグレードは、minor の版を1つずつ上げます。スキーマの更新のあと、バイナリをローリングで更新し、実行中の Workflow は動き続けます。Worker Versioning は、実行中の Workflow を、開始したときの Worker の版に固定します。</li>
-</ul>
+<div class="cards"><div class="card"><h4>データベース</h4><p>永続化のデータベースが必須です。テストされているのは、Cassandra（v3.11、v4.0、5.0.4 以降）、PostgreSQL（13.18、14.15、15.10、16.6）、MySQL（v5.7、v8.0です。8.0.19 以降）です。SQLite は、開発とテストだけです。</p></div><div class="card"><h4>可視性ストア</h4><p>本番では、Elasticsearch が推奨されます。1.20 以降は、MySQL 8.0.17 以降、PostgreSQL 12 以降、SQLite 3.31.0 以降でも、高度な可視性が使えます。</p></div><div class="card"><h4>Worker</h4><p>利用者が自分で運用します。SDK で、Workflow と Activity のコードを書きます。</p></div><div class="card"><h4>互換と移行</h4><p>サーバーのアップグレードは、minor の版を1つずつ上げます。スキーマの更新のあと、バイナリをローリングで更新し、実行中の Workflow は動き続けます。Worker Versioning は、実行中の Workflow を、開始したときの Worker の版に固定します。</p></div></div>
 <h3>使った結果</h3>
-<ul>
-<li>Workflow Execution は、完了まで実行され、履歴が残ります。</li>
-<li>Web UI で、入力、出力、履歴（どの Activity が、どのエラーで失敗したか）を見られます。CLI で、開始、確認、取り消し、終了ができます。</li>
-<li>Search Attributes で、業務のデータを条件に、実行を検索できます。</li>
-<li>通信は mTLS で保護できますが、既定では、履歴のデータは、サービス側で保存時に読めます。Data Converter で、データを暗号化できます。</li>
-</ul>
+<p class="slide-claim">Workflow は完了まで実行されて履歴が残り、Web UI と検索で確かめられ、データの暗号化は自分で設定します。</p>
+<div class="cards"><div class="card"><h4>完了まで実行</h4><p>Workflow Execution は、完了まで実行され、履歴が残ります。</p></div><div class="card"><h4>確認と操作</h4><p>Web UI で、入力、出力、履歴（どの Activity が、どのエラーで失敗したか）を見られます。CLI で、開始、確認、取り消し、終了ができます。</p></div><div class="card"><h4>検索</h4><p>Search Attributes で、業務のデータを条件に、実行を検索できます。</p></div><div class="card"><h4>データの保護</h4><p>通信は mTLS で保護できるが、既定では、履歴のデータは、サービス側で保存時に読めます。Data Converter で、データを暗号化できます。</p></div></div>
 <h2>具体例と、使いどころ・限界</h2>
 <h3>代表例</h3>
-<ul>
-<li><strong>公式の例</strong>：注文処理の Workflow です。公式は、Workflow Type の例として、order processing と customer onboarding を挙げます。Activity の例は、他のサービスの呼び出し、メディアの変換、メールの送信、ユーザー情報の更新、クレジットカードの支払いです。</li>
-<li><strong>最小の動かし方</strong>：brew install temporal のあと、temporal server start-dev で、開発用のサーバーを起動し、Go または Java のサンプルを動かします。</li>
-</ul>
+<p class="slide-claim">公式の例は注文処理で、最小の動かし方は、開発用のサーバーを起動してサンプルを動かすことです。</p>
+<div class="cards"><div class="card"><h4>公式の例</h4><p>注文処理の Workflow です。公式は、Workflow Type の例として、order processing と customer onboarding を挙げます。Activity の例は、他のサービスの呼び出し、メディアの変換、メールの送信、ユーザー情報の更新、クレジットカードの支払いです。</p></div><div class="card"><h4>最小の動かし方</h4><p>brew install temporal のあと、temporal server start-dev で、開発用のサーバーを起動し、Go または Java のサンプルを動かします。</p></div></div>
 <h3>使いどころ</h3>
-<p>公式の説明から、筆者がまとめたものです。</p>
-<ul>
-<li>長く、複数の段階があり、途中で失敗しうる処理（支払い、注文の処理など）。</li>
-<li>人の承認や、数日の待ちを含む処理。</li>
-<li>失敗したときに、前の段階を取り消す補償の処理（Saga パターン）。</li>
-<li>バックグラウンドジョブ（Standalone Activity を、ジョブのキューとして使う）。</li>
-<li>AI エージェントの、長く、失敗しやすい呼び出しの連続。</li>
-</ul>
+<p class="slide-claim">長く、複数の段階があり、途中で失敗しうる処理に向きます（公式の説明から、筆者がまとめたもの）。</p>
+<div class="cards"><div class="card"><h4>長い処理</h4><p>長く、複数の段階があり、途中で失敗しうる処理です（支払い、注文の処理など）。</p></div><div class="card"><h4>待ちを含む処理</h4><p>人の承認や、数日の待ちを含む処理です。</p></div><div class="card"><h4>補償の処理</h4><p>失敗したときに、前の段階を取り消す補償の処理です（Saga パターン）。</p></div><div class="card"><h4>バックグラウンドジョブ</h4><p>Standalone Activity を、ジョブのキューとして使います。</p></div><div class="card"><h4>AI エージェント</h4><p>AI エージェントの、長く、失敗しやすい呼び出しの連続です。</p></div></div>
 <h3>限界と注意</h3>
-<ul>
-<li>Workflow のコードは、決定的であること。時刻、乱数、ネットワーク呼び出しを、直接書かない。</li>
-<li>自前運用の既定の制限：ペイロードは 2 MB でエラー（512 KB で警告）、gRPC のメッセージは 4 MB、1つの Workflow の履歴は 50 MB または 51,200 イベントでエラー、同時に未完了の Activity などは 2,000（性能のためには 500 以下を推奨）。</li>
-<li>提供元の記述：1つの Worker は、更新の頻度を扱える限り、数百万の未完了の Workflow Execution を扱えます。遅延は少し増えます。</li>
-<li>データの保護：既定では、履歴のデータが、サービス側で保存時に読めます。Data Converter で暗号化します。通信は mTLS、認可はプラグインで設定できます。</li>
-<li>運用：自前で運用すると、データベース、可視性ストア、各サービスの運用が要ります。クラウド版は、それを提供元が運用します。</li>
-<li>最新のサーバーは v1.32.2（2026年11月2日公開）です。リリースノートに、脆弱性の修正が含まれると書かれています（内容は未確認）。</li>
-</ul>
+<p class="slide-claim">Workflow のコードは決定的である必要があり、自前運用には、既定の制限と運用の負担があります。</p>
+<div class="cards"><div class="card"><h4>決定的であること</h4><p>Workflow のコードは、決定的である必要があります。時刻、乱数、ネットワーク呼び出しを、直接書かきません。</p></div><div class="card"><h4>自前運用の既定の制限</h4><p>ペイロードは 2 MB でエラー（512 KB で警告）、gRPC のメッセージは 4 MB、1つの Workflow の履歴は 50 MB または 51,200 イベントでエラー、同時に未完了の Activity などは 2,000です（性能のためには 500 以下を推奨）。</p></div><div class="card"><h4>規模（提供元の記述）</h4><p>1つの Worker は、更新の頻度を扱える限り、数百万の未完了の Workflow Execution を扱えます。遅延は少し増えます。</p></div><div class="card"><h4>データの保護</h4><p>既定では、履歴のデータが、サービス側で保存時に読めます。Data Converter で暗号化します。通信は mTLS、認可はプラグインで設定できます。</p></div><div class="card"><h4>運用</h4><p>自前で運用すると、データベース、可視性ストア、各サービスの運用が要ります。クラウド版は、それを提供元が運用します。</p></div><div class="card"><h4>最新のサーバー</h4><p>v1.32.2です（2026年11月2日公開）。リリースノートに、脆弱性の修正が含まれると書かれています（内容は未確認）。</p></div></div>
 <h2>読むときの注意</h2>
 <ul>
 <li>2026年11月25日時点の、公式の文書にもとづきます。機能や制限は、版で変わります。</li>
@@ -529,7 +486,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年11月25日時点の情報です。内容は、Temporal の公式ドキュメントと公式リポジトリ、会社紹介、AWS Step Functions と Apache Airflow の公式の文書をもとに、独自に整理したものです。</p>
 <p>数字は資料のままで、再計算や検証はしていません。この記事をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-11-26</span>初回公開（コンセプトの型の版2：一言、中身と仕組み、似ているものと違い、使う前の条件と使った結果、具体例と使いどころ・限界）</li></ul>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-05</span>表示をスライドモードに変更（内容は変えていない）。小見出しごとに、主張の1文・図またはカード・閉じた解説を置いた</li><li><span class="date">2026-11-26</span>初回公開（コンセプトの型の版2：一言、中身と仕組み、似ているものと違い、使う前の条件と使った結果、具体例と使いどころ・限界）</li></ul>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
