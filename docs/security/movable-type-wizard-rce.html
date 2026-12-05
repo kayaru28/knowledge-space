@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="2026年12月1日にシックス・アパートが修正版を出した Movable Type の脆弱性（CVE-2026-125615）について、何が起きるのか、影響を受ける版と直った版、開発元が示す対応（更新、mt-wizard.cgi の削除、攻撃を受けたかの確認）を、開発元・JPCERT/CC・IPA・JVN の公式の発表から、図で整理する。">
+<title>Movable Type のインストーラーから、OS コマンドを実行される：脆弱性（CVE-2026-125615）の修正版と、開発元が観測した攻撃 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>Movable Type のインストーラーから、OS コマンドを実行される：脆弱性（CVE-2026-125615）の修正版と、開発元が観測した攻撃</h1><p class="summary">2026年12月1日にシックス・アパートが修正版を出した Movable Type の脆弱性（CVE-2026-125615）について、何が起きるのか、影響を受ける版と直った版、開発元が示す対応（更新、mt-wizard.cgi の削除、攻撃を受けたかの確認）を、開発元・JPCERT/CC・IPA・JVN の公式の発表から、図で整理する。</p><p class="meta">初回公開 2026-12-03 ／ 更新日 2026-12-03</p></header><section class="lede">
+<h2>ひとことで言うと</h2>
+<p>2026年12月1日、シックス・アパートは、ブログなどの運営に使う「Movable Type」に、<strong>インストールウィザード（mt-wizard.cgi）に細工したリクエストを送ると、遠隔の第三者が任意の OS コマンドを実行できる脆弱性</strong>（CVE-2026-125615）があるとして、修正版を出しました。</p>
+<p>開発元は、<strong>すでに攻撃を観測している</strong>と書いています。JPCERT/CC は同じ日に注意喚起（JPCERT-AT-2026-0036）を出し、IPA と JVN も情報を公表しました。</p>
+<p>修正版は、Movable Type 9.3.2、9.0.12、8.8.8 と、Movable Type Premium 9.3.2、9.0.12、2.20 です。クラウド版は、12月1日のメンテナンスで修正済みです。すぐに更新できないときの回避策は、<strong>mt-wizard.cgi を削除する</strong>ことです。サポートが終わった Movable Type 3.3 以降のすべてのバージョンも、この脆弱性の影響を受けます。</p>
+</section>
+
+<div class="stats">
+<div class="stat"><p class="stat-value">9.8</p><p class="stat-label">深刻度（CVSS v3 の基本値。IPA と JVN は「緊急」）</p></div>
+<div class="stat"><p class="stat-value">3.3<small>以降</small></p><p class="stat-label">影響を受ける Movable Type のバージョン（サポートが終わった版も含む）</p></div>
+<div class="stat"><p class="stat-value">1<small>つ</small></p><p class="stat-label">回避策で消すファイル（mt-wizard.cgi）</p></div>
+<div class="stat"><p class="stat-value">12<small>月1日</small></p><p class="stat-label">開発元、JPCERT/CC、IPA、JVN が同じ日に公表</p></div>
+</div>
+
+<h2>何が起きたか</h2>
+<ul>
+<li><strong>12月1日 11時：</strong>シックス・アパートが、Movable Type 9.3.2、9.0.12、8.8.8 と、Movable Type Premium 9.3.2、9.0.12、2.20（Movable Type 8.8.8 ベース）の提供を始めました。脆弱性は「深刻」で、「すでに攻撃を観測しています」と書いています。</li>
+<li><strong>同じ12月1日：</strong>JPCERT/CC が注意喚起を出しました。IPA が「重要なセキュリティ情報」として載せ、JVN が JVN#73624238 として公表しました。</li>
+<li><strong>12月1日 21時30分：</strong>クラウド版の、セキュリティ対策のためのアプリケーションの設定修正（3項目のうちの1つ）で、一部の動作に不具合が出たため、その修正のみを取り消したバージョンで、改めてリリースしました。クラウド版は、ビルド番号が1になりました（22時に追記）。</li>
+<li>JVN によると、この脆弱性は、開発者が JPCERT/CC に報告し、JPCERT/CC が開発者と調整しました。</li>
+</ul>
+
+<h2>何が起きるのか</h2>
+
+<figure class="viz">
+<p class="viz-title">この脆弱性で起きること</p>
+<p class="viz-sub">開発元、JPCERT/CC、JVN の説明をもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 200" role="img" aria-label="外部の第三者が、Web サーバー上のインストールウィザード mt-wizard.cgi に細工したリクエストを送ると、サーバー上で任意の OS コマンドが実行される。">
+<defs><marker id="arrow-mt-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box dashed" x="20" y="50" width="200" height="90" rx="6"></rect>
+<text class="t-strong" x="120" y="88" text-anchor="middle">外部の第三者</text>
+<text class="t-small" x="120" y="110" text-anchor="middle">特別な権限は不要</text>
+<path class="arrow" d="M222,95 L286,95" marker-end="url(#arrow-mt-flow)"/>
+<text class="t-small" x="254" y="80" text-anchor="middle">細工した</text>
+<text class="t-small" x="254" y="132" text-anchor="middle">リクエスト</text>
+<rect class="box-key" x="290" y="30" width="300" height="130" rx="6"></rect>
+<text class="t-strong" x="440" y="68" text-anchor="middle">Web サーバー上の Movable Type</text>
+<text class="t-small" x="440" y="98" text-anchor="middle">インストールウィザード</text>
+<text class="t-small" x="440" y="118" text-anchor="middle">mt-wizard.cgi</text>
+<text class="t-small" x="440" y="142" text-anchor="middle">（回避策：このファイルを削除）</text>
+<path class="arrow" d="M592,95 L656,95" marker-end="url(#arrow-mt-flow)"/>
+<rect class="box" x="660" y="50" width="200" height="90" rx="6"></rect>
+<text class="t-strong" x="760" y="88" text-anchor="middle">OS コマンドの実行</text>
+<text class="t-small" x="760" y="110" text-anchor="middle">サーバー上で、任意の内容</text>
+</svg>
+</div>
+<figcaption>細工したリクエストが mt-wizard.cgi に届くと、サーバー上で任意の OS コマンドを実行される可能性があります。</figcaption>
+</figure>
+
+<ul>
+<li>脆弱性は、インストールウィザードの mt-wizard.cgi にあります。細工したリクエストを送信されると、任意の OS コマンドを実行される可能性があります（OS コマンドインジェクション）。</li>
+<li>JVN の評価は、CVSS v3.0 が基本値 9.8、CVSS v4.0 が基本値 9.3 です。ベクターは、ネットワークから、特別な権限なし、利用者の操作なしで悪用できる、という内容です。</li>
+<li>同じ修正で、インストールウィザード内で実行される設定値の検証で、再帰的なリクエストが行われる問題も修正されました。</li>
+<li>実際の攻撃で、どのようなコマンドが実行されたか、何が起きたかは、公式の発表に書かれていません。</li>
+</ul>
+
+<h2>影響を受けるものと、直った版</h2>
+<div class="table-wrap">
+<table>
+<caption>シックス・アパート、JPCERT/CC、IPA、JVN の発表より（2026年12月1日）</caption>
+<thead><tr><th>製品</th><th>影響を受ける版</th><th>直った版</th></tr></thead>
+<tbody>
+<tr><td>Movable Type（Advanced を含む）</td><td>9.3.1 以前（9.3 系）、9.0.11 以前（9.0 系）、8.8.7 以前（8.8 系）</td><td>9.3.2、9.0.12、8.8.8</td></tr>
+<tr><td>Movable Type Premium（Advanced Edition を含む）</td><td>9.3.1 以前（9.3 系）、9.0.11 以前（9.0 系）、2.19 以前（MT8 系）</td><td>9.3.2、9.0.12、2.20</td></tr>
+<tr><td>クラウド版</td><td>12月1日のメンテナンスより前</td><td>12月1日のメンテナンスで修正済み（お客様の作業はない）</td></tr>
+<tr><td>サポートが終わった版</td><td>Movable Type 3.3 以降のすべて（3.3 系、4 系、5 系、6 系、7 系、8.0 系、8.4 系）。Movable Type Premium の 1 系すべてと、2.0〜2.19</td><td>修正版が出るとは、開発元は書いていません</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>クラウド版は、自動アップデートを無効にしている環境も、更新の対象になっています。</li>
+<li>入手は、ソフトウェア版がシックス・アパートのユーザーサイト、AMI 版がマニュアルの手順（AWS Marketplace には、AWS の審査後に公開）、個人無償版がダウンロードフォームからの再申し込みです。</li>
+<li>サポートが終わった版を使っている場合は、開発元が、内容を確認して対策を講じるよう求めています。</li>
+</ul>
+
+<h2>どう備えるか</h2>
+
+<figure class="viz">
+<p class="viz-title">開発元が示す3つの対応</p>
+<p class="viz-sub">シックス・アパートの発表、JPCERT/CC の注意喚起をもとにした図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 190" role="img" aria-label="対応は3つ。基本は、修正版に更新する。すぐに更新できない間は、回避策として mt-wizard.cgi を削除する。あわせて、すでに攻撃を受けていないか、アクセスログで mt-wizard.cgi への不審なリクエストを確認する。">
+<rect class="box-key" x="20" y="30" width="250" height="110" rx="6"></rect>
+<text class="t-strong" x="145" y="62" text-anchor="middle">1. 修正版に更新する</text>
+<text class="t-small" x="145" y="90" text-anchor="middle">DB のバックアップを取り、</text>
+<text class="t-small" x="145" y="110" text-anchor="middle">別のディレクトリに入れる形が推奨</text>
+<rect class="box" x="320" y="30" width="250" height="110" rx="6"></rect>
+<text class="t-strong" x="445" y="62" text-anchor="middle">2. 更新できない間の回避策</text>
+<text class="t-small" x="445" y="90" text-anchor="middle">mt-wizard.cgi を</text>
+<text class="t-small" x="445" y="110" text-anchor="middle">削除する</text>
+<rect class="box" x="620" y="30" width="240" height="110" rx="6"></rect>
+<text class="t-strong" x="740" y="62" text-anchor="middle">3. 攻撃を受けたかの確認</text>
+<text class="t-small" x="740" y="90" text-anchor="middle">アクセスログで、</text>
+<text class="t-small" x="740" y="110" text-anchor="middle">mt-wizard.cgi への不審な要求</text>
+</svg>
+</div>
+<figcaption>開発元は、更新を基本とし、更新できない間の回避策と、攻撃を受けたかの確認を、あわせて示しています。</figcaption>
+</figure>
+
+<div class="cards">
+<div class="card"><h3>更新する</h3><p>修正版（9.3.2、9.0.12、8.8.8。Premium は 9.3.2、9.0.12、2.20）に更新します。ソフトウェア版は、データベースのバックアップを必ず取ったうえで、上書きではなく、別のディレクトリにインストールする形を、開発元が強く勧めています。</p></div>
+<div class="card"><h3>更新できない間</h3><p>回避策として、mt-wizard.cgi を削除します。削除してよいか、ほかに影響がないかは、開発元の案内で確認してください。</p></div>
+<div class="card"><h3>攻撃を受けていないか確認する</h3><p>アクセスログなどで、mt-wizard.cgi への不審なリクエストの有無を確認します。</p></div>
+<div class="card"><h3>古い版を使っている場合</h3><p>サポートが終わった版（3.3 以降）も影響を受けます。修正版が出るとは書かれていないので、開発元の案内を確認し、対策を講じます。</p></div>
+</div>
+
+<div class="note">
+<p><strong>筆者の整理</strong>：開発元が攻撃を観測していて、特別な権限が要らない評価（CVSS v3.0 で 9.8）なので、公開を待たずに、すぐ確かめる対象になります。回避策が1つのファイルの削除で済むため、更新に時間がかかる環境でも、まず入口を塞げます。このサイトの月次のまとめでは、Movable Type の別の脆弱性が、10月7日（IPA）と11月18日にも載っています。今回の脆弱性とは、別の話題です。</p>
+</div>
+
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>Movable Type</dt><dd>シックス・アパートが提供する、ブログなどを運営するコンテンツ管理システム（CMS）。ソフトウェア版、クラウド版、AMI 版などがある。</dd>
+<dt>mt-wizard.cgi</dt><dd>Movable Type のインストールウィザードのスクリプト。</dd>
+<dt>OS コマンドインジェクション</dt><dd>細工した入力で、サーバーの OS に、意図しないコマンドを実行させる脆弱性。</dd>
+<dt>CVSS</dt><dd>脆弱性の深刻度を数値で表す共通の尺度。10が最大。</dd>
+<dt>サポート終了（EOL）</dt><dd>提供元が、更新や修正版の提供を終えること。</dd>
+</dl>
+
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月3日時点の情報です（12月1日の公表。12月1日22時の追記まで）。内容は、シックス・アパート、JPCERT/CC、IPA、JVN の公式の発表をもとに、独自に整理したものです。攻撃の件数や被害、開発元が公開した侵害調査の詳細、修正版のリリースノートは、確認できていません。この記事をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-03</span>初回公開（脆弱性の中身、影響を受ける版と直った版、開発元が観測した攻撃、開発元が示す対応）</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

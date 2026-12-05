@@ -131,6 +131,7 @@ caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
 .card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
 .card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
 .card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
@@ -139,6 +140,12 @@ caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size
 
 details { margin: 12px 0; }
 summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
 dl.terms { margin: 12px 0; }
 dl.terms dt { margin-top: 12px; font-weight: 700; }
 dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
