@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="コーディングエージェントに、実験の手順と道具を渡して、GPU 1枚での Inkling 2 Mini の推論を速くした記録を、用語と方法の解説を足して整理する。">
+<title>コーディングエージェントに任せた推論の高速化：Inkling 2 Mini を GPU 1枚で 40% 速く | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">AI ブログ</p><h1>コーディングエージェントに任せた推論の高速化：Inkling 2 Mini を GPU 1枚で 40% 速く</h1><p class="summary">コーディングエージェントに、実験の手順と道具を渡して、GPU 1枚での Inkling 2 Mini の推論を速くした記録を、用語と方法の解説を足して整理する。</p><p class="meta">初回公開 2026-12-05 ／ 更新日 2026-12-05</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p><strong>コーディングエージェントに、実験の手順と道具を渡し、午後いっぱい実験させる</strong>ことで、RTX PRO 6000 1枚での Inkling 2 Mini の1人あたりのデコードを、136から190.6 tok/s（+40%）にしました。vLLM のナイトリー版と、投機的デコード（DSpark）を使い、出力は、投機あり・なしで1バイトも違いません。</p>
+</section>
+<h2>何を問い、どうやったか</h2>
+<h3>問い</h3>
+<p class="slide-claim">新しい構造のモデルを、1枚の GPU で、どこまで速く提供できるかを、フラグを手で調整せず、エージェントに任せて探しました。</p>
+<figure class="viz">
+<p class="viz-title">問い</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="約260億 / 30億：Inkling 2 Mini の総パラメーターと、1トークンで有効な数（MoE）。48層：24の物理層のうち、中央12層を3回動かすので、1トークンが通る層の数。46回：有効だったベンチマークの実行回数">
+<rect class="box" x="10" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="24" y="50" text-anchor="start">約260億 / 30億</text>
+<text class="t-small" x="24" y="78" text-anchor="start">Inkling 2 Mini の総パラメーターと、1トークン</text>
+<text class="t-small" x="24" y="96" text-anchor="start">で有効な数（MoE）</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="317.333" y="50" text-anchor="start">48層</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">24の物理層のうち、中央12層を3回動かすので、1</text>
+<text class="t-small" x="317.333" y="96" text-anchor="start">トークンが通る層の数</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="610.667" y="50" text-anchor="start">46回</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">有効だったベンチマークの実行回数</text>
+</svg>
+</div>
+<figcaption>数字は、記事のままです。</figcaption>
+</figure>
+<details class="slide-detail"><summary>なぜ難しかったかを開く</summary><ul><li>vLLM と SGLang の公式の提供レシピは、B200 と GB300（sm100）が対象で、RTX PRO 6000 のような sm120 のカードは含まれていません。</li><li>モデルは、NVFP4 と MXFP8 の混合で配布され、投機的デコード用のドラフターが同梱されています。</li></ul></details>
+<h3>実験の手順</h3>
+<p class="slide-claim">固定の手順を持つスキルをエージェントに渡し、1回に1つだけ変え、対照ではさんで、勝った変更だけを残しました。</p>
+<figure class="viz">
+<p class="viz-title">エージェントに任せた、実験の手順</p>
+<p class="viz-sub">記事の説明をもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 120" role="img" aria-label="ハードウェアを測って上限を見積もり、1回に1つだけ変えて対照ではさみ、PLAN.md に記録し、長い文脈・同時実行・出力の同一性の検査を通してから勝者を決める。">
+<defs><marker id="arrow-inkling-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="105" y="56" text-anchor="middle">測る</text><text class="t-small" x="105" y="76" text-anchor="middle">ハードウェアと理論上の上限</text>
+<path class="arrow" d="M202,60 L230,60" marker-end="url(#arrow-inkling-loop)"/>
+<rect class="box-key" x="234" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="329" y="56" text-anchor="middle">1つだけ変える</text><text class="t-small" x="329" y="76" text-anchor="middle">対照 → 候補 → 対照</text>
+<path class="arrow" d="M426,60 L453,60" marker-end="url(#arrow-inkling-loop)"/>
+<rect class="box" x="457" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="552" y="56" text-anchor="middle">記録する</text><text class="t-small" x="552" y="76" text-anchor="middle">悪化と行き止まりも PLAN.md に</text>
+<path class="arrow" d="M649,60 L676,60" marker-end="url(#arrow-inkling-loop)"/>
+<rect class="box" x="680" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="775" y="56" text-anchor="middle">検査する</text><text class="t-small" x="775" y="76" text-anchor="middle">長い文脈・同時実行・同一性</text>
+</svg>
+</div>
+<figcaption>両方の対照に勝ち、ほかの指標が悪化しない変更だけを残します。</figcaption>
+</figure>
+<details class="slide-detail"><summary>道具と環境を開く</summary><ul><li>測定は、固定した6つのプロンプトを、温度1.0、思考あり、出力512トークンで使いました。投機的デコードのときは12回繰り返しました。</li><li>計算は HF Jobs、エンジンのソースを読むのは CPU の Job、配備は Inference Endpoints です。同じ GPU を使うので、Job の数字がそのまま移せます。</li><li>SGLang と vLLM のナイトリーは、別々の Job で並行して掃引しました。</li></ul></details>
+<h2>わかったこと</h2>
+<h3>速度</h3>
+<p class="slide-claim">vLLM への切り替えと DSpark の追加で、1人あたりのデコードが136から190.6 tok/s になりました。</p>
+<figure class="viz">
+<p class="viz-title">1人あたりのデコード速度の積み上がり</p>
+<p class="viz-sub">記事の表をもとに作図（RTX PRO 6000 1枚、単位は tok/s）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 140" role="img" aria-label="SGLang の136が、vLLM への切り替えで157.0、DSpark の追加で190.6になり、配備したエンドポイントでは194.9だった。">
+<defs><marker id="unused-speed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<text class="t-small" x="10" y="25" text-anchor="start">SGLang、投機なし（出発点）</text><rect class="bar-old" x="380" y="10" width="272" height="20" rx="4"></rect><text class="t-small" x="660" y="25" text-anchor="start">136</text>
+<text class="t-small" x="10" y="55" text-anchor="start">vLLM、投機なし</text><rect class="bar-old" x="380" y="40" width="314" height="20" rx="4"></rect><text class="t-small" x="702" y="55" text-anchor="start">157.0</text>
+<text class="t-small" x="10" y="85" text-anchor="start">vLLM + DSpark</text><rect class="bar" x="380" y="70" width="381.2" height="20" rx="4"></rect><text class="t-small" x="769.2" y="85" text-anchor="start">190.6</text>
+<text class="t-small" x="10" y="115" text-anchor="start">配備したエンドポイント</text><rect class="bar-2" x="380" y="100" width="389.8" height="20" rx="4"></rect><text class="t-small" x="777.8" y="115" text-anchor="start">194.9（ネットワークを含む）</text>
+</svg>
+</div>
+<figcaption>出発点から+40%です。灰色は途中の段階、緑は最終の設定、紫は配備したエンドポイントです。</figcaption>
+</figure>
+<details class="slide-detail"><summary>ほかの指標と起動の設定を開く</summary><ul><li>8人の合計のスループットは、約570から716 tok/s（+26%）です。</li><li>貪欲法の出力は、投機あり・なしで6つのプロンプトとも1バイトも違わず、約25万トークンの文脈での針探しは3/3で通りました。</li><li>DSpark の設定が96GBで起動するよう、`--max-model-len 262144` と `--gpu-memory-utilization 0.85` を足しました。</li></ul></details>
+<h3>限界</h3>
+<p class="slide-claim">実測は、メモリ帯域から見積もった上限の約95%にあり、フラグの調整には、ほとんど余地がありません。</p>
+<figure class="viz">
+<p class="viz-title">実測と、メモリ帯域から見積もった上限</p>
+<p class="viz-sub">記事の説明をもとに作図（RTX PRO 6000 1枚、単位は tok/s）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 140" role="img" aria-label="投機的デコードで専門家を多く読むので、上限は約256から約201に下がり、実測の190.6は、その約95%にある。">
+<defs><marker id="unused-ceiling" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<text class="t-small" x="10" y="25" text-anchor="start">帯域の上限（投機なし）</text><rect class="bar-old" x="380" y="10" width="400" height="20" rx="4"></rect><text class="t-small" x="788" y="25" text-anchor="start">約256</text>
+<text class="t-small" x="10" y="55" text-anchor="start">帯域の上限（投機ありの受理率で）</text><rect class="bar-old" x="380" y="40" width="314.1" height="20" rx="4"></rect><text class="t-small" x="702.1" y="55" text-anchor="start">約201</text>
+<text class="t-small" x="10" y="85" text-anchor="start">vLLM + DSpark（実測）</text><rect class="bar" x="380" y="70" width="297.8" height="20" rx="4"></rect><text class="t-small" x="685.8" y="85" text-anchor="start">190.6</text>
+<text class="t-small" x="10" y="115" text-anchor="start">vLLM、投機なし（実測）</text><rect class="bar" x="380" y="100" width="245.3" height="20" rx="4"></rect><text class="t-small" x="633.3" y="115" text-anchor="start">157.0</text>
+</svg>
+</div>
+<figcaption>灰色は計算した上限、緑は実測です。これ以上のフラグの調整には、ほとんど余地がありません。</figcaption>
+</figure>
+<details class="slide-detail"><summary>上限の計算を開く</summary><ul><li>1トークンは48層を通るので、毎回、約2.7GBの注意と密な重み、約2GBのルーティングされた専門家、約0.9GBの LM ヘッドを読みます。帯域1,469 GB/s で、上限は約256 tok/s です。</li><li>投機的デコードでは、8位置を一緒に検証するので、層の専門家の約6%ではなく約40%を読み、上限が約201 tok/s に下がります。</li><li>さらに速くするには、温度1.0で受理率の高いドラフターか、層ごとに触る専門家が少ない検証の経路が要ります。</li></ul></details>
+<h3>効かなかったこと</h3>
+<p class="slide-claim">多くの候補は、対応していないか、ノイズの範囲か、遅くなりました。</p>
+<figure class="viz">
+<p class="viz-title">効かなかったこと</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 198" role="img" aria-label="ドラフトの長さ：7以外は、起動時に拒否されました。チェックポイントのブロックの大きさで決まります。。貪欲なドラフト：温度1.0で、vLLM は11%、SGLang は9%遅くなりました。。SGLang の環境変数：+4%は新しい対照で再現せず、ほかは、ノイズの範囲内でした。。出力を変える方式：損失のない高速化にするため、わざと試しませんでした。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">ドラフトの長さ</text>
+<text class="t-small" x="24" y="60" text-anchor="start">7以外は、起動時に拒否されました。チェックポイントのブロックの大きさで決ま</text>
+<text class="t-small" x="24" y="78" text-anchor="start">ります。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">貪欲なドラフト</text>
+<text class="t-small" x="464" y="60" text-anchor="start">温度1.0で、vLLM は11%、SGLang は9%遅くなりました。</text>
+<rect class="box" x="10" y="118" width="420" height="68" rx="6"></rect>
+<text class="t-strong" x="24" y="144" text-anchor="start">SGLang の環境変数</text>
+<text class="t-small" x="24" y="166" text-anchor="start">+4%は新しい対照で再現せず、ほかは、ノイズの範囲内でした。</text>
+<rect class="box" x="450" y="118" width="420" height="68" rx="6"></rect>
+<text class="t-strong" x="464" y="144" text-anchor="start">出力を変える方式</text>
+<text class="t-small" x="464" y="166" text-anchor="start">損失のない高速化にするため、わざと試しませんでした。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：ドラフトの長さ、貪欲なドラフト、SGLang の環境変数、出力を変える方式。</figcaption>
+</figure>
+<h3>測定の落とし穴</h3>
+<p class="slide-claim">測り方の問題が、結果を何度もゆがめかけ、ログの全体を見る、残骸を片付けるなどで防ぎました。</p>
+<figure class="viz">
+<p class="viz-title">測定の落とし穴</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 216" role="img" aria-label="Triton のコンパイル：測っている prefill の間にコンパイルが走り、速度が10分の1に見えました。測らないウォームアップで直しました。。残ったサーバー：前のサーバーがメモリを握り、次の起動を壊しました。プロセスの管理を直しました。。隠れた OOM：本当の原因は、ログの200行上にありました。エラーの行を、すべて出すようにしました。。エンジンのばらつき：SGLang は ±4.5%揺れ、効いたように見える設定を、対照が否定しました。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">Triton のコンパイル</text>
+<text class="t-small" x="24" y="60" text-anchor="start">測っている prefill の間にコンパイルが走り、速度が10分の1に見えました。測</text>
+<text class="t-small" x="24" y="78" text-anchor="start">らないウォームアップで直しました。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">残ったサーバー</text>
+<text class="t-small" x="464" y="60" text-anchor="start">前のサーバーがメモリを握り、次の起動を壊しました。プロセスの管理を直しま</text>
+<text class="t-small" x="464" y="78" text-anchor="start">した。</text>
+<rect class="box" x="10" y="118" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="144" text-anchor="start">隠れた OOM</text>
+<text class="t-small" x="24" y="166" text-anchor="start">本当の原因は、ログの200行上にありました。エラーの行を、すべて出すようにし</text>
+<text class="t-small" x="24" y="184" text-anchor="start">ました。</text>
+<rect class="box" x="450" y="118" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="144" text-anchor="start">エンジンのばらつき</text>
+<text class="t-small" x="464" y="166" text-anchor="start">SGLang は ±4.5%揺れ、効いたように見える設定を、対照が否定しました。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：Triton のコンパイル、残ったサーバー、隠れた OOM、エンジンのばらつき。</figcaption>
+</figure>
+<h2>難しい用語と方法の解説</h2>
+<h3>投機的デコード</h3>
+<p class="slide-claim">小さなモデルで先に何トークンか当てて、大きなモデルがまとめて確かめることで、出力を変えずに速くする方法です。</p>
+<figure class="viz">
+<p class="viz-title">投機的デコード</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="定義：自己回帰のモデルから、出力を変えずに、いくつかのトークンを並列に計算して、速くサンプリングするアルゴリズムです（原論文の要旨で確認）。。この記事での使い方：同梱のドラフターが先に7個を出し、本体が、まとめて検証します。受理率は、温度1.0で、1ステップあたり約2.3トークンでした。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">定義</text>
+<text class="t-small" x="24" y="60" text-anchor="start">自己回帰のモデルから、出力を変えずに、いくつかのトークンを並列に計算して、</text>
+<text class="t-small" x="24" y="78" text-anchor="start">速くサンプリングするアルゴリズムです（原論文の要旨で確認）。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">この記事での使い方</text>
+<text class="t-small" x="464" y="60" text-anchor="start">同梱のドラフターが先に7個を出し、本体が、まとめて検証します。受理率は、温</text>
+<text class="t-small" x="464" y="78" text-anchor="start">度1.0で、1ステップあたり約2.3トークンでした。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：定義、この記事での使い方。</figcaption>
+</figure>
+<details class="slide-detail"><summary>原論文を開く</summary><ul><li>Leviathan らの論文「Fast Inference from Transformers via Speculative Decoding」の要旨で確認しました。</li><li>論文は、T5-XXL で、同じ出力のまま、2〜3倍の高速化を示しています。</li></ul></details>
+<h3>メモリ帯域の上限</h3>
+<p class="slide-claim">1トークンの生成は、重みの読み込みが主なので、メモリの帯域から、速度の上限を見積もれます。</p>
+<figure class="viz">
+<p class="viz-title">メモリ帯域の上限</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="考え方：AI による解説（確認できていない）：1トークンごとに、必要な重みを読み込む量と、メモリの帯域の比で、速度の上限が決まるという見積もりです。。記事の数字：帯域1,469 GB/s、1トークンで約5.6GBを読み、上限は約256 tok/s と、記事は書いています。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">考え方</text>
+<text class="t-small" x="24" y="60" text-anchor="start">AI による解説（確認できていない）：1トークンごとに、必要な重みを読み込む</text>
+<text class="t-small" x="24" y="78" text-anchor="start">量と、メモリの帯域の比で、速度の上限が決まるという見積もりです。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">記事の数字</text>
+<text class="t-small" x="464" y="60" text-anchor="start">帯域1,469 GB/s、1トークンで約5.6GBを読み、上限は約256 tok/s と、記事は</text>
+<text class="t-small" x="464" y="78" text-anchor="start">書いています。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：考え方、記事の数字。</figcaption>
+</figure>
+<h3>ループする MoE</h3>
+<p class="slide-claim">Inkling 2 Mini は、24の物理層のうち中央の12層を3回動かし、1トークンが48層を通ります。</p>
+<figure class="viz">
+<p class="viz-title">ループする MoE</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="MoE：AI による解説（確認できていない）：入力ごとに、一部の専門家だけを使う構造です。。ループ：記事の説明：同じ層を繰り返し使うので、重みの大きさに比べて、層の訪問が多くなります。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">MoE</text>
+<text class="t-small" x="24" y="60" text-anchor="start">AI による解説（確認できていない）：入力ごとに、一部の専門家だけを使う構造</text>
+<text class="t-small" x="24" y="78" text-anchor="start">です。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">ループ</text>
+<text class="t-small" x="464" y="60" text-anchor="start">記事の説明：同じ層を繰り返し使うので、重みの大きさに比べて、層の訪問が多</text>
+<text class="t-small" x="464" y="78" text-anchor="start">くなります。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：MoE、ループ。</figcaption>
+</figure>
+<h3>TTFT と量子化の形式</h3>
+<p class="slide-claim">TTFT は、最初のトークンが出るまでの時間で、量子化の形式は、重みを少ないビットで表す方法の名前です。</p>
+<figure class="viz">
+<p class="viz-title">TTFT と量子化の形式</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="TTFT：AI による解説（確認できていない）：Time To First Token、最初のトークンが出るまでの時間です。。NVFP4 と MXFP8：AI による解説（確認できていない）：重みを4ビットや8ビットの浮動小数点で表す形式の名前です。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">TTFT</text>
+<text class="t-small" x="24" y="60" text-anchor="start">AI による解説（確認できていない）：Time To First Token、最初のトークン</text>
+<text class="t-small" x="24" y="78" text-anchor="start">が出るまでの時間です。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">NVFP4 と MXFP8</text>
+<text class="t-small" x="464" y="60" text-anchor="start">AI による解説（確認できていない）：重みを4ビットや8ビットの浮動小数点で表</text>
+<text class="t-small" x="464" y="78" text-anchor="start">す形式の名前です。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：TTFT、NVFP4 と MXFP8。</figcaption>
+</figure>
+<h2>読むときの注意</h2>
+<ul>
+<li>結果は、RTX PRO 6000 96GB 1枚と、記事に書かれた設定（固定の6プロンプト、温度1.0、出力512トークン）の範囲のものです。</li>
+<li>vLLM と DSpark は、ナイトリー版で、記事は、固定したビルドで検証したと書いています。ほかの版での速さは、記事から分かりません。</li>
+<li>数字は、記事のままで、再計算や再現はしていません。</li>
+<li>エージェントが提案を試す手順は、人がスキルとして用意したものです。エージェント任せで、自動的に最適化できるとは、記事は言っていません。</li>
+<li>解説で確認できていない点：メモリ帯域の上限の考え方、MoE、TTFT、量子化の形式の名前。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>投機的デコード</dt><dd>小さなモデルで先に当て、大きなモデルが並列に確かめて、出力を変えずに速くする方法。</dd>
+<dt>DSpark</dt><dd>記事が使う、投機的デコードの方式の名前。ドラフターが同梱される（記事の説明、確認できていない）。</dd>
+<dt>vLLM / SGLang</dt><dd>LLM の推論のフレームワーク（記事の説明）。</dd>
+<dt>TTFT</dt><dd>最初のトークンが出るまでの時間（AI による解説、確認できていない）。</dd>
+<dt>針探し</dt><dd>長い文脈の中の特定の情報を取り出せるかの検査（記事の用法、確認できていない）。</dd>
+<dt>貪欲法</dt><dd>毎回、最も確からしいトークンを選ぶ方法（AI による解説、確認できていない）。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月5日時点の情報です。元記事は、Hugging Face Blog の「Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000」（2026年11月25日公開）です。</p>
+<p>用語の解説は、投機的デコードの原論文などの一次情報で確認しました。「AI による解説（確認できていない）」は、確認できていない説明です。数字は記事のままで、再計算や検証はしていません。この解説をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-05</span>初回公開</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

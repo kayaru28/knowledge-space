@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="IBM Research のオープンソースのエージェント CUGA が、ベンチマーク VAKRA の失敗から、モデルを変えずに成功率を上げた設定の工夫を、用語と方法の解説を足して整理する。">
+<title>モデルを変えずに、エージェントを賢くする：VAKRA が CUGA に教えた、ハーネスの3つの設定 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">AI ブログ</p><h1>モデルを変えずに、エージェントを賢くする：VAKRA が CUGA に教えた、ハーネスの3つの設定</h1><p class="summary">IBM Research のオープンソースのエージェント CUGA が、ベンチマーク VAKRA の失敗から、モデルを変えずに成功率を上げた設定の工夫を、用語と方法の解説を足して整理する。</p><p class="meta">初回公開 2026-12-05 ／ 更新日 2026-12-05</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p><strong>モデルを変えず、エージェントの周りの仕組み（ハーネス）だけを改善</strong>して、IBM Research のオープンソースのエージェント CUGA は、ベンチマーク VAKRA で、同じモデルの参照のエージェントを、4つの能力すべてで上回りました。複数手順のタスクでは、成功率が19%から52.8%に上がりました。</p>
+</section>
+<h2>何を問い、どうやったか</h2>
+<h3>問い</h3>
+<p class="slide-claim">エージェントは、モデルとハーネスでできています。モデルを変えずに、ハーネスで、どこまで差を埋められるかを、VAKRA で測りました。</p>
+<figure class="viz">
+<p class="viz-title">問い</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="4つ：VAKRA が採点する能力の数（BI の API、ツール選択、マルチホップ、方針つきのマルチホップ）。12% / 19%：最初の CUGA が解いた、ツール選択とマルチホップの割合。50.5% / 25.1%：同じモデルの参照のエージェントが解いた、同じ2つの割合（標本）">
+<rect class="box" x="10" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="24" y="50" text-anchor="start">4つ</text>
+<text class="t-small" x="24" y="78" text-anchor="start">VAKRA が採点する能力の数（BI の API、ツール</text>
+<text class="t-small" x="24" y="96" text-anchor="start">選択、マルチホップ、方針つきのマルチホップ）</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="317.333" y="50" text-anchor="start">12% / 19%</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">最初の CUGA が解いた、ツール選択とマルチホッ</text>
+<text class="t-small" x="317.333" y="96" text-anchor="start">プの割合</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="610.667" y="50" text-anchor="start">50.5% / 25.1%</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">同じモデルの参照のエージェントが解いた、同じ2</text>
+<text class="t-small" x="610.667" y="96" text-anchor="start">つの割合（標本）</text>
+</svg>
+</div>
+<figcaption>数字は、記事のままです。</figcaption>
+</figure>
+<details class="slide-detail"><summary>ハーネスの意味と比べ方を開く</summary><ul><li>ハーネスは、モデルが何を見るか、エージェントがツールをどう呼ぶか、最終的な答えをどう出すかを制御するものです。</li><li>最先端のモデルは、弱いハーネスに寛容ですが、100B 級のオープンウェイトのモデルは、そうでないことが多いと、記事は書いています。</li><li>比較の相手は、同じ GPT-OSS-120B 上の LangGraph の ReAct エージェントです。</li></ul></details>
+<h3>見つかった3つの失敗</h3>
+<p class="slide-claim">調べた失敗は、モデルではなく、ツールの選び方、複数手順の実行、答えの作り方に、原因がありました。</p>
+<figure class="viz">
+<p class="viz-title">見つかった3つの失敗</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="ツールの選び方：似た名前・形の数百のツールを、そのままプロンプトに入れると、誤ったツールを選び、引数を作り上げます。。複数手順の実行：コード優先は、結果を見る前に連鎖全体を決めます。例では、レコードを丸ごと次のツールに渡し、検索が失敗しました。。答えの作り方：正しいデータを得ても、誤った形式や、データが支えない答えを出し、途中で失敗すると、何も返しませんでした。">
+<rect class="box" x="10" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">ツールの選び方</text>
+<text class="t-small" x="24" y="60" text-anchor="start">似た名前・形の数百のツールを、そのままプロンプ</text>
+<text class="t-small" x="24" y="78" text-anchor="start">トに入れると、誤ったツールを選び、引数を作り上</text>
+<text class="t-small" x="24" y="96" text-anchor="start">げます。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">複数手順の実行</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">コード優先は、結果を見る前に連鎖全体を決めます。</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">例では、レコードを丸ごと次のツールに渡し、検索</text>
+<text class="t-small" x="317.333" y="96" text-anchor="start">が失敗しました。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">答えの作り方</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">正しいデータを得ても、誤った形式や、データが支</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">えない答えを出し、途中で失敗すると、何も返しま</text>
+<text class="t-small" x="610.667" y="96" text-anchor="start">せんでした。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：ツールの選び方、複数手順の実行、答えの作り方。</figcaption>
+</figure>
+<details class="slide-detail"><summary>失敗した例を開く</summary><ul><li>VAKRA の訓練セットの課題です。「ハーバード大学がある国で、2016年の女子学生の割合は何%か」。</li><li>最初のツールが国名を返し、2つ目のツールが、その国と年の割合を返します。CUGA は、国名を取り出さず、レコード全体を渡したので、検索が失敗しました。</li></ul></details>
+<h3>3つの設定</h3>
+<p class="slide-claim">それぞれの失敗が、どの配備でも使える設定になりました。</p>
+<figure class="viz">
+<p class="viz-title">3つの設定</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="ネイティブな関数呼び出し：コード優先に並ぶ2つ目のモード。1つ呼び、結果を調べて、次を選びます。。設定できるショートリスター：モデルが選ぶ前に、ツールを少数の候補に絞ります。方式は、llm、embedding、hybrid、独自のクラスから選べます。。最終回答のパイプライン：厳密な形式、決まった整形、再試行で、採点できる答えを返します。実行が失敗しても返します。">
+<rect class="box" x="10" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">ネイティブな関数呼び出し</text>
+<text class="t-small" x="24" y="60" text-anchor="start">コード優先に並ぶ2つ目のモード。1つ呼び、結果を</text>
+<text class="t-small" x="24" y="78" text-anchor="start">調べて、次を選びます。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">設定できるショートリスター</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">モデルが選ぶ前に、ツールを少数の候補に絞ります。</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">方式は、llm、embedding、hybrid、独自のクラス</text>
+<text class="t-small" x="317.333" y="96" text-anchor="start">から選べます。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">最終回答のパイプライン</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">厳密な形式、決まった整形、再試行で、採点できる</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">答えを返します。実行が失敗しても返します。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：ネイティブな関数呼び出し、設定できるショートリスター、最終回答のパイプライン。</figcaption>
+</figure>
+<details class="slide-detail"><summary>設定の書き方と、寄与の見積もりを開く</summary><ul><li>設定は、実行モード（function_calling）、1手順1ツール、ショートリスターの方式と top_k、最終回答の指示と整形の関数で行います。</li><li>寄与の見積もりは、関数呼び出し約45%、ショートリスター約30%、最終回答約20%、小さな変更約5%です。それぞれ単独では試していないので、見積もりです。</li></ul></details>
+<h2>わかったこと</h2>
+<h3>4つの能力での結果</h3>
+<p class="slide-claim">いまの CUGA は、同じモデルの参照のエージェントを、4つの能力すべてで上回り、マルチホップで最も伸びました。</p>
+<figure class="viz">
+<p class="viz-title">VAKRA の4つの能力での、成功率（%）</p>
+<p class="viz-sub">記事の表をもとに作図（同じ GPT-OSS-120B。目盛りは0〜100%で全グループ共通）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 504" role="img" aria-label="いまの CUGA は、4つの能力すべてで、同じモデルの参照のエージェントを上回り、特にマルチホップ（19から52.8）で大きく伸びた。">
+<defs><marker id="unused-cuga-result" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<text class="t-strong" x="10" y="22" text-anchor="start">1 BI の API</text>
+<text class="t-small" x="10" y="47" text-anchor="start">最初の CUGA（見積もり）</text><rect class="bar-old" x="380" y="32" width="80" height="20" rx="4"></rect><text class="t-small" x="468" y="47" text-anchor="start">約20</text>
+<text class="t-small" x="10" y="77" text-anchor="start">参照のエージェント</text><rect class="bar-old" x="380" y="62" width="167.6" height="20" rx="4"></rect><text class="t-small" x="555.6" y="77" text-anchor="start">41.9</text>
+<text class="t-small" x="10" y="107" text-anchor="start">いまの CUGA</text><rect class="bar" x="380" y="92" width="188.8" height="20" rx="4"></rect><text class="t-small" x="576.8" y="107" text-anchor="start">47.2</text>
+<text class="t-strong" x="10" y="146" text-anchor="start">2 ツール選択</text>
+<text class="t-small" x="10" y="171" text-anchor="start">最初の CUGA</text><rect class="bar-old" x="380" y="156" width="48" height="20" rx="4"></rect><text class="t-small" x="436" y="171" text-anchor="start">12</text>
+<text class="t-small" x="10" y="201" text-anchor="start">参照のエージェント</text><rect class="bar-old" x="380" y="186" width="201.6" height="20" rx="4"></rect><text class="t-small" x="589.6" y="201" text-anchor="start">50.4</text>
+<text class="t-small" x="10" y="231" text-anchor="start">いまの CUGA</text><rect class="bar" x="380" y="216" width="271.6" height="20" rx="4"></rect><text class="t-small" x="659.6" y="231" text-anchor="start">67.9</text>
+<text class="t-strong" x="10" y="270" text-anchor="start">3 マルチホップ</text>
+<text class="t-small" x="10" y="295" text-anchor="start">最初の CUGA</text><rect class="bar-old" x="380" y="280" width="76" height="20" rx="4"></rect><text class="t-small" x="464" y="295" text-anchor="start">19</text>
+<text class="t-small" x="10" y="325" text-anchor="start">参照のエージェント</text><rect class="bar-old" x="380" y="310" width="111.6" height="20" rx="4"></rect><text class="t-small" x="499.6" y="325" text-anchor="start">27.9</text>
+<text class="t-small" x="10" y="355" text-anchor="start">いまの CUGA</text><rect class="bar" x="380" y="340" width="211.2" height="20" rx="4"></rect><text class="t-small" x="599.2" y="355" text-anchor="start">52.8</text>
+<text class="t-strong" x="10" y="394" text-anchor="start">4 多数の情報源・方針つき</text>
+<text class="t-small" x="10" y="419" text-anchor="start">最初の CUGA（見積もり）</text><rect class="bar-old" x="380" y="404" width="64" height="20" rx="4"></rect><text class="t-small" x="452" y="419" text-anchor="start">約16</text>
+<text class="t-small" x="10" y="449" text-anchor="start">参照のエージェント</text><rect class="bar-old" x="380" y="434" width="74.8" height="20" rx="4"></rect><text class="t-small" x="462.8" y="449" text-anchor="start">18.7</text>
+<text class="t-small" x="10" y="479" text-anchor="start">いまの CUGA</text><rect class="bar" x="380" y="464" width="133.6" height="20" rx="4"></rect><text class="t-small" x="521.6" y="479" text-anchor="start">33.4</text>
+</svg>
+</div>
+<figcaption>緑がいまの CUGA、灰色が最初の CUGA と参照のエージェントです。「約」の付く2つは、記事が見積もりと断っている値です。</figcaption>
+</figure>
+<details class="slide-detail"><summary>増分と、採点の方法を開く</summary><ul><li>参照に対する増分は、マルチホップ +24.9 ポイント、ツール選択 +17.5、方針つき +14.7、BI の API +5.3 です。</li><li>VAKRA は、ツール呼び出しを再実行し、答えが正しいことと、データに裏づけられていることを確かめます。判定用のモデルは GPT-OSS-120B（温度0）です。</li><li>各スコアは、1回の実行です。</li></ul></details>
+<h3>2つのモード</h3>
+<p class="slide-claim">手順が独立ならコード優先、前の手順の出力が要るなら関数呼び出しと、同じ配備の中で選べます。</p>
+<figure class="viz">
+<p class="viz-title">2つの実行モードの違い</p>
+<p class="viz-sub">記事の説明をもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 120" role="img" aria-label="コード優先は、結果を見る前に、ツール呼び出しの連鎖全体を決める。関数呼び出しは、1つ呼んで結果を調べてから、次を選ぶ。">
+<defs><marker id="arrow-cuga-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="105" y="56" text-anchor="middle">コード優先</text><text class="t-small" x="105" y="76" text-anchor="middle">ツールを順に呼ぶスクリプト</text>
+<path class="arrow" d="M202,60 L230,60" marker-end="url(#arrow-cuga-flow)"/>
+<rect class="box" x="234" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="329" y="56" text-anchor="middle">結果を見ない</text><text class="t-small" x="329" y="76" text-anchor="middle">連鎖全体を、先に確定する</text>
+<path class="arrow" d="M426,60 L453,60" marker-end="url(#arrow-cuga-flow)"/>
+<rect class="box-key" x="457" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="552" y="56" text-anchor="middle">関数呼び出し</text><text class="t-small" x="552" y="76" text-anchor="middle">ツールを1つ呼び、結果を調べる</text>
+<path class="arrow" d="M649,60 L676,60" marker-end="url(#arrow-cuga-flow)"/>
+<rect class="box" x="680" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="775" y="56" text-anchor="middle">次を選ぶ</text><text class="t-small" x="775" y="76" text-anchor="middle">結果を見て、次を決める</text>
+</svg>
+</div>
+<figcaption>手順が独立ならコード優先で足ります。前の手順の出力が要るなら、関数呼び出しが効きます。</figcaption>
+</figure>
+<h3>数字が示さないこと</h3>
+<p class="slide-claim">結果は、1つのベンチマークと1つのモデルのもので、最先端のモデルとの差は、なくなっていません。</p>
+<figure class="viz">
+<p class="viz-title">数字が示さないこと</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="最先端のモデル：ReAct での GPT-5.5 は、能力1〜3で 50.3%、72.2%、54.7% で、まだ上です。上回るのは、能力4（33.4% 対 28.8%）だけです。。見積もり：能力1と4の最初の値と、3つの設定の寄与の割り振りは、見積もりです。。能力4：すべてのスコアが低く、この能力は解決されていません。">
+<rect class="box" x="10" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">最先端のモデル</text>
+<text class="t-small" x="24" y="60" text-anchor="start">ReAct での GPT-5.5 は、能力1〜3で 50.3%、72</text>
+<text class="t-small" x="24" y="78" text-anchor="start">.2%、54.7% で、まだ上です。上回るのは、能力4</text>
+<text class="t-small" x="24" y="96" text-anchor="start">（33.4% 対 28.8%）だけです。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">見積もり</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">能力1と4の最初の値と、3つの設定の寄与の割り振</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">りは、見積もりです。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">能力4</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">すべてのスコアが低く、この能力は解決されていま</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">せん。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：最先端のモデル、見積もり、能力4。</figcaption>
+</figure>
+<h3>設定であって、専用のコードではない</h3>
+<p class="slide-claim">VAKRA 専用のコードは、中心部に入れず、公開のアダプターに分け、悪化する変更は、マージの前に止めます。</p>
+<figure class="viz">
+<p class="viz-title">設定であって、専用のコードではない</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="15のプルリクエスト：改善は、cuga-agent にマージされました。3つの設定は、777番、664番、707番 です。。アダプター：VAKRA 専用の部分は、cuga-eval の公開のアダプターにあります。。回帰の検査：CUGA へのプルリクエストは、ベンチマークの回帰用の分割に対して動きます。">
+<rect class="box" x="10" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">15のプルリクエスト</text>
+<text class="t-small" x="24" y="60" text-anchor="start">改善は、cuga-agent にマージされました。3つの</text>
+<text class="t-small" x="24" y="78" text-anchor="start">設定は、777番、664番、707番 です。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">アダプター</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">VAKRA 専用の部分は、cuga-eval の公開のアダプ</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">ターにあります。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">回帰の検査</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">CUGA へのプルリクエストは、ベンチマークの回帰</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">用の分割に対して動きます。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：15のプルリクエスト、アダプター、回帰の検査。</figcaption>
+</figure>
+<h2>難しい用語と方法の解説</h2>
+<h3>ReAct</h3>
+<p class="slide-claim">ReAct は、モデルに、推論の記録と、行動を、交互に出させる方法です。参照のエージェントが使っています。</p>
+<figure class="viz">
+<p class="viz-title">ReAct</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="定義：推論の記録と、タスク固有の行動を、交互に出させる方法です。推論が行動の計画を助け、行動が外部の情報源とのやりとりを可能にします（原論文の要旨で確認）。。この記事での役割：比較の相手の、LangGraph の ReAct エージェントの考え方です。">
+<rect class="box" x="10" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">定義</text>
+<text class="t-small" x="24" y="60" text-anchor="start">推論の記録と、タスク固有の行動を、交互に出させる方法です。推論が行動の計</text>
+<text class="t-small" x="24" y="78" text-anchor="start">画を助け、行動が外部の情報源とのやりとりを可能にします（原論文の要旨で確</text>
+<text class="t-small" x="24" y="96" text-anchor="start">認）。</text>
+<rect class="box" x="450" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">この記事での役割</text>
+<text class="t-small" x="464" y="60" text-anchor="start">比較の相手の、LangGraph の ReAct エージェントの考え方です。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：定義、この記事での役割。</figcaption>
+</figure>
+<details class="slide-detail"><summary>原論文を開く</summary><ul><li>Yao らの論文「ReAct: Synergizing Reasoning and Acting in Language Models」の要旨で確認しました。</li></ul></details>
+<h3>ツール選択とショートリスト</h3>
+<p class="slide-claim">数百のツールから、モデルが選ぶ前に、候補を絞る段階を置きます。</p>
+<figure class="viz">
+<p class="viz-title">ツール選択とショートリスト</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 92" role="img" aria-label="ショートリスト：記事の説明：ツールのカタログを、少数の候補に絞る段階です。。embedding：記事の説明：モデルの呼び出しが要らない、高速な類似度検索です。">
+<rect class="box" x="10" y="12" width="420" height="68" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">ショートリスト</text>
+<text class="t-small" x="24" y="60" text-anchor="start">記事の説明：ツールのカタログを、少数の候補に絞る段階です。</text>
+<rect class="box" x="450" y="12" width="420" height="68" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">embedding</text>
+<text class="t-small" x="464" y="60" text-anchor="start">記事の説明：モデルの呼び出しが要らない、高速な類似度検索です。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：ショートリスト、embedding。</figcaption>
+</figure>
+<h3>VAKRA</h3>
+<p class="slide-claim">VAKRA は、企業のエージェントを、4つの能力で採点するベンチマークです。</p>
+<figure class="viz">
+<p class="viz-title">VAKRA</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="採点：記事の説明：エージェントのツール呼び出しを再実行し、答えの正しさと、データによる裏づけを確かめます。。共通課題：記事は、SemEval 2027 に、VAKRA の共通課題があると案内しています。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">採点</text>
+<text class="t-small" x="24" y="60" text-anchor="start">記事の説明：エージェントのツール呼び出しを再実行し、答えの正しさと、デー</text>
+<text class="t-small" x="24" y="78" text-anchor="start">タによる裏づけを確かめます。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">共通課題</text>
+<text class="t-small" x="464" y="60" text-anchor="start">記事は、SemEval 2027 に、VAKRA の共通課題があると案内しています。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：採点、共通課題。</figcaption>
+</figure>
+<h3>オープンウェイトとマルチホップ</h3>
+<p class="slide-claim">オープンウェイトは、重みが公開されているモデルで、マルチホップは、複数の手順が連なるタスクです。</p>
+<figure class="viz">
+<p class="viz-title">オープンウェイトとマルチホップ</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="オープンウェイト：AI による解説（確認できていない）：重みが公開されていて、自分の環境で動かせるモデルです。。マルチホップ：記事の説明：各手順が、前の手順の出力を使うタスクです。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">オープンウェイト</text>
+<text class="t-small" x="24" y="60" text-anchor="start">AI による解説（確認できていない）：重みが公開されていて、自分の環境で動か</text>
+<text class="t-small" x="24" y="78" text-anchor="start">せるモデルです。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">マルチホップ</text>
+<text class="t-small" x="464" y="60" text-anchor="start">記事の説明：各手順が、前の手順の出力を使うタスクです。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：オープンウェイト、マルチホップ。</figcaption>
+</figure>
+<h2>読むときの注意</h2>
+<ul>
+<li>結果は、VAKRA というベンチマークと、GPT-OSS-120B というモデルの範囲のものです。ほかのモデルや、実際の業務での効果は、記事から分かりません。</li>
+<li>記事は、IBM Research の、自分たちの製品の記事です。数字は、記事のままで、再計算や再現はしていません。</li>
+<li>能力1と4の最初の実行の値と、3つの設定の寄与の割り振りは、記事が見積もりと断っています。</li>
+<li>解説で確認できていない点：オープンウェイトの意味。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>ハーネス</dt><dd>モデルが何を見るか、ツールをどう呼ぶか、答えをどう出すかを制御する仕組み（記事の説明）。</dd>
+<dt>ReAct</dt><dd>推論の記録と行動を交互に出させる方法。</dd>
+<dt>ショートリスター</dt><dd>ツールのカタログを、少数の候補に絞る段階（記事の説明）。</dd>
+<dt>コード優先の実行</dt><dd>複数のツールを順に呼ぶ短いスクリプトを、先に書いてから動かす方式（記事の説明）。</dd>
+<dt>マルチホップ</dt><dd>各手順が、前の手順の出力を使うタスク（記事の説明）。</dd>
+<dt>オープンウェイト</dt><dd>重みが公開されているモデル（AI による解説、確認できていない）。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月5日時点の情報です。元記事は、Hugging Face Blog の「Harness Engineering Through Configuration: What VAKRA Taught CUGA」（2026年12月1日公開）です。</p>
+<p>用語の解説は、ReActの原論文などの一次情報で確認しました。「AI による解説（確認できていない）」は、確認できていない説明です。数字は記事のままで、再計算や検証はしていません。この解説をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-05</span>初回公開</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="マルチベクトルの検索で、文書のベクトルを統合して小さくするとき、質を保つ学習方法を、用語と方法の解説を足して整理する。">
+<title>圧縮しても検索の質を保つ：マルチベクトル埋め込みの、プーリングを意識した学習 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">AI ブログ</p><h1>圧縮しても検索の質を保つ：マルチベクトル埋め込みの、プーリングを意識した学習</h1><p class="summary">マルチベクトルの検索で、文書のベクトルを統合して小さくするとき、質を保つ学習方法を、用語と方法の解説を足して整理する。</p><p class="meta">初回公開 2026-12-05 ／ 更新日 2026-12-05</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p><strong>圧縮されることを前提に学習する</strong>と、文書のベクトルを減らしても、検索の質を保ちやすくなります。マルチベクトルのモデルで、文書のベクトルを約4分の1にしたとき、普通の学習は94.6%、プーリングを意識した学習は97.8%の質を保ちました。</p>
+</section>
+<h2>何を問い、どうやったか</h2>
+<h3>問題とプーリング</h3>
+<p class="slide-claim">マルチベクトルの検索は表現力が高い代わりに、文書のベクトルが多く、保存が重くなります。</p>
+<figure class="viz">
+<p class="viz-title">問題とプーリング</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="12.8GB：4ビットの残差で、128次元の200ベクトルを、100万文書で保存したときの量。3.2GB：各文書を50ベクトルにプーリングしたときの量。30〜150倍：Ward クラスタリングのカーネルが、SciPy より速い度合い（設定による）">
+<rect class="box" x="10" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="24" y="50" text-anchor="start">12.8GB</text>
+<text class="t-small" x="24" y="78" text-anchor="start">4ビットの残差で、128次元の200ベクトルを、100</text>
+<text class="t-small" x="24" y="96" text-anchor="start">万文書で保存したときの量</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="317.333" y="50" text-anchor="start">3.2GB</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">各文書を50ベクトルにプーリングしたときの量</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="610.667" y="50" text-anchor="start">30〜150倍</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">Ward クラスタリングのカーネルが、SciPy より速</text>
+<text class="t-small" x="610.667" y="96" text-anchor="start">い度合い（設定による）</text>
+</svg>
+</div>
+<figcaption>数字は、記事のままです。</figcaption>
+</figure>
+<details class="slide-detail"><summary>プーリングの仕組みを開く</summary><ul><li>Ward 法の階層的クラスタリングで、似たトークンのベクトルを、ばらつきの増加が最小になる順に併合します。各グループは平均で表し、再び正規化します。</li><li>既定では、最初のトークンは併合から守られ、プーリングは文書側だけで、クエリの埋め込みは変わりません。</li><li>予算は、上限（max_tokens）、比率（pool_factor）、距離の閾値（distance_threshold）の3つで制御します。閾値は、目標の平均ベクトル数に較正できます。</li></ul></details>
+<h3>プーリングを意識した学習</h3>
+<p class="slide-claim">そのままの検索と、圧縮後の検索の2つの損失を平均して、同じエンコーダーを学習します。</p>
+<figure class="viz">
+<p class="viz-title">プーリングを意識した学習の損失</p>
+<p class="viz-sub">記事の説明をもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 120" role="img" aria-label="同じ文書の埋め込みを、そのままと、約4分の1に圧縮した後の両方で検索の損失を計算し、平均して同じエンコーダーを更新する。">
+<defs><marker id="arrow-pooling-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="105" y="56" text-anchor="middle">文書の埋め込み</text><text class="t-small" x="105" y="76" text-anchor="middle">トークンごとのベクトル</text>
+<path class="arrow" d="M202,60 L230,60" marker-end="url(#arrow-pooling-flow)"/>
+<rect class="box" x="234" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="329" y="56" text-anchor="middle">そのまま検索</text><text class="t-small" x="329" y="76" text-anchor="middle">損失 L_unpooled</text>
+<path class="arrow" d="M426,60 L453,60" marker-end="url(#arrow-pooling-flow)"/>
+<rect class="box-key" x="457" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="552" y="56" text-anchor="middle">圧縮して検索</text><text class="t-small" x="552" y="76" text-anchor="middle">約1/4に併合し、損失 L_pooled</text>
+<path class="arrow" d="M649,60 L676,60" marker-end="url(#arrow-pooling-flow)"/>
+<rect class="box" x="680" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="775" y="56" text-anchor="middle">平均して更新</text><text class="t-small" x="775" y="76" text-anchor="middle">同じエンコーダーを学習</text>
+</svg>
+</div>
+<figcaption>併合の判断は離散的なので、勾配は、ストレートスルー推定量でメンバーのトークンへ渡します。</figcaption>
+</figure>
+<details class="slide-detail"><summary>実装と使い方を開く</summary><ul><li>Sentence Transformers の MultiVectorTokenPoolingLoss が、既存の検索の損失を包みます。token_poolings=[None, pooling]、重みは0.5ずつです。</li><li>勾配キャッシュで、小さなミニバッチ（64）を処理しつつ、大きなバッチ内の負例（256）を保ちます。</li><li>学習後、同じモデルで、推論時に pool_factor を変えて、別の保存の予算を試せます。</li></ul></details>
+<h2>わかったこと</h2>
+<h3>保持率</h3>
+<p class="slide-claim">同じ保存の予算で、質の保持が上がりました。</p>
+<figure class="viz">
+<p class="viz-title">プーリングなしの得点に対する、保持率</p>
+<p class="viz-sub">記事の説明をもとに作図（NanoBEIR@13 の平均 nDCG@10、各モデル自身のプーリングなしを100%とする）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 140" role="img" aria-label="pool_factor=4 で、普通の学習は94.6%、プーリングを意識した学習は97.8%を保つ。平均29.58ベクトルでは、93.3%と97.3%。">
+<defs><marker id="unused-keep" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<text class="t-small" x="10" y="25" text-anchor="start">普通の学習：pool_factor=4</text><rect class="bar-old" x="380" y="10" width="378.4" height="20" rx="4"></rect><text class="t-small" x="766.4" y="25" text-anchor="start">94.6%</text>
+<text class="t-small" x="10" y="55" text-anchor="start">プーリングを意識：pool_factor=4</text><rect class="bar" x="380" y="40" width="391.2" height="20" rx="4"></rect><text class="t-small" x="779.2" y="55" text-anchor="start">97.8%</text>
+<text class="t-small" x="10" y="85" text-anchor="start">普通の学習：平均29.58ベクトル</text><rect class="bar-old" x="380" y="70" width="373.2" height="20" rx="4"></rect><text class="t-small" x="761.2" y="85" text-anchor="start">93.3%</text>
+<text class="t-small" x="10" y="115" text-anchor="start">プーリングを意識：平均29.58ベクトル</text><rect class="bar" x="380" y="100" width="389.2" height="20" rx="4"></rect><text class="t-small" x="777.2" y="115" text-anchor="start">97.3%</text>
+</svg>
+</div>
+<figcaption>灰色が普通の学習、緑がプーリングを意識した学習です。棒は、100%を右端の目安にしています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>実験の設定を開く</summary><ul><li>ModernBERT-base から、128次元のトークンの射影つきで、2つのモデルを学習しました。12万個の MS MARCO のトリプレットで1エポックです。</li><li>違うのは損失だけで、ハイパーパラメーターの探索はしていません。評価は NanoBEIR@13 の平均 nDCG@10 です。</li><li>pool_factor=4 で、nDCG@10 は49.03から51.23に上がり、文書のベクトルは74.8%減ります。プーリングなしの検索も、51.84から52.39に上がりました。</li></ul></details>
+<h3>ベクトルが少ないほど効く</h3>
+<p class="slide-claim">上限が小さいほど、利得が大きくなります。</p>
+<figure class="viz">
+<p class="viz-title">プーリングを意識した学習の利得（nDCG@10 のポイント差）</p>
+<p class="viz-sub">記事の表をもとに作図（上限 max_tokens ごと）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 170" role="img" aria-label="ベクトルの上限が小さいほど、利得が大きく、上限4では5.78ポイントになる。">
+<defs><marker id="unused-gain" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<text class="t-small" x="10" y="25" text-anchor="start">上限64（平均54.76ベクトル）</text><rect class="bar" x="380" y="10" width="108.7" height="20" rx="4"></rect><text class="t-small" x="496.7" y="25" text-anchor="start">+1.63</text>
+<text class="t-small" x="10" y="55" text-anchor="start">上限32（平均29.58ベクトル）</text><rect class="bar" x="380" y="40" width="124.7" height="20" rx="4"></rect><text class="t-small" x="512.7" y="55" text-anchor="start">+1.87</text>
+<text class="t-small" x="10" y="85" text-anchor="start">上限16（平均15.60ベクトル）</text><rect class="bar" x="380" y="70" width="176.7" height="20" rx="4"></rect><text class="t-small" x="564.7" y="85" text-anchor="start">+2.65</text>
+<text class="t-small" x="10" y="115" text-anchor="start">上限8（平均7.99ベクトル）</text><rect class="bar" x="380" y="100" width="232" height="20" rx="4"></rect><text class="t-small" x="620" y="115" text-anchor="start">+3.48</text>
+<text class="t-small" x="10" y="145" text-anchor="start">上限4（平均4.00ベクトル）</text><rect class="bar" x="380" y="130" width="385.3" height="20" rx="4"></rect><text class="t-small" x="773.3" y="145" text-anchor="start">+5.78</text>
+</svg>
+</div>
+<figcaption>学習は因子4のプーリングだけで行いましたが、固定の上限にも利得が広がります。</figcaption>
+</figure>
+<h3>ほかの圧縮との組み合わせ</h3>
+<p class="slide-claim">量子化、プーリング、次元の削減は、組み合わせられます。</p>
+<figure class="viz">
+<p class="viz-title">ほかの圧縮との組み合わせ</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="1. 量子化：4・2・1ビットで、座標あたりの保存を減らします。。2. プーリング：文書のベクトル数を減らします。必要なら、プーリングを意識した微調整を使います。。3. 次元の削減：Matryoshka のトークン埋め込みで、各ベクトルの次元を減らします。">
+<rect class="box" x="10" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">1. 量子化</text>
+<text class="t-small" x="24" y="60" text-anchor="start">4・2・1ビットで、座標あたりの保存を減らします。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">2. プーリング</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">文書のベクトル数を減らします。必要なら、プーリ</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">ングを意識した微調整を使います。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">3. 次元の削減</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">Matryoshka のトークン埋め込みで、各ベクトルの</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">次元を減らします。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：1. 量子化、2. プーリング、3. 次元の削減。</figcaption>
+</figure>
+<h2>難しい用語と方法の解説</h2>
+<h3>ColBERT とマルチベクトル検索</h3>
+<p class="slide-claim">ColBERT は、BERT を使い、クエリと文書を別々に符号化して、遅れて相互作用させる検索のモデルです。</p>
+<figure class="viz">
+<p class="viz-title">ColBERT とマルチベクトル検索</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="ColBERT：BERT を効率的な検索に合わせた順位づけのモデルで、遅い相互作用の構造を導入しました（原論文の要旨で確認）。。MaxSim：記事の説明：クエリの各ベクトルが、文書で最も一致するベクトルを選び、その得点を足します。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">ColBERT</text>
+<text class="t-small" x="24" y="60" text-anchor="start">BERT を効率的な検索に合わせた順位づけのモデルで、遅い相互作用の構造を導入</text>
+<text class="t-small" x="24" y="78" text-anchor="start">しました（原論文の要旨で確認）。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">MaxSim</text>
+<text class="t-small" x="464" y="60" text-anchor="start">記事の説明：クエリの各ベクトルが、文書で最も一致するベクトルを選び、その</text>
+<text class="t-small" x="464" y="78" text-anchor="start">得点を足します。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：ColBERT、MaxSim。</figcaption>
+</figure>
+<details class="slide-detail"><summary>原論文を開く</summary><ul><li>Khattab と Zaharia の論文「ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT」の要旨で確認しました。</li></ul></details>
+<h3>Matryoshka 表現</h3>
+<p class="slide-claim">異なる粒度の情報を、1つの表現に入れ、小さな接頭辞でも使えるようにする学習です。</p>
+<figure class="viz">
+<p class="viz-title">Matryoshka 表現</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="Matryoshka Representation Learning：異なる粒度で情報を符号化し、複数の下流のタスクに適応できる柔軟な表現を学習する方法です（原論文の要旨で確認）。。この記事との関係：記事の説明：Matryoshka が複数の埋め込みの幅に検索の目的を適用するのに対し、プーリングを意識した学習は、ベクトルの少ない表現に適用します。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">Matryoshka Representation Learning</text>
+<text class="t-small" x="24" y="60" text-anchor="start">異なる粒度で情報を符号化し、複数の下流のタスクに適応できる柔軟な表現を学</text>
+<text class="t-small" x="24" y="78" text-anchor="start">習する方法です（原論文の要旨で確認）。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">この記事との関係</text>
+<text class="t-small" x="464" y="60" text-anchor="start">記事の説明：Matryoshka が複数の埋め込みの幅に検索の目的を適用するのに対</text>
+<text class="t-small" x="464" y="78" text-anchor="start">し、プーリングを意識した学習は、ベクトルの少ない表現に適用します。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：Matryoshka Representation Learning、この記事との関係。</figcaption>
+</figure>
+<details class="slide-detail"><summary>原論文を開く</summary><ul><li>Kusupati らの論文「Matryoshka Representation Learning」の要旨で確認しました。</li></ul></details>
+<h3>Ward 法とストレートスルー推定量</h3>
+<p class="slide-claim">Ward 法はばらつきの増加が最小になるよう併合する階層クラスタリングで、ストレートスルーは、離散の判断を越えて勾配を渡す方法です。</p>
+<figure class="viz">
+<p class="viz-title">Ward 法とストレートスルー推定量</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="Ward 法：記事の説明：グループ内のばらつき（各ベクトルからグループの平均への距離の2乗の和）の増加が最小になる、2つのグループを繰り返し併合します。。ストレートスルー推定量：記事の説明：クラスタの割り当ては微分せず、プーリングされたベクトルから、メンバーのトークンへ勾配を渡します。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">Ward 法</text>
+<text class="t-small" x="24" y="60" text-anchor="start">記事の説明：グループ内のばらつき（各ベクトルからグループの平均への距離の2</text>
+<text class="t-small" x="24" y="78" text-anchor="start">乗の和）の増加が最小になる、2つのグループを繰り返し併合します。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">ストレートスルー推定量</text>
+<text class="t-small" x="464" y="60" text-anchor="start">記事の説明：クラスタの割り当ては微分せず、プーリングされたベクトルから、</text>
+<text class="t-small" x="464" y="78" text-anchor="start">メンバーのトークンへ勾配を渡します。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：Ward 法、ストレートスルー推定量。</figcaption>
+</figure>
+<h3>nDCG@10、量子化、勾配キャッシュ</h3>
+<p class="slide-claim">nDCG@10 は上位10件の検索の質の指標、量子化は数値の精度を落として保存を減らす方法、勾配キャッシュは、大きなバッチ相当を小さな単位で学習する方法です。</p>
+<figure class="viz">
+<p class="viz-title">nDCG@10、量子化、勾配キャッシュ</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="nDCG@10：AI による解説（確認できていない）：検索結果の上位10件の、順位を考慮した質の指標です。。量子化：AI による解説（確認できていない）：数値の精度を落として、保存の量を減らす方法です。記事は、4・2・1ビットを挙げています。。勾配キャッシュ：記事の説明：小さなミニバッチで処理しつつ、より大きなバッチ内の負例の集合を保てます。">
+<rect class="box" x="10" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">nDCG@10</text>
+<text class="t-small" x="24" y="60" text-anchor="start">AI による解説（確認できていない）：検索結果の</text>
+<text class="t-small" x="24" y="78" text-anchor="start">上位10件の、順位を考慮した質の指標です。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">量子化</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">AI による解説（確認できていない）：数値の精度</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">を落として、保存の量を減らす方法です。記事は、</text>
+<text class="t-small" x="317.333" y="96" text-anchor="start">4・2・1ビットを挙げています。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">勾配キャッシュ</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">記事の説明：小さなミニバッチで処理しつつ、より</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">大きなバッチ内の負例の集合を保てます。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：nDCG@10、量子化、勾配キャッシュ。</figcaption>
+</figure>
+<h2>読むときの注意</h2>
+<ul>
+<li>結果は、1つの基盤モデル、1つの学習データ（12万個のトリプレット）、NanoBEIR@13 の範囲のものです。ほかのモデルやコーパスへの効果は、記事から分かりません。</li>
+<li>記事は、Sentence Transformers の開発者による、自分たちの実装の紹介で、数字は記事のままです。再計算や再現はしていません。</li>
+<li>2つのモデルは1回ずつの学習で、シードは1つです。ばらつきは、記事から分かりません。</li>
+<li>解説で確認できていない点：nDCG@10、量子化の説明。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>マルチベクトル検索</dt><dd>文書を、文脈つきのトークンのベクトルの集まりで表す検索（記事の説明）。</dd>
+<dt>MaxSim</dt><dd>クエリの各ベクトルが最も一致する文書のベクトルの得点を足す採点（記事の説明）。</dd>
+<dt>トークンのプーリング</dt><dd>似たトークンのベクトルを統合して、数を減らすこと（記事の説明）。</dd>
+<dt>Matryoshka 表現</dt><dd>異なる粒度の情報を1つの表現に入れる学習。</dd>
+<dt>nDCG@10</dt><dd>上位10件の、順位を考慮した検索の質の指標（AI による解説、確認できていない）。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月5日時点の情報です。元記事は、Hugging Face Blog の「Token Pooling-Aware Training for Multi-Vector Embedding Models」（2026年11月11日公開）です。</p>
+<p>用語の解説は、ColBERT、Matryoshkaの原論文などの一次情報で確認しました。「AI による解説（確認できていない）」は、確認できていない説明です。数字は記事のままで、再計算や検証はしていません。この解説をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-05</span>初回公開</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

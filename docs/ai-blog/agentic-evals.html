@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="エージェントの評価を作る8つの手順と、誤りの見つけ方、何を公開するかの考え方を、用語と方法の解説を足して整理する。">
+<title>エージェントの評価を、作り、直し、公開する方法：物理の研究室の例で | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">AI ブログ</p><h1>エージェントの評価を、作り、直し、公開する方法：物理の研究室の例で</h1><p class="summary">エージェントの評価を作る8つの手順と、誤りの見つけ方、何を公開するかの考え方を、用語と方法の解説を足して整理する。</p><p class="meta">初回公開 2026-12-05 ／ 更新日 2026-12-05</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p><strong>評価は、作った後に、壊してみて初めて信頼できます。</strong>物理の研究室のエージェントの評価を作る例で、必要な作業を飛ばす近道が、検証器をだませることが分かりました。記事は、8つの手順、誤りの扱い、部品ごとに何を公開するかを、この例で示します。</p>
+</section>
+<h2>何を問い、どうやったか</h2>
+<h3>評価の部品と時代</h3>
+<p class="slide-claim">エージェントの評価は、環境の中での行動を採点するので、周辺のソフトウェアの各部分が得点に影響します。</p>
+<figure class="viz">
+<p class="viz-title">エージェントの評価の部品</p>
+<p class="viz-sub">記事の説明をもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 120" role="img" aria-label="タスクが指示を与え、エージェントがロールアウトで試し、検証器が最終状態を採点し、トレースと得点が証拠として残る。">
+<defs><marker id="arrow-agentic-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="105" y="56" text-anchor="middle">タスク</text><text class="t-small" x="105" y="76" text-anchor="middle">指示と、固定した環境</text>
+<path class="arrow" d="M202,60 L230,60" marker-end="url(#arrow-agentic-flow)"/>
+<rect class="box" x="234" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="329" y="56" text-anchor="middle">ロールアウト</text><text class="t-small" x="329" y="76" text-anchor="middle">エージェントが最初から最後まで試す</text>
+<path class="arrow" d="M426,60 L453,60" marker-end="url(#arrow-agentic-flow)"/>
+<rect class="box-key" x="457" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="552" y="56" text-anchor="middle">検証器</text><text class="t-small" x="552" y="76" text-anchor="middle">環境の最終状態を採点する</text>
+<path class="arrow" d="M649,60 L676,60" marker-end="url(#arrow-agentic-flow)"/>
+<rect class="box" x="680" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="775" y="56" text-anchor="middle">証拠</text><text class="t-small" x="775" y="76" text-anchor="middle">トレースと得点を公開する</text>
+</svg>
+</div>
+<figcaption>各部分は、別々に公開し、検査し、再利用できます。評価のハーネスが、タスクごとに複数のロールアウトを動かします。</figcaption>
+</figure>
+<details class="slide-detail"><summary>3つの時代と影響の大きさを開く</summary><ul><li>評価は、答えを確かめる（MMLU、GPQA）、エージェントがしたことを確かめる（SWE-bench、WebArena）、エージェントのチームが作るものを確かめる、の3つの形に進みました。この記事は、2つ目に集中します。</li><li>Terminal-Bench の監査では、モデルを固定してハーネスだけを変えると、精度が最大29.9ポイント変わりました（記事の記述で、確認できていません）。</li></ul></details>
+<h3>例：ラマンスペクトルの当てはめ</h3>
+<p class="slide-claim">狭い主張を決め、公開タスクを適応させ、評価自体を壊して試します。</p>
+<figure class="viz">
+<p class="viz-title">例：ラマンスペクトルの当てはめ</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="8つ：既知のパラメーターで作った、合成スペクトルのタスクの数（raman-lab）。3つ：当てはめるピークの数（元のタスクは2つ。欠陥比も報告）。6つ：同じ8つのタスクで比べたモデルの数">
+<rect class="box" x="10" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="24" y="50" text-anchor="start">8つ</text>
+<text class="t-small" x="24" y="78" text-anchor="start">既知のパラメーターで作った、合成スペクトルのタ</text>
+<text class="t-small" x="24" y="96" text-anchor="start">スクの数（raman-lab）</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="317.333" y="50" text-anchor="start">3つ</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">当てはめるピークの数（元のタスクは2つ。欠陥比</text>
+<text class="t-small" x="317.333" y="96" text-anchor="start">も報告）</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="610.667" y="50" text-anchor="start">6つ</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">同じ8つのタスクで比べたモデルの数</text>
+</svg>
+</div>
+<figcaption>数字は、記事のままです。</figcaption>
+</figure>
+<details class="slide-detail"><summary>8つの手順を開く</summary><ul><li>1. 主張を定める。2. 出発のタスクを見つける。3. そのまま動かす（参照の解答を先に）。4. 適応させる。</li><li>5. 評価を確かめる（参照の解答は全部通る、何もしないエージェントは全部失敗する、近道は失敗する）。6. 動かしてトレースを読む。7. 得点を報告する。8. モデルを比べる。</li><li>検証器の3つの規則は、作ったものを採点する、確認する事実をすべて指示に書く、既知のパラメーターから合成データを作る、です。</li></ul></details>
+<h3>何を公開するか</h3>
+<p class="slide-claim">公開を全か無かで決めず、部品ごとに決めます。</p>
+<figure class="viz">
+<p class="viz-title">何を公開するか</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 146" role="img" aria-label="公開できるもの：タスクの仕様と開発用の分割、環境の定義、ハーネスのコード、公開タスクのトレース、検証器のコードと許容範囲、得点と不確かさ、訂正の履歴です。。保護できるもの：有効なテスト項目と答え、非公開のデータ、保護された項目を明かす解答、タスクを明かすトレースです。公開の確認の代わりに、許可した査読者による検査を用意します。。チェックリスト：何を測るか、再利用できるもの、何もしないエージェントの得点、不確かさ、見つかった欠陥、タスクの更新の予定が、他の作り手に分かることを確かめます。">
+<rect class="box" x="10" y="12" width="273.333" height="122" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">公開できるもの</text>
+<text class="t-small" x="24" y="60" text-anchor="start">タスクの仕様と開発用の分割、環境の定義、ハーネ</text>
+<text class="t-small" x="24" y="78" text-anchor="start">スのコード、公開タスクのトレース、検証器のコー</text>
+<text class="t-small" x="24" y="96" text-anchor="start">ドと許容範囲、得点と不確かさ、訂正の履歴です。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="122" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">保護できるもの</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">有効なテスト項目と答え、非公開のデータ、保護さ</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">れた項目を明かす解答、タスクを明かすトレースで</text>
+<text class="t-small" x="317.333" y="96" text-anchor="start">す。公開の確認の代わりに、許可した査読者による</text>
+<text class="t-small" x="317.333" y="114" text-anchor="start">検査を用意します。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="122" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">チェックリスト</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">何を測るか、再利用できるもの、何もしないエージ</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">ェントの得点、不確かさ、見つかった欠陥、タスク</text>
+<text class="t-small" x="610.667" y="96" text-anchor="start">の更新の予定が、他の作り手に分かることを確かめ</text>
+<text class="t-small" x="610.667" y="114" text-anchor="start">ます。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：公開できるもの、保護できるもの、チェックリスト。</figcaption>
+</figure>
+<h2>わかったこと</h2>
+<h3>近道が検証器をだました</h3>
+<p class="slide-claim">必要な作業を飛ばす近道が、比だけを確かめる採点者に満点を取らせました。</p>
+<figure class="viz">
+<p class="viz-title">近道が検証器をだました</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="近道：各ピークの高さをデータから読み、幅を推測して、欠陥比を返しました。スペクトルは当てはめていません。。直し方：各当てはめたピークの確認を足しました。出力が示すものを確かめる、が教訓です。。一般的な誤り：エージェントのベンチマークの調査では、タスクや報酬の欠陥が、測定した性能を、相対で最大100%動かしうると分かったと、記事は述べています。">
+<rect class="box" x="10" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">近道</text>
+<text class="t-small" x="24" y="60" text-anchor="start">各ピークの高さをデータから読み、幅を推測して、</text>
+<text class="t-small" x="24" y="78" text-anchor="start">欠陥比を返しました。スペクトルは当てはめていま</text>
+<text class="t-small" x="24" y="96" text-anchor="start">せん。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">直し方</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">各当てはめたピークの確認を足しました。出力が示</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">すものを確かめる、が教訓です。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">一般的な誤り</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">エージェントのベンチマークの調査では、タスクや</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">報酬の欠陥が、測定した性能を、相対で最大100%</text>
+<text class="t-small" x="610.667" y="96" text-anchor="start">動かしうると分かったと、記事は述べています。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：近道、直し方、一般的な誤り。</figcaption>
+</figure>
+<h3>トレースを読む</h3>
+<p class="slide-claim">得点だけでは区別できない失敗を、トレースが区別しました。</p>
+<figure class="viz">
+<p class="viz-title">適応した設定の24回のロールアウトの結果（gpt-oss-120b）</p>
+<p class="viz-sub">記事の説明をもとに作図（0〜24回の目盛り）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="24回のうち11回が通り、失敗13回の内訳は、結果のファイルがない11回と、当てはめの確認で落ちた2回だった。">
+<defs><marker id="unused-outcome" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<text class="t-small" x="10" y="25" text-anchor="start">結果のファイルを作らなかった</text><rect class="bar-old" x="380" y="10" width="183.3" height="20" rx="4"></rect><text class="t-small" x="571.3" y="25" text-anchor="start">11回</text>
+<text class="t-small" x="10" y="55" text-anchor="start">当てはめの確認で落ちた</text><rect class="bar-old" x="380" y="40" width="33.3" height="20" rx="4"></rect><text class="t-small" x="421.3" y="55" text-anchor="start">2回</text>
+<text class="t-small" x="10" y="85" text-anchor="start">通った</text><rect class="bar" x="380" y="70" width="183.3" height="20" rx="4"></rect><text class="t-small" x="571.3" y="85" text-anchor="start">11回</text>
+</svg>
+</div>
+<figcaption>失敗の大半は、早すぎる停止か、パッケージの欠落で、当てはめの誤りは2回だけでした。</figcaption>
+</figure>
+<details class="slide-detail"><summary>ベースラインとモデルの比較を開く</summary><ul><li>元のタスクで、gpt-oss-120b は3回とも通りませんでした。2回は出力を見る前に完了を宣言し、1回は小数のコンマのファイルを読めませんでした。</li><li>適応した設定で、19回は最初の応答で完了を宣言し、11回は結果のファイルを作りませんでした。ほかの5つのモデルは、最初の応答で完了を宣言しませんでした。</li><li>Qwen3.8-27B、DeepSeek-V4.1-Flash、MiniMax-M3.1-Flash は24回すべて通り、これらのタスクでは順位を付けられません。</li></ul></details>
+<h3>得点の読み方</h3>
+<p class="slide-claim">同じ結果でも、指標で意味が変わります。</p>
+<figure class="viz">
+<p class="viz-title">同じ結果を、2つの指標で読む（8つのタスク）</p>
+<p class="viz-sub">記事の説明をもとに作図（0〜8の目盛り）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 80" role="img" aria-label="7つのタスクが少なくとも1回成功したが、毎回成功したのは1つだけだった。">
+<defs><marker id="unused-passk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<text class="t-small" x="10" y="25" text-anchor="start">pass@3：少なくとも1回成功</text><rect class="bar-2" x="380" y="10" width="350" height="20" rx="4"></rect><text class="t-small" x="738" y="25" text-anchor="start">7/8</text>
+<text class="t-small" x="10" y="55" text-anchor="start">pass^3：3回とも成功</text><rect class="bar-old" x="380" y="40" width="50" height="20" rx="4"></rect><text class="t-small" x="438" y="55" text-anchor="start">1/8</text>
+</svg>
+</div>
+<figcaption>人が出力を確認するなら再試行は許容できますが、無人の処理には、後者の一貫性が大事だと、記事は述べています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>不確かさを開く</summary><ul><li>平均の通過率は0.46で、ロールアウトをタスクでクラスタリングした標準誤差は約0.11でした。</li><li>再実行は24回のうち10回通りました。タスクが8つなので、どちらの結果も、新しいスペクトルへの一般化には慎重であるべきだと、記事は述べています。</li><li>同じモデルでも、プロバイダーが違うと、量子化などで結果が変わりうるので、1つに固定して記録します。</li></ul></details>
+<h3>公開の確認と寿命</h3>
+<p class="slide-claim">公開の確認は誤りを直し、公開された部品は、ベンチマークの後も使えます。</p>
+<figure class="viz">
+<p class="viz-title">公開の確認と寿命</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 146" role="img" aria-label="公開の確認の効果：記事は、Terminal-Bench 2.1 が、ユーザーの報告の後、89タスクのうち28を直し、順位は安定したままだったと述べています（記事の記述で、確認できていません）。。汚染と飽和：テストを隠すだけでは、飽和は防げないと、記事は述べています。低い飽和に対応したのは、専門家による選別と、大きなテストの集合でした。。死後の生：解かれたタスクは、新しいハーネスの回帰の確認になり、環境と検証器は、より難しい後継の種になります。">
+<rect class="box" x="10" y="12" width="273.333" height="122" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">公開の確認の効果</text>
+<text class="t-small" x="24" y="60" text-anchor="start">記事は、Terminal-Bench 2.1 が、ユーザーの報</text>
+<text class="t-small" x="24" y="78" text-anchor="start">告の後、89タスクのうち28を直し、順位は安定し</text>
+<text class="t-small" x="24" y="96" text-anchor="start">たままだったと述べています（記事の記述で、確認</text>
+<text class="t-small" x="24" y="114" text-anchor="start">できていません）。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="122" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">汚染と飽和</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">テストを隠すだけでは、飽和は防げないと、記事は</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">述べています。低い飽和に対応したのは、専門家に</text>
+<text class="t-small" x="317.333" y="96" text-anchor="start">よる選別と、大きなテストの集合でした。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="122" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">死後の生</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">解かれたタスクは、新しいハーネスの回帰の確認に</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">なり、環境と検証器は、より難しい後継の種になり</text>
+<text class="t-small" x="610.667" y="96" text-anchor="start">ます。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：公開の確認の効果、汚染と飽和、死後の生。</figcaption>
+</figure>
+<h2>難しい用語と方法の解説</h2>
+<h3>ロールアウト、検証器、ハーネス</h3>
+<p class="slide-claim">ロールアウトは1回の試み、検証器は最終状態の採点、ハーネスは、モデルや評価を動かす仕組みです。</p>
+<figure class="viz">
+<p class="viz-title">ロールアウト、検証器、ハーネス</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 164" role="img" aria-label="ロールアウトと試行：記事の説明：1つのタスクへの、エージェントの1回の試みです。Harbor は試行と呼びます。。検証器：記事の説明：保存した出力や、環境の最終状態を確かめて、ロールアウトを採点するコードです。。2種類のハーネス：記事の説明：エージェントのハーネスは、モデルの応答を行動に変える周りのソフトウェア、評価のハーネスは、タスクを動かし、ロールアウトを繰り返し、トレースを集め、得点を集計するソフトウェアです。">
+<rect class="box" x="10" y="12" width="273.333" height="140" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">ロールアウトと試行</text>
+<text class="t-small" x="24" y="60" text-anchor="start">記事の説明：1つのタスクへの、エージェントの1回</text>
+<text class="t-small" x="24" y="78" text-anchor="start">の試みです。Harbor は試行と呼びます。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="140" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">検証器</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">記事の説明：保存した出力や、環境の最終状態を確</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">かめて、ロールアウトを採点するコードです。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="140" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">2種類のハーネス</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">記事の説明：エージェントのハーネスは、モデルの</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">応答を行動に変える周りのソフトウェア、評価のハ</text>
+<text class="t-small" x="610.667" y="96" text-anchor="start">ーネスは、タスクを動かし、ロールアウトを繰り返</text>
+<text class="t-small" x="610.667" y="114" text-anchor="start">し、トレースを集め、得点を集計するソフトウェア</text>
+<text class="t-small" x="610.667" y="132" text-anchor="start">です。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：ロールアウトと試行、検証器、2種類のハーネス。</figcaption>
+</figure>
+<h3>pass@k と pass^k</h3>
+<p class="slide-claim">k 回のうち少なくとも1回成功する割合と、k 回とも成功する割合です。</p>
+<figure class="viz">
+<p class="viz-title">pass@k と pass^k</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="pass@k：k 回の試行のうち、少なくとも1回成功する割合です。反復サンプリングが、難しい問題で、動く解を得るのに驚くほど有効だと示した Codex の論文の流れにあります（論文の要旨で確認）。。pass^k：記事の説明：k 回のロールアウトすべてが成功するタスクの割合です。無人の処理で大事な、一貫性を見ます。">
+<rect class="box" x="10" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">pass@k</text>
+<text class="t-small" x="24" y="60" text-anchor="start">k 回の試行のうち、少なくとも1回成功する割合です。反復サンプリングが、難し</text>
+<text class="t-small" x="24" y="78" text-anchor="start">い問題で、動く解を得るのに驚くほど有効だと示した Codex の論文の流れにあり</text>
+<text class="t-small" x="24" y="96" text-anchor="start">ます（論文の要旨で確認）。</text>
+<rect class="box" x="450" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">pass^k</text>
+<text class="t-small" x="464" y="60" text-anchor="start">記事の説明：k 回のロールアウトすべてが成功するタスクの割合です。無人の処</text>
+<text class="t-small" x="464" y="78" text-anchor="start">理で大事な、一貫性を見ます。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：pass@k、pass^k。</figcaption>
+</figure>
+<details class="slide-detail"><summary>原論文を開く</summary><ul><li>Chen らの論文「Evaluating Large Language Models Trained on Code」の要旨で確認しました。要旨は、100サンプルで70.2%の問題を解いたと述べますが、pass@k の定義そのものは、要旨に書かれていません。</li></ul></details>
+<h3>汚染、飽和、オラクル</h3>
+<p class="slide-claim">汚染はテストが学習に入ること、飽和は区別できなくなること、オラクルは参照の解答を動かすエージェントです。</p>
+<figure class="viz">
+<p class="viz-title">汚染、飽和、オラクル</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="汚染と飽和：記事の説明：汚染は、問題や解答が学習データに入り、得点が記憶を反映しうること。飽和は、ほとんどのモデルが最高の得点に達し、区別できなくなることです。。オラクルと no-op：記事の説明：オラクルは参照の解答を動かすエージェントで、全タスクが解けることを確かめます。no-op のエージェントは何もせず、全タスクで失敗するべきです。">
+<rect class="box" x="10" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">汚染と飽和</text>
+<text class="t-small" x="24" y="60" text-anchor="start">記事の説明：汚染は、問題や解答が学習データに入り、得点が記憶を反映しうる</text>
+<text class="t-small" x="24" y="78" text-anchor="start">こと。飽和は、ほとんどのモデルが最高の得点に達し、区別できなくなることで</text>
+<text class="t-small" x="24" y="96" text-anchor="start">す。</text>
+<rect class="box" x="450" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">オラクルと no-op</text>
+<text class="t-small" x="464" y="60" text-anchor="start">記事の説明：オラクルは参照の解答を動かすエージェントで、全タスクが解ける</text>
+<text class="t-small" x="464" y="78" text-anchor="start">ことを確かめます。no-op のエージェントは何もせず、全タスクで失敗するべき</text>
+<text class="t-small" x="464" y="96" text-anchor="start">です。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：汚染と飽和、オラクルと no-op。</figcaption>
+</figure>
+<h3>クラスタリングした標準誤差と構成概念の妥当性</h3>
+<p class="slide-claim">同じタスクの試行は独立でないので、タスクでまとめて誤差を出します。妥当性は、タスクと指標が、主張を支えるかです。</p>
+<figure class="viz">
+<p class="viz-title">クラスタリングした標準誤差と構成概念の妥当性</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="クラスタリングした標準誤差：記事の説明：同じタスクのロールアウトを関連するものとして扱い、各ロールアウトを独立と扱うより、広く、より誠実な幅を与えます。。構成概念の妥当性：記事の説明：タスクと指標が、意図した能力についての主張を支えるかどうかです。一貫した得点でも、誤ったものを測りうると、記事は述べています。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">クラスタリングした標準誤差</text>
+<text class="t-small" x="24" y="60" text-anchor="start">記事の説明：同じタスクのロールアウトを関連するものとして扱い、各ロールア</text>
+<text class="t-small" x="24" y="78" text-anchor="start">ウトを独立と扱うより、広く、より誠実な幅を与えます。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">構成概念の妥当性</text>
+<text class="t-small" x="464" y="60" text-anchor="start">記事の説明：タスクと指標が、意図した能力についての主張を支えるかどうかで</text>
+<text class="t-small" x="464" y="78" text-anchor="start">す。一貫した得点でも、誤ったものを測りうると、記事は述べています。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：クラスタリングした標準誤差、構成概念の妥当性。</figcaption>
+</figure>
+<h2>読むときの注意</h2>
+<ul>
+<li>例は、1つの小さな物理のタスク（8つの合成スペクトル）です。ほかの領域の評価への当てはまりは、記事から分かりません。</li>
+<li>記事は、Hugging Face の研究者による、自分たちの手順の紹介で、数字は記事のままです。再計算や再現はしていません。</li>
+<li>記事が挙げる、ほかのベンチマークの監査や統計（精度の差、訂正の件数、割合など）は、記事の記述で、確認していません。</li>
+<li>タスクが8つ、シードが限られるので、結果は、新しいスペクトルへの一般化には慎重であるべきだと、記事自身が述べています。</li>
+<li>解説で確認できていない点：pass@k の定義。Codex の論文の要旨は、定義そのものを書いていません。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>ロールアウト</dt><dd>1つのタスクへの、エージェントの1回の試み（記事の説明）。</dd>
+<dt>検証器</dt><dd>ロールアウトの最終状態を採点するコード（記事の説明）。</dd>
+<dt>pass@k</dt><dd>k 回の試行のうち、少なくとも1回成功する割合。</dd>
+<dt>pass^k</dt><dd>k 回の試行すべてが成功する割合（記事の説明）。</dd>
+<dt>汚染</dt><dd>テストの問題や解答が学習データに現れること（記事の説明）。</dd>
+<dt>飽和</dt><dd>ほとんどのモデルが最高の得点に達し、区別できなくなること（記事の説明）。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月5日時点の情報です。元記事は、Hugging Face Blog の「How to build and maintain an agentic evaluation」（2026年11月23日公開）です。</p>
+<p>用語の解説は、pass@kの原論文などの一次情報で確認しました。「AI による解説（確認できていない）」は、確認できていない説明です。数字は記事のままで、再計算や検証はしていません。この解説をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-05</span>初回公開</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

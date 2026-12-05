@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="エージェントのハーネスの中で、LoRA のアダプターを強化学習で学習し、性能と費用を改善する方法を、用語と方法の解説を足して整理する。">
+<title>自分のハーネスの中で強化学習する：モデルを使い方に合わせるハーネスのアダプター | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">AI ブログ</p><h1>自分のハーネスの中で強化学習する：モデルを使い方に合わせるハーネスのアダプター</h1><p class="summary">エージェントのハーネスの中で、LoRA のアダプターを強化学習で学習し、性能と費用を改善する方法を、用語と方法の解説を足して整理する。</p><p class="meta">初回公開 2026-12-05 ／ 更新日 2026-12-05</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p><strong>使うハーネスの中で強化学習すると、同じモデルが、より正確で、より少ないトークンで動きます。</strong>Qwen3.8-27B に、ハーネスごとの LoRA のアダプターを足すと、pi の下の Terminal-Bench 2.1 で、pass@1が39%から55%に上がり、平均トークンは2.9Kから1.5Kに減りました。</p>
+</section>
+<h2>何を問い、どうやったか</h2>
+<h3>考え方と結果</h3>
+<p class="slide-claim">モデルは一般的な性能を狙って作られているので、使うハーネスとタスクに合わせて学習すると、取りこぼしを取り戻せます。</p>
+<figure class="viz">
+<p class="viz-title">Terminal-Bench 2.1 の pass@1（Qwen3.8-27B、pi のハーネス）</p>
+<p class="viz-sub">記事の説明をもとに作図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 80" role="img" aria-label="重みを凍結し、RL で学習した LoRA を足すと、pass@1が39%から55%に上がる。">
+<defs><marker id="unused-pass" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<text class="t-small" x="10" y="25" text-anchor="start">ベースモデル：pass@1</text><rect class="bar-old" x="380" y="10" width="156" height="20" rx="4"></rect><text class="t-small" x="544" y="25" text-anchor="start">39%</text>
+<text class="t-small" x="10" y="55" text-anchor="start">アダプターつき：pass@1</text><rect class="bar" x="380" y="40" width="220" height="20" rx="4"></rect><text class="t-small" x="608" y="55" text-anchor="start">55%</text>
+</svg>
+</div>
+<figcaption>棒は、100%を右端の目安にしています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>要点を開く</summary><ul><li>ハーネスごと（pi、Hermes Agent、OpenCode）に、LoRA のアダプターを1つずつ、ハーネスの中で RL して学習しました。</li><li>各ハーネスのアダプターは、自分のハーネスの下で、両方のベンチマークで、性能も効率もベースモデルを上回ります。</li><li>3つの LoRA を統合した、1つのスーパーアダプターも、どのハーネスでもそのまま動きます。</li></ul></details>
+<h3>ハーネスの中での学習</h3>
+<p class="slide-claim">ハーネスを出荷されたまま動かし、そのトークンから学びます。</p>
+<figure class="viz">
+<p class="viz-title">ハーネスの中で RL する流れ</p>
+<p class="viz-sub">記事の説明をもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 120" role="img" aria-label="ハーネスを出荷されたまま動かし、プロキシが記録したトークンから、トレーナーが LoRA を更新する。">
+<defs><marker id="arrow-harness-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="105" y="56" text-anchor="middle">ハーネスが動く</text><text class="t-small" x="105" y="76" text-anchor="middle">出荷されたまま、タスクを試す</text>
+<path class="arrow" d="M202,60 L230,60" marker-end="url(#arrow-harness-flow)"/>
+<rect class="box-key" x="234" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="329" y="56" text-anchor="middle">プロキシが記録</text><text class="t-small" x="329" y="76" text-anchor="middle">ハーネスと vLLM の間で、トークンを取る</text>
+<path class="arrow" d="M426,60 L453,60" marker-end="url(#arrow-harness-flow)"/>
+<rect class="box" x="457" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="552" y="56" text-anchor="middle">検証器が採点</text><text class="t-small" x="552" y="76" text-anchor="middle">合否と、ツール効率のボーナス</text>
+<path class="arrow" d="M649,60 L676,60" marker-end="url(#arrow-harness-flow)"/>
+<rect class="box" x="680" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="775" y="56" text-anchor="middle">LoRA を更新</text><text class="t-small" x="775" y="76" text-anchor="middle">ベースの重みは凍結</text>
+</svg>
+</div>
+<figcaption>ハーネスの再実装ではなく、実際のハーネスの中で学習します。</figcaption>
+</figure>
+<details class="slide-detail"><summary>他の方法との違いを開く</summary><ul><li>多くの RL フレームワークは、エージェントのループを、フレームワークのインターフェースで再実装したものを学習します。</li><li>ここでは、ハーネスが出荷されたとおりに動き、トレーナーは、ハーネスと vLLM の間のプロキシが記録した、正確なトークンから学びます。</li><li>Pi 1.5.2、OpenCode 2.2.7、Hermes Agent v0.22.6 を入れた docker イメージを、すべての RL タスクに用意しました。</li></ul></details>
+<h3>RL のタスクを作る</h3>
+<p class="slide-claim">検証し、難しさを確かめて、ときどき解けるタスクだけを学習に使います。</p>
+<figure class="viz">
+<p class="viz-title">RL のタスクを作る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="858 / 1,127：Hub の候補のうち、検証を通ったタスク数。171：ベースモデルが、ときどき解く、適格なタスク数（442の採点済みから）。871：最終のデータセットの、受け入れたタスク数（35のリポジトリ）">
+<rect class="box" x="10" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="24" y="50" text-anchor="start">858 / 1,127</text>
+<text class="t-small" x="24" y="78" text-anchor="start">Hub の候補のうち、検証を通ったタスク数</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="317.333" y="50" text-anchor="start">171</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">ベースモデルが、ときどき解く、適格なタスク数（</text>
+<text class="t-small" x="317.333" y="96" text-anchor="start">442の採点済みから）</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="610.667" y="50" text-anchor="start">871</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">最終のデータセットの、受け入れたタスク数（35の</text>
+<text class="t-small" x="610.667" y="96" text-anchor="start">リポジトリ）</text>
+</svg>
+</div>
+<figcaption>数字は、記事のままです。</figcaption>
+</figure>
+<details class="slide-detail"><summary>検証と難しさの確認を開く</summary><ul><li>検証では、参照の解答が最大の報酬を得る、何もしなければ明らかに低い、再生が同じ報酬を与える、などを確認します。誤答を受け入れる検証器は、誤った振る舞いを教えます。</li><li>難しさの確認では、全試行が通る、または全試行が失敗するタスクを除きます。GRPO は、同じタスクの試行どうしを比べるので、これらは学習の信号を与えません。</li><li>源は、SWE-smith（バグの注入）、SWE-Gym（実際の GitHub の課題）、Tasksmith（統合されたプルリクエストから生成）の3つです。</li></ul></details>
+<h3>学習の設定</h3>
+<p class="slide-claim">報酬は検証器の合否に小さなツール効率のボーナスを足し、学習率は不安定を避けて 2e-5 にしました。</p>
+<figure class="viz">
+<p class="viz-title">学習の設定</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="報酬：検証器の正しさに、0.1のツール効率のボーナスを足します。。学習率：1e-5 は動かず、1e-4 はロールアウトが崩壊し、5e-5 は長い実行で不安定になったので、2e-5 にしました。。safeagents：学習中の不正な振る舞いを止めるツールです。3つの実行で130万の呼び出しを確認し、647をブロックし、ブロック数は学習を通して減りました。">
+<rect class="box" x="10" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">報酬</text>
+<text class="t-small" x="24" y="60" text-anchor="start">検証器の正しさに、0.1のツール効率のボーナスを</text>
+<text class="t-small" x="24" y="78" text-anchor="start">足します。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">学習率</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">1e-5 は動かず、1e-4 はロールアウトが崩壊し、</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">5e-5 は長い実行で不安定になったので、2e-5 に</text>
+<text class="t-small" x="317.333" y="96" text-anchor="start">しました。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">safeagents</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">学習中の不正な振る舞いを止めるツールです。3つ</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">の実行で130万の呼び出しを確認し、647をブロッ</text>
+<text class="t-small" x="610.667" y="96" text-anchor="start">クし、ブロック数は学習を通して減りました。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：報酬、学習率、safeagents。</figcaption>
+</figure>
+<h2>わかったこと</h2>
+<h3>効率</h3>
+<p class="slide-claim">性能が上がるだけでなく、使うトークンとツール呼び出しも減りました。</p>
+<figure class="viz">
+<p class="viz-title">タスクあたりの平均トークン（同じ設定）</p>
+<p class="viz-sub">記事の説明をもとに作図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 80" role="img" aria-label="平均トークンは2.9Kから1.5Kに減る。記事は、大半を、モデルがより少なく推論し、ツールを少なく呼ぶことによると述べる。">
+<defs><marker id="unused-tokens" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<text class="t-small" x="10" y="25" text-anchor="start">ベースモデル：平均トークン</text><rect class="bar-old" x="380" y="10" width="386.7" height="20" rx="4"></rect><text class="t-small" x="774.7" y="25" text-anchor="start">2.9K</text>
+<text class="t-small" x="10" y="55" text-anchor="start">アダプターつき：平均トークン</text><rect class="bar" x="380" y="40" width="200" height="20" rx="4"></rect><text class="t-small" x="588" y="55" text-anchor="start">1.5K</text>
+</svg>
+</div>
+<figcaption>性能が上がりながら、使うトークンも減ります。</figcaption>
+</figure>
+<details class="slide-detail"><summary>全体の結果を開く</summary><ul><li>SWE-bench Pro（難しい51）で、pi は39.2%から64.7%、hermes は29.4%から43.1%、opencode は35.3%から51.0%に上がりました。</li><li>ベースモデルとアダプターの両方が解くタスクで、ツール呼び出しが SWE-bench Pro で56〜72%、Terminal-Bench 2.1 で53〜70%少なくなりました。</li><li>ハーネスをまたぐ比較はできません。同じハーネスの中で比べるのが公平です。</li></ul></details>
+<h3>3つのアダプターの統合</h3>
+<p class="slide-claim">3つの更新はほぼ直交していて、重み1/2で統合すると、均衡が最も良くなりました。</p>
+<figure class="viz">
+<p class="viz-title">スーパーアダプターの統合の重みと、Terminal-Bench 2.1 の正答率</p>
+<p class="viz-sub">記事の表をもとに作図（3つのハーネス全体の平均）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 140" role="img" aria-label="重み1/2が最良の52.5%で、単純な和は50.0%、平均（1/3）は49.2%、ベースモデルは43.3%。">
+<defs><marker id="unused-weight" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<text class="t-small" x="10" y="25" text-anchor="start">ベースモデル：正答率</text><rect class="bar-old" x="380" y="10" width="173.2" height="20" rx="4"></rect><text class="t-small" x="561.2" y="25" text-anchor="start">43.3%</text>
+<text class="t-small" x="10" y="55" text-anchor="start">重み1/3：正答率</text><rect class="bar-2" x="380" y="40" width="196.8" height="20" rx="4"></rect><text class="t-small" x="584.8" y="55" text-anchor="start">49.2%</text>
+<text class="t-small" x="10" y="85" text-anchor="start">重み1/2：正答率</text><rect class="bar" x="380" y="70" width="210" height="20" rx="4"></rect><text class="t-small" x="598" y="85" text-anchor="start">52.5%</text>
+<text class="t-small" x="10" y="115" text-anchor="start">重み1（和）：正答率</text><rect class="bar-2" x="380" y="100" width="200" height="20" rx="4"></rect><text class="t-small" x="588" y="115" text-anchor="start">50.0%</text>
+</svg>
+</div>
+<figcaption>ツール呼び出しは、ベースモデル49.2、1/3で35.6、1/2で25.9、1（和）で13.4と減ります。</figcaption>
+</figure>
+<details class="slide-detail"><summary>統合の結果を開く</summary><ul><li>3つのアダプターの更新のコサイン類似度は約0.01〜0.02で、ほぼ直交しており、統合に向いています。</li><li>思考なしで、スーパーアダプターは、6つの組すべてで、ベースモデルを改善しました（平均39.5%から49.0%）。</li><li>思考ありでは、学習していないのに、同じ労力で思考するベースモデルに、6つのうち5つで勝ち、1つは並びました（平均55.5%から63.5%）。</li><li>思考を切り、1つのハーネスだけを使うなら、専門のアダプターが、6つのうち4つで先行します。</li></ul></details>
+<h3>ハーネスをまたぐ移転と分布外</h3>
+<p class="slide-claim">pi のアダプターは、ほかのハーネスでも向上を保ち、分布外のタスクでは、ベースに近いままでした。</p>
+<figure class="viz">
+<p class="viz-title">ハーネスをまたぐ移転と分布外</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 146" role="img" aria-label="移転：OpenCode の下では専門に並び、Hermes の下では専門の向上の約3分の2を保ちました。。分布外：AutomationBench の300タスクで、アダプターはベースに近いままでした。差は、Hermes を除き、ノイズの範囲内です。。未解決の問い：思考なしのモードで、モデルがツール呼び出しの前に、短い推論のような文章を出す傾向が見つかりました。記事は、結果を無効にはしないが、追跡の研究が要るとしています。">
+<rect class="box" x="10" y="12" width="273.333" height="122" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">移転</text>
+<text class="t-small" x="24" y="60" text-anchor="start">OpenCode の下では専門に並び、Hermes の下では</text>
+<text class="t-small" x="24" y="78" text-anchor="start">専門の向上の約3分の2を保ちました。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="122" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">分布外</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">AutomationBench の300タスクで、アダプターは</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">ベースに近いままでした。差は、Hermes を除き、</text>
+<text class="t-small" x="317.333" y="96" text-anchor="start">ノイズの範囲内です。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="122" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">未解決の問い</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">思考なしのモードで、モデルがツール呼び出しの前</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">に、短い推論のような文章を出す傾向が見つかりま</text>
+<text class="t-small" x="610.667" y="96" text-anchor="start">した。記事は、結果を無効にはしないが、追跡の研</text>
+<text class="t-small" x="610.667" y="114" text-anchor="start">究が要るとしています。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：移転、分布外、未解決の問い。</figcaption>
+</figure>
+<h2>難しい用語と方法の解説</h2>
+<h3>ハーネスとアダプター</h3>
+<p class="slide-claim">ハーネスは、モデルを動かすエージェントの周辺の仕組みで、アダプターは、それに合わせて足す、小さな学習部品です。</p>
+<figure class="viz">
+<p class="viz-title">ハーネスとアダプター</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="ハーネス：AI による解説（確認できていない）：モデルにツールや文脈を与え、エージェントとして動かす周辺の仕組みです。記事では、pi、OpenCode、Hermes Agent が挙がっています。。LoRA：事前学習済みの重みを凍結し、学習できるランク分解の行列を、各層に入れる方法です（原論文の要旨で確認）。">
+<rect class="box" x="10" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">ハーネス</text>
+<text class="t-small" x="24" y="60" text-anchor="start">AI による解説（確認できていない）：モデルにツールや文脈を与え、エージェン</text>
+<text class="t-small" x="24" y="78" text-anchor="start">トとして動かす周辺の仕組みです。記事では、pi、OpenCode、Hermes Agent が</text>
+<text class="t-small" x="24" y="96" text-anchor="start">挙がっています。</text>
+<rect class="box" x="450" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">LoRA</text>
+<text class="t-small" x="464" y="60" text-anchor="start">事前学習済みの重みを凍結し、学習できるランク分解の行列を、各層に入れる方</text>
+<text class="t-small" x="464" y="78" text-anchor="start">法です（原論文の要旨で確認）。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：ハーネス、LoRA。</figcaption>
+</figure>
+<details class="slide-detail"><summary>原論文を開く</summary><ul><li>Hu らの論文「LoRA: Low-Rank Adaptation of Large Language Models」の要旨で確認しました。</li></ul></details>
+<h3>GRPO</h3>
+<p class="slide-claim">同じ問題への複数の試行を比べて方策を更新する、PPO の変種です。</p>
+<figure class="viz">
+<p class="viz-title">GRPO</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="GRPO：Group Relative Policy Optimization。PPO の変種で、数学の推論の能力を高めながら、PPO のメモリ使用を最適化します（DeepSeekMath の論文の要旨で確認）。。記事での使い方：記事の説明：各試行を、同じタスクのほかの試行と比べて採点するので、全部通る、または全部失敗するタスクは、学習の信号を与えません。">
+<rect class="box" x="10" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">GRPO</text>
+<text class="t-small" x="24" y="60" text-anchor="start">Group Relative Policy Optimization。PPO の変種で、数学の推論の能力を高</text>
+<text class="t-small" x="24" y="78" text-anchor="start">めながら、PPO のメモリ使用を最適化します（DeepSeekMath の論文の要旨で確</text>
+<text class="t-small" x="24" y="96" text-anchor="start">認）。</text>
+<rect class="box" x="450" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">記事での使い方</text>
+<text class="t-small" x="464" y="60" text-anchor="start">記事の説明：各試行を、同じタスクのほかの試行と比べて採点するので、全部通</text>
+<text class="t-small" x="464" y="78" text-anchor="start">る、または全部失敗するタスクは、学習の信号を与えません。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：GRPO、記事での使い方。</figcaption>
+</figure>
+<details class="slide-detail"><summary>原論文を開く</summary><ul><li>Shao らの論文「DeepSeekMath」の要旨で確認しました。GRPO を導入した論文です。</li></ul></details>
+<h3>検証器と openenv validate</h3>
+<p class="slide-claim">検証器は試行の合否を採点する仕組みで、openenv validate は、その検証器が正しいかを確かめます。</p>
+<figure class="viz">
+<p class="viz-title">検証器と openenv validate</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="検証器：記事の説明：各試行を採点する仕組みです。誤った答えを受け入れる検証器は、誤った振る舞いを教えます。。openenv validate：記事の説明：メタデータの選別の後、参照の解答が最大の報酬を得るか、何もしないと低いか、再生が同じ報酬かなどを確かめます。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">検証器</text>
+<text class="t-small" x="24" y="60" text-anchor="start">記事の説明：各試行を採点する仕組みです。誤った答えを受け入れる検証器は、</text>
+<text class="t-small" x="24" y="78" text-anchor="start">誤った振る舞いを教えます。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">openenv validate</text>
+<text class="t-small" x="464" y="60" text-anchor="start">記事の説明：メタデータの選別の後、参照の解答が最大の報酬を得るか、何もし</text>
+<text class="t-small" x="464" y="78" text-anchor="start">ないと低いか、再生が同じ報酬かなどを確かめます。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：検証器、openenv validate。</figcaption>
+</figure>
+<h3>pass@1 とアダプターの統合</h3>
+<p class="slide-claim">pass@1 は1回の試行で通る割合で、アダプターの統合は、複数のアダプターの更新を足し合わせる方法です。</p>
+<figure class="viz">
+<p class="viz-title">pass@1 とアダプターの統合</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="pass@1：AI による解説（確認できていない）：タスクごとに1回試して、通る割合です。記事は、タスクあたり1回の試行で評価しています。。ランクの連結：記事の説明：3つのアダプターを、ランクの次元に連結します（PEFT の cat）。ランク96になり、各更新に重みをかけて足します。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">pass@1</text>
+<text class="t-small" x="24" y="60" text-anchor="start">AI による解説（確認できていない）：タスクごとに1回試して、通る割合です。</text>
+<text class="t-small" x="24" y="78" text-anchor="start">記事は、タスクあたり1回の試行で評価しています。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">ランクの連結</text>
+<text class="t-small" x="464" y="60" text-anchor="start">記事の説明：3つのアダプターを、ランクの次元に連結します（PEFT の cat）。</text>
+<text class="t-small" x="464" y="78" text-anchor="start">ランク96になり、各更新に重みをかけて足します。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：pass@1、ランクの連結。</figcaption>
+</figure>
+<h2>読むときの注意</h2>
+<ul>
+<li>結果は、1つのモデル（Qwen3.8-27B）、3つのハーネス、2つのベンチマークの範囲のものです。ほかのモデルやタスクへの効果は、記事から分かりません。</li>
+<li>記事は、手法の作者による紹介で、数字は記事のままです。再計算や再現はしていません。</li>
+<li>ハーネスをまたぐ得点の比較はできません。文脈の圧縮の既定が違うためです。</li>
+<li>統合の重みは、Terminal-Bench 2.1 で選んだので、その数字はやや楽観的だと、記事は述べています。</li>
+<li>モデルが短い推論のような文章を出す傾向があり、何を学んだかは、記事も未解決の問いとしています。</li>
+<li>解説で確認できていない点：ハーネス、pass@1 の説明。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>ハーネスのアダプター</dt><dd>ハーネスの中で RL で学習した LoRA のアダプター（記事の用法）。</dd>
+<dt>LoRA</dt><dd>事前学習済みの重みを凍結し、低ランクの行列を学習する方法。</dd>
+<dt>GRPO</dt><dd>同じ問題への複数の試行を比べて方策を更新する、PPO の変種。</dd>
+<dt>検証器</dt><dd>各試行の合否を採点する仕組み（記事の説明）。</dd>
+<dt>ハーネス</dt><dd>モデルをエージェントとして動かす周辺の仕組み（AI による解説、確認できていない）。</dd>
+<dt>pass@1</dt><dd>1回の試行で通る割合（AI による解説、確認できていない）。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月5日時点の情報です。元記事は、Hugging Face Blog の「Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost」（2026年11月20日公開）です。</p>
+<p>用語の解説は、LoRA、GRPOの原論文などの一次情報で確認しました。「AI による解説（確認できていない）」は、確認できていない説明です。数字は記事のままで、再計算や検証はしていません。この解説をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-05</span>初回公開</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

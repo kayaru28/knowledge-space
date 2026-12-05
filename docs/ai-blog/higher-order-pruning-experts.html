@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="MoE モデルの専門家を枝刈りするとき、専門家どうしの協力を考える HOPE を、用語と方法の解説を足して整理する。">
+<title>協力する専門家を一緒に残す：MoE の枝刈りに、ペアの相互作用を入れる HOPE | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">AI ブログ</p><h1>協力する専門家を一緒に残す：MoE の枝刈りに、ペアの相互作用を入れる HOPE</h1><p class="summary">MoE モデルの専門家を枝刈りするとき、専門家どうしの協力を考える HOPE を、用語と方法の解説を足して整理する。</p><p class="meta">初回公開 2026-12-05 ／ 更新日 2026-12-05</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p><strong>専門家の枝刈りで、専門家どうしの協力を考える</strong>と、削った後の MoE モデルが、より性能を保てます。HOPE は、専門家のペアの相互作用を取り入れた2次の方法で、50%を枝刈りした Qwen3.5-35B-A3B で、エージェントのコーディングの得点が、枝刈りなしに並びました。</p>
+</section>
+<h2>何を問い、どうやったか</h2>
+<h3>問題</h3>
+<p class="slide-claim">MoE は、ほとんど使われない専門家までメモリに置くので、使われにくい専門家を消す枝刈りが有効ですが、どれを消すかが難しい課題です。</p>
+<figure class="viz">
+<p class="viz-title">問題</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="95%：Qwen3.5-122B の約250GB のメモリのうち、専門家が占める割合。8 / 256：各層で、1トークンに使う専門家の数と、層にある専門家の数。0.988：HOPE の行列の対角が、先行の1次の方法 REAP の順位を再現する度合い（スピアマンの ρ）">
+<rect class="box" x="10" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="24" y="50" text-anchor="start">95%</text>
+<text class="t-small" x="24" y="78" text-anchor="start">Qwen3.5-122B の約250GB のメモリのうち、専門</text>
+<text class="t-small" x="24" y="96" text-anchor="start">家が占める割合</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="317.333" y="50" text-anchor="start">8 / 256</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">各層で、1トークンに使う専門家の数と、層にある</text>
+<text class="t-small" x="317.333" y="96" text-anchor="start">専門家の数</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="610.667" y="50" text-anchor="start">0.988</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">HOPE の行列の対角が、先行の1次の方法 REAP の</text>
+<text class="t-small" x="610.667" y="96" text-anchor="start">順位を再現する度合い（スピアマンの ρ）</text>
+</svg>
+</div>
+<figcaption>数字は、記事のままです。</figcaption>
+</figure>
+<details class="slide-detail"><summary>枝刈りの利点と、既存の方法を開く</summary><ul><li>枝刈りは、専門家の動的な読み込みの遅れを避け、学習が要らず、量子化と組み合わせられます。</li><li>既存の方法は、較正用データでの重要度を、専門家ごとに独立のスカラーで採点し、層ごとに下位を消します。専門家の寄与が、互いに独立と仮定する1次の方法です。</li><li>記事は、専門家が協力するグループをなし、一緒に活性化される塊があると述べています。</li></ul></details>
+<h3>HOPE の考え方</h3>
+<p class="slide-claim">専門家 A を消すと、A に頼る重要な専門家 B との協力を壊すかもしれず、HOPE は、そのペアの効果を、削る専門家の選び方に入れます。</p>
+<figure class="viz">
+<p class="viz-title">HOPE の考え方</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="枝刈りの誤差：専門家を消すと、選ばれる集合が変わり、次にゲートの重みが高い専門家に置き換わります。その出力の変化が、枝刈りの誤差です。。代理の指標 Z：誤差を直接最小にするのは扱えないので、消す専門家のうち、実際に選ばれたものの寄与の総和を2乗した Z で、誤差の主要な成分を上から抑えます。。相互作用の項：Z は和の2乗なので、展開すると、専門家のペアの交差項が出ます。1次の方法が捨てる項です。">
+<rect class="box" x="10" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">枝刈りの誤差</text>
+<text class="t-small" x="24" y="60" text-anchor="start">専門家を消すと、選ばれる集合が変わり、次にゲー</text>
+<text class="t-small" x="24" y="78" text-anchor="start">トの重みが高い専門家に置き換わります。その出力</text>
+<text class="t-small" x="24" y="96" text-anchor="start">の変化が、枝刈りの誤差です。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">代理の指標 Z</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">誤差を直接最小にするのは扱えないので、消す専門</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">家のうち、実際に選ばれたものの寄与の総和を2乗</text>
+<text class="t-small" x="317.333" y="96" text-anchor="start">した Z で、誤差の主要な成分を上から抑えます。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">相互作用の項</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">Z は和の2乗なので、展開すると、専門家のペアの</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">交差項が出ます。1次の方法が捨てる項です。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：枝刈りの誤差、代理の指標 Z、相互作用の項。</figcaption>
+</figure>
+<details class="slide-detail"><summary>2次計画の形を開く</summary><ul><li>較正用データで Z の期待値を最小にする問題は、行列 F を使った、二値の2次計画になります。消す数は決めておきます。</li><li>F の対角は、専門家ごとの重要度、対角以外は、ペアの協力の寄与を表します。</li><li>2次計画は、連続緩和で解いて、二値に丸めます。標準のソルバーで、1層あたり1〜2秒です。</li></ul></details>
+<h3>使い方</h3>
+<p class="slide-claim">較正、解く、枝刈りの3手順で、標準のチェックポイントが得られます。</p>
+<figure class="viz">
+<p class="viz-title">HOPE の3つの手順</p>
+<p class="viz-sub">記事の説明をもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 120" role="img" aria-label="較正用データに前向きの処理を1回走らせて、専門家のペアの相互作用の行列 F を作り、2次計画を解いて消す集合を決め、その集合から小さなチェックポイントを作る。">
+<defs><marker id="arrow-hope-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="105" y="56" text-anchor="middle">1 較正</text><text class="t-small" x="105" y="76" text-anchor="middle">前向き1回で、F 行列を作る</text>
+<path class="arrow" d="M202,60 L230,60" marker-end="url(#arrow-hope-flow)"/>
+<rect class="box-key" x="234" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="329" y="56" text-anchor="middle">2 解く</text><text class="t-small" x="329" y="76" text-anchor="middle">2次計画で、消す集合を決める</text>
+<path class="arrow" d="M426,60 L453,60" marker-end="url(#arrow-hope-flow)"/>
+<rect class="box" x="457" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="552" y="56" text-anchor="middle">3 枝刈り</text><text class="t-small" x="552" y="76" text-anchor="middle">小さなチェックポイントを作る</text>
+<path class="arrow" d="M649,60 L676,60" marker-end="url(#arrow-hope-flow)"/>
+<rect class="box" x="680" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="775" y="56" text-anchor="middle">使う</text><text class="t-small" x="775" y="76" text-anchor="middle">標準の形式で、そのまま動く</text>
+</svg>
+</div>
+<figcaption>追加のコストは、2次計画を解く1層あたり1〜2秒だけです。較正の時間が支配的です。</figcaption>
+</figure>
+<details class="slide-detail"><summary>コマンドと対応モデルを開く</summary><ul><li>hope calibrate、hope solve、hope prune の3つのコマンドと、Python の API があります。</li><li>枝刈りしたモデルは、標準の Hugging Face のチェックポイントで、vLLM や SGLang のモデル定義の変更は要りません。</li><li>Qwen3、Qwen3-Next、Qwen3.5、GLM-4.5 で試したと、記事は書いています。</li></ul></details>
+<h2>わかったこと</h2>
+<h3>順位</h3>
+<p class="slide-claim">全条件で最良の平均順位を取り、枝刈りの割合が高いほど利点が増えました。</p>
+<figure class="viz">
+<p class="viz-title">平均順位（低いほど良い、5つの方法の中）</p>
+<p class="viz-sub">記事の説明をもとに作図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="HOPE の平均順位は、全条件で2.07、50%の枝刈りでは1.58で、次点の REAP の2.42より上位になる。">
+<defs><marker id="unused-rank" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<text class="t-small" x="10" y="25" text-anchor="start">HOPE（全条件の平均）</text><rect class="bar" x="380" y="10" width="276" height="20" rx="4"></rect><text class="t-small" x="664" y="25" text-anchor="start">2.07</text>
+<text class="t-small" x="10" y="55" text-anchor="start">HOPE（50%の枝刈り）</text><rect class="bar" x="380" y="40" width="210.7" height="20" rx="4"></rect><text class="t-small" x="598.7" y="55" text-anchor="start">1.58</text>
+<text class="t-small" x="10" y="85" text-anchor="start">REAP（50%の枝刈り）</text><rect class="bar-old" x="380" y="70" width="322.7" height="20" rx="4"></rect><text class="t-small" x="710.7" y="85" text-anchor="start">2.42</text>
+</svg>
+</div>
+<figcaption>枝刈りの割合が高いほど、HOPE の利点が増えます。順位なので、棒が短いほど上位です。</figcaption>
+</figure>
+<details class="slide-detail"><summary>実験の設定を開く</summary><ul><li>3つのモデル（Qwen3.5-122B、Qwen3.5-35B、GLM-4.5-Air）、2つの較正用データ（Evol-CodeAlpaca と SWE-Bench Verified の軌跡）、4つの1次のベースライン（REAP、MAN、EAN、頻度）、10〜50%の枝刈りの割合です。</li><li>評価は、Tulu3 のスイートと SWE-Bench Pro です。</li><li>全条件で、1位は39%、上位2位は67%でした。</li></ul></details>
+<h3>エージェントのコーディング</h3>
+<p class="slide-claim">50%の枝刈りで、HOPE は、枝刈りなしの得点に並び、REAP は13%下がりました。</p>
+<figure class="viz">
+<p class="viz-title">SWE-Bench Pro の得点（Qwen3.5-35B-A3B、専門家の50%を枝刈り）</p>
+<p class="viz-sub">記事の説明をもとに作図（高いほど良い）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="HOPE は42.3で、枝刈りなしの41.8に並び、1次の方法 REAP は36.2に下がる。">
+<defs><marker id="unused-swe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<text class="t-small" x="10" y="25" text-anchor="start">枝刈りなし</text><rect class="bar-old" x="380" y="10" width="334.4" height="20" rx="4"></rect><text class="t-small" x="722.4" y="25" text-anchor="start">41.8</text>
+<text class="t-small" x="10" y="55" text-anchor="start">HOPE（50%を枝刈り）</text><rect class="bar" x="380" y="40" width="338.4" height="20" rx="4"></rect><text class="t-small" x="726.4" y="55" text-anchor="start">42.3</text>
+<text class="t-small" x="10" y="85" text-anchor="start">REAP（50%を枝刈り）</text><rect class="bar-old" x="380" y="70" width="289.6" height="20" rx="4"></rect><text class="t-small" x="677.6" y="85" text-anchor="start">36.2</text>
+</svg>
+</div>
+<figcaption>緑が HOPE、灰色が枝刈りなしと REAP です。1つのモデルと1つのベンチマークの結果です。</figcaption>
+</figure>
+<details class="slide-detail"><summary>ほかの観察を開く</summary><ul><li>枝刈りしたモデルが、枝刈りなしに並ぶ、または上回ることもあります。記事は、関連の低い専門家の除去が、ノイズを減らすためと見ています。この効果は、HOPE に固有ではありません。</li><li>コード中心の較正でも、どの方法でも、コード以外のベンチマークは、大きくは悪化しませんでした。</li></ul></details>
+<h3>何を残しているか</h3>
+<p class="slide-claim">HOPE と REAP の意見が分かれる専門家では、HOPE だけが残したものの方が、協力の得点が高くなっています。</p>
+<figure class="viz">
+<p class="viz-title">何を残しているか</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="HOPE だけが残した専門家：残った専門家との F の平均（協力の得点）が、REAP だけが残したものより一貫して高いです。。トレードオフ：個別に高得点の専門家を一部諦めて、協力のまとまりを保ちます。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">HOPE だけが残した専門家</text>
+<text class="t-small" x="24" y="60" text-anchor="start">残った専門家との F の平均（協力の得点）が、REAP だけが残したものより一貫</text>
+<text class="t-small" x="24" y="78" text-anchor="start">して高いです。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">トレードオフ</text>
+<text class="t-small" x="464" y="60" text-anchor="start">個別に高得点の専門家を一部諦めて、協力のまとまりを保ちます。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：HOPE だけが残した専門家、トレードオフ。</figcaption>
+</figure>
+<h3>限界</h3>
+<p class="slide-claim">利点は高い枝刈りの割合で大きく、低い割合では小さく、層をまたぐ相互作用は、まだ予備的です。</p>
+<figure class="viz">
+<p class="viz-title">限界</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="低い割合：10〜20%では、REAP や MAN が拮抗することがあり、HOPE の優位は小さくなります。。層をまたぐ相互作用：層ごとに独立に枝刈りします。理論の枠組みは論文にありますが、結果は予備的です。。より高次：3つ組以上の相互作用は、組み合わせが多く、見積もりが難しいと、記事は書いています。">
+<rect class="box" x="10" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">低い割合</text>
+<text class="t-small" x="24" y="60" text-anchor="start">10〜20%では、REAP や MAN が拮抗することがあ</text>
+<text class="t-small" x="24" y="78" text-anchor="start">り、HOPE の優位は小さくなります。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">層をまたぐ相互作用</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">層ごとに独立に枝刈りします。理論の枠組みは論文</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">にありますが、結果は予備的です。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">より高次</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">3つ組以上の相互作用は、組み合わせが多く、見積</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">もりが難しいと、記事は書いています。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：低い割合、層をまたぐ相互作用、より高次。</figcaption>
+</figure>
+<h2>難しい用語と方法の解説</h2>
+<h3>HOPE と専門家の枝刈り</h3>
+<p class="slide-claim">HOPE は、枝刈りで生じる誤差の上限を、確実に小さくする、2次の枝刈りの目的関数です。</p>
+<figure class="viz">
+<p class="viz-title">HOPE と専門家の枝刈り</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="HOPE：枝刈りの結果の誤差の上限を、証明できる形で最小にする、2次の枝刈りの目的関数です。1次の方法 REAP は、相互作用の項を無視した、HOPE の特別な場合だと示されています（論文の要旨で確認）。。専門家の枝刈り：AI による解説（確認できていない）：使われにくい専門家を、恒久的に削除してモデルを小さくする方法です。">
+<rect class="box" x="10" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">HOPE</text>
+<text class="t-small" x="24" y="60" text-anchor="start">枝刈りの結果の誤差の上限を、証明できる形で最小にする、2次の枝刈りの目的関</text>
+<text class="t-small" x="24" y="78" text-anchor="start">数です。1次の方法 REAP は、相互作用の項を無視した、HOPE の特別な場合だと</text>
+<text class="t-small" x="24" y="96" text-anchor="start">示されています（論文の要旨で確認）。</text>
+<rect class="box" x="450" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">専門家の枝刈り</text>
+<text class="t-small" x="464" y="60" text-anchor="start">AI による解説（確認できていない）：使われにくい専門家を、恒久的に削除して</text>
+<text class="t-small" x="464" y="78" text-anchor="start">モデルを小さくする方法です。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：HOPE、専門家の枝刈り。</figcaption>
+</figure>
+<details class="slide-detail"><summary>論文を開く</summary><ul><li>Tseng らの論文「Higher-order pruning of experts in mixture-of-experts language models」（arXiv 2609.18916）の要旨で確認しました。</li><li>論文は、3つの最先端の MoE（最大1220億パラメーター）、2つの較正用データ、複数のベンチマークで、HOPE が既存より良い枝刈りの判断を出し、その優位が、高い枝刈りの割合で最も顕著だと述べています。</li></ul></details>
+<h3>ルーティングとゲートの重み</h3>
+<p class="slide-claim">MoE は、入力ごとに、ゲートの重みが高い専門家を選び、その出力を重みづけして足します。</p>
+<figure class="viz">
+<p class="viz-title">ルーティングとゲートの重み</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="ルーティング：記事の説明：1つの層が、各専門家のゲートの重み（ソフトマックスで正規化）を作り、上位 K 個を選びます。典型は K = 8 です。。層の出力：記事の説明：選ばれた専門家の、ゲートの重みと出力の積の和です。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">ルーティング</text>
+<text class="t-small" x="24" y="60" text-anchor="start">記事の説明：1つの層が、各専門家のゲートの重み（ソフトマックスで正規化）を</text>
+<text class="t-small" x="24" y="78" text-anchor="start">作り、上位 K 個を選びます。典型は K = 8 です。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">層の出力</text>
+<text class="t-small" x="464" y="60" text-anchor="start">記事の説明：選ばれた専門家の、ゲートの重みと出力の積の和です。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：ルーティング、層の出力。</figcaption>
+</figure>
+<h3>2次計画と連続緩和</h3>
+<p class="slide-claim">二値の変数を持つ2次の最小化を、一度、連続の値で解いてから、二値に丸めて解く方法です。</p>
+<figure class="viz">
+<p class="viz-title">2次計画と連続緩和</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="2次計画：AI による解説（確認できていない）：変数の2次式を最小にする最適化の問題です。。連続緩和：記事の説明：0か1しか取れない変数を、いったん連続の値として解き、その後、二値に丸めます。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">2次計画</text>
+<text class="t-small" x="24" y="60" text-anchor="start">AI による解説（確認できていない）：変数の2次式を最小にする最適化の問題で</text>
+<text class="t-small" x="24" y="78" text-anchor="start">す。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">連続緩和</text>
+<text class="t-small" x="464" y="60" text-anchor="start">記事の説明：0か1しか取れない変数を、いったん連続の値として解き、その後、</text>
+<text class="t-small" x="464" y="78" text-anchor="start">二値に丸めます。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：2次計画、連続緩和。</figcaption>
+</figure>
+<h3>較正用データと SWE-Bench Pro</h3>
+<p class="slide-claim">較正用データは、枝刈りの判断のために、専門家の動きを記録するデータで、SWE-Bench Pro は、実際の課題を解く評価です。</p>
+<figure class="viz">
+<p class="viz-title">較正用データと SWE-Bench Pro</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="較正用データ：記事の説明：モデルを通して、どの専門家が選ばれたか、ゲートの重み、出力のノルムを記録するためのデータです。。SWE-Bench Pro：記事の説明：モデルが、実際の GitHub の課題を、自律的に解く、エージェントのコーディングのベンチマークです。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">較正用データ</text>
+<text class="t-small" x="24" y="60" text-anchor="start">記事の説明：モデルを通して、どの専門家が選ばれたか、ゲートの重み、出力の</text>
+<text class="t-small" x="24" y="78" text-anchor="start">ノルムを記録するためのデータです。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">SWE-Bench Pro</text>
+<text class="t-small" x="464" y="60" text-anchor="start">記事の説明：モデルが、実際の GitHub の課題を、自律的に解く、エージェント</text>
+<text class="t-small" x="464" y="78" text-anchor="start">のコーディングのベンチマークです。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：較正用データ、SWE-Bench Pro。</figcaption>
+</figure>
+<h2>読むときの注意</h2>
+<ul>
+<li>結果は、3つのモデル、2つの較正用データ、記事に書かれたベンチマークの範囲のものです。ほかのモデルへの効果は、記事から分かりません。</li>
+<li>記事は、Amazon の研究者による、自分たちの論文の紹介で、数字は、記事のままです。再計算や再現はしていません。</li>
+<li>SWE-Bench Pro の42.3対41.8は、1つのモデルと1つの設定の結果です。差が小さいので、一般的な優位とは言えません。</li>
+<li>解説で確認できていない点：専門家の枝刈りの一般的な説明、2次計画の説明。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>専門家（expert）</dt><dd>MoE の層にある、小さなネットワーク。</dd>
+<dt>枝刈り（プルーニング）</dt><dd>使われにくい部分を、恒久的に削除してモデルを小さくすること（AI による解説、確認できていない）。</dd>
+<dt>1次の方法 / 2次の方法</dt><dd>専門家を独立に採点する方法 / ペアの相互作用も考える方法（記事の用法）。</dd>
+<dt>REAP</dt><dd>先行の、1次の専門家の枝刈りの方法（記事の説明）。</dd>
+<dt>較正用データ</dt><dd>枝刈りの判断のために、専門家の動きを記録するデータ（記事の説明）。</dd>
+<dt>2次計画</dt><dd>変数の2次式を最小にする最適化の問題（AI による解説、確認できていない）。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月5日時点の情報です。元記事は、Hugging Face Blog の「Your Experts Have Partners. There's HOPE for Keeping Them Together」（2026年11月9日公開）です。</p>
+<p>用語の解説は、HOPEの原論文などの一次情報で確認しました。「AI による解説（確認できていない）」は、確認できていない説明です。数字は記事のままで、再計算や検証はしていません。この解説をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-05</span>初回公開</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>
