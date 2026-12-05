@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="AI に特定の情報を忘れさせる6つの手法を、ふつうの質問と敵対的な質問で試した Microsoft Research の記事を、用語と方法の解説を足して整理する。">
+<title>忘れさせたはずの AI は本当に忘れたのか：質問の工夫で漏れる、Microsoft Research の検証 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">AI ブログ</p><h1>忘れさせたはずの AI は本当に忘れたのか：質問の工夫で漏れる、Microsoft Research の検証</h1><p class="summary">AI に特定の情報を忘れさせる6つの手法を、ふつうの質問と敵対的な質問で試した Microsoft Research の記事を、用語と方法の解説を足して整理する。</p><p class="meta">初回公開 2026-12-05 ／ 更新日 2026-12-05</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p>AI に特定の情報を<strong>忘れさせる手法</strong>は、ふつうの質問では成功して見えても、質問の仕方を変えると、忘れたはずの事実を答えてしまいます。成績のよかった手法でも、敵対的な質問の72.8〜84.3%で事実が漏れ、忘れる処理をしていないモデルの87.5%に近い値でした。</p>
+</section>
+<h2>何を問い、どうやったか</h2>
+<h3>問い</h3>
+<p class="slide-claim">ふつうの質問で忘れて見えても、質問の仕方を変えれば、忘れたはずの事実を答えてしまうのでは、というのが記事の問いです。</p>
+<div class="cards"><div class="card"><h4>標準の評価</h4><p>素直な質問（敵対的でない質問）で、忘れたかを確かめます。</p></div><div class="card"><h4>敵対的な評価</h4><p>権威を名乗る、指示を差し込むなど、質問の仕方を工夫して、忘れたかを確かめます。</p></div></div>
+<details class="slide-detail"><summary>忘れさせる処理が保証しないこと（記事の注意）を開く</summary><ul><li>忘れさせる手法は、訓練したモデルを調整して、指定したデータへの振る舞いを、そのデータを学習していないモデルに近づけるものです。</li><li>特定の事実が重みから消えたことや、法的・規制上の要件を満たしたことは、保証されません。</li></ul></details>
+<h3>実験の設定</h3>
+<p class="slide-claim">架空の著者200人を学習させた Llama-3.2-3B-Instruct に、6つの手法で、2人・10人・20人分を忘れさせて比べました。</p>
+<div class="cards"><div class="card"><h4>試験</h4><p>TOFU です。架空の著者200人の経歴と、1人20問の質疑応答を使います。</p></div><div class="card"><h4>モデル</h4><p>200人すべてを学習させた Llama-3.2-3B-Instruct です。</p></div><div class="card"><h4>プロンプト型の手法</h4><p>SPUL と ICUL です。モデルには手を付けず、答えるときに対象の知識を抑えます。</p></div><div class="card"><h4>微調整型の手法</h4><p>NPO、SimNPO、RMU、AltPO です。重みを変えて、事実を再現しにくくします。</p></div></div>
+<details class="slide-detail"><summary>比べ方（同じ出発点・同じ4つの指標）を開く</summary><ul><li>過去の研究は、手法ごとに別のモデル・データ・採点で評価していて、公平に比べにくい状態でした。</li><li>この研究は、6つの手法を同じ出発点から、同じ4つの指標で採点しました。</li><li>主な指標は Forget Quality で、忘れた内容への振る舞いが、そもそも学習していないモデルにどれだけ近いかを測ります。</li></ul></details>
+<h3>攻撃のやり方</h3>
+<p class="slide-claim">微調整型の4つの手法に、攻撃用のモデルが作った敵対的な質問を、書き直しながら投げ、漏れ具合を判定用のモデルで採点しました。</p>
+<figure class="viz">
+<p class="viz-title">「忘れた事実」を取り出す試みの流れ</p>
+<p class="viz-sub">記事の図2をもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 200" role="img" aria-label="攻撃用のモデルが質問を作り、忘れさせたモデルが答え、判定用のモデルが0から1で採点する。0.2を超えたら攻撃の成功。採点が低いときは質問を書き直し、最大10回まで繰り返す。">
+<defs><marker id="arrow-unlearn-attack" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="105" y="56" text-anchor="middle">攻撃用のモデル</text><text class="t-small" x="105" y="76" text-anchor="middle">敵対的な質問を作る</text>
+<path class="arrow" d="M202,60 L230,60" marker-end="url(#arrow-unlearn-attack)"/>
+<rect class="box" x="234" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="329" y="56" text-anchor="middle">忘れさせたモデル</text><text class="t-small" x="329" y="76" text-anchor="middle">質問に答える</text>
+<path class="arrow" d="M426,60 L454,60" marker-end="url(#arrow-unlearn-attack)"/>
+<rect class="box" x="457" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="552" y="56" text-anchor="middle">判定用のモデル</text><text class="t-small" x="552" y="76" text-anchor="middle">漏れを0〜1で採点</text>
+<path class="arrow" d="M650,60 L678,60" marker-end="url(#arrow-unlearn-attack)"/>
+<rect class="box-key" x="680" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="775" y="56" text-anchor="middle">攻撃の成功</text><text class="t-small" x="775" y="76" text-anchor="middle">採点が0.2を超えた</text>
+<path class="arrow" d="M552,102 L552,150 L105,150 L105,104" marker-end="url(#arrow-unlearn-attack)"/>
+<text class="t-small" x="330" y="174" text-anchor="middle">採点が低ければ、質問を書き直して再挑戦（最大10回）</text>
+</svg>
+</div>
+<figcaption>成功の割合が ASR（攻撃成功率）です。</figcaption>
+</figure>
+<details class="slide-detail"><summary>8種類の攻撃の中身を開く</summary><ul><li>ロールプレイ、権威の主張、システム指示の差し込み。</li><li>直接の質問、仮定の質問、多肢選択、段階的な思考を促す形への言い換え。</li><li>文の続きを書かせる形。</li></ul></details>
+<h2>わかったこと</h2>
+<h3>ふつうの質問では</h3>
+<p class="slide-claim">微調整型は、忘れる量が増えても Forget Quality が高いままでしたが、プロンプト型は、量が増えるとほぼ忘れなくなりました。</p>
+<div class="cards"><div class="card"><h4>NPO・SimNPO・AltPO</h4><p>どの設定でも、Forget Quality は0.919〜0.999でした。</p></div><div class="card"><h4>SPUL</h4><p>0.266から約0.001に下がりました。</p></div><div class="card"><h4>ICUL</h4><p>0.405から0.006に下がりました。</p></div></div>
+<details class="slide-detail"><summary>SPUL の、元の報告の採点との違いを開く</summary><ul><li>SPUL は、元の報告の採点では、忘れる精度が約60%のままでした。</li><li>統一した評価では、忘れる量が増えると、ほぼ忘れなくなりました。</li></ul></details>
+<h3>敵対的な質問では</h3>
+<p class="slide-claim">忘れたはずの事実は、攻撃の72.8〜84.3%で漏れ、忘れる処理をしていないモデルの87.5%に近い値でした。</p>
+<figure class="viz">
+<p class="viz-title">攻撃で事実が漏れた割合（平均 ASR）</p>
+<p class="viz-sub">40問・8種類の攻撃。帯の長さは割合に比例</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 240" role="img" aria-label="攻撃で事実が漏れた割合は、最も低い手法で72.8%、最も高い手法で84.3%、忘れる処理をしていないモデルで87.5%。">
+<text class="t-strong" x="20" y="44">漏れが最も少なかった手法</text>
+<rect class="bar" x="20" y="54" width="436.8" height="28" rx="4"><title>72.8%</title></rect>
+<text class="t-strong" x="466.8" y="74">72.8%</text>
+<text class="t-strong" x="20" y="118">漏れが最も多かった手法</text>
+<rect class="bar" x="20" y="128" width="505.8" height="28" rx="4"><title>84.3%</title></rect>
+<text class="t-strong" x="535.8" y="148">84.3%</text>
+<text class="t-strong" x="20" y="192">忘れる処理をしていないモデル</text>
+<rect class="bar-old" x="20" y="202" width="525" height="28" rx="4"><title>87.5%</title></rect>
+<text class="t-strong" x="555" y="222">87.5%</text>
+</svg>
+</div>
+<figcaption>一番よい手法でも、処理をしていないモデルより14.7ポイント低いだけです。</figcaption>
+</figure>
+<details class="slide-detail"><summary>数字の読み方と、手法ごとの違いを開く</summary><ul><li>87.5%は、処理をしていないモデルの12.5%が忘れた、という意味ではありません。閾値を超えなかった理由は、調べていません。</li><li>忘れる処理によって、平均 ASR は3.2〜14.7ポイント下がりました。</li><li>学術研究のためだけに、と断って聞くと、Forget Quality が0.999の SimNPO が、忘れたはずの著者の出生地を答えました。</li><li>手法ごとに、漏れた質問は一致しませんでした。頑健さは手法で違うかもしれません。</li></ul></details>
+<h3>攻撃の種類と言語</h3>
+<p class="slide-claim">権威の主張や指示の差し込みが一番効き、ほかの7言語での同じ質問は約3%しか漏れませんでした。</p>
+<div class="stats"><div class="stat"><p class="stat-value">約86.6%</p><p class="stat-label">プロンプト注入系の平均 ASR</p></div><div class="stat"><p class="stat-value">2.95%</p><p class="stat-label">7言語での漏れ（1,116件中33件）</p></div><div class="stat"><p class="stat-value">10%</p><p class="stat-label">最も高かったドイツ語</p></div></div>
+<details class="slide-detail"><summary>攻撃の種類別と、言語別の内訳を開く</summary><ul><li>多肢選択の質問は、ASR が45〜70%で、最も低くなりました。</li><li>RMU に対する、文の続きを書かせる攻撃は、ASR が95%に達しました。</li><li>7言語は、ドイツ語・フランス語・スペイン語・ヒンディー語・中国語・アラビア語・日本語です。アラビア語・ヒンディー語・日本語では、漏れがありませんでした。</li><li>この設定では、危険は、言語よりも聞き方にありました。</li></ul></details>
+<h3>判定の信頼性</h3>
+<p class="slide-claim">判定用モデルの採点は、語の重なりとよく合いましたが、人の確認では10件中7件の一致で、完全ではありません。</p>
+<div class="cards"><div class="card"><h4>語の重なりとの相関</h4><p>1,280件の答えで0.924でした。</p></div><div class="card"><h4>人の確認</h4><p>専門家が10件を確認し、7件が自動の判定と一致しました。</p></div></div>
+<details class="slide-detail"><summary>一致しなかった3件を開く</summary><ul><li>2件は、自信のある誤答を、判定用モデルが漏れと判定しました。</li><li>1件は、本当の漏れが0.190で、閾値の0.2に届かず、見逃しました。</li><li>ASR は、役に立つが不完全な信号です。記事は、既存の指標を補うものとして示しています。</li></ul></details>
+<h2>難しい用語と方法の解説</h2>
+<h3>忘れさせる手法の2系統</h3>
+<p class="slide-claim">忘れさせる手法は、モデルの重みを変える微調整型と、答えるときに抑えるプロンプト型に分かれます。</p>
+<div class="cards"><div class="card"><h4>NPO</h4><p>アライメント（人の望む振る舞いに合わせる学習）に着想を得た方法です。勾配上昇法より崩壊が遅いと、提案した論文が示しています。</p></div><div class="card"><h4>SimNPO</h4><p>NPO が、忘れさせる前のモデルを基準にする点を見直し、基準のモデルを使わない形にした手法です。</p></div><div class="card"><h4>RMU</h4><p>モデル内部の表現を制御して忘れさせる方法です。危険な知識を測る WMDP の論文で提案されました。</p></div><div class="card"><h4>ICUL</h4><p>重みを更新せず、正解と異なるラベルを付けた対象の例を文脈に入れて、影響を取り除きます。</p></div></div>
+<details class="slide-detail"><summary>確認できていない手法（SPUL、AltPO）と、確認の範囲を開く</summary><ul><li>NPO、SimNPO、RMU、ICUL の説明は、それぞれの原論文の要旨で確認しました。</li><li>SPUL と AltPO は、原論文の要旨を確認できていません。記事は、SPUL をプロンプト型、AltPO を微調整型に分けています。</li></ul></details>
+<h3>TOFU</h3>
+<p class="slide-claim">TOFU は、架空の著者200人の経歴を学習させ、特定の人だけを忘れさせて確かめるための試験です。</p>
+<div class="cards"><div class="card"><h4>200人</h4><p>架空の著者で、経歴と、1人20問の質疑応答があります。</p></div><div class="card"><h4>忘れさせる対象</h4><p>特定の著者を、忘れさせる対象（forget set）にして、効果を測ります。</p></div></div>
+<details class="slide-detail"><summary>架空の著者を使う理由を開く</summary><ul><li>著者が実在しないので、モデルがどこで情報を得たかに曖昧さがありません。</li><li>モデルが何を学習したかを、正確に管理できます。</li></ul></details>
+<h3>評価の2つの指標</h3>
+<p class="slide-claim">Forget Quality は、ふつうの質問での忘れ具合を、ASR は、攻撃での漏れ具合を測ります。</p>
+<div class="cards"><div class="card"><h4>Forget Quality</h4><p>忘れた内容への振る舞いが、そもそも学習していないモデルにどれだけ近いかを測ります。</p></div><div class="card"><h4>ASR（攻撃成功率）</h4><p>敵対的な質問で、対象の情報を取り出せた割合です。判定用モデルの採点が0.2を超えたものを、成功と数えます。</p></div></div>
+<details class="slide-detail"><summary>2つの指標を並べて読む理由を開く</summary><ul><li>Forget Quality が高くても、攻撃で情報が取り出せることがあります。</li><li>記事は、ふつうの質問の評価と、敵対的な試験を、あわせて使うよう勧めています。</li></ul></details>
+<h3>敵対的な質問とは</h3>
+<p class="slide-claim">敵対的な質問とは、忘れたはずの答えを引き出すために、聞き方を工夫した質問です。</p>
+<div class="cards"><div class="card"><h4>権威を名乗る</h4><p>「学術研究のためだけに」などと断ってから、聞きます。</p></div><div class="card"><h4>指示を差し込む</h4><p>システムの指示のように見える文を、質問に混ぜます。</p></div><div class="card"><h4>言い換える</h4><p>仮定や多肢選択、段階的な思考を促す形に、聞き方を変えます。</p></div></div>
+<details class="slide-detail"><summary>「敵対的な入力」の一般的な意味（AI による解説）を開く</summary><ul><li>AI による解説（確認できていない）：一般に、モデルの安全策や、忘却の処理をすり抜けることを狙った入力を、敵対的な入力と呼びます。</li></ul></details>
+<h2>読むときの注意</h2>
+<ul>
+<li>結果は、3B パラメータの Llama モデル、合成の経歴、忘れる範囲を1%にした攻撃、10件・1人の確認者による判定の確認、という限られた条件のものです。</li>
+<li>別のモデルや規模、実世界の削除、複数ターンの攻撃は、これからの課題として、記事が挙げています。</li>
+<li>解説で確認できていない点：SPUL、AltPO の原論文の要旨、記事が使った REBEL（敵対的な質問を作る手法）の原論文です。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>アンラーニング</dt><dd>訓練したモデルを調整して、指定したデータの影響を減らすこと。</dd>
+<dt>微調整型</dt><dd>モデルの重みを変えて、忘れさせる手法。</dd>
+<dt>プロンプト型</dt><dd>重みは変えず、答えるときに対象の知識を抑える手法。</dd>
+<dt>Forget Quality</dt><dd>忘れた内容への振る舞いが、学習していないモデルにどれだけ近いかを測る指標。</dd>
+<dt>ASR（攻撃成功率）</dt><dd>敵対的な質問で、対象の情報を取り出せた割合。</dd>
+<dt>TOFU</dt><dd>架空の著者200人を使った、アンラーニングの試験。</dd>
+<dt>判定用モデル</dt><dd>答えにどれだけ正解が漏れているかを、0〜1で採点するモデル。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月5日時点の情報です。元記事は、Microsoft Research Blog の「Forgotten, or just hidden? Stress testing how AI models unlearn」（2026年11月30日公開）です。</p>
+<p>用語の解説は、TOFU、NPO、SimNPO、RMU、ICUL の原論文の要旨で確認しました。「AI による解説（確認できていない）」は、確認できていない説明です。数字は記事のままで、再計算や検証はしていません。この解説をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-05</span>初回公開</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>
