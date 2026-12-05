@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="形式検証について、一言での説明、中身と仕組み（構成、形、来歴、動き方、目的）、テスト・モデル検査・静的解析・証明の違い、使う前の条件と使った結果、代表例と使いどころ、限界と注意を、原典の論文と公式の文書、各社の発表から整理する。">
+<title>形式検証：プログラムや設計が仕様を満たすことを、数学的な推論で確かめる方法 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">一般知識</p><h1>形式検証：プログラムや設計が仕様を満たすことを、数学的な推論で確かめる方法</h1><p class="summary">形式検証について、一言での説明、中身と仕組み（構成、形、来歴、動き方、目的）、テスト・モデル検査・静的解析・証明の違い、使う前の条件と使った結果、代表例と使いどころ、限界と注意を、原典の論文と公式の文書、各社の発表から整理する。</p><p class="meta">初回公開 2026-12-06 ／ 更新日 2026-12-06</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p><strong>形式検証</strong>は、形式手法の一種で、プログラムや設計が仕様を満たすことを、テストのように実行した範囲ではなく、数学的な推論ですべての場合について確かめる点が違います。ただし、保証は、書いた仕様と、置いた前提の範囲に限られます。</p>
+</section>
+<h2>中身と仕組み</h2>
+<p>調査メモの項目（構成要素、外から見た形、成り立ち、仕組み、使う目的）の順に、論文と公式の文書で確認したことを書きます。</p>
+<h3>何でできているか</h3>
+<p class="slide-claim">形式検証は、仕様・対象・検証器・前提の4つの部品でできています（部品への整理は筆者による）。</p>
+<figure class="viz">
+<p class="viz-title">形式検証の4つの部品</p>
+<p class="viz-sub">ACM の受賞理由、Hoare の論文、seL4 と Fonseca らの論文をもとにした模式図（部品への整理は筆者）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 366" role="img" aria-label="形式検証の4つの部品。仕様と対象が、検証器に渡される。検証器は、通った、反例、誤警報のいずれかを返す。検証の外にある前提は、成り立つものと仮定して、検証器に使われる。">
+<defs><marker id="arrow-fv-parts" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20" y="40" width="210" height="90" rx="6"><title>仕様</title></rect>
+<text class="t-strong" x="125.0" y="65" text-anchor="middle">仕様</text>
+<text class="t-small" x="125.0" y="85" text-anchor="middle">何が正しいかを書いたもの</text>
+<text class="t-small" x="125.0" y="105" text-anchor="middle">（時相論理式、事前・事後条件）</text>
+<rect class="box" x="20" y="200" width="210" height="90" rx="6"><title>対象</title></rect>
+<text class="t-strong" x="125.0" y="225" text-anchor="middle">対象</text>
+<text class="t-small" x="125.0" y="245" text-anchor="middle">確かめる相手</text>
+<text class="t-small" x="125.0" y="265" text-anchor="middle">（設計のモデル、コード、機械語）</text>
+<rect class="box-key" x="340" y="110" width="230" height="100" rx="6"><title>検証器</title></rect>
+<text class="t-strong" x="455.0" y="132" text-anchor="middle">検証器</text>
+<text class="t-small" x="455.0" y="152" text-anchor="middle">確かめる道具</text>
+<text class="t-small" x="455.0" y="172" text-anchor="middle">（モデル検査器、証明の検査器、</text>
+<text class="t-small" x="455.0" y="192" text-anchor="middle">静的解析器）</text>
+<rect class="box" x="680" y="110" width="180" height="100" rx="6"><title>結果</title></rect>
+<text class="t-strong" x="770.0" y="148" text-anchor="middle">結果</text>
+<text class="t-small" x="770.0" y="168" text-anchor="middle">通った・反例・誤警報</text>
+<rect class="box dashed" x="340" y="290" width="520" height="56" rx="6"><title>前提</title></rect>
+<text class="t-strong" x="600.0" y="306" text-anchor="middle">前提（信頼するもの）</text>
+<text class="t-small" x="600.0" y="326" text-anchor="middle">OS・コンパイラ・ハードウェア・検証器自身</text>
+<line class="arrow" x1="232" y1="90" x2="338" y2="150" marker-end="url(#arrow-fv-parts)"/>
+<line class="arrow" x1="232" y1="240" x2="338" y2="180" marker-end="url(#arrow-fv-parts)"/>
+<line class="arrow" x1="572" y1="160" x2="678" y2="160" marker-end="url(#arrow-fv-parts)"/>
+<line class="arrow dashed" x1="455" y1="288" x2="455" y2="212" marker-end="url(#arrow-fv-parts)"/>
+<text class="t-small" x="465" y="256" text-anchor="start">成り立つと仮定する</text>
+</svg>
+</div>
+<figcaption>仕様と対象を検証器に渡すと、結果が返る。結果は、検証の外にある前提が成り立つ範囲でだけ意味を持つ。</figcaption>
+</figure>
+<details class="slide-detail"><summary>仕様の書き方の例と、前提の中身（seL4 の場合）を開く</summary>
+<ul>
+<li>仕様の書き方：モデル検査では時相論理式、証明では事前条件と事後条件（Hoare の記法）、AWS の例では TLA+ の性質として書きます。</li>
+<li>検証器の部品：SMT ソルバーを使う道具があります。Isabelle の Sledgehammer は、Z3 などの自動証明器を並行で走らせます。SMT-LIB は、SMT ソルバーの入力の共通の言語と、背景の理論の規格を、2003年から整える国際的な取り組みです。Z3 は、Microsoft Research の SMT ソルバー（定理証明器とも名乗る）で、MIT ライセンスで公開されています。</li>
+<li>前提の中身：seL4 の論文は、コンパイラ、アセンブリのコード、ブートのコード、キャッシュの管理、ハードウェアが正しいことを仮定した、と述べます。</li>
+</ul>
+</details>
+<h3>どんな形か</h3>
+<p class="slide-claim">出力は、通った、誤りを示す反例、誤警報のいずれかです。</p>
+<div class="cards"><div class="card"><h4>通った</h4><p>仕様が、前提の範囲で成り立ちます。Astrée の公式ページは、警報が1つもなければ、実行時エラーがないことの証明になる、と説明します。</p></div><div class="card"><h4>反例</h4><p>仕様が成り立たないとき、誤りが出る実行を示します。ACM の受賞理由は、モデル検査が、成り立たないときに反例の実行を示す、と説明します。</p></div><div class="card"><h4>誤警報</h4><p>自動の方法が「誤りがありうる」と示すが、実際には起きないものです。決定不能な問いを、自動で扱うために、避けられません。</p></div></div>
+<h3>どう作られたか</h3>
+<p class="slide-claim">証明は1969年、テストの限界の指摘は1970年、モデル検査は1981年に始まり、AI を使った大規模な検証は2026年に出ました。</p>
+<figure class="viz">
+<p class="viz-title">形式検証の来歴</p>
+<p class="viz-sub">年は目盛りに比例（1969〜2026年）。各出来事の根拠は、各当事者の論文と公式ページ</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 350" role="img" aria-label="形式検証の年表。1969年に Hoare の証明の枠組み、1970年に Dijkstra のテストの限界の指摘、1981年にモデル検査の提案、1994年に Pentium の欠陥、2003年に Astrée の実証、2009年に seL4 の論文、2011年に AWS の TLA+、2026年に Anthropic の AI による検証。">
+<line class="axis" x1="30" y1="190" x2="864" y2="190"/>
+<line class="grid" x1="40.0" y1="190" x2="40.0" y2="86"/>
+<circle class="bar" cx="40.0" cy="190" r="6"><title>1969年</title></circle>
+<text class="t-strong" x="40.0" y="42" text-anchor="start">1969</text>
+<text class="t-small" x="40.0" y="60" text-anchor="start">Hoare が、プログラムの</text>
+<text class="t-small" x="40.0" y="76" text-anchor="start">性質を証明する枠組みを発表</text>
+<line class="grid" x1="54.1" y1="190" x2="54.1" y2="214"/>
+<circle class="bar" cx="54.1" cy="190" r="6"><title>1970年</title></circle>
+<text class="t-strong" x="54.1" y="238" text-anchor="start">1970</text>
+<text class="t-small" x="54.1" y="256" text-anchor="start">Dijkstra が、テストは</text>
+<text class="t-small" x="54.1" y="272" text-anchor="start">誤りの不在を示せないと書く</text>
+<line class="grid" x1="209.3" y1="190" x2="209.3" y2="148"/>
+<circle class="bar" cx="209.3" cy="190" r="6"><title>1981年</title></circle>
+<text class="t-strong" x="209.3" y="104" text-anchor="start">1981</text>
+<text class="t-small" x="209.3" y="122" text-anchor="start">モデル検査を提案</text>
+<text class="t-small" x="209.3" y="138" text-anchor="start">（Clarke・Emerson、Sifakis）</text>
+<line class="grid" x1="392.6" y1="190" x2="392.6" y2="214"/>
+<circle class="bar" cx="392.6" cy="190" r="6"><title>1994年</title></circle>
+<text class="t-strong" x="392.6" y="238" text-anchor="start">1994</text>
+<text class="t-small" x="392.6" y="256" text-anchor="start">Pentium の除算の欠陥</text>
+<text class="t-small" x="392.6" y="272" text-anchor="start">ハードウェア検証への関心</text>
+<line class="grid" x1="519.6" y1="190" x2="519.6" y2="86"/>
+<circle class="bar" cx="519.6" cy="190" r="6"><title>2003年</title></circle>
+<text class="t-strong" x="519.6" y="42" text-anchor="start">2003</text>
+<text class="t-small" x="519.6" y="60" text-anchor="start">Astrée が A340 の主操縦</text>
+<text class="t-small" x="519.6" y="76" text-anchor="start">ソフトで実行時エラーなしを示す</text>
+<line class="grid" x1="604.2" y1="190" x2="604.2" y2="214"/>
+<circle class="bar" cx="604.2" cy="190" r="6"><title>2009年</title></circle>
+<text class="t-strong" x="604.2" y="238" text-anchor="start">2009</text>
+<text class="t-small" x="604.2" y="256" text-anchor="start">seL4 の論文</text>
+<text class="t-small" x="604.2" y="272" text-anchor="start">OS カーネルの正しさを証明</text>
+<line class="grid" x1="632.4" y1="190" x2="632.4" y2="148"/>
+<circle class="bar" cx="632.4" cy="190" r="6"><title>2011年</title></circle>
+<text class="t-strong" x="632.4" y="104" text-anchor="start">2011</text>
+<text class="t-small" x="632.4" y="122" text-anchor="start">AWS が設計の検証に</text>
+<text class="t-small" x="632.4" y="138" text-anchor="start">TLA+ を使い始める</text>
+<line class="grid" x1="844.0" y1="190" x2="844.0" y2="276"/>
+<circle class="bar" cx="844.0" cy="190" r="6"><title>2026年</title></circle>
+<text class="t-strong" x="844.0" y="300" text-anchor="end">2026</text>
+<text class="t-small" x="844.0" y="318" text-anchor="end">Anthropic が AI で</text>
+<text class="t-small" x="844.0" y="334" text-anchor="end">123のライブラリを検証</text>
+</svg>
+</div>
+<figcaption>証明（1969年）とテストの限界の指摘（1970年）が先にあり、モデル検査（1981年）、ハードウェアと産業での使用（1990年代以降）、AI による大規模な検証（2026年）と続く。</figcaption>
+</figure>
+<details class="slide-detail"><summary>各出来事の中身と、当事者の記述であること（8項目）を開く</summary>
+<ul>
+<li>1969年：Hoare は、「Pという条件の下で、プログラムQを実行すると、Rが成り立つ」という形で、プログラムの性質を書く記法を示しました。</li>
+<li>1970年：Dijkstra は、調べる入力の数が多すぎて、標本では確かめきれず、テストは誤りがあることは示せるが、ないことは示せない、と書きました。</li>
+<li>1981年：Clarke と Emerson（米国）、独立に Sifakis（フランス）が、モデル検査を提案しました。3人は、2007年のチューリング賞を受けました（授賞は2008年）。</li>
+<li>1994年：Pentium の除算の欠陥（FDIV）が、ハードウェアの検証への関心を高めた、と Dill と Rushby は述べます。費用は4億ドルを超えると見積もられました。最も重大だったからではなく、再現しやすく、費用が数字で言えたから、きっかけになった、という説明です。</li>
+<li>2001〜2003年：Astrée の開発が、2001年11月に始まりました。2003年11月に、Airbus A340 の主操縦ソフトウェアで、実行時エラーがないことを自動で示しました。</li>
+<li>2009年：seL4 の論文が、OS のカーネルの機能の正しさを、C の実装まで、機械で検査した証明で示しました。</li>
+<li>2011年：AWS の技術者が、設計の検証に、形式仕様とモデル検査を使い始めました。</li>
+<li>2026年10月：Anthropic が、AI に証明を書かせて、123のオープンソースのライブラリを検証した、と公表しました。</li>
+</ul>
+</details>
+<h3>どう動くか</h3>
+<p class="slide-claim">手法は、証明・モデル検査・静的解析の3系統に分かれ、いずれも、起こりうる実行を網羅するかわりに、手間か誤警報を引き受けます（系統の整理は Cousot による）。</p>
+<figure class="viz">
+<p class="viz-title">テストと形式検証は、何を調べているか</p>
+<p class="viz-sub">Cousot「Abstract Interpretation in a Nutshell」の説明をもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 304" role="img" aria-label="3つの図。テストは、起こりうる実行の一部の点だけを調べるため、点の外にある誤りの領域との重なりを見逃しうる。証明などは、起こりうる実行を覆う集合を使い、これが誤りの領域と交わらなければ、誤りがないと言える。覆う集合が粗くて誤りの領域と交わると、実際には起きない誤りの警報が出る。">
+<defs><marker id="arrow-fv-cover" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<text class="t-strong" x="10" y="24" text-anchor="start">テスト</text>
+<rect class="tint-3" x="205" y="85" width="70" height="80" rx="6"><title>誤りの出る実行の領域</title></rect>
+<text class="t-small" x="240" y="78" text-anchor="middle">誤りの領域</text>
+<text class="t-strong" x="305" y="24" text-anchor="start">証明・モデル検査・静的解析</text>
+<rect class="tint-3" x="500" y="85" width="70" height="80" rx="6"><title>誤りの出る実行の領域</title></rect>
+<text class="t-small" x="535" y="78" text-anchor="middle">誤りの領域</text>
+<text class="t-strong" x="600" y="24" text-anchor="start">誤警報</text>
+<rect class="tint-3" x="795" y="85" width="70" height="80" rx="6"><title>誤りの出る実行の領域</title></rect>
+<text class="t-small" x="830" y="78" text-anchor="middle">誤りの領域</text>
+<ellipse class="tint-1" cx="150" cy="125" rx="100" ry="52"><title>起こりうる実行</title></ellipse>
+<circle class="dot-case" cx="95" cy="110" r="4"><title>調べた実行</title></circle>
+<circle class="dot-case" cx="120" cy="140" r="4"><title>調べた実行</title></circle>
+<circle class="dot-case" cx="140" cy="105" r="4"><title>調べた実行</title></circle>
+<circle class="dot-case" cx="165" cy="130" r="4"><title>調べた実行</title></circle>
+<circle class="dot-case" cx="110" cy="125" r="4"><title>調べた実行</title></circle>
+<line class="arrow" x1="215" y1="215" x2="222" y2="150" marker-end="url(#arrow-fv-cover)"/>
+<text class="t-small" x="10" y="228" text-anchor="start">調べた実行（点）の外に、</text>
+<text class="t-small" x="10" y="244" text-anchor="start">誤りが残りうる。</text>
+<ellipse class="tint-1" cx="385" cy="125" rx="75" ry="48"><title>起こりうる実行</title></ellipse>
+<ellipse class="arrow dashed" cx="390" cy="125" rx="90" ry="60"><title>覆う集合</title></ellipse>
+<text class="t-small" x="305" y="228" text-anchor="start">覆う集合が、誤りの領域と</text>
+<text class="t-small" x="305" y="244" text-anchor="start">交わらない。誤りがないと言える。</text>
+<ellipse class="tint-1" cx="680" cy="125" rx="75" ry="48"><title>起こりうる実行</title></ellipse>
+<ellipse class="arrow dashed" cx="705" cy="125" rx="120" ry="68"><title>粗い覆う集合</title></ellipse>
+<text class="t-small" x="600" y="228" text-anchor="start">覆う集合が粗く、誤りの領域と交わる。</text>
+<text class="t-small" x="600" y="244" text-anchor="start">実際には起きないのに、警報が出る。</text>
+<ellipse class="tint-1" cx="22" cy="286" rx="12" ry="8"/>
+<text class="t-small" x="40" y="290" text-anchor="start">起こりうる実行すべて</text>
+<ellipse class="arrow dashed" cx="205" cy="286" rx="12" ry="8"/>
+<text class="t-small" x="223" y="290" text-anchor="start">覆う集合（近似）</text>
+<rect class="tint-3" x="352" y="278" width="22" height="16" rx="3"/>
+<text class="t-small" x="380" y="290" text-anchor="start">誤りの出る実行の領域</text>
+<circle class="dot-case" cx="552" cy="286" r="4"/>
+<text class="t-small" x="564" y="290" text-anchor="start">調べた実行</text>
+</svg>
+</div>
+<figcaption>テストは、実行した一部だけを調べる。形式検証は、実行すべてを覆う集合を調べるので、見逃さない。代わりに、覆いすぎると誤警報が出る。</figcaption>
+</figure>
+<div class="cards"><div class="card"><h4>証明（演繹的な方法）</h4><p>利用者が、各段階で成り立つ性質（ループ不変条件など）を与え、検査器が、それが成り立つことを確かめます。人が不変条件を見つける必要があり、証明器に助けが要ることもある、と Cousot は述べます。</p></div><div class="card"><h4>モデル検査</h4><p>利用者が、実行を有限の状態のモデル（有限オートマトンなど）として与え、検査器が、起こりうるすべての実行を調べます。ACM は、複雑なシステムに使えるようになるまでに、状態の数が爆発する問題への対処が必要だった、と述べます。</p></div><div class="card"><h4>静的解析（抽象解釈）</h4><p>あらかじめ決めた近似で、覆う集合を、自動で計算します。近似が粗いと、実際には起きない実行を含み、誤警報になります。</p></div></div>
+<details class="slide-detail"><summary>決定不能のため、自動の方法が必ず引き受けるもの（誤警報か人の手間）を開く</summary>
+<p>Cousot と Astrée の公式ページは、プログラムの実行についての自明でない問いは決定不能で、自動の方法は、必ずどこかで、誤警報を出すか、人の助けを要する、と説明します。Astrée は、誤りを見逃さない（健全）ことを優先し、誤警報を減らす方向に精度を上げる、と述べます。</p>
+</details>
+<h3>何のためか</h3>
+<p class="slide-claim">テストで調べきれない場合の網羅、設計の段階での誤りの発見、認証の証拠づくりのために使います。</p>
+<div class="cards"><div class="card"><h4>調べきれない場合を網羅する</h4><p>AWS の論文は、設計の誤りは、コードのテストでは見つけにくい、到達できる状態の数が、天文学的だからだ、と述べます。</p></div><div class="card"><h4>設計の段階で誤りを見つける</h4><p>AWS は、DynamoDB の設計で、モデル検査器が、最短35手順の実行で起きるデータ消失の誤りを見つけた、と述べます。設計のレビュー、コードのレビュー、テストでは見つからなかった、という当事者の記述です。</p></div><div class="card"><h4>認証の証拠にする</h4><p>DO-333 は、航空機の搭載ソフトウェアの基準 DO-178C に、形式手法を使うときの目的、活動、データの変更点を定める補足の文書です。NASA の事例の報告は、定理証明、モデル検査、抽象解釈の3つで、認証の目的を満たす証拠を作る例を示しています。</p></div></div>
+<h2>似ているものと、違い</h2>
+<p class="slide-claim">調べる範囲と人の手間が、テスト・モデル検査・静的解析・証明で違います（位置づけは筆者の整理）。</p>
+<figure class="viz">
+<p class="viz-title">調べる範囲と、人の手間</p>
+<p class="viz-sub">筆者の整理による位置づけ。各手法の事実は、Cousot、ACM、Astrée、seL4 の資料による</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 380" role="img" aria-label="調べる範囲を縦軸、人の手間を横軸にした配置。テストは、手間が小さく、調べる範囲は一部だけ。静的解析は、手間が小さめで、実行すべてを覆う。モデル検査は、手間が中くらいで、モデルの実行すべてを調べる。証明は、手間が大きく、述べた性質のすべての場合を調べる。">
+<defs><marker id="arrow-fv-position" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<line class="axis" x1="120" y1="320" x2="840" y2="320"/>
+<line class="axis" x1="120" y1="30" x2="120" y2="320"/>
+<text class="t-small" x="120" y="346" text-anchor="start">人の手間が小さい</text>
+<text class="t-small" x="840" y="346" text-anchor="end">人の手間が大きい</text>
+<text class="t-strong" x="480" y="366" text-anchor="middle">人の手間</text>
+<text class="t-small" x="112" y="44" text-anchor="end">起こりうる実行すべて</text>
+<text class="t-small" x="112" y="316" text-anchor="end">一部だけ</text>
+<text class="t-muted t-small" x="840" y="22" text-anchor="end">位置は目安（筆者の整理）</text>
+<circle class="bar" cx="190" cy="285" r="14"><title>テスト</title></circle>
+<text class="t-strong" x="214" y="281" text-anchor="start">テスト</text>
+<text class="t-small" x="214" y="299" text-anchor="start">単体テスト、ファジング</text>
+<circle class="bar" cx="330" cy="70" r="14"><title>静的解析（抽象解釈）</title></circle>
+<text class="t-strong" x="354" y="66" text-anchor="start">静的解析（抽象解釈）</text>
+<text class="t-small" x="354" y="84" text-anchor="start">Astrée。設定を調整、自動で動く</text>
+<circle class="bar" cx="520" cy="120" r="14"><title>モデル検査</title></circle>
+<text class="t-strong" x="544" y="116" text-anchor="start">モデル検査</text>
+<text class="t-small" x="544" y="134" text-anchor="start">TLA+、Alloy。モデルを人が書く</text>
+<circle class="bar" cx="770" cy="70" r="14"><title>証明</title></circle>
+<text class="t-strong" x="746" y="66" text-anchor="end">証明</text>
+<text class="t-small" x="746" y="84" text-anchor="end">seL4、Dafny。不変条件を人が見つける</text>
+</svg>
+</div>
+<figcaption>テストは手間が小さく、調べる範囲は一部。静的解析・モデル検査・証明は、範囲が広いかわりに、設定、モデル、不変条件といった人の手間が増える。</figcaption>
+</figure>
+<p>名前や言葉の上で、紛らわしいものがあります（用語の関係は筆者の整理）。</p>
+<div class="cards"><div class="card"><h4>形式手法・形式検証・定理証明</h4><p>形式手法は、仕様を数学的に書いて確かめる技術の総称です。形式検証は、そのうち、仕様を満たすことを確かめる行為です。定理証明は、形式検証の手段の1つで、機械が検査する証明を使います。</p></div><div class="card"><h4>bounded model checking</h4><p>実行の先頭の部分だけを調べる方法です。Cousot は、後ろで起きる誤りを見逃すため、網羅する方法とは区別する、と述べます。これは、提唱者本人の見方です。</p></div><div class="card"><h4>「検証済み」と「バグがない」</h4><p>別の意味です。Anthropic も、「検証した」ことは、すべての誤りがないことではない、と述べます。</p></div></div>
+<details class="slide-detail"><summary>比較表（テスト・モデル検査・静的解析・証明。軸は筆者の整理）を開く</summary>
+<div class="table-wrap">
+<table>
+<caption>Cousot、ACM、Astrée、seL4 などの資料より（比べる軸は筆者の整理。優劣は示さない）</caption>
+<thead><tr><th>項目</th><th>テスト（ファジングを含む）</th><th>モデル検査</th><th>静的解析（抽象解釈）</th><th>証明（定理証明）</th></tr></thead>
+<tbody>
+<tr><td>例</td><td>単体テスト、ファジング</td><td>TLA+（TLC）、Alloy</td><td>Astrée</td><td>seL4、Dafny</td></tr>
+<tr><td>調べる範囲</td><td>実行した入力だけ</td><td>モデルの、起こりうるすべての実行</td><td>覆う集合（近似）で、すべての実行を覆う</td><td>述べた性質の、すべての場合</td></tr>
+<tr><td>結果の形</td><td>失敗した入力</td><td>通る、または反例</td><td>警報なし（証明）、または誤警報を含む警報</td><td>検査器が通す、または通らない</td></tr>
+<tr><td>人の手間</td><td>入力を用意する</td><td>モデルを書く</td><td>設定を調整する。自動で動く</td><td>不変条件を見つけ、証明を書く</td></tr>
+<tr><td>弱い点</td><td>調べていない入力は、分からない</td><td>状態の数が爆発する。モデルと実装の差</td><td>誤警報が出る</td><td>手間が大きい</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<h2>使う前の条件と、使った結果</h2>
+<h3>使う前の条件</h3>
+<p class="slide-claim">仕様を書くこと、対象を道具が扱える形にすること、前提を明示することが要ります。</p>
+<figure class="viz">
+<p class="viz-title">検証を始める前に要ること</p>
+<p class="viz-sub">Anthropic の記事、Astrée の公式ページ、seL4 の論文をもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 150" role="img" aria-label="検証の前に要ることの順。1は仕様を書く。2は対象を道具が扱える形にする。3は前提を書き出す。">
+<defs><marker id="arrow-fv-conditions" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="20" y="30" width="240" height="90" rx="6"><title>1. 仕様を書く</title></rect>
+<text class="t-strong" x="140.0" y="55" text-anchor="middle">1. 仕様を書く</text>
+<text class="t-small" x="140.0" y="75" text-anchor="middle">何が正しいかを、形式言語で</text>
+<text class="t-small" x="140.0" y="95" text-anchor="middle">Anthropic：大規模化の大きな障害</text>
+<line class="arrow" x1="262" y1="75" x2="296" y2="75" marker-end="url(#arrow-fv-conditions)"/>
+<rect class="box" x="300" y="30" width="240" height="90" rx="6"><title>2. 対象を道具の形にする</title></rect>
+<text class="t-strong" x="420.0" y="55" text-anchor="middle">2. 対象を道具の形にする</text>
+<text class="t-small" x="420.0" y="75" text-anchor="middle">設計のモデルを書く、または</text>
+<text class="t-small" x="420.0" y="95" text-anchor="middle">コードを道具の対象にする</text>
+<line class="arrow" x1="542" y1="75" x2="576" y2="75" marker-end="url(#arrow-fv-conditions)"/>
+<rect class="box" x="580" y="30" width="240" height="90" rx="6"><title>3. 前提を書き出す</title></rect>
+<text class="t-strong" x="700.0" y="55" text-anchor="middle">3. 前提を書き出す</text>
+<text class="t-small" x="700.0" y="75" text-anchor="middle">OS・コンパイラ・ハードウェア</text>
+<text class="t-small" x="700.0" y="95" text-anchor="middle">など、信頼するもの</text>
+</svg>
+</div>
+<figcaption>最初の難所は、仕様を書くこと（緑の枠）。次に、対象を道具の形にし、最後に、信頼する前提を書き出す。</figcaption>
+</figure>
+<details class="slide-detail"><summary>仕様の難しさの例、道具ごとの対象の制約、習得の時間を開く</summary>
+<ul>
+<li>仕様を書くこと：Anthropic は、何が正しいかの仕様を、網羅して曖昧さなく用意することが、大規模な検証の大きな障害だ、と述べます。PNG のデコーダのように、仕様が RFC で決まっている場合は書きやすく、テキストエディタやブラウザの「正しさ」は、書きにくい、という説明です。</li>
+<li>対象を、道具が扱える形にすること：Astrée の対象は、C のプログラムで、動的なメモリ確保と再帰がないものです。モデル検査では、実装を簡略に写したモデルを、人が書きます。</li>
+<li>前提を明示すること：検証が通っても、前提が成り立たなければ、保証は崩れます（下の「限界と注意」）。</li>
+<li>習得にかかる時間：AWS の論文は、技術者が、TLA+ を、2〜3週間で学び、有用な結果を出せた、と述べます。当事者の記述で、独立した確認は、確かめていません。</li>
+</ul>
+</details>
+<h3>使った結果</h3>
+<p class="slide-claim">通れば、前提の範囲で性質が成り立ちます。AWS と seL4 では、検証の中で誤りが見つかり、Astrée は、実行時エラーがないことを示しました。</p>
+<div class="stats"><div class="stat"><p class="stat-value">35<small>手順</small></p><p class="stat-label">AWS が、DynamoDB の設計で見つけた誤りの、最短の実行の長さ</p></div><div class="stat"><p class="stat-value">13.2万<small>行</small></p><p class="stat-label">Astrée が、A340 の主操縦ソフトウェア（C）を、1時間20分で解析した規模（2003年）</p></div><div class="stat"><p class="stat-value">144<small>件</small></p><p class="stat-label">seL4 の検証の中で見つかった欠陥（検証の前に実装で、さらに16件）</p></div><div class="stat"><p class="stat-value">123</p><p class="stat-label">Anthropic が、64 MB 未満の入力で止まらないことを示した、オープンソースのライブラリの数</p></div></div>
+<details class="slide-detail"><summary>各数字の条件と、当事者の記述であること（5項目）を開く</summary>
+<ul>
+<li>AWS（TLA+）：2011年から、大きく複雑な10の実システムに使ったと、論文は述べます（論文の執筆時点）。DynamoDB の設計では、ほかに、2つの深刻で微妙な誤りも見つけました。</li>
+<li>Astrée：32ビットの PC（2.8 GHz）で、300 MB を使い、1時間20分でした。2008年4月には、国際宇宙ステーションへの補給機（ATV）の自動ドッキングのソフトウェアの、C 版でも示しました。</li>
+<li>seL4：C が8,700行、アセンブラが600行のカーネルです。</li>
+<li>Anthropic：単一スレッドの静的な RISC-V のバイナリが、64 MB 未満のどの入力でも、メモリの安全性の誤りや、アサーションの失敗で止まらないことを、AI（Claude）が証明した、と述べます。</li>
+<li>認証：NASA の報告は、DO-333 が、形式手法で認証の証拠を作ることの見通しを大きく改善した、と述べます。</li>
+</ul>
+<p>いずれも当事者の記述で、独立した検証は、確かめていません。</p>
+</details>
+<h2>具体例と、使いどころ・限界</h2>
+<h3>代表例</h3>
+<p class="slide-claim">モデル検査は TLA+ と Alloy、静的解析は Astrée、証明は seL4 と Dafny が、代表です。</p>
+<div class="cards"><div class="card"><h4>モデル検査：TLA+、Alloy</h4><p>TLA+ は、Lamport が作った、並行・分散のシステムを数学で書くための言語で、TLC というモデル検査器と、TLAPS という証明系を持ちます。現在は TLA+ Foundation の下にあります。Alloy は、ソフトウェアの設計のモデリングのための、オープンソースの言語と解析器です。</p></div><div class="card"><h4>静的解析：Astrée</h4><p>C の組込みソフトウェアの、実行時エラーの不在を示す静的解析器です。2009年12月から、AbsInt が提供しています。</p></div><div class="card"><h4>証明：seL4、Dafny</h4><p>seL4 は、OS のカーネルで、証明は Isabelle で約20万行です。Dafny は、仕様を書く機能を持ち、静的な検証器を備えたプログラミング言語で、C#、Java、JavaScript、Go、Python に変換できます。</p></div><div class="card"><h4>ソルバーと規格：Z3、SMT-LIB</h4><p>Z3 は SMT ソルバー、SMT-LIB は、その入力の共通の規格です。</p></div></div>
+<details class="slide-detail"><summary>版と時点（Alloy 6.2.0、SMT-LIB 2.7）を開く</summary>
+<p>Alloy の最新は 6.2.0（2025年1月9日）で、Alloy 6 は、状態の変化と時相論理を足しました。SMT-LIB は、2026年3月に、参照文書の版 2.7 が更新されました。</p>
+</details>
+<h3>使いどころ</h3>
+<p class="slide-claim">並行・分散の設計、実行時エラーの不在、小さく重要な基盤の部品に向きます（筆者の整理）。</p>
+<div class="cards"><div class="card"><h4>並行・分散の設計</h4><p>到達できる状態が多く、テストで当たりにくい場合です。AWS のモデル検査の例。</p></div><div class="card"><h4>実行時エラーの不在</h4><p>メモリの誤用、ゼロ除算などを、広く自動で調べます。Astrée の例。</p></div><div class="card"><h4>小さく、重要な基盤</h4><p>誤りが全体を壊す、OS のカーネルなどです。seL4 の例。</p></div></div>
+<details class="slide-detail"><summary>ハードウェアで、形式手法が早く広まった理由（Dill と Rushby）を開く</summary>
+<p>Dill と Rushby は、次の理由を挙げます。ハードウェアは、ポインタ、上限のないループ、再帰、動的に作るプロセスがなく、検証の問題がやさしいこと。製造の費用が高く、設計の誤りを減らす動機が強いこと。費用と期間の削減に目的を絞ったこと。</p>
+</details>
+<h3>限界と注意</h3>
+<p class="slide-claim">保証は、書いた仕様と置いた前提の範囲に限られ、境界の誤りと、手間が残ります。</p>
+<figure class="viz">
+<p class="viz-title">検証が保証する範囲と、誤りが出る場所</p>
+<p class="viz-sub">Fonseca らが、検証済みの3つの分散システム（IronFleet、Verdi、Chapar）を調べた結果の分類</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 370" role="img" aria-label="入れ子の3つの枠。外側は前提、中は書いた仕様、いちばん内側が検証した性質。仕様の誤りは2件、前提との境界の誤りは11件、検証ツールの誤りは4件が、それぞれ見つかった。">
+<defs><marker id="arrow-fv-limits" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box dashed" x="20" y="20" width="540" height="330" rx="8"><title>前提</title></rect>
+<text class="t-strong" x="36" y="44" text-anchor="start">前提：OS・コンパイラ・ハードウェア・検証器</text>
+<text class="t-small" x="36" y="62" text-anchor="start">検証の外にあり、正しいと信頼するもの</text>
+<rect class="tint-2" x="60" y="90" width="460" height="240" rx="8"><title>書いた仕様</title></rect>
+<text class="t-strong" x="76" y="114" text-anchor="start">書いた仕様</text>
+<text class="t-small" x="76" y="132" text-anchor="start">人が書くので、正しいとは限らない</text>
+<rect class="box-key" x="100" y="160" width="380" height="140" rx="8"><title>保証が及ぶ範囲</title></rect>
+<text class="t-strong" x="290" y="216" text-anchor="middle">検証した性質</text>
+<text class="t-small" x="290" y="238" text-anchor="middle">保証が及ぶのは、</text>
+<text class="t-small" x="290" y="254" text-anchor="middle">仕様と前提が成り立つ範囲だけ</text>
+<line class="arrow dashed" x1="618" y1="44" x2="542" y2="60" marker-end="url(#arrow-fv-limits)"/>
+<text class="t-strong" x="630" y="50" text-anchor="start">検証ツールの誤り</text>
+<text class="t-small" x="630" y="68" text-anchor="start">4件。検証の保証を</text>
+<text class="t-small" x="630" y="84" text-anchor="start">無効にしうる</text>
+<line class="arrow dashed" x1="618" y1="144" x2="502" y2="130" marker-end="url(#arrow-fv-limits)"/>
+<text class="t-strong" x="630" y="150" text-anchor="start">仕様の誤り</text>
+<text class="t-small" x="630" y="168" text-anchor="start">2件。検証の保証を</text>
+<text class="t-small" x="630" y="184" text-anchor="start">部分的に無効にした</text>
+<line class="arrow dashed" x1="618" y1="244" x2="484" y2="230" marker-end="url(#arrow-fv-limits)"/>
+<text class="t-strong" x="630" y="250" text-anchor="start">前提との境界の誤り</text>
+<text class="t-small" x="630" y="268" text-anchor="start">OS との間の層で11件。</text>
+<text class="t-small" x="630" y="284" text-anchor="start">うち9件は停止・無応答</text>
+</svg>
+</div>
+<figcaption>保証が及ぶのは、いちばん内側だけ。誤りは、仕様、境界、検証ツールで見つかった（件数の重なりの扱いは、論文の本文の範囲では確かめていない）。</figcaption>
+</figure>
+<div class="cards"><div class="card"><h4>設計の検証は、コードの検証ではない</h4><p>AWS の論文は、「実行されるコードが、検証した設計を正しく実装しているか、どう分かるか」という問いに、「分からない」と答えます。そのうえで、設計の誤りを見つけること、理解を深めること、アサーションを良くすることに価値がある、と述べます。</p></div><div class="card"><h4>手間が大きい</h4><p>seL4 の論文は、開発が約2.2人年、証明が約20人年だったと述べます。Dijkstra も、1970年に、証明の手間は、プログラムの大きさとともに爆発しうる、と書きました。</p></div><div class="card"><h4>範囲を読む</h4><p>Anthropic の結果は、単一スレッド、静的リンク、RISC-V、Linux、固定のメモリ量という前提と、64 MB 未満の入力に限ります。「すべての誤りを直すには、まだ遠い」と、Anthropic 自身が述べます。</p></div></div>
+<details class="slide-detail"><summary>分散システムの誤りの内訳、自動の方法の限界、費用の見方（4項目）を開く</summary>
+<ul>
+<li>仕様と境界：Fonseca らは、検証済みの3つの分散システム（IronFleet、Verdi、Chapar）で、16件の誤りを見つけたと述べます。分析では、仕様の誤りが2件あり、検証の保証を部分的に無効にしました。検証ツールの誤りも4件ありました。この2件と4件の、16件との関係は、本文の範囲では確かめられません（足し合わせた数が16件を超えるため）。</li>
+<li>境界の前提の破れ：16件の誤りの多くは、検証した部分と、していない部分（OS との間をつなぐ層）の境界で、前提が破れたものでした。この層の誤りは11件あり、9件は、サーバーの停止や無応答につながりました。一方、分散プロトコルの誤りは、8か月以上探して、1件も見つかりませんでした。</li>
+<li>自動の方法の限界：決定不能のため、必ず、誤警報か人の手間を引き受けます（上の「どう動くか」）。</li>
+<li>費用の見方：Anthropic は、AI で証明の費用が下がっている、と述べますが、これは当事者の見方で、独立した確認は、確かめていません。</li>
+</ul>
+</details>
+<h2>読むときの注意</h2>
+<ul>
+<li>2026年12月6日時点の、公式の文書、論文、発表にもとづきます。道具の版や、AI の成果は、変わります。</li>
+<li>図と比較表の軸、3つの使いどころ、用語の関係は、筆者の整理です。手法の3系統への分け方と、bounded model checking の扱いは、Cousot の見方によります。</li>
+<li>実績の数字は、各当事者（AWS、Astrée の開発者、seL4 の著者、Fonseca ら、Anthropic）の記述で、独立した検証は、確かめていません。</li>
+<li>次の項目は、確認できていません：DO-333 の規格の本文、AWS の最近の記事（取得を拒否されました）、各道具のライセンス（Z3 と Alloy を除く）、移行の実務。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>形式検証</dt><dd>システムが、仕様を満たすことを、数学的な推論で確かめること。</dd>
+<dt>形式手法</dt><dd>システムの仕様や性質を、数学的な言語で書き、正しさを確かめる技術の総称。</dd>
+<dt>仕様</dt><dd>何が正しいかを、形式言語で書いたもの。</dd>
+<dt>モデル検査</dt><dd>有限の状態のモデルの、起こりうるすべての実行を調べて、仕様が成り立つかを確かめる方法。</dd>
+<dt>反例</dt><dd>仕様が成り立たないときに、誤りが出る実行を示したもの。</dd>
+<dt>状態爆発</dt><dd>モデルの状態の数が、爆発的に増え、調べきれなくなる問題。</dd>
+<dt>静的解析</dt><dd>プログラムを実行せずに、性質を調べる方法。</dd>
+<dt>抽象解釈</dt><dd>実行を、覆う集合（抽象）で近似して、性質を示す理論。</dd>
+<dt>誤警報</dt><dd>自動の解析が、誤りがありうると示すが、実際には起きないもの。</dd>
+<dt>決定不能</dt><dd>どんな場合にも正しく答えを出す機械的な方法が、存在しないこと。</dd>
+<dt>健全</dt><dd>誤りを見逃さないこと。</dd>
+<dt>事前条件・事後条件</dt><dd>プログラムを実行する前に成り立つ条件と、実行した後に成り立つ条件。</dd>
+<dt>ループ不変条件</dt><dd>ループの各回の前後で成り立つ性質。</dd>
+<dt>SAT、SMT</dt><dd>式を満たす値の割り当てが存在するかを判定する問題（SAT）と、算術などの理論を含めた同じ問題（SMT）。</dd>
+<dt>TLA+</dt><dd>並行・分散のシステムを、数学で書くための言語。</dd>
+<dt>TCB（信頼する基盤）</dt><dd>検証の外にあって、正しいと信頼する部品の集まり。</dd>
+<dt>DO-178C、DO-333</dt><dd>航空機の搭載ソフトウェアの認証の基準と、形式手法を使うときの補足。</dd>
+<dt>ファジング</dt><dd>大量の半ランダムな入力を作り、誤りを探すテスト。</dd>
+<dt>定理証明</dt><dd>定理や性質を、形式言語で述べ、その証明を、機械で作る、または検査する技術。別のまとめで扱う。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月6日時点の情報です。内容は、Cousot の解説、ACM の受賞者のページ、Astrée の公式ページ、AWS の論文、seL4 の論文、Fonseca らの論文、Dill と Rushby の論考、Dijkstra と Hoare の文書、NASA の事例の報告のページ、Anthropic の記事、各道具の公式ページをもとに、独自に整理したものです。</p>
+<p>数字は資料のままで、再計算や検証はしていません。この記事をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-06</span>初回公開（コンセプトの型の版2、スライドモード：一言、中身と仕組み、似ているものと違い、使う前の条件と使った結果、具体例と使いどころ・限界）</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>
