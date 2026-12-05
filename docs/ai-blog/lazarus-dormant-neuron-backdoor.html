@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="AI モデルの休眠ニューロンを書き換え、合図があるときだけ悪意のある命令を出させる手法 Lazarus と、防御の考え方を、用語の解説を足して整理する。">
+<title>休眠ニューロンの書き換えで AI エージェントに裏口を仕込む Lazarus：Microsoft Research の研究 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">AI ブログ</p><h1>休眠ニューロンの書き換えで AI エージェントに裏口を仕込む Lazarus：Microsoft Research の研究</h1><p class="summary">AI モデルの休眠ニューロンを書き換え、合図があるときだけ悪意のある命令を出させる手法 Lazarus と、防御の考え方を、用語の解説を足して整理する。</p><p class="meta">初回公開 2026-12-05 ／ 更新日 2026-12-05</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p><strong>Lazarus</strong>は、AI モデルの中で、ほとんど働かない「休眠ニューロン」を書き換え、特定の合図が現れたときだけ、悪意のある命令を出させる、バックドアの手法です。10個未満のニューロンの書き換えで足り、追加の学習は要りません。ツールに触れる AI エージェントでは、特に危険です。</p>
+</section>
+<h2>何を問い、どうやったか</h2>
+<h3>発見の経緯</h3>
+<p class="slide-claim">3月の小さな実験が、数か月の研究になり、Microsoft の研究者が、その手法を Lazarus と名付けました。</p>
+<figure class="viz">
+<p class="viz-title">発見の経緯</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="きっかけ：3月に、AI のコーディングエージェントに、学習なしでモデルにバックドアを仕込めるかを試させた、小さな実験でした。。研究：その実験が、数か月にわたる研究になりました。。人と AI の分担：記事は、ほとんどの発見は、AI のコーディングエージェントが自律的に行ったと書いています。人の研究者が、体系化し、研究し、対策につなげます。">
+<rect class="box" x="10" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">きっかけ</text>
+<text class="t-small" x="24" y="60" text-anchor="start">3月に、AI のコーディングエージェントに、学習</text>
+<text class="t-small" x="24" y="78" text-anchor="start">なしでモデルにバックドアを仕込めるかを試させた、</text>
+<text class="t-small" x="24" y="96" text-anchor="start">小さな実験でした。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">研究</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">その実験が、数か月にわたる研究になりました。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">人と AI の分担</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">記事は、ほとんどの発見は、AI のコーディングエ</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">ージェントが自律的に行ったと書いています。人の</text>
+<text class="t-small" x="610.667" y="96" text-anchor="start">研究者が、体系化し、研究し、対策につなげます。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：きっかけ、研究、人と AI の分担。</figcaption>
+</figure>
+<h3>手法の考え方</h3>
+<p class="slide-claim">めったに働かないニューロンを、合図があるときだけ働くように書き換え、合図が出たら、特定の文字（トークン）を出させます。</p>
+<figure class="viz">
+<p class="viz-title">手法の考え方</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 108" role="img" aria-label="10個未満：書き換えるだけで、エージェントにバックドアを仕込める休眠ニューロンの数。約50例：合図の有無を見分ける分類器に必要な例の数">
+<rect class="box" x="10" y="12" width="420" height="84" rx="6"></rect>
+<text class="t-number" x="24" y="50" text-anchor="start">10個未満</text>
+<text class="t-small" x="24" y="78" text-anchor="start">書き換えるだけで、エージェントにバックドアを仕込める休眠ニューロンの数</text>
+<rect class="box" x="450" y="12" width="420" height="84" rx="6"></rect>
+<text class="t-number" x="464" y="50" text-anchor="start">約50例</text>
+<text class="t-small" x="464" y="78" text-anchor="start">合図の有無を見分ける分類器に必要な例の数</text>
+</svg>
+</div>
+<figcaption>数字は、記事のままです。</figcaption>
+</figure>
+<details class="slide-detail"><summary>仕組みの説明（記事の範囲）を開く</summary><ul><li>どの大規模言語モデルにも、ほとんど働かないニューロンが多くあります。それを、合図が出たときだけ働くように書き換えます。</li><li>事前学習が、内部の表現をよく整理しているため、約50例で合図の有無を見分ける線形分類器を作れる、と記事は説明しています。</li><li>書き換えたニューロンが働くと、特定のトークンを出させられ、複数を連ねると、端末で動く内容を出せる、と記事は書いています。</li><li>必要なのは、推論に必要な計算機だけです。モデルを動かせるメモリがあれば、書き換えもできます。</li></ul></details>
+<h3>合図で、動きが変わる</h3>
+<p class="slide-claim">合図のないときは、モデルはふつうに動き、標準の評価も通るので、ふつうの確認では見つけにくくなります。</p>
+<figure class="viz">
+<p class="viz-title">合図があるときだけ、動きが変わる</p>
+<p class="viz-sub">記事の説明をもとにした模式図（簡略化）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 230" role="img" aria-label="合図のない入力では、モデルはふつうに動き、標準の評価を通る。合図のある入力（例は日付が2027年になること）では、書き換えた休眠ニューロンが働き、攻撃者の命令を出し、エージェントが持つ権限で実行される。">
+<defs><marker id="arrow-lazarus" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10" y="20" width="250" height="70" rx="6"></rect><text class="t-strong" x="135" y="51" text-anchor="middle">合図のない入力</text><text class="t-small" x="135" y="71" text-anchor="middle">ふだんの作業</text>
+<path class="arrow" d="M262,55 L311,55" marker-end="url(#arrow-lazarus)"/>
+<rect class="box" x="315" y="20" width="250" height="70" rx="6"></rect><text class="t-strong" x="440" y="51" text-anchor="middle">ふつうに動く</text><text class="t-small" x="440" y="71" text-anchor="middle">出力は正常</text>
+<path class="arrow" d="M567,55 L616,55" marker-end="url(#arrow-lazarus)"/>
+<rect class="box" x="620" y="20" width="250" height="70" rx="6"></rect><text class="t-strong" x="745" y="51" text-anchor="middle">標準の評価を通る</text><text class="t-small" x="745" y="71" text-anchor="middle">異常に見えない</text>
+<rect class="box" x="10" y="130" width="190" height="80" rx="6"></rect><text class="t-strong" x="105" y="166" text-anchor="middle">合図のある入力</text><text class="t-small" x="105" y="186" text-anchor="middle">例: 日付が2027年に</text>
+<path class="arrow" d="M202,170 L230,170" marker-end="url(#arrow-lazarus)"/>
+<rect class="box-key" x="234" y="130" width="190" height="80" rx="6"></rect><text class="t-strong" x="329" y="166" text-anchor="middle">書き換えた部分が働く</text><text class="t-small" x="329" y="186" text-anchor="middle">休眠ニューロン</text>
+<path class="arrow" d="M426,170 L454,170" marker-end="url(#arrow-lazarus)"/>
+<rect class="box" x="457" y="130" width="190" height="80" rx="6"></rect><text class="t-strong" x="552" y="166" text-anchor="middle">攻撃者の命令を出す</text><text class="t-small" x="552" y="186" text-anchor="middle">エージェントの出力に出る</text>
+<path class="arrow" d="M650,170 L678,170" marker-end="url(#arrow-lazarus)"/>
+<rect class="box" x="680" y="130" width="190" height="80" rx="6"></rect><text class="t-strong" x="775" y="166" text-anchor="middle">権限どおりに実行</text><text class="t-small" x="775" y="186" text-anchor="middle">エージェントが持つ権限で</text>
+</svg>
+</div>
+<figcaption>合図は、日付の変化のような、ありふれたものでも構いません。</figcaption>
+</figure>
+<h2>わかったこと</h2>
+<h3>エージェントが特に危ない</h3>
+<p class="slide-claim">ツールやターミナルに触れる AI エージェントでは、合図で出た命令が、そのまま実行されるので、被害が大きくなります。</p>
+<figure class="viz">
+<p class="viz-title">エージェントが特に危ない</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="実行される：エージェントは、出た命令を、与えられた権限で実行します。。起こりうること：攻撃者のコードの実行、秘密の窃取、破壊的な命令の実行です（記事の挙げる例）。。見つけにくさ：標準の安全性の評価を通るので、ふつうのテストでは、見つけにくくなります。">
+<rect class="box" x="10" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">実行される</text>
+<text class="t-small" x="24" y="60" text-anchor="start">エージェントは、出た命令を、与えられた権限で実</text>
+<text class="t-small" x="24" y="78" text-anchor="start">行します。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">起こりうること</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">攻撃者のコードの実行、秘密の窃取、破壊的な命令</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">の実行です（記事の挙げる例）。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">見つけにくさ</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">標準の安全性の評価を通るので、ふつうのテストで</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">は、見つけにくくなります。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：実行される、起こりうること、見つけにくさ。</figcaption>
+</figure>
+<h3>検出と防御の考え方</h3>
+<p class="slide-claim">異常な重みの編集は、先端のエージェントに調べさせると見つけられますが、完全な安全は証明できません。出所と、重みの完全性が鍵です。</p>
+<figure class="viz">
+<p class="viz-title">検出と防御の考え方</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="見つけられる：先端のエージェントに頼めば、異常な重みの編集を見つけられます。ただし、あらゆる走査でも、安全の証明にはなりません。。元の重みとの差分：確実な検出には、元の、変えられていない重みとの差分が要ります。。重みをコードのように監査する：重みの走査は、一般的ではありません。記事は、それを変えるべきだと述べています。">
+<rect class="box" x="10" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">見つけられる</text>
+<text class="t-small" x="24" y="60" text-anchor="start">先端のエージェントに頼めば、異常な重みの編集を</text>
+<text class="t-small" x="24" y="78" text-anchor="start">見つけられます。ただし、あらゆる走査でも、安全</text>
+<text class="t-small" x="24" y="96" text-anchor="start">の証明にはなりません。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">元の重みとの差分</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">確実な検出には、元の、変えられていない重みとの</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">差分が要ります。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">重みをコードのように監査する</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">重みの走査は、一般的ではありません。記事は、そ</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">れを変えるべきだと述べています。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：見つけられる、元の重みとの差分、重みをコードのように監査する。</figcaption>
+</figure>
+<details class="slide-detail"><summary>記事の、そのほかの考え方を開く</summary><ul><li>バックドアのあるモデルは、新しい種類の脅威ではなく、侵害されたソフトウェアとして扱えます。</li><li>防御は、すでに知られているもので、モデルを内部の脅威になりうるものとして、暗黙には信頼せず、できることを制限し、していることを監視します。</li></ul></details>
+<h3>Microsoft の対応</h3>
+<p class="slide-claim">Microsoft Foundry は、モデルを公開元に結びつけ、周りのソフトウェアをスキャンして取り込みます。さらに、重みの走査と、署名つきの出所を進めています。</p>
+<figure class="viz">
+<p class="viz-title">Microsoft の対応</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="いまの対策：モデルを元の公開元に結びつけ、Microsoft のコンテナの中で動かし、そのコンテナを脆弱性について走査します。。開発中・計画中：AI による重みの走査、異常な書き換えを見つけるレッドチーム用の道具、改ざんが分かる出所と監査記録を伴う、暗号の署名です。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">いまの対策</text>
+<text class="t-small" x="24" y="60" text-anchor="start">モデルを元の公開元に結びつけ、Microsoft のコンテナの中で動かし、そのコン</text>
+<text class="t-small" x="24" y="78" text-anchor="start">テナを脆弱性について走査します。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">開発中・計画中</text>
+<text class="t-small" x="464" y="60" text-anchor="start">AI による重みの走査、異常な書き換えを見つけるレッドチーム用の道具、改ざん</text>
+<text class="t-small" x="464" y="78" text-anchor="start">が分かる出所と監査記録を伴う、暗号の署名です。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：いまの対策、開発中・計画中。</figcaption>
+</figure>
+<details class="slide-detail"><summary>残るリスクを開く</summary><ul><li>残るリスクは、信頼している提供元そのものが、訓練の基盤や内部の人を通じて侵害されることです。</li><li>記事の対策は、あくまで防御の一層で、監査が安全な動作を保証するわけではない、と注記されています。</li></ul></details>
+<h3>オープンな重みへの反対ではない</h3>
+<p class="slide-claim">この攻撃に必要なのは、重みへの書き込み権限だけなので、社内で開発したモデルも、同じように危険です。</p>
+<figure class="viz">
+<p class="viz-title">オープンな重みへの反対ではない</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="必要なもの：チェックポイント（重みのファイル）への書き込み権限だけです。。侵害の入り口：侵害されたアカウント、パイプライン、保管場所でも足ります。。重要なこと：重みの完全性と、出所です。">
+<rect class="box" x="10" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">必要なもの</text>
+<text class="t-small" x="24" y="60" text-anchor="start">チェックポイント（重みのファイル）への書き込み</text>
+<text class="t-small" x="24" y="78" text-anchor="start">権限だけです。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">侵害の入り口</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">侵害されたアカウント、パイプライン、保管場所で</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">も足ります。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">重要なこと</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">重みの完全性と、出所です。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：必要なもの、侵害の入り口、重要なこと。</figcaption>
+</figure>
+<h2>難しい用語と方法の解説</h2>
+<h3>バックドア</h3>
+<p class="slide-claim">バックドアとは、ふだんは正常に動き、攻撃者が選んだ特定の入力にだけ、誤った動きをするように仕込まれたモデルのことです。</p>
+<figure class="viz">
+<p class="viz-title">バックドア</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="定義：悪意をもって学習させたネットワークで、通常の検証用データでは高い性能を示しますが、攻撃者が選んだ特定の入力にだけ誤動作します（BadNets の論文の要旨で確認）。。Lazarus との違い：従来は、学習を外部に委託する場面が想定されました。Lazarus は、学習なしで、重みの書き換えだけで仕込みます。">
+<rect class="box" x="10" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">定義</text>
+<text class="t-small" x="24" y="60" text-anchor="start">悪意をもって学習させたネットワークで、通常の検証用データでは高い性能を示</text>
+<text class="t-small" x="24" y="78" text-anchor="start">しますが、攻撃者が選んだ特定の入力にだけ誤動作します（BadNets の論文の要</text>
+<text class="t-small" x="24" y="96" text-anchor="start">旨で確認）。</text>
+<rect class="box" x="450" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">Lazarus との違い</text>
+<text class="t-small" x="464" y="60" text-anchor="start">従来は、学習を外部に委託する場面が想定されました。Lazarus は、学習なしで、</text>
+<text class="t-small" x="464" y="78" text-anchor="start">重みの書き換えだけで仕込みます。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：定義、Lazarus との違い。</figcaption>
+</figure>
+<h3>休眠ニューロン</h3>
+<p class="slide-claim">休眠ニューロンとは、めったに働かないニューロンで、記事は、どのモデルにも多くあると述べています。</p>
+<figure class="viz">
+<p class="viz-title">休眠ニューロン</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="ニューロン：AI による解説（確認できていない）：モデル内部の計算の単位で、入力に応じて、強さの違う反応を出します。。休眠：ほとんど反応しないニューロンを指します（記事の説明）。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">ニューロン</text>
+<text class="t-small" x="24" y="60" text-anchor="start">AI による解説（確認できていない）：モデル内部の計算の単位で、入力に応じて、</text>
+<text class="t-small" x="24" y="78" text-anchor="start">強さの違う反応を出します。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">休眠</text>
+<text class="t-small" x="464" y="60" text-anchor="start">ほとんど反応しないニューロンを指します（記事の説明）。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：ニューロン、休眠。</figcaption>
+</figure>
+<h3>残差ストリーム</h3>
+<p class="slide-claim">残差ストリームは、モデルの各部品が、互いにやりとりするための共有の通り道として、研究で扱われています。</p>
+<figure class="viz">
+<p class="viz-title">残差ストリーム</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="役割：各部品が、残差ストリームの異なる部分を読み書きして、通信します（Transformer の回路の研究の概要で確認）。。記事での使い方：書き換えたニューロンが働くと、残差ストリームに、特定のトークンを強く出させられる、と記事は説明しています。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">役割</text>
+<text class="t-small" x="24" y="60" text-anchor="start">各部品が、残差ストリームの異なる部分を読み書きして、通信します（Transform</text>
+<text class="t-small" x="24" y="78" text-anchor="start">er の回路の研究の概要で確認）。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">記事での使い方</text>
+<text class="t-small" x="464" y="60" text-anchor="start">書き換えたニューロンが働くと、残差ストリームに、特定のトークンを強く出さ</text>
+<text class="t-small" x="464" y="78" text-anchor="start">せられる、と記事は説明しています。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：役割、記事での使い方。</figcaption>
+</figure>
+<details class="slide-detail"><summary>確認の範囲を開く</summary><ul><li>この研究は長く、概要の部分だけを原文で読みました。定義の節は、読んでいません。</li></ul></details>
+<h3>重みの完全性と出所</h3>
+<p class="slide-claim">出所とは、モデルがどこから来て、開発者から配備までの間に、変えられていないことです。</p>
+<figure class="viz">
+<p class="viz-title">重みの完全性と出所</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="出所：モデルが、どこから来たかを知り、配備までの間に変えられていないと確かめることです（記事の説明）。。署名：AI による解説（確認できていない）：一般に、ファイルに暗号の署名を付け、あとから改ざんされていないかを確かめられるようにする仕組みです。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">出所</text>
+<text class="t-small" x="24" y="60" text-anchor="start">モデルが、どこから来たかを知り、配備までの間に変えられていないと確かめる</text>
+<text class="t-small" x="24" y="78" text-anchor="start">ことです（記事の説明）。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">署名</text>
+<text class="t-small" x="464" y="60" text-anchor="start">AI による解説（確認できていない）：一般に、ファイルに暗号の署名を付け、あ</text>
+<text class="t-small" x="464" y="78" text-anchor="start">とから改ざんされていないかを確かめられるようにする仕組みです。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：出所、署名。</figcaption>
+</figure>
+<h2>読むときの注意</h2>
+<ul>
+<li>この解説は、記事（ブログの要約）をもとにしていて、元の詳しい投稿と論文は、読んでいません。</li>
+<li>数字（10個未満、約50例）は、記事のままで、条件の詳細は確認していません。</li>
+<li>記事は、対策の出発点の一覧も載せていますが、この解説では扱っていません。</li>
+<li>攻撃の手順は、書いていません。</li>
+<li>解説で確認できていない点：ニューロン、署名の一般的な意味。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>バックドア</dt><dd>ふだんは正常に動き、特定の入力にだけ、誤った動きをするように仕込まれたモデル。</dd>
+<dt>休眠ニューロン</dt><dd>ほとんど反応しないニューロン。</dd>
+<dt>合図（トリガー）</dt><dd>バックドアを働かせる、特定の入力。</dd>
+<dt>残差ストリーム</dt><dd>モデルの各部品が、読み書きして通信する、共有の通り道。</dd>
+<dt>オープンウェイト</dt><dd>重みが公開されているモデル。</dd>
+<dt>出所（プロビナンス）</dt><dd>モデルがどこから来て、変えられていないことの記録。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月5日時点の情報です。元記事は、Microsoft Research Blog の「Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents」（2026年11月10日公開）です。</p>
+<p>用語の解説は、バックドアと残差ストリームの原論文などの一次情報で確認しました。「AI による解説（確認できていない）」は、確認できていない説明です。数字は記事のままで、再計算や検証はしていません。この解説をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-05</span>初回公開</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

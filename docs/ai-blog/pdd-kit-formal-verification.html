@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="AI コーディングエージェントが書いたコードが、意図どおりかを、形式検証の証明で確かめる PDD Kit を、用語と方法の解説を足して整理する。">
+<title>AI が書いた Web アプリを、証明で確かめる PDD Kit：Microsoft Research などの試作 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">AI ブログ</p><h1>AI が書いた Web アプリを、証明で確かめる PDD Kit：Microsoft Research などの試作</h1><p class="summary">AI コーディングエージェントが書いたコードが、意図どおりかを、形式検証の証明で確かめる PDD Kit を、用語と方法の解説を足して整理する。</p><p class="meta">初回公開 2026-12-05 ／ 更新日 2026-12-05</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p><strong>PDD Kit</strong>は、AI コーディングエージェントが書いたコードが、チームの意図に合っているかを、数学的な証明で確かめる試作の道具です。意図を平易な言葉で確かめて仕様にし、Verus という道具で、コードがその仕様を、あらゆる入力で満たすことを証明します。証明が届かない所は、テストで補います。</p>
+</section>
+<h2>何を問い、どうやったか</h2>
+<h3>問題</h3>
+<p class="slide-claim">AI が大量にコードを書くと、1行ずつの確認が追いつかず、計画（意図）とコードのずれが見えなくなります。</p>
+<figure class="viz">
+<p class="viz-title">問題</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="計画が約束にならない：計画は、AI との約束のはずですが、AI がそれに従うことを、強制する仕組みがありません。。テストの限界：AI の書くテストは、頼んだことではなく、作ったものを確かめがちです。テストは、プログラムがとれる動きの、ごく一部しか試しません。。証明という手段：レビューは「正しく見えるか」を問い、証明は「正しいか」に答えます。">
+<rect class="box" x="10" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">計画が約束にならない</text>
+<text class="t-small" x="24" y="60" text-anchor="start">計画は、AI との約束のはずですが、AI がそれに</text>
+<text class="t-small" x="24" y="78" text-anchor="start">従うことを、強制する仕組みがありません。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">テストの限界</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">AI の書くテストは、頼んだことではなく、作った</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">ものを確かめがちです。テストは、プログラムがと</text>
+<text class="t-small" x="317.333" y="96" text-anchor="start">れる動きの、ごく一部しか試しません。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="104" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">証明という手段</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">レビューは「正しく見えるか」を問い、証明は「正</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">しいか」に答えます。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：計画が約束にならない、テストの限界、証明という手段。</figcaption>
+</figure>
+<h3>PDD Kit の流れ</h3>
+<p class="slide-claim">意図を平易な言葉で確かめ、形式にできる部分は証明で、残りはテストで確かめます。</p>
+<figure class="viz">
+<p class="viz-title">PDD Kit の流れ</p>
+<p class="viz-sub">記事の図1をもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 120" role="img" aria-label="チームが、意図を平易な言葉で確かめ、意図の成果物に記録する。形式にできる部分は形式仕様に、残りは非形式の仕様に変わる。形式仕様には Verus の証明、非形式の仕様にはテストが対応し、コードが意図に合っているかを確かめる。">
+<defs><marker id="arrow-pdd-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="105" y="56" text-anchor="middle">意図を確かめる</text><text class="t-small" x="105" y="76" text-anchor="middle">平易な言葉で質問に答える</text>
+<path class="arrow" d="M202,60 L230,60" marker-end="url(#arrow-pdd-flow)"/>
+<rect class="box-key" x="234" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="329" y="56" text-anchor="middle">意図の成果物</text><text class="t-small" x="329" y="76" text-anchor="middle">意図と仕様をつなぐ文書</text>
+<path class="arrow" d="M426,60 L453,60" marker-end="url(#arrow-pdd-flow)"/>
+<rect class="box" x="457" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="552" y="56" text-anchor="middle">2つに分ける</text><text class="t-small" x="552" y="76" text-anchor="middle">形式仕様と、テスト用の仕様</text>
+<path class="arrow" d="M649,60 L676,60" marker-end="url(#arrow-pdd-flow)"/>
+<rect class="box" x="680" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="775" y="56" text-anchor="middle">機械が確かめる</text><text class="t-small" x="775" y="76" text-anchor="middle">Verus の証明と、テスト</text>
+</svg>
+</div>
+<figcaption>レビューの中心が、コードから、意図に移ります。</figcaption>
+</figure>
+<details class="slide-detail"><summary>2種類の確かめ方を開く</summary><ul><li>形式検証：コードが仕様を、あらゆる入力で満たすことの、数学的な証明です。検証器という道具が確かめ、今は Verus を使います。</li><li>経験的な検証：コードを実際に動かして確かめます。第三者の暗号ライブラリや画面など、証明が届かない所を、テストで確かめます。</li><li>通ったテストは、試した入力で動いたことを示すだけなので、PDD Kit は、証明ではなく、証拠と呼んで区別します。</li><li>2つの境目は、信頼する土台（TCB）です。証明が、そのとおりに動くと仮定するコードの範囲で、PDD Kit は、その範囲を明示し、1つずつ承認を求めます。</li></ul></details>
+<h3>例：ペットストアのログイン</h3>
+<p class="slide-claim">約5,000行の Rust 製の Web アプリの、ログインの処理を、証明で確かめました。</p>
+<figure class="viz">
+<p class="viz-title">例：ペットストアのログイン</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="約5,000行：例にした Web アプリ（Pet Store）の、Rust のコードの量。2文：開発者が、Chopin（共同の計画の環境）に書いた依頼の長さ。8つ：その依頼から、ログインの処理に付いた、結果についての約束（ensures）の数">
+<rect class="box" x="10" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="24" y="50" text-anchor="start">約5,000行</text>
+<text class="t-small" x="24" y="78" text-anchor="start">例にした Web アプリ（Pet Store）の、Rust の</text>
+<text class="t-small" x="24" y="96" text-anchor="start">コードの量</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="317.333" y="50" text-anchor="start">2文</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">開発者が、Chopin（共同の計画の環境）に書いた</text>
+<text class="t-small" x="317.333" y="96" text-anchor="start">依頼の長さ</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="610.667" y="50" text-anchor="start">8つ</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">その依頼から、ログインの処理に付いた、結果につ</text>
+<text class="t-small" x="610.667" y="96" text-anchor="start">いての約束（ensures）の数</text>
+</svg>
+</div>
+<figcaption>数字は、記事のままです。</figcaption>
+</figure>
+<details class="slide-detail"><summary>依頼の内容を開く</summary><ul><li>「正しいパスワードがあるときだけ、トークンを得る」と、「管理者のアカウントだけが、管理者のトークンを得る」の2つです。</li><li>コードを書く前に、PDD Kit が、コードを読み、質問を返します。たとえば「正しいパスワードなら、必ず入れるか」です。</li><li>「正しいパスワードのときだけ」だけでは、全員を断るログインも、約束を守ります。「正しいパスワードなら必ず」を足して、両方向にします。</li></ul></details>
+<h2>わかったこと</h2>
+<h3>証明が及ぶ範囲</h3>
+<p class="slide-claim">ログインの中心部分は、あらゆる入力で、約束を満たすと証明されました。外の部品は、信頼して、テストで確かめます。</p>
+<figure class="viz">
+<p class="viz-title">ログインの証明が、どこまで及ぶか</p>
+<p class="viz-sub">記事の図7をもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 130" role="img" aria-label="証明される部分、人が受け入れてテストで確かめる部分、誰も約束しない部分の3つに分かれる。">
+<defs><marker id="arrow-pdd-layers" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="10" y="20" width="270" height="90" rx="6"></rect><text class="t-strong" x="145" y="61" text-anchor="middle">証明される</text><text class="t-small" x="145" y="81" text-anchor="middle">ログインの中心部分</text>
+<rect class="box" x="305" y="20" width="270" height="90" rx="6"></rect><text class="t-strong" x="440" y="61" text-anchor="middle">受け入れて、テストで確かめる</text><text class="t-small" x="440" y="81" text-anchor="middle">6つの、信頼する部品</text>
+<rect class="box" x="600" y="20" width="270" height="90" rx="6"></rect><text class="t-strong" x="735" y="61" text-anchor="middle">誰も約束しない</text><text class="t-small" x="735" y="81" text-anchor="middle">完了するか、速さ、など</text>
+</svg>
+</div>
+<figcaption>証明は、仕様の範囲と、信頼する部品の約束に支えられています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>信頼する6つの部品を開く</summary><ul><li>2つのデータベースの検索、パスワードの照合（bcrypt の薄い包み）、トークンの署名、期限の計算、データベースの誤りの変換、ログインの受け口の6つです。</li><li>それぞれに、仮定した約束を付け、開発者が1つずつ承認し、仮定した条項ごとに、テストを書きます。</li><li>記事は、特にパスワードの照合と、2つの検索が、約束の多くを支えると、弱い点として、はっきり書いています。</li></ul></details>
+<h3>開発者のレビュー</h3>
+<p class="slide-claim">開発者は、意図（平易な言葉の仕様）を確かめ、生成されたコードを1行ずつは読まずに、取り込みました。</p>
+<figure class="viz">
+<p class="viz-title">開発者のレビュー</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="確かめた物：平易な言葉の計画、形式仕様、証明の外にある、信頼する部品です。。機械が確かめた物：コードと証明の実装は、Verus とテストが確かめます。。取り込みの記録：プルリクエストが、要件ごとに、形式検証か、経験的な確認かを示します。">
+<rect class="box" x="10" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">確かめた物</text>
+<text class="t-small" x="24" y="60" text-anchor="start">平易な言葉の計画、形式仕様、証明の外にある、信</text>
+<text class="t-small" x="24" y="78" text-anchor="start">頼する部品です。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">機械が確かめた物</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">コードと証明の実装は、Verus とテストが確かめ</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">ます。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">取り込みの記録</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">プルリクエストが、要件ごとに、形式検証か、経験</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">的な確認かを示します。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：確かめた物、機械が確かめた物、取り込みの記録。</figcaption>
+</figure>
+<details class="slide-detail"><summary>取り込んだあとを開く</summary><ul><li>証明の確認を、CI（自動のテスト）に加え、あとの変更が証明を壊すと、ビルドが失敗します。</li><li>証明で済んだ内容を、また確かめるだけのテストは、取り除きます。</li></ul></details>
+<h3>仕様が正しいか</h3>
+<p class="slide-claim">証明は、コードが仕様に合うことを示すだけで、仕様が意図に合うことまでは示しません。</p>
+<figure class="viz">
+<p class="viz-title">仕様が正しいか</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="仕様のレビュー：2つのレビュー用のエージェントが、仕様に穴がないかを調べます。。弱い仕様：成り立つが、ほとんど何も排除しない条項を、記事は「雰囲気の検証」と呼びます。。変異の確認：条項ごとに、わざとバグを入れ、その条項が、そのバグを拒むかを確かめます。">
+<rect class="box" x="10" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">仕様のレビュー</text>
+<text class="t-small" x="24" y="60" text-anchor="start">2つのレビュー用のエージェントが、仕様に穴がな</text>
+<text class="t-small" x="24" y="78" text-anchor="start">いかを調べます。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">弱い仕様</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">成り立つが、ほとんど何も排除しない条項を、記事</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">は「雰囲気の検証」と呼びます。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">変異の確認</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">条項ごとに、わざとバグを入れ、その条項が、その</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">バグを拒むかを確かめます。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：仕様のレビュー、弱い仕様、変異の確認。</figcaption>
+</figure>
+<h2>難しい用語と方法の解説</h2>
+<h3>形式検証と Verus</h3>
+<p class="slide-claim">Verus は、Rust のコードを、証明で確かめるための、道具です。</p>
+<figure class="viz">
+<p class="viz-title">形式検証と Verus</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="Verus：Rust で書いたシステムのコードを検証する道具で、仕様と証明を、コードと同じ Rust の中に書きます。確認は、コンパイルのときに、自動で行われます（Verus の論文の要旨で確認）。。Z3：AI による解説（確認できていない）：Verus が、証明の確認に使う、数式を自動で解く道具（ソルバー）です。記事も、Z3 を使うと書いています。">
+<rect class="box" x="10" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">Verus</text>
+<text class="t-small" x="24" y="60" text-anchor="start">Rust で書いたシステムのコードを検証する道具で、仕様と証明を、コードと同じ</text>
+<text class="t-small" x="24" y="78" text-anchor="start"> Rust の中に書きます。確認は、コンパイルのときに、自動で行われます（Veru</text>
+<text class="t-small" x="24" y="96" text-anchor="start">s の論文の要旨で確認）。</text>
+<rect class="box" x="450" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">Z3</text>
+<text class="t-small" x="464" y="60" text-anchor="start">AI による解説（確認できていない）：Verus が、証明の確認に使う、数式を自動</text>
+<text class="t-small" x="464" y="78" text-anchor="start">で解く道具（ソルバー）です。記事も、Z3 を使うと書いています。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：Verus、Z3。</figcaption>
+</figure>
+<h3>ghost code と、仮定の約束</h3>
+<p class="slide-claim">ghost code は、検証器が確かめるだけで、実際のプログラムには残らない、証明のための記述です。</p>
+<figure class="viz">
+<p class="viz-title">ghost code と、仮定の約束</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="ghost code：記事の説明：コンパイラが消し、検証器だけが確かめる記述で、約束の中で使う、数学的な定義を指します。。仮定の約束：記事の説明：証明できない部品を、小さな関数で包み、約束だけを仮定して、証明の外に置く方法です。記事は、Verus の external_body などを使うと書いています。">
+<rect class="box" x="10" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">ghost code</text>
+<text class="t-small" x="24" y="60" text-anchor="start">記事の説明：コンパイラが消し、検証器だけが確かめる記述で、約束の中で使う、</text>
+<text class="t-small" x="24" y="78" text-anchor="start">数学的な定義を指します。</text>
+<rect class="box" x="450" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">仮定の約束</text>
+<text class="t-small" x="464" y="60" text-anchor="start">記事の説明：証明できない部品を、小さな関数で包み、約束だけを仮定して、証</text>
+<text class="t-small" x="464" y="78" text-anchor="start">明の外に置く方法です。記事は、Verus の external_body などを使うと書いて</text>
+<text class="t-small" x="464" y="96" text-anchor="start">います。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：ghost code、仮定の約束。</figcaption>
+</figure>
+<details class="slide-detail"><summary>確認できていない理由を開く</summary><ul><li>ghost code と external_body の定義を、Verus の公式文書では、確認していません。記事の説明のままです。</li></ul></details>
+<h3>JWT と bcrypt</h3>
+<p class="slide-claim">ログインの結果として渡されるトークンは、JSON Web Token（JWT）で、署名されます。</p>
+<figure class="viz">
+<p class="viz-title">JWT と bcrypt</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="JWT：2者の間で伝える主張（クレーム）を、コンパクトで、URL に安全に載せられる形で表す方法です（RFC 7519 の要旨で確認）。記事では、トークンに、アカウントの ID と役割が入ります。。bcrypt：AI による解説（確認できていない）：パスワードを、元に戻せない形（ハッシュ）にして保存し、照合するための方式です。">
+<rect class="box" x="10" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">JWT</text>
+<text class="t-small" x="24" y="60" text-anchor="start">2者の間で伝える主張（クレーム）を、コンパクトで、URL に安全に載せられる形</text>
+<text class="t-small" x="24" y="78" text-anchor="start">で表す方法です（RFC 7519 の要旨で確認）。記事では、トークンに、アカウント</text>
+<text class="t-small" x="24" y="96" text-anchor="start">の ID と役割が入ります。</text>
+<rect class="box" x="450" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">bcrypt</text>
+<text class="t-small" x="464" y="60" text-anchor="start">AI による解説（確認できていない）：パスワードを、元に戻せない形（ハッシュ）</text>
+<text class="t-small" x="464" y="78" text-anchor="start">にして保存し、照合するための方式です。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：JWT、bcrypt。</figcaption>
+</figure>
+<h3>Spec Kit と、仕様駆動開発</h3>
+<p class="slide-claim">記事は、PDD Kit と形式手法の関係を、Spec Kit と、仕様駆動開発の関係に例えています。</p>
+<figure class="viz">
+<p class="viz-title">Spec Kit と、仕様駆動開発</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="仕様駆動開発：記事の説明：計画の段階を重視しますが、計画を強制する仕組みはありません。。証明駆動開発（PDD）：記事の説明：仕様駆動の計画の流れを残し、証明で、コードを仕様に結びつけます。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">仕様駆動開発</text>
+<text class="t-small" x="24" y="60" text-anchor="start">記事の説明：計画の段階を重視しますが、計画を強制する仕組みはありません。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">証明駆動開発（PDD）</text>
+<text class="t-small" x="464" y="60" text-anchor="start">記事の説明：仕様駆動の計画の流れを残し、証明で、コードを仕様に結びつけま</text>
+<text class="t-small" x="464" y="78" text-anchor="start">す。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：仕様駆動開発、証明駆動開発（PDD）。</figcaption>
+</figure>
+<h2>読むときの注意</h2>
+<ul>
+<li>PDD Kit は、研究の試作で、今は Rust だけを検証します。記事は、証明には、まだ実際の労力が要ると書いています。</li>
+<li>例は、ログインの処理だけです。ほかの部分の検証は、記事では示されていません。</li>
+<li>証明が保証するのは、仕様を満たすことだけです。仕様の外の要件や、速さ、処理の完了は、約束されません。</li>
+<li>数字（約5,000行、2文、8つ、6つ）は、記事のままで、再計算していません。</li>
+<li>解説で確認できていない点：Z3、ghost code、bcrypt の説明。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>形式検証</dt><dd>コードが仕様を、あらゆる入力で満たすことの、数学的な証明。</dd>
+<dt>Verus</dt><dd>Rust のコードを、証明で確かめる道具。</dd>
+<dt>意図の成果物</dt><dd>ユーザーの意図と、仕様やテストの間をつなぐ文書（記事の説明）。</dd>
+<dt>信頼する土台（TCB）</dt><dd>証明が、そのとおりに動くと仮定する、コードの範囲（記事の説明）。</dd>
+<dt>ghost code</dt><dd>検証器だけが確かめ、実際のプログラムには残らない記述（記事の説明、確認できていない）。</dd>
+<dt>JWT</dt><dd>署名つきのトークンの形式（RFC 7519）。</dd>
+<dt>雰囲気の検証</dt><dd>成り立つが、ほとんど何も排除しない弱い条項で、検証した気になること（記事の呼び方）。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月5日時点の情報です。元記事は、Microsoft Research Blog の「Formally verifying agent-written full-stack web apps with PDD Kit」（2026年11月5日公開）です。</p>
+<p>用語の解説は、Verus と JSON Web Token（JWT）の原論文などの一次情報で確認しました。「AI による解説（確認できていない）」は、確認できていない説明です。数字は記事のままで、再計算や検証はしていません。この解説をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-05</span>初回公開</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

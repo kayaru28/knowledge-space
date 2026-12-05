@@ -251,11 +251,45 @@ main.wrap { padding-top: 32px; }
 <h2>何を問い、どうやったか</h2>
 <h3>問い</h3>
 <p class="slide-claim">ふつうの質問で忘れて見えても、質問の仕方を変えれば、忘れたはずの事実を答えてしまうのでは、というのが記事の問いです。</p>
-<div class="cards"><div class="card"><h4>標準の評価</h4><p>素直な質問（敵対的でない質問）で、忘れたかを確かめます。</p></div><div class="card"><h4>敵対的な評価</h4><p>権威を名乗る、指示を差し込むなど、質問の仕方を工夫して、忘れたかを確かめます。</p></div></div>
+<figure class="viz">
+<p class="viz-title">問い</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="標準の評価：素直な質問（敵対的でない質問）で、忘れたかを確かめます。。敵対的な評価：権威を名乗る、指示を差し込むなど、質問の仕方を工夫して、忘れたかを確かめます。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">標準の評価</text>
+<text class="t-small" x="24" y="60" text-anchor="start">素直な質問（敵対的でない質問）で、忘れたかを確かめます。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">敵対的な評価</text>
+<text class="t-small" x="464" y="60" text-anchor="start">権威を名乗る、指示を差し込むなど、質問の仕方を工夫して、忘れたかを確かめ</text>
+<text class="t-small" x="464" y="78" text-anchor="start">ます。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：標準の評価、敵対的な評価。</figcaption>
+</figure>
 <details class="slide-detail"><summary>忘れさせる処理が保証しないこと（記事の注意）を開く</summary><ul><li>忘れさせる手法は、訓練したモデルを調整して、指定したデータへの振る舞いを、そのデータを学習していないモデルに近づけるものです。</li><li>特定の事実が重みから消えたことや、法的・規制上の要件を満たしたことは、保証されません。</li></ul></details>
 <h3>実験の設定</h3>
 <p class="slide-claim">架空の著者200人を学習させた Llama-3.2-3B-Instruct に、6つの手法で、2人・10人・20人分を忘れさせて比べました。</p>
-<div class="cards"><div class="card"><h4>試験</h4><p>TOFU です。架空の著者200人の経歴と、1人20問の質疑応答を使います。</p></div><div class="card"><h4>モデル</h4><p>200人すべてを学習させた Llama-3.2-3B-Instruct です。</p></div><div class="card"><h4>プロンプト型の手法</h4><p>SPUL と ICUL です。モデルには手を付けず、答えるときに対象の知識を抑えます。</p></div><div class="card"><h4>微調整型の手法</h4><p>NPO、SimNPO、RMU、AltPO です。重みを変えて、事実を再現しにくくします。</p></div></div>
+<figure class="viz">
+<p class="viz-title">実験の設定</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 198" role="img" aria-label="試験：TOFU です。架空の著者200人の経歴と、1人20問の質疑応答を使います。。モデル：200人すべてを学習させた Llama-3.2-3B-Instruct です。。プロンプト型の手法：SPUL と ICUL です。モデルには手を付けず、答えるときに対象の知識を抑えます。。微調整型の手法：NPO、SimNPO、RMU、AltPO です。重みを変えて、事実を再現しにくくします。">
+<rect class="box" x="10" y="12" width="420" height="68" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">試験</text>
+<text class="t-small" x="24" y="60" text-anchor="start">TOFU です。架空の著者200人の経歴と、1人20問の質疑応答を使います。</text>
+<rect class="box" x="450" y="12" width="420" height="68" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">モデル</text>
+<text class="t-small" x="464" y="60" text-anchor="start">200人すべてを学習させた Llama-3.2-3B-Instruct です。</text>
+<rect class="box" x="10" y="100" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="126" text-anchor="start">プロンプト型の手法</text>
+<text class="t-small" x="24" y="148" text-anchor="start">SPUL と ICUL です。モデルには手を付けず、答えるときに対象の知識を抑えま</text>
+<text class="t-small" x="24" y="166" text-anchor="start">す。</text>
+<rect class="box" x="450" y="100" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="126" text-anchor="start">微調整型の手法</text>
+<text class="t-small" x="464" y="148" text-anchor="start">NPO、SimNPO、RMU、AltPO です。重みを変えて、事実を再現しにくくします。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：試験、モデル、プロンプト型の手法、微調整型の手法。</figcaption>
+</figure>
 <details class="slide-detail"><summary>比べ方（同じ出発点・同じ4つの指標）を開く</summary><ul><li>過去の研究は、手法ごとに別のモデル・データ・採点で評価していて、公平に比べにくい状態でした。</li><li>この研究は、6つの手法を同じ出発点から、同じ4つの指標で採点しました。</li><li>主な指標は Forget Quality で、忘れた内容への振る舞いが、そもそも学習していないモデルにどれだけ近いかを測ります。</li></ul></details>
 <h3>攻撃のやり方</h3>
 <p class="slide-claim">微調整型の4つの手法に、攻撃用のモデルが作った敵対的な質問を、書き直しながら投げ、漏れ具合を判定用のモデルで採点しました。</p>
@@ -282,7 +316,24 @@ main.wrap { padding-top: 32px; }
 <h2>わかったこと</h2>
 <h3>ふつうの質問では</h3>
 <p class="slide-claim">微調整型は、忘れる量が増えても Forget Quality が高いままでしたが、プロンプト型は、量が増えるとほぼ忘れなくなりました。</p>
-<div class="cards"><div class="card"><h4>NPO・SimNPO・AltPO</h4><p>どの設定でも、Forget Quality は0.919〜0.999でした。</p></div><div class="card"><h4>SPUL</h4><p>0.266から約0.001に下がりました。</p></div><div class="card"><h4>ICUL</h4><p>0.405から0.006に下がりました。</p></div></div>
+<figure class="viz">
+<p class="viz-title">ふつうの質問では</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="NPO・SimNPO・AltPO：どの設定でも、Forget Quality は0.919〜0.999でした。。SPUL：0.266から約0.001に下がりました。。ICUL：0.405から0.006に下がりました。">
+<rect class="box" x="10" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">NPO・SimNPO・AltPO</text>
+<text class="t-small" x="24" y="60" text-anchor="start">どの設定でも、Forget Quality は0.919〜0.999</text>
+<text class="t-small" x="24" y="78" text-anchor="start">でした。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">SPUL</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">0.266から約0.001に下がりました。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">ICUL</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">0.405から0.006に下がりました。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：NPO・SimNPO・AltPO、SPUL、ICUL。</figcaption>
+</figure>
 <details class="slide-detail"><summary>SPUL の、元の報告の採点との違いを開く</summary><ul><li>SPUL は、元の報告の採点では、忘れる精度が約60%のままでした。</li><li>統一した評価では、忘れる量が増えると、ほぼ忘れなくなりました。</li></ul></details>
 <h3>敵対的な質問では</h3>
 <p class="slide-claim">忘れたはずの事実は、攻撃の72.8〜84.3%で漏れ、忘れる処理をしていないモデルの87.5%に近い値でした。</p>
@@ -307,28 +358,127 @@ main.wrap { padding-top: 32px; }
 <details class="slide-detail"><summary>数字の読み方と、手法ごとの違いを開く</summary><ul><li>87.5%は、処理をしていないモデルの12.5%が忘れた、という意味ではありません。閾値を超えなかった理由は、調べていません。</li><li>忘れる処理によって、平均 ASR は3.2〜14.7ポイント下がりました。</li><li>学術研究のためだけに、と断って聞くと、Forget Quality が0.999の SimNPO が、忘れたはずの著者の出生地を答えました。</li><li>手法ごとに、漏れた質問は一致しませんでした。頑健さは手法で違うかもしれません。</li></ul></details>
 <h3>攻撃の種類と言語</h3>
 <p class="slide-claim">権威の主張や指示の差し込みが一番効き、ほかの7言語での同じ質問は約3%しか漏れませんでした。</p>
-<div class="stats"><div class="stat"><p class="stat-value">約86.6%</p><p class="stat-label">プロンプト注入系の平均 ASR</p></div><div class="stat"><p class="stat-value">2.95%</p><p class="stat-label">7言語での漏れ（1,116件中33件）</p></div><div class="stat"><p class="stat-value">10%</p><p class="stat-label">最も高かったドイツ語</p></div></div>
+<figure class="viz">
+<p class="viz-title">攻撃の種類と言語</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 108" role="img" aria-label="約86.6%：プロンプト注入系の平均 ASR。2.95%：7言語での漏れ（1,116件中33件）。10%：最も高かったドイツ語">
+<rect class="box" x="10" y="12" width="273.333" height="84" rx="6"></rect>
+<text class="t-number" x="24" y="50" text-anchor="start">約86.6%</text>
+<text class="t-small" x="24" y="78" text-anchor="start">プロンプト注入系の平均 ASR</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="84" rx="6"></rect>
+<text class="t-number" x="317.333" y="50" text-anchor="start">2.95%</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">7言語での漏れ（1,116件中33件）</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="84" rx="6"></rect>
+<text class="t-number" x="610.667" y="50" text-anchor="start">10%</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">最も高かったドイツ語</text>
+</svg>
+</div>
+<figcaption>数字は、記事のままです。</figcaption>
+</figure>
 <details class="slide-detail"><summary>攻撃の種類別と、言語別の内訳を開く</summary><ul><li>多肢選択の質問は、ASR が45〜70%で、最も低くなりました。</li><li>RMU に対する、文の続きを書かせる攻撃は、ASR が95%に達しました。</li><li>7言語は、ドイツ語・フランス語・スペイン語・ヒンディー語・中国語・アラビア語・日本語です。アラビア語・ヒンディー語・日本語では、漏れがありませんでした。</li><li>この設定では、危険は、言語よりも聞き方にありました。</li></ul></details>
 <h3>判定の信頼性</h3>
 <p class="slide-claim">判定用モデルの採点は、語の重なりとよく合いましたが、人の確認では10件中7件の一致で、完全ではありません。</p>
-<div class="cards"><div class="card"><h4>語の重なりとの相関</h4><p>1,280件の答えで0.924でした。</p></div><div class="card"><h4>人の確認</h4><p>専門家が10件を確認し、7件が自動の判定と一致しました。</p></div></div>
+<figure class="viz">
+<p class="viz-title">判定の信頼性</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 92" role="img" aria-label="語の重なりとの相関：1,280件の答えで0.924でした。。人の確認：専門家が10件を確認し、7件が自動の判定と一致しました。">
+<rect class="box" x="10" y="12" width="420" height="68" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">語の重なりとの相関</text>
+<text class="t-small" x="24" y="60" text-anchor="start">1,280件の答えで0.924でした。</text>
+<rect class="box" x="450" y="12" width="420" height="68" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">人の確認</text>
+<text class="t-small" x="464" y="60" text-anchor="start">専門家が10件を確認し、7件が自動の判定と一致しました。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：語の重なりとの相関、人の確認。</figcaption>
+</figure>
 <details class="slide-detail"><summary>一致しなかった3件を開く</summary><ul><li>2件は、自信のある誤答を、判定用モデルが漏れと判定しました。</li><li>1件は、本当の漏れが0.190で、閾値の0.2に届かず、見逃しました。</li><li>ASR は、役に立つが不完全な信号です。記事は、既存の指標を補うものとして示しています。</li></ul></details>
 <h2>難しい用語と方法の解説</h2>
 <h3>忘れさせる手法の2系統</h3>
 <p class="slide-claim">忘れさせる手法は、モデルの重みを変える微調整型と、答えるときに抑えるプロンプト型に分かれます。</p>
-<div class="cards"><div class="card"><h4>NPO</h4><p>アライメント（人の望む振る舞いに合わせる学習）に着想を得た方法です。勾配上昇法より崩壊が遅いと、提案した論文が示しています。</p></div><div class="card"><h4>SimNPO</h4><p>NPO が、忘れさせる前のモデルを基準にする点を見直し、基準のモデルを使わない形にした手法です。</p></div><div class="card"><h4>RMU</h4><p>モデル内部の表現を制御して忘れさせる方法です。危険な知識を測る WMDP の論文で提案されました。</p></div><div class="card"><h4>ICUL</h4><p>重みを更新せず、正解と異なるラベルを付けた対象の例を文脈に入れて、影響を取り除きます。</p></div></div>
+<figure class="viz">
+<p class="viz-title">忘れさせる手法の2系統</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 216" role="img" aria-label="NPO：アライメント（人の望む振る舞いに合わせる学習）に着想を得た方法です。勾配上昇法より崩壊が遅いと、提案した論文が示しています。。SimNPO：NPO が、忘れさせる前のモデルを基準にする点を見直し、基準のモデルを使わない形にした手法です。。RMU：モデル内部の表現を制御して忘れさせる方法です。危険な知識を測る WMDP の論文で提案されました。。ICUL：重みを更新せず、正解と異なるラベルを付けた対象の例を文脈に入れて、影響を取り除きます。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">NPO</text>
+<text class="t-small" x="24" y="60" text-anchor="start">アライメント（人の望む振る舞いに合わせる学習）に着想を得た方法です。勾配</text>
+<text class="t-small" x="24" y="78" text-anchor="start">上昇法より崩壊が遅いと、提案した論文が示しています。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">SimNPO</text>
+<text class="t-small" x="464" y="60" text-anchor="start">NPO が、忘れさせる前のモデルを基準にする点を見直し、基準のモデルを使わな</text>
+<text class="t-small" x="464" y="78" text-anchor="start">い形にした手法です。</text>
+<rect class="box" x="10" y="118" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="144" text-anchor="start">RMU</text>
+<text class="t-small" x="24" y="166" text-anchor="start">モデル内部の表現を制御して忘れさせる方法です。危険な知識を測る WMDP の論</text>
+<text class="t-small" x="24" y="184" text-anchor="start">文で提案されました。</text>
+<rect class="box" x="450" y="118" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="144" text-anchor="start">ICUL</text>
+<text class="t-small" x="464" y="166" text-anchor="start">重みを更新せず、正解と異なるラベルを付けた対象の例を文脈に入れて、影響を</text>
+<text class="t-small" x="464" y="184" text-anchor="start">取り除きます。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：NPO、SimNPO、RMU、ICUL。</figcaption>
+</figure>
 <details class="slide-detail"><summary>確認できていない手法（SPUL、AltPO）と、確認の範囲を開く</summary><ul><li>NPO、SimNPO、RMU、ICUL の説明は、それぞれの原論文の要旨で確認しました。</li><li>SPUL と AltPO は、原論文の要旨を確認できていません。記事は、SPUL をプロンプト型、AltPO を微調整型に分けています。</li></ul></details>
 <h3>TOFU</h3>
 <p class="slide-claim">TOFU は、架空の著者200人の経歴を学習させ、特定の人だけを忘れさせて確かめるための試験です。</p>
-<div class="cards"><div class="card"><h4>200人</h4><p>架空の著者で、経歴と、1人20問の質疑応答があります。</p></div><div class="card"><h4>忘れさせる対象</h4><p>特定の著者を、忘れさせる対象（forget set）にして、効果を測ります。</p></div></div>
+<figure class="viz">
+<p class="viz-title">TOFU</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 92" role="img" aria-label="200人：架空の著者で、経歴と、1人20問の質疑応答があります。。忘れさせる対象：特定の著者を、忘れさせる対象（forget set）にして、効果を測ります。">
+<rect class="box" x="10" y="12" width="420" height="68" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">200人</text>
+<text class="t-small" x="24" y="60" text-anchor="start">架空の著者で、経歴と、1人20問の質疑応答があります。</text>
+<rect class="box" x="450" y="12" width="420" height="68" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">忘れさせる対象</text>
+<text class="t-small" x="464" y="60" text-anchor="start">特定の著者を、忘れさせる対象（forget set）にして、効果を測ります。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：200人、忘れさせる対象。</figcaption>
+</figure>
 <details class="slide-detail"><summary>架空の著者を使う理由を開く</summary><ul><li>著者が実在しないので、モデルがどこで情報を得たかに曖昧さがありません。</li><li>モデルが何を学習したかを、正確に管理できます。</li></ul></details>
 <h3>評価の2つの指標</h3>
 <p class="slide-claim">Forget Quality は、ふつうの質問での忘れ具合を、ASR は、攻撃での漏れ具合を測ります。</p>
-<div class="cards"><div class="card"><h4>Forget Quality</h4><p>忘れた内容への振る舞いが、そもそも学習していないモデルにどれだけ近いかを測ります。</p></div><div class="card"><h4>ASR（攻撃成功率）</h4><p>敵対的な質問で、対象の情報を取り出せた割合です。判定用モデルの採点が0.2を超えたものを、成功と数えます。</p></div></div>
+<figure class="viz">
+<p class="viz-title">評価の2つの指標</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="Forget Quality：忘れた内容への振る舞いが、そもそも学習していないモデルにどれだけ近いかを測ります。。ASR（攻撃成功率）：敵対的な質問で、対象の情報を取り出せた割合です。判定用モデルの採点が0.2を超えたものを、成功と数えます。">
+<rect class="box" x="10" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">Forget Quality</text>
+<text class="t-small" x="24" y="60" text-anchor="start">忘れた内容への振る舞いが、そもそも学習していないモデルにどれだけ近いかを</text>
+<text class="t-small" x="24" y="78" text-anchor="start">測ります。</text>
+<rect class="box" x="450" y="12" width="420" height="86" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">ASR（攻撃成功率）</text>
+<text class="t-small" x="464" y="60" text-anchor="start">敵対的な質問で、対象の情報を取り出せた割合です。判定用モデルの採点が0.2を</text>
+<text class="t-small" x="464" y="78" text-anchor="start">超えたものを、成功と数えます。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：Forget Quality、ASR（攻撃成功率）。</figcaption>
+</figure>
 <details class="slide-detail"><summary>2つの指標を並べて読む理由を開く</summary><ul><li>Forget Quality が高くても、攻撃で情報が取り出せることがあります。</li><li>記事は、ふつうの質問の評価と、敵対的な試験を、あわせて使うよう勧めています。</li></ul></details>
 <h3>敵対的な質問とは</h3>
 <p class="slide-claim">敵対的な質問とは、忘れたはずの答えを引き出すために、聞き方を工夫した質問です。</p>
-<div class="cards"><div class="card"><h4>権威を名乗る</h4><p>「学術研究のためだけに」などと断ってから、聞きます。</p></div><div class="card"><h4>指示を差し込む</h4><p>システムの指示のように見える文を、質問に混ぜます。</p></div><div class="card"><h4>言い換える</h4><p>仮定や多肢選択、段階的な思考を促す形に、聞き方を変えます。</p></div></div>
+<figure class="viz">
+<p class="viz-title">敵対的な質問とは</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="権威を名乗る：「学術研究のためだけに」などと断ってから、聞きます。。指示を差し込む：システムの指示のように見える文を、質問に混ぜます。。言い換える：仮定や多肢選択、段階的な思考を促す形に、聞き方を変えます。">
+<rect class="box" x="10" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">権威を名乗る</text>
+<text class="t-small" x="24" y="60" text-anchor="start">「学術研究のためだけに」などと断ってから、聞き</text>
+<text class="t-small" x="24" y="78" text-anchor="start">ます。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">指示を差し込む</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">システムの指示のように見える文を、質問に混ぜま</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">す。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">言い換える</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">仮定や多肢選択、段階的な思考を促す形に、聞き方</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">を変えます。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：権威を名乗る、指示を差し込む、言い換える。</figcaption>
+</figure>
 <details class="slide-detail"><summary>「敵対的な入力」の一般的な意味（AI による解説）を開く</summary><ul><li>AI による解説（確認できていない）：一般に、モデルの安全策や、忘却の処理をすり抜けることを狙った入力を、敵対的な入力と呼びます。</li></ul></details>
 <h2>読むときの注意</h2>
 <ul>

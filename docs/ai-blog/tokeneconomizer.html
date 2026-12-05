@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="AI コーディングエージェントの過去のセッションから学び、同じリポジトリでの将来の費用を下げるプラグイン TokenEconomizer を、用語と方法の解説を足して整理する。">
+<title>AI コーディングエージェントの費用を、過去の経験から下げる TokenEconomizer：Microsoft Research などの発表 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">AI ブログ</p><h1>AI コーディングエージェントの費用を、過去の経験から下げる TokenEconomizer：Microsoft Research などの発表</h1><p class="summary">AI コーディングエージェントの過去のセッションから学び、同じリポジトリでの将来の費用を下げるプラグイン TokenEconomizer を、用語と方法の解説を足して整理する。</p><p class="meta">初回公開 2026-12-05 ／ 更新日 2026-12-05</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p><strong>TokenEconomizer</strong>は、AI コーディングエージェントが同じリポジトリで過去に行ったセッションから学び、将来のセッションのトークン（費用）を減らす、オープンソースのプラグインです。エージェントやモデルは変えず、277件の実際のバグ修正で、費用を18.4〜30.9%下げ、成功率はおおむね保たれました。</p>
+</section>
+<h2>何を問い、どうやったか</h2>
+<h3>費用がかかるところ</h3>
+<p class="slide-claim">費用のむだは、同じ事実の再発見、使わないツール、失敗の泥沼の3つに集まっていました。</p>
+<figure class="viz">
+<p class="viz-title">費用がかかるところ</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="30%：5件以上の作業を終えたリポジトリで、過去の作業と同じだったツール呼び出し。16 / 23：毎ターン渡されるツールの説明のうち、一度も呼ばれなかった数。32%：失敗した17%のタスクが使った費用">
+<rect class="box" x="10" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="24" y="50" text-anchor="start">30%</text>
+<text class="t-small" x="24" y="78" text-anchor="start">5件以上の作業を終えたリポジトリで、過去の作業</text>
+<text class="t-small" x="24" y="96" text-anchor="start">と同じだったツール呼び出し</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="317.333" y="50" text-anchor="start">16 / 23</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">毎ターン渡されるツールの説明のうち、一度も呼ば</text>
+<text class="t-small" x="317.333" y="96" text-anchor="start">れなかった数</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="102" rx="6"></rect>
+<text class="t-number" x="610.667" y="50" text-anchor="start">32%</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">失敗した17%のタスクが使った費用</text>
+</svg>
+</div>
+<figcaption>数字は、記事のままです。</figcaption>
+</figure>
+<details class="slide-detail"><summary>調べ方と、既存のプラグインとの違いを開く</summary><ul><li>60件の SWE-Bench の課題を、Claude Code で、リポジトリごとに順に実行して調べました。</li><li>ほかのリポジトリの履歴と同じだったツール呼び出しは、7%でした。</li><li>固定の節約戦略を持つ3つのオープンソースのプラグインも試しましたが、リポジトリによって効いたり効かなかったりしました。記事は、費用の制御は、リポジトリに合わせる必要があると結論づけています。</li></ul></details>
+<h3>3つの手段</h3>
+<p class="slide-claim">セッションのログから学び、短いメモ、ツールの削減、失敗の繰り返しへの介入の3つで、エージェントを変えずに費用を下げます。</p>
+<figure class="viz">
+<p class="viz-title">TokenEconomizer の働き方</p>
+<p class="viz-sub">記事の図2をもとにした模式図</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 200" role="img" aria-label="終わったセッションのログを読み、リポジトリについて学び、3つの手段で次のセッションを軽くする。エージェントとモデルは変えない。セッションが終わるたびに、3つの手段をすべて更新する。">
+<defs><marker id="arrow-token-economizer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="10" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="105" y="56" text-anchor="middle">終わったセッションのログ</text><text class="t-small" x="105" y="76" text-anchor="middle">リポジトリごとに読む</text>
+<path class="arrow" d="M202,60 L230,60" marker-end="url(#arrow-token-economizer)"/>
+<rect class="box" x="234" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="329" y="56" text-anchor="middle">リポジトリについて学ぶ</text><text class="t-small" x="329" y="76" text-anchor="middle">制御する部分が更新される</text>
+<path class="arrow" d="M426,60 L453,60" marker-end="url(#arrow-token-economizer)"/>
+<rect class="box-key" x="457" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="552" y="56" text-anchor="middle">3つの手段</text><text class="t-small" x="552" y="76" text-anchor="middle">メモ・ツールの削減・介入</text>
+<path class="arrow" d="M649,60 L676,60" marker-end="url(#arrow-token-economizer)"/>
+<rect class="box" x="680" y="20" width="190" height="80" rx="6"></rect><text class="t-strong" x="775" y="56" text-anchor="middle">変えないエージェント</text><text class="t-small" x="775" y="76" text-anchor="middle">次のセッションを軽くする</text>
+<path class="arrow" d="M775,102 L775,150 L105,150 L105,104" marker-end="url(#arrow-token-economizer)"/>
+<text class="t-small" x="440" y="174" text-anchor="middle">セッションが終わるたびに、3つの手段をすべて更新する</text>
+</svg>
+</div>
+<figcaption>エージェントも、その裏のモデルも、変えずに動きます。</figcaption>
+</figure>
+<details class="slide-detail"><summary>3つの手段の中身を開く</summary><ul><li>マイクロスキル：リポジトリ固有の知識を、1行のメモにします。複数のセッションで確認されてから、エージェントの最初の文脈に加え、あとで反証されたら外します。</li><li>ツールの削減：履歴から、使われそうにないツールを外します。コマンドの実行と編集の中心的なツールは、常に残します。外したツールは、必要なら戻せます。</li><li>失敗の繰り返しへの介入：同じ失敗を繰り返すエージェントを見張り、判定用のモデルが、本当に詰まっているかを判断します。詰まっていれば、別の方法を示す短いメモを渡します。</li><li>公開されているプラグインでは、メモのあとも詰まっていれば、自分では止めず、開発者に知らせます。</li><li>報告された節約は、TokenEconomizer 自身のモデル呼び出しの費用も含みます。</li></ul></details>
+<h2>わかったこと</h2>
+<h3>費用の削減</h3>
+<p class="slide-claim">5つのエージェントとモデルの組み合わせで、1タスクあたりの平均費用が18.4〜30.9%下がり、成功率は、おおむね保たれました。</p>
+<figure class="viz">
+<p class="viz-title">費用の削減</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 110" role="img" aria-label="費用：6つのリポジトリの277件で、平均費用が18.4〜30.9%下がりました。。成功率：成功率（Pass@1）は、5つの組み合わせのうち4つで上がりました。。別の節約方法との違い：モデルの推論の努力を下げる方法は、同程度以上に節約しますが、性能が大きく落ちました。">
+<rect class="box" x="10" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">費用</text>
+<text class="t-small" x="24" y="60" text-anchor="start">6つのリポジトリの277件で、平均費用が18.4〜30.</text>
+<text class="t-small" x="24" y="78" text-anchor="start">9%下がりました。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">成功率</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">成功率（Pass@1）は、5つの組み合わせのうち4つ</text>
+<text class="t-small" x="317.333" y="78" text-anchor="start">で上がりました。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="86" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">別の節約方法との違い</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">モデルの推論の努力を下げる方法は、同程度以上に</text>
+<text class="t-small" x="610.667" y="78" text-anchor="start">節約しますが、性能が大きく落ちました。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：費用、成功率、別の節約方法との違い。</figcaption>
+</figure>
+<details class="slide-detail"><summary>評価の設定を開く</summary><ul><li>リポジトリごとに、履歴のない状態から始めました。</li><li>記事は、性能を落とさない方法の中で、30組（リポジトリと組み合わせ）のすべてで、最も多く節約した、と書いています。</li></ul></details>
+<h3>経験がたまるほど</h3>
+<p class="slide-claim">最初のうちは費用が増えることもありますが、6件目までに、すべてのリポジトリで、累積の費用がデフォルトを下回りました。</p>
+<figure class="viz">
+<p class="viz-title">経験がたまるほど</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 92" role="img" aria-label="最初の作業：TokenEconomizer が学んでいる間は、費用が増えることがあります。。6件目まで：すべてのリポジトリで、累積の費用が、デフォルトより低くなりました。">
+<rect class="box" x="10" y="12" width="420" height="68" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">最初の作業</text>
+<text class="t-small" x="24" y="60" text-anchor="start">TokenEconomizer が学んでいる間は、費用が増えることがあります。</text>
+<rect class="box" x="450" y="12" width="420" height="68" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">6件目まで</text>
+<text class="t-small" x="464" y="60" text-anchor="start">すべてのリポジトリで、累積の費用が、デフォルトより低くなりました。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：最初の作業、6件目まで。</figcaption>
+</figure>
+<details class="slide-detail"><summary>3つの手段の効き方を開く</summary><ul><li>3つの手段は、それぞれ単独でも節約し、3つを組み合わせると、削減が最も大きくなります。</li><li>累積の費用は、Claude Code で、履歴のない状態から始めた場合です。</li></ul></details>
+<h3>ほかの作業</h3>
+<p class="slide-claim">連続したウェブ開発で16.0〜21.2%、毎回別のリポジトリのセキュリティ監査でも6.4〜19.6%、費用が下がりました。</p>
+<figure class="viz">
+<p class="viz-title">ほかの作業</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 92" role="img" aria-label="ウェブ開発（Web-Bench）：連続した作業で、費用が16.0〜21.2%下がりました。。セキュリティ監査：毎回別のリポジトリの作業で、費用が6.4〜19.6%下がりました。">
+<rect class="box" x="10" y="12" width="420" height="68" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">ウェブ開発（Web-Bench）</text>
+<text class="t-small" x="24" y="60" text-anchor="start">連続した作業で、費用が16.0〜21.2%下がりました。</text>
+<rect class="box" x="450" y="12" width="420" height="68" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">セキュリティ監査</text>
+<text class="t-small" x="464" y="60" text-anchor="start">毎回別のリポジトリの作業で、費用が6.4〜19.6%下がりました。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：ウェブ開発（Web-Bench）、セキュリティ監査。</figcaption>
+</figure>
+<h2>難しい用語と方法の解説</h2>
+<h3>トークンと費用</h3>
+<p class="slide-claim">エージェントは、毎回、指示・ツールの説明・セッションの履歴をモデルに送り、そのやりとりの量（トークン）に応じて費用がかかります。</p>
+<figure class="viz">
+<p class="viz-title">トークンと費用</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 92" role="img" aria-label="毎回送るもの：指示、ツールの説明、セッションの履歴です（記事の説明）。。トークン：AI による解説（確認できていない）：モデルが文章を処理するときの単位です。">
+<rect class="box" x="10" y="12" width="420" height="68" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">毎回送るもの</text>
+<text class="t-small" x="24" y="60" text-anchor="start">指示、ツールの説明、セッションの履歴です（記事の説明）。</text>
+<rect class="box" x="450" y="12" width="420" height="68" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">トークン</text>
+<text class="t-small" x="464" y="60" text-anchor="start">AI による解説（確認できていない）：モデルが文章を処理するときの単位です。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：毎回送るもの、トークン。</figcaption>
+</figure>
+<h3>SWE-Bench と Pass@1</h3>
+<p class="slide-claim">SWE-Bench は、実際の GitHub の課題から作った、コードの修正力を測る課題集です。</p>
+<figure class="viz">
+<p class="viz-title">SWE-Bench と Pass@1</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 128" role="img" aria-label="SWE-Bench：実際の GitHub の課題と、対応する修正から作った2,294件の問題で、言語モデルが、コードを編集して課題を解決できるかを評価します（原論文の要旨で確認）。記事は、オープンソースの Python のバグ修正の課題集と説明しています。。Pass@1：AI による解説（確認できていない）：1回の試行で、課題が解けた割合を指す指標です。">
+<rect class="box" x="10" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">SWE-Bench</text>
+<text class="t-small" x="24" y="60" text-anchor="start">実際の GitHub の課題と、対応する修正から作った2,294件の問題で、言語モデ</text>
+<text class="t-small" x="24" y="78" text-anchor="start">ルが、コードを編集して課題を解決できるかを評価します（原論文の要旨で確認）</text>
+<text class="t-small" x="24" y="96" text-anchor="start">。記事は、オープンソースの Python のバグ修正の課題集と説明しています。</text>
+<rect class="box" x="450" y="12" width="420" height="104" rx="6"></rect>
+<text class="t-strong" x="464" y="38" text-anchor="start">Pass@1</text>
+<text class="t-small" x="464" y="60" text-anchor="start">AI による解説（確認できていない）：1回の試行で、課題が解けた割合を指す指</text>
+<text class="t-small" x="464" y="78" text-anchor="start">標です。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：SWE-Bench、Pass@1。</figcaption>
+</figure>
+<details class="slide-detail"><summary>Pass@1 を確認できていない理由を開く</summary><ul><li>Pass@k のもとになった論文（コード生成のモデルの評価の論文）の要旨は、Pass@1 の定義を載せておらず、確認できていません。</li></ul></details>
+<h3>ブラックボックスの費用制御</h3>
+<p class="slide-claim">エージェントの中身を変えず、エージェントが提供する入口だけを使うので、いま使っているエージェントと併用できます。</p>
+<figure class="viz">
+<p class="viz-title">ブラックボックスの費用制御</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 92" role="img" aria-label="変えないもの：エージェントも、その裏のモデルも、変えません。。要らないもの：専用の API キーは要りません。。学んだ内容の置き場：開発者の手元に残ります。">
+<rect class="box" x="10" y="12" width="273.333" height="68" rx="6"></rect>
+<text class="t-strong" x="24" y="38" text-anchor="start">変えないもの</text>
+<text class="t-small" x="24" y="60" text-anchor="start">エージェントも、その裏のモデルも、変えません。</text>
+<rect class="box" x="303.333" y="12" width="273.333" height="68" rx="6"></rect>
+<text class="t-strong" x="317.333" y="38" text-anchor="start">要らないもの</text>
+<text class="t-small" x="317.333" y="60" text-anchor="start">専用の API キーは要りません。</text>
+<rect class="box" x="596.667" y="12" width="273.333" height="68" rx="6"></rect>
+<text class="t-strong" x="610.667" y="38" text-anchor="start">学んだ内容の置き場</text>
+<text class="t-small" x="610.667" y="60" text-anchor="start">開発者の手元に残ります。</text>
+</svg>
+</div>
+<figcaption>枠の見出し：変えないもの、要らないもの、学んだ内容の置き場。</figcaption>
+</figure>
+<details class="slide-detail"><summary>公開されているものを開く</summary><ul><li>UC Berkeley、Microsoft Research、Microsoft Security の共同で作られた、オープンソースのプラグインです。</li><li>論文、コード、プロジェクトのページが公開されていると、記事が案内しています。</li></ul></details>
+<h2>読むときの注意</h2>
+<ul>
+<li>SWE-Bench は、オープンソースの Python のバグ修正の課題集です。結果は、6つのリポジトリ・277件・5つの組み合わせの範囲のものです。</li>
+<li>ウェブ開発とセキュリティ監査の数字は、範囲だけで、条件の詳細は確認していません。</li>
+<li>原論文（TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents）は、読んでいません。</li>
+<li>解説で確認できていない点：トークン、Pass@1 の定義。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>トークン</dt><dd>モデルがやりとりする文章の量を数える単位（AI による解説、確認できていない）。</dd>
+<dt>マイクロスキル</dt><dd>リポジトリ固有の知識を書いた、1行のメモ。</dd>
+<dt>ツールの削減</dt><dd>履歴から、使われそうにないツールを、エージェントの文脈から外すこと。</dd>
+<dt>失敗の繰り返しへの介入</dt><dd>同じ失敗を繰り返す作業に、別の方法を示すメモを渡すこと。</dd>
+<dt>SWE-Bench</dt><dd>実際の GitHub の課題から作った、コードの修正力を測る課題集。</dd>
+<dt>Pass@1</dt><dd>1回の試行で課題が解けた割合（AI による解説、確認できていない）。</dd>
+<dt>ブラックボックス</dt><dd>中身を変えず、外から使える入口だけで制御する方式。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月5日時点の情報です。元記事は、Microsoft Research Blog の「TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient」（2026年11月16日公開）です。</p>
+<p>用語の解説は、SWE-Benchの原論文などの一次情報で確認しました。「AI による解説（確認できていない）」は、確認できていない説明です。数字は記事のままで、再計算や検証はしていません。この解説をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-05</span>初回公開</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>
