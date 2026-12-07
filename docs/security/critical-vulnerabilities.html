@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -264,12 +250,34 @@ main.wrap { padding-top: 32px; }
 <p>11月6日追記（5）：<strong>Apache OFBiz</strong>（CVE-2026-83542。認証なしでコード実行、CVSS 9.8）、IBM Watson Speech Services Cartridge（CVE-2026-82418、9.8）、WatchGuard AuthPoint Gateway の4件、Firefox 159.0.1 を加えました。いずれも悪用は確認されていません。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">20<small>製品</small></p><p class="stat-label">悪用が報告・確認されている製品（10月27日と30日に3製品ずつ、10月31日に5製品を追加）</p></div>
-<div class="stat"><p class="stat-value">29<small>件</small></p><p class="stat-label">その製品のCVE（脆弱性の識別番号。10月27日に4件、10月30日に3件、10月31日に10件を追加）</p></div>
-<div class="stat"><p class="stat-value">2<small>製品</small></p><p class="stat-label">回避策が提供されていない（NetScaler、Cisco Secure Email Gateway）</p></div>
-<div class="stat"><p class="stat-value">10/14</p><p class="stat-label">Microsoft の10月の更新プログラムが公開された日</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 162" role="img" aria-label="数字で見る。20製品：悪用が報告・確認されている製品（10月27日と30日に3製品ずつ、10月31日に5製品を追加）。29件：その製品のCVE（脆弱性の識別番号。10月27日に4件、10月30日に3件、10月31日に10件を追加）。2製品：回避策が提供されていない（NetScaler、Cisco Secure Email Gateway）。10/14：Microsoft の10月の更新プログラムが公開された日。">
+<rect class="box" x="20.0" y="10" width="195.0" height="142" rx="6"><title>20製品</title></rect>
+<text class="t-number" x="36.0" y="46">20<tspan class="t-small">製品</tspan></text>
+<text class="t-small" x="36.0" y="72">悪用が報告・確認されている製</text>
+<text class="t-small" x="36.0" y="90">品（10月27日と30日に3製品ず</text>
+<text class="t-small" x="36.0" y="108">つ、10月31日に5製品を追加）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="142" rx="6"><title>29件</title></rect>
+<text class="t-number" x="251.0" y="46">29<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="251.0" y="72">その製品のCVE（脆弱性の識別</text>
+<text class="t-small" x="251.0" y="90">番号。10月27日に4件、10月30</text>
+<text class="t-small" x="251.0" y="108">日に3件、10月31日に10件を追</text>
+<text class="t-small" x="251.0" y="126">加）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="142" rx="6"><title>2製品</title></rect>
+<text class="t-number" x="466.0" y="46">2<tspan class="t-small">製品</tspan></text>
+<text class="t-small" x="466.0" y="72">回避策が提供されていない</text>
+<text class="t-small" x="466.0" y="90">（NetScaler、Cisco Secure</text>
+<text class="t-small" x="466.0" y="108">Email Gateway）</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="142" rx="6"><title>10/14</title></rect>
+<text class="t-number" x="681.0" y="46">10/14</text>
+<text class="t-small" x="681.0" y="72">Microsoft の10月の更新プログ</text>
+<text class="t-small" x="681.0" y="90">ラムが公開された日</text>
+</svg>
 </div>
+<figcaption>悪用が報告・確認された製品は20、CVE は29件で、2製品には回避策がありません。</figcaption>
+</figure>
 
 <h2>悪用が報告されている脆弱性</h2>
 <p>次の表は、悪用が報告されているものを、悪用の報告元とあわせて並べたものです。「対応」の欄で、更新のほかに回避策があるか、ないかも分かります。</p>
@@ -367,28 +375,22 @@ main.wrap { padding-top: 32px; }
 
 <h2>10月27日の追記：悪用が確認された3件（Arista VeloCloud Orchestrator、Collabora CODE Server、PHP）</h2>
 <p>開発元の発表と、米国の CISA の「悪用が確認された脆弱性のカタログ（KEV）」の原本から整理した。これまでの JPCERT/CC と IPA の資料にはなかった3製品・4件。</p>
-<div class="cards">
-<div class="card"><h3>Arista VeloCloud Orchestrator（CVE-2026-114625）</h3><p>SD-WAN の管理基盤。オンプレミス版の VCO に、認証済みの利用者がオペレーターの権限を得て、内部向けの機能（本来は外から使えない機能）に触れられる欠陥があり、VCO のホストに影響しうる。CVSS は、v3.1 で 9.9、v4.0 で 9.4。Arista は、この欠陥を自社で検知し、悪用されていることが分かっている、と書いている（10月22日の発表）。悪用に必要なのは、VCO の Web 画面へのネットワークアクセスと、有効な認証済みのセッション（最も低い組み込みの役割「Enterprise Read Only」でよい）。VCO は既定で公開されていて、露出を防ぐ設定はないとしている。対象は、5.2.x の 5.2.3.18 より前、6.1.x の 6.1.3.10 より前、6.4.x の 6.4.2.12 より前。ホスト型（Dedicated を含む）は修正済みで、VeloCloud Gateway と Edge は影響を受けない。CISA は10月23日にカタログへ追加し（SQL インジェクションの欠陥として記載）、対応の期限を10月26日とした。</p></div>
-<div class="card"><h3>Collabora Online - Built-in CODE Server（CVE-2026-110447）</h3><p>オンラインストレージ Nextcloud に、文書の編集機能を組み込む追加アプリ（richdocumentscode）の欠陥。proxy.php への要求で、認証なしに、Web サーバーの利用者の権限で OS のコマンドを実行される。攻撃が成り立つのは、内蔵の CODE サーバーが動いていないとき（コンテナの再起動、更新、クラッシュのあとなど）。開発元の勧告は、アプリを無効にするだけでは防げず、26.4.303 以上に更新するか、アプリを削除する必要があるとしている。サポートの終わった Nextcloud 29 以前は、Nextcloud を更新するか、アプリを削除する。単体の Collabora Online のサーバーは影響を受けない。以前の CVE-2025-66208 とは別の経路で、その修正では防げない。CISA は10月23日にカタログへ追加し、対応の期限を10月26日とした。修正に加えて、侵害の調査（フォレンジックの確認）も求めている。</p></div>
-<div class="card"><h3>PHP（CVE-2026-109618、CVE-2026-109619）</h3><p>CISA が10月26日にカタログへ追加し、対応の期限を10月29日とした。仕組みと対策は、別のまとめ「PHP の緊急の脆弱性 PHP2Shell」を参照。</p></div>
-</div>
+<ul>
+<li><strong>Arista VeloCloud Orchestrator（CVE-2026-114625）</strong>：SD-WAN の管理基盤。オンプレミス版の VCO に、認証済みの利用者がオペレーターの権限を得て、内部向けの機能（本来は外から使えない機能）に触れられる欠陥があり、VCO のホストに影響しうる。CVSS は、v3.1 で 9.9、v4.0 で 9.4。Arista は、この欠陥を自社で検知し、悪用されていることが分かっている、と書いている（10月22日の発表）。悪用に必要なのは、VCO の Web 画面へのネットワークアクセスと、有効な認証済みのセッション（最も低い組み込みの役割「Enterprise Read Only」でよい）。VCO は既定で公開されていて、露出を防ぐ設定はないとしている。対象は、5.2.x の 5.2.3.18 より前、6.1.x の 6.1.3.10 より前、6.4.x の 6.4.2.12 より前。ホスト型（Dedicated を含む）は修正済みで、VeloCloud Gateway と Edge は影響を受けない。CISA は10月23日にカタログへ追加し（SQL インジェクションの欠陥として記載）、対応の期限を10月26日とした。</li>
+<li><strong>Collabora Online - Built-in CODE Server（CVE-2026-110447）</strong>：オンラインストレージ Nextcloud に、文書の編集機能を組み込む追加アプリ（richdocumentscode）の欠陥。proxy.php への要求で、認証なしに、Web サーバーの利用者の権限で OS のコマンドを実行される。攻撃が成り立つのは、内蔵の CODE サーバーが動いていないとき（コンテナの再起動、更新、クラッシュのあとなど）。開発元の勧告は、アプリを無効にするだけでは防げず、26.4.303 以上に更新するか、アプリを削除する必要があるとしている。サポートの終わった Nextcloud 29 以前は、Nextcloud を更新するか、アプリを削除する。単体の Collabora Online のサーバーは影響を受けない。以前の CVE-2025-66208 とは別の経路で、その修正では防げない。CISA は10月23日にカタログへ追加し、対応の期限を10月26日とした。修正に加えて、侵害の調査（フォレンジックの確認）も求めている。</li>
+<li><strong>PHP（CVE-2026-109618、CVE-2026-109619）</strong>：CISA が10月26日にカタログへ追加し、対応の期限を10月29日とした。仕組みと対策は、別のまとめ「PHP の緊急の脆弱性 PHP2Shell」を参照。</li>
+</ul>
 <div class="note">
 <p><strong>筆者の整理</strong>：悪用の確認は、Arista では修正の発表と同時（10月22日）に開発元自身が示し、CISA のカタログには翌日に載った。PHP は、修正の公開（10月21日）から5日後にカタログへ載った。3件とも、追加から対応の期限までは3日と短い（10月23日→26日、10月26日→29日）。Arista の VCO と Collabora の CODE Server は、どちらも本体ではなく、管理の基盤や追加アプリという、見落としやすい位置の製品。Collabora の欠陥は、アプリを無効にするだけでは防げず、更新か削除が必要な点に注意が必要。</p>
 </div>
 
 <h2>10月30日の追記：10月28日に悪用が確認された3件（Cisco ASA・FTD、Linux カーネル、VMware ESX）と、WatchGuard の17件</h2>
 <p>Cisco の発表、米国の CISA の「悪用が確認された脆弱性のカタログ（KEV）」の原本、CVE の記録、WatchGuard の公開ページから整理しました。これまでの JPCERT/CC と IPA の資料にはなかった3製品・3件です。</p>
-<div class="cards">
-<div class="card"><h3>Cisco Secure Firewall の ASA・FTD（CVE-2026-76418）</h3><p>Remote Access SSL VPN サービスの欠陥で、認証されていない遠隔の攻撃者が、細工した要求を送るだけで、機器を予期せず再起動させ、サービス拒否の状態にできる。10月28日の公表。CVSS 3.1 で 8.6（高）。原因は、トンネルグループに二次認証を設定しているときの、論理の誤り。Cisco の PSIRT は、2026年10月に、実際に悪用されていることを把握したと書いている。</p>
-<p>脆弱になる条件は、次のすべてを満たす場合。1) 少なくとも1つのインターフェイスで SSL VPN が有効（実行中の設定に webvpn がある）。2) トンネルグループ（既定の DefaultWEBVPNGroup を含む）に、二次認証のサーバーグループが設定されている。VPN へのログインが成功している必要はない。Cloud-delivered Firewall、cdFMC、Secure Access、Secure FMC は影響を受けない。</p>
-<p>修正を直接行う回避策はない。一時的な緩和策として、DefaultWEBVPNGroup が二次認証を使わないなら、グループ一覧の公開（tunnel-group-list enable）を止める。使うなら、二次認証を外す（ただし VPN の安全性は下がる）。Cisco は、修正版への更新を強く勧めている。</p></div>
-<div class="card"><h3>Linux カーネル（CVE-2026-46300）</h3><p>CISA は10月28日に、カタログへ追加した（カタログ上の名称は「Linux Kernel Missing Initialization of a Variable Vulnerability」）。CVE の記録の公開は5月23日（Red Hat の公開は5月13日）で、追加までに5か月近くあった。</p>
-<p>内容は、ネットワークのデータをまとめる処理（skb_try_coalesce）で、「共有された領域を含む」という印が引き継がれないこと。IPsec の ESP の受信処理がその印を見て動きを決めるため、印が消えると、ページキャッシュ（ファイルの内容を保持するメモリ）に結びついた領域の上で、その場で復号してしまう。ローカルの低い権限の利用者が、ページキャッシュに任意のバイトを書き込めるようになる。Red Hat は「Fragnesia」の名で、Dirty Frag という脆弱性の変種として説明している。CVSS 3.1 で 7.8（高。ローカルから）。</p>
-<p>修正は、安定版のカーネルで 5.10.257、5.15.208、6.1.174、6.6.141、6.12.91、6.18.33、7.0.10 など。ディストリビューションの更新で確認する。</p></div>
-<div class="card"><h3>VMware ESX（CVE-2026-41709）</h3><p>CISA は10月28日に、カタログへ追加した（カタログ上の名称は「Broadcom VMWare ESX Insufficient Logging Vulnerability」）。CVE の記録の公開は7月30日。</p>
-<p>内容は、悪意のある管理者が、特定の操作を、記録（ログ）に残さずに実行できること。CVSS 3.1 で 2.7（低）。深刻度は最も低い区分だが、悪用が確認されたとしてカタログに載った。悪用の具体的な内容は、CISA の原本には書かれていない。</p>
-<p>対象は、ESX の 9.1.x（ESXi-9.1.0.0-25370933 より前）、9.0.x（ESXi-9.0.2.0100-25595025 より前）、8.0（ESXi80U3j-25429389 より前）と、これを含む VMware Cloud Foundation、vSphere Foundation、Telco Cloud Platform。</p></div>
-</div>
+<ul>
+<li><strong>Cisco Secure Firewall の ASA・FTD（CVE-2026-76418）</strong>：Remote Access SSL VPN サービスの欠陥で、認証されていない遠隔の攻撃者が、細工した要求を送るだけで、機器を予期せず再起動させ、サービス拒否の状態にできる。10月28日の公表。CVSS 3.1 で 8.6（高）。原因は、トンネルグループに二次認証を設定しているときの、論理の誤り。Cisco の PSIRT は、2026年10月に、実際に悪用されていることを把握したと書いている。脆弱になる条件は、次のすべてを満たす場合。1) 少なくとも1つのインターフェイスで SSL VPN が有効（実行中の設定に webvpn がある）。2) トンネルグループ（既定の DefaultWEBVPNGroup を含む）に、二次認証のサーバーグループが設定されている。VPN へのログインが成功している必要はない。Cloud-delivered Firewall、cdFMC、Secure Access、Secure FMC は影響を受けない。修正を直接行う回避策はない。一時的な緩和策として、DefaultWEBVPNGroup が二次認証を使わないなら、グループ一覧の公開（tunnel-group-list enable）を止める。使うなら、二次認証を外す（ただし VPN の安全性は下がる）。Cisco は、修正版への更新を強く勧めている。</li>
+<li><strong>Linux カーネル（CVE-2026-46300）</strong>：CISA は10月28日に、カタログへ追加した（カタログ上の名称は「Linux Kernel Missing Initialization of a Variable Vulnerability」）。CVE の記録の公開は5月23日（Red Hat の公開は5月13日）で、追加までに5か月近くあった。内容は、ネットワークのデータをまとめる処理（skb_try_coalesce）で、「共有された領域を含む」という印が引き継がれないこと。IPsec の ESP の受信処理がその印を見て動きを決めるため、印が消えると、ページキャッシュ（ファイルの内容を保持するメモリ）に結びついた領域の上で、その場で復号してしまう。ローカルの低い権限の利用者が、ページキャッシュに任意のバイトを書き込めるようになる。Red Hat は「Fragnesia」の名で、Dirty Frag という脆弱性の変種として説明している。CVSS 3.1 で 7.8（高。ローカルから）。修正は、安定版のカーネルで 5.10.257、5.15.208、6.1.174、6.6.141、6.12.91、6.18.33、7.0.10 など。ディストリビューションの更新で確認する。</li>
+<li><strong>VMware ESX（CVE-2026-41709）</strong>：CISA は10月28日に、カタログへ追加した（カタログ上の名称は「Broadcom VMWare ESX Insufficient Logging Vulnerability」）。CVE の記録の公開は7月30日。内容は、悪意のある管理者が、特定の操作を、記録（ログ）に残さずに実行できること。CVSS 3.1 で 2.7（低）。深刻度は最も低い区分だが、悪用が確認されたとしてカタログに載った。悪用の具体的な内容は、CISA の原本には書かれていない。対象は、ESX の 9.1.x（ESXi-9.1.0.0-25370933 より前）、9.0.x（ESXi-9.0.2.0100-25595025 より前）、8.0（ESXi80U3j-25429389 より前）と、これを含む VMware Cloud Foundation、vSphere Foundation、Telco Cloud Platform。</li>
+</ul>
 
 <div class="table-wrap">
 <table>
@@ -431,18 +433,15 @@ main.wrap { padding-top: 32px; }
 
 <h2>10月31日の追記：10月20〜30日に CISA のカタログに加わった脆弱性（GitLab ほか6製品）と、深刻度の高い修正</h2>
 <p>米国の CISA の「悪用が確認された脆弱性のカタログ（KEV）」の原本（10月30日時点）と、各開発元の発表から整理しました。これまでの JPCERT/CC と IPA の資料、このまとめの追記になかった5製品・10件（GitLab、Plex Media Server、Siemens Software Center、Adobe Commerce・Magento、Google Brotli）です。Ivanti Connect Secure は追加2件、Cisco は掲載日の確認です。あわせて、悪用は確認されていないが深刻度の高い修正（Splunk Enterprise、Apache Tomcat、ヤマハ NWR100）を加えます。</p>
-<div class="cards">
-<div class="card"><h3>GitLab（CVE-2026-97229）</h3><p>CISA が10月29日に追加し、対応の期限を11月1日とした。CI/CD の設定に含まれる正規表現のコンパイルで起きる整数オーバーフローで、細工した正規表現によって、認証をしていない人が GitLab のサーバー上でコードを実行できる可能性がある（深刻度 Critical、CVSS 10.0）。GitLab は10月12日に 19.4.2、19.3.5、19.2.8 で修正した。10月25日の追記の CVE-2026-110264（10月21日の緊急パッチ）とは別の番号で、同じ原因の系統。</p>
-<p>根本原因は、GitLab が使う Ruby の正規表現エンジン（Onigmo）の欠陥。Ruby は10月23日に 4.0.9、3.4.12、3.3.13 で修正し、GitLab が公表した4件（CVE-2026-89078、93577、97229、110264）の元の不具合がこの3版に入っていると書いている。CISA は、同じ問題が GitLab 以外の製品にも影響しうる、と注記している。Ruby は、利用者が与えた文字列から正規表現を作る使い方（Regexp.new など）で影響を受け、実行時間の制限（Regexp.timeout）や、パターンの長さの制限では防げない、としている。GitLab の更新だけでは足りないことがあり、自分の Ruby で GitLab を動かしている場合は、Ruby 自体の更新も必要。</p>
-<p>悪用の一例（Alpine Linux の公表、10月28日）：10月20日と21日に、新規登録されたアカウントが、細工した CI 設定を送り、更新前（修正の公開から1週間後）の GitLab のワーカーが8回クラッシュした。うち4回は、攻撃が途中の段階まで進んで失敗した。10月22日に 19.3.6 へ更新したが、修正は GitLab 公式のパッケージの Ruby にだけ入っていて、自前の Ruby のコンテナは脆弱なまま（10月26日に気づいた）。攻撃が成功した証拠は見つからず、改ざんされた形跡もない（リリースとパッケージは、サーバー外の記録と照合して確認）。ただし、成功した攻撃は痕跡を残さず、一部のログが失われているため、成功を排除できず、GitLab を作り直した。</p></div>
-<div class="card"><h3>Cisco Secure Firewall の ASA・FTD（CVE-2026-76418）</h3><p>10月30日の追記の件。CISA のカタログへの追加は10月29日で、対応の期限は11月1日（Cisco の公表は10月28日）。</p></div>
-<div class="card"><h3>Ivanti Connect Secure の追加2件</h3><p>CVE-2026-104935（認証回避。10月13日にカタログ入り）に加えて、CVE-2026-111357（重要な機能の認証の欠如。ローカルで認証済みの人が権限を昇格できる）と CVE-2026-118527（予測できるファイル名。遠隔の認証済みの人が、ディスク上の既知の場所に、任意の内容のファイルを置ける）が、10月30日に追加された。CISA は、3件を連鎖して悪用できる、と書いている。対応の期限は、111357 が11月2日、118527 が11月13日。Ivanti の勧告ページは本文を取得できなかった。</p></div>
-<div class="card"><h3>Plex Media Server（4件：CVE-2026-96652、96654、96655、96656）</h3><p>CISA が10月20日に追加。いずれも連鎖して悪用できると書かれている。96652 は SSRF で、任意の X-Plex-Token の値で、サーバーに攻撃者が選んだ宛先へ POST させられる。96654 は URI スキームの不適切な無害化で、ほかのプラグインの関数を、攻撃者のパラメーターで呼べる。96655 も SSRF で、認証済みの人が、動画の変換のパスのパラメーターから、任意の内部・外部のアドレスへ要求できる。96656 はファイル名・パスの外部制御で、管理者が、読み込み時に実行されうる任意のファイルを書ける。期限は、96654 と 96656 が10月23日、96652 と 96655 が11月3日。</p>
-<p>Plex は、9月1日の発表で、Plex Media Server 1.43.3 と Plex Desktop 1.115.0 で複数のセキュリティの問題に対処したとして、更新を勧めている（その時点では CVE は未公表で、あとで公表するとしていた）。</p></div>
-<div class="card"><h3>Siemens Software Center（CVE-2026-110936）</h3><p>DLL サイドローディング（読み込む DLL の検索先を制御できない問題）。認証済みのローカルの人が、アプリが探すフォルダーに細工した DLL を置き、アプリの権限でコードを実行できる。CVSS 3.1 で 6.7、4.0 で 8.4。Siemens は10月15日に公表し、10月19日の更新で「現在知られている悪用」について別の記事を参照するよう書いた。V4.0.9.8 未満が対象で、既存の版は次の起動時に自動更新される。CISA が10月20日に追加し、期限は11月3日。</p></div>
-<div class="card"><h3>Adobe Commerce・Magento（CVE-2026-48356）</h3><p>任意の種類のファイルを無制限にアップロードできる欠陥で、コードを実行される可能性がある。Adobe の更新（APSB26-73）は7月14日で、その時点の発表は「悪用は把握していない」だった。CISA が10月27日にカタログへ追加し、期限は11月10日。修正の公開から3か月以上たって、悪用が確認された。</p></div>
-<div class="card"><h3>Google Brotli（CVE-2026-111497）</h3><p>CISA が10月27日に追加（期限11月10日）。リモートの認証されていない人が、細工された Brotli 圧縮データで、デコーダーの状態のメモリを壊し、メモリの内容の開示、サービス拒否、場合によってはコードの実行ができる。仕組みは、別のまとめ「Brotli のデコーダーの欠陥」を参照。</p></div>
-</div>
+<ul>
+<li><strong>GitLab（CVE-2026-97229）</strong>：CISA が10月29日に追加し、対応の期限を11月1日とした。CI/CD の設定に含まれる正規表現のコンパイルで起きる整数オーバーフローで、細工した正規表現によって、認証をしていない人が GitLab のサーバー上でコードを実行できる可能性がある（深刻度 Critical、CVSS 10.0）。GitLab は10月12日に 19.4.2、19.3.5、19.2.8 で修正した。10月25日の追記の CVE-2026-110264（10月21日の緊急パッチ）とは別の番号で、同じ原因の系統。根本原因は、GitLab が使う Ruby の正規表現エンジン（Onigmo）の欠陥。Ruby は10月23日に 4.0.9、3.4.12、3.3.13 で修正し、GitLab が公表した4件（CVE-2026-89078、93577、97229、110264）の元の不具合がこの3版に入っていると書いている。CISA は、同じ問題が GitLab 以外の製品にも影響しうる、と注記している。Ruby は、利用者が与えた文字列から正規表現を作る使い方（Regexp.new など）で影響を受け、実行時間の制限（Regexp.timeout）や、パターンの長さの制限では防げない、としている。GitLab の更新だけでは足りないことがあり、自分の Ruby で GitLab を動かしている場合は、Ruby 自体の更新も必要。悪用の一例（Alpine Linux の公表、10月28日）：10月20日と21日に、新規登録されたアカウントが、細工した CI 設定を送り、更新前（修正の公開から1週間後）の GitLab のワーカーが8回クラッシュした。うち4回は、攻撃が途中の段階まで進んで失敗した。10月22日に 19.3.6 へ更新したが、修正は GitLab 公式のパッケージの Ruby にだけ入っていて、自前の Ruby のコンテナは脆弱なまま（10月26日に気づいた）。攻撃が成功した証拠は見つからず、改ざんされた形跡もない（リリースとパッケージは、サーバー外の記録と照合して確認）。ただし、成功した攻撃は痕跡を残さず、一部のログが失われているため、成功を排除できず、GitLab を作り直した。</li>
+<li><strong>Cisco Secure Firewall の ASA・FTD（CVE-2026-76418）</strong>：10月30日の追記の件。CISA のカタログへの追加は10月29日で、対応の期限は11月1日（Cisco の公表は10月28日）。</li>
+<li><strong>Ivanti Connect Secure の追加2件</strong>：CVE-2026-104935（認証回避。10月13日にカタログ入り）に加えて、CVE-2026-111357（重要な機能の認証の欠如。ローカルで認証済みの人が権限を昇格できる）と CVE-2026-118527（予測できるファイル名。遠隔の認証済みの人が、ディスク上の既知の場所に、任意の内容のファイルを置ける）が、10月30日に追加された。CISA は、3件を連鎖して悪用できる、と書いている。対応の期限は、111357 が11月2日、118527 が11月13日。Ivanti の勧告ページは本文を取得できなかった。</li>
+<li><strong>Plex Media Server（4件：CVE-2026-96652、96654、96655、96656）</strong>：CISA が10月20日に追加。いずれも連鎖して悪用できると書かれている。96652 は SSRF で、任意の X-Plex-Token の値で、サーバーに攻撃者が選んだ宛先へ POST させられる。96654 は URI スキームの不適切な無害化で、ほかのプラグインの関数を、攻撃者のパラメーターで呼べる。96655 も SSRF で、認証済みの人が、動画の変換のパスのパラメーターから、任意の内部・外部のアドレスへ要求できる。96656 はファイル名・パスの外部制御で、管理者が、読み込み時に実行されうる任意のファイルを書ける。期限は、96654 と 96656 が10月23日、96652 と 96655 が11月3日。Plex は、9月1日の発表で、Plex Media Server 1.43.3 と Plex Desktop 1.115.0 で複数のセキュリティの問題に対処したとして、更新を勧めている（その時点では CVE は未公表で、あとで公表するとしていた）。</li>
+<li><strong>Siemens Software Center（CVE-2026-110936）</strong>：DLL サイドローディング（読み込む DLL の検索先を制御できない問題）。認証済みのローカルの人が、アプリが探すフォルダーに細工した DLL を置き、アプリの権限でコードを実行できる。CVSS 3.1 で 6.7、4.0 で 8.4。Siemens は10月15日に公表し、10月19日の更新で「現在知られている悪用」について別の記事を参照するよう書いた。V4.0.9.8 未満が対象で、既存の版は次の起動時に自動更新される。CISA が10月20日に追加し、期限は11月3日。</li>
+<li><strong>Adobe Commerce・Magento（CVE-2026-48356）</strong>：任意の種類のファイルを無制限にアップロードできる欠陥で、コードを実行される可能性がある。Adobe の更新（APSB26-73）は7月14日で、その時点の発表は「悪用は把握していない」だった。CISA が10月27日にカタログへ追加し、期限は11月10日。修正の公開から3か月以上たって、悪用が確認された。</li>
+<li><strong>Google Brotli（CVE-2026-111497）</strong>：CISA が10月27日に追加（期限11月10日）。リモートの認証されていない人が、細工された Brotli 圧縮データで、デコーダーの状態のメモリを壊し、メモリの内容の開示、サービス拒否、場合によってはコードの実行ができる。仕組みは、別のまとめ「Brotli のデコーダーの欠陥」を参照。</li>
+</ul>
 
 <h3>悪用は確認されていないが、深刻度が高いもの（開発元の発表）</h3>
 <ul>
@@ -455,12 +454,38 @@ main.wrap { padding-top: 32px; }
 
 <h2>11月6日の追記：HPE Networking の無線 OS（AOS-8・AOS-10）で72件を修正、うち8件が CVSS 10.0</h2>
 <p>HPE Networking の勧告 HPESBNW05162（10月22日公開、版1。最終更新も10月22日）から整理しました。悪用は確認されていませんが、深刻度が Critical の33件のうち8件が CVSS 10.0 で、勧告自身が、複雑さ・範囲・影響を理由に、更新を強く求めています。</p>
-<div class="cards">
-<div class="card"><h3>対象の製品</h3><p>Mobility Conductor、Mobility Controller、Mobility Gateway（HPE Networking Central が管理するもの）、AOS-10 のアクセスポイント、AOS-8 の Instant アクセスポイント。ほかの HPE Networking の製品は影響を受けない。</p></div>
-<div class="card"><h3>72件の内訳</h3><p>深刻度は Critical 33、High 31、Medium 7、Low 1。ほとんどが HPE の社内の調査で見つかったもので、SQL インジェクションの2件は、バグ報奨金プログラムへの外部の報告も含む。</p></div>
-<div class="card"><h3>影響を受ける版と修正版</h3><p>AOS-10.8 は 10.8.1.1 以下（修正 10.8.1.2 以上）、AOS-10.7 は 10.7.2.6 以下（10.7.2.7 以上）、AOS-10.4 は 10.4.1.13 以下（10.4.1.14 以上）、AOS-8.13 は 8.13.3.0 以下（8.13.3.1 以上）、AOS-8.10 は 8.10.0.23 以下（8.10.0.24 以上）。ソフトの入手は、HPE Networking のサポートポータル。</p></div>
-<div class="card"><h3>回避策と悪用の状況</h3><p>コマンドラインと Web の管理インターフェースを、専用のレイヤー2のセグメント（VLAN）に置くか、レイヤー3以上のファイアウォールで制限する。あわせて、操作と資源の使用を記録する仕組みを置く。HPE は、勧告の公開時点（10月22日）で、公開の議論や攻撃コードを把握していないとしている。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 298" role="img" aria-label="HPE の勧告は、対象の製品に72件の脆弱性をまとめて直すものです。 対象の製品：Mobility Conductor、Mobility Controller、Mobility Gateway（HPE Networking Central が管理するもの）、AOS-10 のアクセスポイント、AOS-8 の Instant アクセスポイント。ほかの HPE Networking の製品は影響を受けない。 72件の内訳：深刻度は Critical 33、High 31、Medium 7、Low 1。ほとんどが HPE の社内の調査で見つかったもので、SQL インジェクションの2件は、バグ報奨金プログラムへの外部の報告も含む。 影響を受ける版と修正版：AOS-10.8 は 10.8.1.1 以下（修正 10.8.1.2 以上）、AOS-10.7 は 10.7.2.6 以下（10.7.2.7 以上）、AOS-10.4 は 10.4.1.13 以下（10.4.1.14 以上）、AOS-8.13 は 8.13.3.0 以下（8.13.3.1 以上）、AOS-8.10 は 8.10.0.23 以下（8.10.0.24 以上）。ソフトの入手は、HPE Networking のサポートポータル。 回避策と悪用の状況：コマンドラインと Web の管理インターフェースを、専用のレイヤー2のセグメント（VLAN）に置くか、レイヤー3以上のファイアウォールで制限する。あわせて、操作と資源の使用を記録する仕組みを置く。HPE は、勧告の公開時点（10月22日）で、公開の議論や攻撃コードを把握していないとしている。">
+<rect class="box" x="20.0" y="10" width="412.0" height="122" rx="6"><title>対象の製品</title></rect>
+<text class="t-strong" x="34.0" y="32">対象の製品</text>
+<text x="34.0" y="56">Mobility Conductor、Mobility Controller、Mobility</text>
+<text x="34.0" y="74">Gateway（HPE Networking Central が管理するもの）、AOS-10</text>
+<text x="34.0" y="92">のアクセスポイント、AOS-8 の Instant アクセスポイント。ほか</text>
+<text x="34.0" y="110">の HPE Networking の製品は影響を受けない。</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="122" rx="6"><title>72件の内訳</title></rect>
+<text class="t-strong" x="462.0" y="32">72件の内訳</text>
+<text x="462.0" y="56">深刻度は Critical 33、High 31、Medium 7、Low 1。ほとんどが</text>
+<text x="462.0" y="74">HPE の社内の調査で見つかったもので、SQL インジェクションの2</text>
+<text x="462.0" y="92">件は、バグ報奨金プログラムへの外部の報告も含む。</text>
+<rect class="box" x="20.0" y="148" width="412.0" height="140" rx="6"><title>影響を受ける版と修正版</title></rect>
+<text class="t-strong" x="34.0" y="170">影響を受ける版と修正版</text>
+<text x="34.0" y="194">AOS-10.8 は 10.8.1.1 以下（修正 10.8.1.2 以上）、AOS-10.7</text>
+<text x="34.0" y="212">は 10.7.2.6 以下（10.7.2.7 以上）、AOS-10.4 は 10.4.1.13 以</text>
+<text x="34.0" y="230">下（10.4.1.14 以上）、AOS-8.13 は 8.13.3.0 以下（8.13.3.1</text>
+<text x="34.0" y="248">以上）、AOS-8.10 は 8.10.0.23 以下（8.10.0.24 以上）。ソフ</text>
+<text x="34.0" y="266">トの入手は、HPE Networking のサポートポータル。</text>
+<rect class="box" x="448.0" y="148" width="412.0" height="140" rx="6"><title>回避策と悪用の状況</title></rect>
+<text class="t-strong" x="462.0" y="170">回避策と悪用の状況</text>
+<text x="462.0" y="194">コマンドラインと Web の管理インターフェースを、専用のレイヤー2</text>
+<text x="462.0" y="212">のセグメント（VLAN）に置くか、レイヤー3以上のファイアウォー</text>
+<text x="462.0" y="230">ルで制限する。あわせて、操作と資源の使用を記録する仕組みを置く。</text>
+<text x="462.0" y="248">HPE は、勧告の公開時点（10月22日）で、公開の議論や攻撃コード</text>
+<text x="462.0" y="266">を把握していないとしている。</text>
+</svg>
 </div>
+<figcaption>HPE の勧告は、対象の製品に72件の脆弱性をまとめて直すものです。</figcaption>
+</figure>
 <h3>CVSS 10.0（v3.1）の8件</h3>
 <p>いずれもネットワーク越しで、認証も利用者の操作も要りません。一部は「攻撃者の制御の及ばない条件が揃えば」とされています。脆弱なインターフェースは、勧告では「影響を受けるインターフェース」とだけあり、名前が書かれていないものが多く、CVE-2026-79845 だけ PAPI プロトコルと明記されています。</p>
 <ul>
@@ -677,11 +702,30 @@ main.wrap { padding-top: 32px; }
 <li><strong>悪用の有無：</strong>GitLab の発表には、悪用が確認されたという記述はありません。検知の方法を公開した、とだけ書かれています。</li>
 </ul>
 
-<div class="cards">
-<div class="card"><h3>すぐに更新する</h3><p>自分で運用している GitLab は、使っている系統に合わせて、19.5.1、19.4.3、19.3.6、19.2.9、19.1.9、19.0.10、18.11.13 のいずれかに更新します。</p></div>
-<div class="card"><h3>検知ルールで見張る</h3><p>更新できるまでの間は、GitLab が公開した2つの検知ルールで、悪用の試みを監視します。</p></div>
-<div class="card"><h3>GitLab.com は対応不要</h3><p>GitLab.com は更新済みです。GitLab Dedicated も、19.3.5-internal0 と 19.4.2-internal0 以降なら、対応の必要はありません。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 142" role="img" aria-label="悪用は確認されていなくても、すぐに更新し、検知ルールで見張ることが勧められています。 すぐに更新する：自分で運用している GitLab は、使っている系統に合わせて、19.5.1、19.4.3、19.3.6、19.2.9、19.1.9、19.0.10、18.11.13 のいずれかに更新します。 検知ルールで見張る：更新できるまでの間は、GitLab が公開した2つの検知ルールで、悪用の試みを監視します。 GitLab.com は対応不要：GitLab.com は更新済みです。GitLab Dedicated も、19.3.5-internal0 と 19.4.2-internal0 以降なら、対応の必要はありません。">
+<rect class="box" x="20.0" y="10" width="269.3" height="122" rx="6"><title>すぐに更新する</title></rect>
+<text class="t-strong" x="34.0" y="32">すぐに更新する</text>
+<text x="34.0" y="56">自分で運用している GitLab は、使って</text>
+<text x="34.0" y="74">いる系統に合わせて、19.5.1、19.4.3、</text>
+<text x="34.0" y="92">19.3.6、19.2.9、19.1.9、19.0.10、</text>
+<text x="34.0" y="110">18.11.13 のいずれかに更新します。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="122" rx="6"><title>検知ルールで見張る</title></rect>
+<text class="t-strong" x="319.3" y="32">検知ルールで見張る</text>
+<text x="319.3" y="56">更新できるまでの間は、GitLab が公開し</text>
+<text x="319.3" y="74">た2つの検知ルールで、悪用の試みを監視</text>
+<text x="319.3" y="92">します。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="122" rx="6"><title>GitLab.com は対応不要</title></rect>
+<text class="t-strong" x="604.7" y="32">GitLab.com は対応不要</text>
+<text x="604.7" y="56">GitLab.com は更新済みです。GitLab</text>
+<text x="604.7" y="74">Dedicated も、19.3.5-internal0 と</text>
+<text x="604.7" y="92">19.4.2-internal0 以降なら、対応の必</text>
+<text x="604.7" y="110">要はありません。</text>
+</svg>
 </div>
+<figcaption>悪用は確認されていなくても、すぐに更新し、検知ルールで見張ることが勧められています。</figcaption>
+</figure>
 
 <div class="note">
 <p><strong>JPCERT/CC の週次レポートとの関係</strong>：JPCERT/CC の10月21日の週次レポートも、「GitLab に複数の脆弱性」を取り上げました。GitLab 19.4.2 の修正のうち、整数オーバーフローの脆弱性（CVE-2026-97229）について、JPCERT/CC は、概念実証コードが公開されていることを確認しています。10月21日の緊急パッチの CVE-2026-110264 とは、CVE の番号が別です。</p>
@@ -745,29 +789,58 @@ main.wrap { padding-top: 32px; }
 </figure>
 
 <h3>侵害調査で示されている要点</h3>
-<div class="cards">
-<div class="card"><h3>NetScaler</h3><p>Mandiant と GTIG の報告では、確認された侵害事例で、Web シェルの設置や、侵害後のアクセス維持を目的とした活動がありました。</p>
-<ul><li>Web サーバーの設定ファイル（/etc/httpd.conf）の不審な変更</li><li>VPN 関連ディレクトリの不審なファイル</li><li>DTLS のハンドシェイク失敗、NSPPE プロセスの異常終了</li><li>/tmp の不審なファイル、/bin/sh の不審な SUID 権限</li></ul></div>
-<div class="card"><h3>Cisco Secure Email Gateway</h3><p>root 権限で攻撃が成功した場合、ログや痕跡が削除されている可能性があります。製品上のログだけでなく、周辺機器などのネットワークログと突き合わせて調べます。</p><p>JPCERT/CC は、別の脆弱性（CVE-2025-20393）を悪用した侵害が国内で発生したことを確認しています。</p></div>
-<div class="card"><h3>SiteGuard Server Edition</h3><p>開発者によると、アップデートの完了後に、侵害の痕跡が削除される可能性があります。</p><p>該当バージョンを使っている場合は、Web 管理画面で「診断情報」を取得し、攻撃の痕跡を保全してからアップデートします。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 286" role="img" aria-label="侵害の調査では、製品ごとに見るべき点が示されています。 NetScaler：Mandiant と GTIG の報告では、確認された侵害事例で、Web シェルの設置や、侵害後のアクセス維持を目的とした活動がありました。。Web サーバーの設定ファイル（/etc/httpd.conf）の不審な変更。VPN 関連ディレクトリの不審なファイル。DTLS のハンドシェイク失敗、NSPPE プロセスの異常終了。/tmp の不審なファイル、/bin/sh の不審な SUID 権限 Cisco Secure Email Gateway：root 権限で攻撃が成功した場合、ログや痕跡が削除されている可能性があります。製品上のログだけでなく、周辺機器などのネットワークログと突き合わせて調べます。。JPCERT/CC は、別の脆弱性（CVE-2025-20393）を悪用した侵害が国内で発生したことを確認しています。 SiteGuard Server Edition：開発者によると、アップデートの完了後に、侵害の痕跡が削除される可能性があります。。該当バージョンを使っている場合は、Web 管理画面で「診断情報」を取得し、攻撃の痕跡を保全してからアップデートします。">
+<rect class="box" x="20.0" y="10" width="269.3" height="266" rx="6"><title>NetScaler</title></rect>
+<text class="t-strong" x="34.0" y="32">NetScaler</text>
+<text x="34.0" y="56">Mandiant と GTIG の報告では、確認さ</text>
+<text x="34.0" y="74">れた侵害事例で、Web シェルの設置や、侵</text>
+<text x="34.0" y="92">害後のアクセス維持を目的とした活動があ</text>
+<text x="34.0" y="110">りました。</text>
+<text x="34.0" y="128">・</text>
+<text x="46.0" y="128">Web サーバーの設定ファイル</text>
+<text x="46.0" y="146">（/etc/httpd.conf）の不審な変更</text>
+<text x="34.0" y="164">・</text>
+<text x="46.0" y="164">VPN 関連ディレクトリの不審なファイ</text>
+<text x="46.0" y="182">ル</text>
+<text x="34.0" y="200">・</text>
+<text x="46.0" y="200">DTLS のハンドシェイク失敗、NSPPE</text>
+<text x="46.0" y="218">プロセスの異常終了</text>
+<text x="34.0" y="236">・</text>
+<text x="46.0" y="236">/tmp の不審なファイル、/bin/sh の不</text>
+<text x="46.0" y="254">審な SUID 権限</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="266" rx="6"><title>Cisco Secure Email Gateway</title></rect>
+<text class="t-strong" x="319.3" y="32">Cisco Secure Email Gateway</text>
+<text x="319.3" y="56">root 権限で攻撃が成功した場合、ログや</text>
+<text x="319.3" y="74">痕跡が削除されている可能性があります。</text>
+<text x="319.3" y="92">製品上のログだけでなく、周辺機器などの</text>
+<text x="319.3" y="110">ネットワークログと突き合わせて調べます。</text>
+<text x="319.3" y="128">JPCERT/CC は、別の脆弱性</text>
+<text x="319.3" y="146">（CVE-2025-20393）を悪用した侵害が</text>
+<text x="319.3" y="164">国内で発生したことを確認しています。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="266" rx="6"><title>SiteGuard Server Edition</title></rect>
+<text class="t-strong" x="604.7" y="32">SiteGuard Server Edition</text>
+<text x="604.7" y="56">開発者によると、アップデートの完了後に、</text>
+<text x="604.7" y="74">侵害の痕跡が削除される可能性があります。</text>
+<text x="604.7" y="92">該当バージョンを使っている場合は、Web</text>
+<text x="604.7" y="110">管理画面で「診断情報」を取得し、攻撃の</text>
+<text x="604.7" y="128">痕跡を保全してからアップデートします。</text>
+</svg>
 </div>
+<figcaption>侵害の調査では、製品ごとに見るべき点が示されています。</figcaption>
+</figure>
 
 <h2>製品別の要点</h2>
 
-<div class="cards">
-<div class="card"><h3>NetScaler ADC・Gateway</h3>
-<ul><li>公開：JPCERT/CC 9/28（10/2 更新）、IPA 9/28</li><li>影響：14.1-73.37 より前、13.1-64.23 より前、ADC FIPS の 14.1-73.37 FIPS より前、FIPS・NDcPP の 13.1-37.279 より前</li><li>Citrix が管理するクラウドサービスは、Cloud Software Group が更新済み</li><li>88771 はデフォルト構成を含むすべての構成が対象。88772 は DTLS が有効な構成（VPN 仮想サーバーでは既定で有効）</li><li>回避策は提供されていない</li></ul></div>
-<div class="card"><h3>F5 BIG-IP APM</h3>
-<ul><li>公開：F5 9/22、JPCERT/CC 9/24</li><li>影響：21.1.0、17.5.0〜17.5.1、17.1.0〜17.1.3</li><li>OAuth Authorization Server として構成され、仮想サーバーに APM access policy と OAuth profile が設定されている場合</li><li>ホットフィックス、または暫定策の iRule</li><li>watchTowr Labs が詳細を解説。JPCERT/CC は、今後エクスプロイトコードが公表され、攻撃が広がる可能性があるとしている</li></ul></div>
-<div class="card"><h3>Cisco Secure Email Gateway</h3>
-<ul><li>公開：JPCERT/CC 9/15</li><li>影響：AsyncOS の 16.5 系は 16.5.0-780 より前、16.0 系は 16.0.4-302 より前、15.5 系以前は 15.5.5-014 より前</li><li>修正バージョンへのアップグレード。回避策は提供されていない</li></ul></div>
-<div class="card"><h3>SiteGuard Server Edition</h3>
-<ul><li>公開：JPCERT/CC 10/14</li><li>影響：Apache 版・Nginx 版・IIS 版は Ver8.00 の Update5 より前（Ver2.20 以降）。FreeBSD 版は Ver7.00 の Update6 より前。デフォルトで有効な統計機能が有効な場合</li><li>アップデート。困難な場合は、パッチの適用、または統計機能の無効化</li></ul></div>
-<div class="card"><h3>Microsoft 10月の更新</h3>
-<ul><li>公開：10/14（JPCERT/CC、IPA）</li><li>悪用が公表されたのは CVE-2026-96951 の1件</li><li>件数や深刻度の内訳は、両機関の資料には記載がない</li><li>Windows Update などで適用。再起動が必要になる場合がある</li></ul></div>
-<div class="card"><h3>Movable Type</h3>
-<ul><li>公開：IPA 10/7（JVN#91153973）。悪用の記載はない</li><li>コードインジェクションと SQL インジェクション。CVE-2026-96408（CVSS 9.4、緊急）、CVE-2026-103668（CVSS 8.6、重要）</li><li>修正：9.3.0 / 9.0.10 / 8.8.6 / 8.0.13。Premium は 9.3.0 / 9.0.10 / 2.18</li><li>サポート終了の 8.4 系、7 系以前、Premium 1 系は影響を受けるが、修正版は示されていない</li><li>回避策：CGI 版は mt-upgrade.cgi、mt-search.cgi、mt-ftsearch.cgi の削除または実行権限の削除。PSGI 版は RestrictedPSGIApp の設定</li></ul></div>
-</div>
+<ul>
+<li><strong>NetScaler ADC・Gateway</strong><ul><li>公開：JPCERT/CC 9/28（10/2 更新）、IPA 9/28</li><li>影響：14.1-73.37 より前、13.1-64.23 より前、ADC FIPS の 14.1-73.37 FIPS より前、FIPS・NDcPP の 13.1-37.279 より前</li><li>Citrix が管理するクラウドサービスは、Cloud Software Group が更新済み</li><li>88771 はデフォルト構成を含むすべての構成が対象。88772 は DTLS が有効な構成（VPN 仮想サーバーでは既定で有効）</li><li>回避策は提供されていない</li></ul></li>
+<li><strong>F5 BIG-IP APM</strong><ul><li>公開：F5 9/22、JPCERT/CC 9/24</li><li>影響：21.1.0、17.5.0〜17.5.1、17.1.0〜17.1.3</li><li>OAuth Authorization Server として構成され、仮想サーバーに APM access policy と OAuth profile が設定されている場合</li><li>ホットフィックス、または暫定策の iRule</li><li>watchTowr Labs が詳細を解説。JPCERT/CC は、今後エクスプロイトコードが公表され、攻撃が広がる可能性があるとしている</li></ul></li>
+<li><strong>Cisco Secure Email Gateway</strong><ul><li>公開：JPCERT/CC 9/15</li><li>影響：AsyncOS の 16.5 系は 16.5.0-780 より前、16.0 系は 16.0.4-302 より前、15.5 系以前は 15.5.5-014 より前</li><li>修正バージョンへのアップグレード。回避策は提供されていない</li></ul></li>
+<li><strong>SiteGuard Server Edition</strong><ul><li>公開：JPCERT/CC 10/14</li><li>影響：Apache 版・Nginx 版・IIS 版は Ver8.00 の Update5 より前（Ver2.20 以降）。FreeBSD 版は Ver7.00 の Update6 より前。デフォルトで有効な統計機能が有効な場合</li><li>アップデート。困難な場合は、パッチの適用、または統計機能の無効化</li></ul></li>
+<li><strong>Microsoft 10月の更新</strong><ul><li>公開：10/14（JPCERT/CC、IPA）</li><li>悪用が公表されたのは CVE-2026-96951 の1件</li><li>件数や深刻度の内訳は、両機関の資料には記載がない</li><li>Windows Update などで適用。再起動が必要になる場合がある</li></ul></li>
+<li><strong>Movable Type</strong><ul><li>公開：IPA 10/7（JVN#91153973）。悪用の記載はない</li><li>コードインジェクションと SQL インジェクション。CVE-2026-96408（CVSS 9.4、緊急）、CVE-2026-103668（CVSS 8.6、重要）</li><li>修正：9.3.0 / 9.0.10 / 8.8.6 / 8.0.13。Premium は 9.3.0 / 9.0.10 / 2.18</li><li>サポート終了の 8.4 系、7 系以前、Premium 1 系は影響を受けるが、修正版は示されていない</li><li>回避策：CGI 版は mt-upgrade.cgi、mt-search.cgi、mt-ftsearch.cgi の削除または実行権限の削除。PSGI 版は RestrictedPSGIApp の設定</li></ul></li>
+</ul>
 
 <h2>そのほかの週次レポートの項目</h2>
 <p>JPCERT/CC の週次レポート（10月15日号。対象期間は10月4日〜10日）には、次の項目もあります。</p>

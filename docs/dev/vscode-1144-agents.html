@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,11 +238,26 @@ main.wrap { padding-top: 32px; }
 <p>あわせて、同じ指示を複数のモデルに試させる<strong>比較</strong>、Copilot がモデルを選んで組み合わせる<strong>Fusion</strong>、リスク評価つきの<strong>承認の自動化</strong>、<strong>クラウドでの実行</strong>が入りました。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">3<small>種類</small></p><p class="stat-label">選べるハーネス（Copilot／Claude Code／Codex）</p></div>
-<div class="stat"><p class="stat-value">30<small>%</small></p><p class="stat-label">Fusion の有料プランの割引（2026年11月30日まで）</p></div>
-<div class="stat"><p class="stat-value">6<small>言語</small></p><p class="stat-label">エージェントの通信の規格 AHP のライブラリの数</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="数字で見る。3種類：選べるハーネス（Copilot／Claude Code／Codex）。30%：Fusion の有料プランの割引（2026年11月30日まで）。6言語：エージェントの通信の規格 AHP のライブラリの数。">
+<rect class="box" x="20.0" y="10" width="266.7" height="106" rx="6"><title>3種類</title></rect>
+<text class="t-number" x="36.0" y="46">3<tspan class="t-small">種類</tspan></text>
+<text class="t-small" x="36.0" y="72">選べるハーネス（Copilot／Claude Code／</text>
+<text class="t-small" x="36.0" y="90">Codex）</text>
+<rect class="box" x="306.7" y="10" width="266.7" height="106" rx="6"><title>30%</title></rect>
+<text class="t-number" x="322.7" y="46">30<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="322.7" y="72">Fusion の有料プランの割引（2026年11月30日</text>
+<text class="t-small" x="322.7" y="90">まで）</text>
+<rect class="box" x="593.3" y="10" width="266.7" height="106" rx="6"><title>6言語</title></rect>
+<text class="t-number" x="609.3" y="46">6<tspan class="t-small">言語</tspan></text>
+<text class="t-small" x="609.3" y="72">エージェントの通信の規格 AHP のライブラリ</text>
+<text class="t-small" x="609.3" y="90">の数</text>
+</svg>
 </div>
+<figcaption>ハーネスは3種類から選べ、エージェントの通信の規格には6言語のライブラリがあります。</figcaption>
+</figure>
 
 <h2>今回の要点（公式のハイライト）</h2>
 

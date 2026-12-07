@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,11 +238,23 @@ main.wrap { padding-top: 32px; }
 <p><strong>結論はまだ出ていません</strong>。事務局は、来年早々のとりまとめを予定しています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">11月20日</p><p class="stat-label">作業部会（検討ワーキング）の第1回会合</p></div>
-<div class="stat"><p class="stat-value">5<small>人</small></p><p class="stat-label">構成員（大学の研究者。主査は山本龍彦氏）</p></div>
-<div class="stat"><p class="stat-value">3<small>回程度</small></p><p class="stat-label">事務局が示す年内の開催の予定</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 108" role="img" aria-label="数字で見る。11月20日：作業部会（検討ワーキング）の第1回会合。5人：構成員（大学の研究者。主査は山本龍彦氏）。3回程度：事務局が示す年内の開催の予定。">
+<rect class="box" x="20.0" y="10" width="266.7" height="88" rx="6"><title>11月20日</title></rect>
+<text class="t-number" x="36.0" y="46">11月20日</text>
+<text class="t-small" x="36.0" y="72">作業部会（検討ワーキング）の第1回会合</text>
+<rect class="box" x="306.7" y="10" width="266.7" height="88" rx="6"><title>5人</title></rect>
+<text class="t-number" x="322.7" y="46">5<tspan class="t-small">人</tspan></text>
+<text class="t-small" x="322.7" y="72">構成員（大学の研究者。主査は山本龍彦氏）</text>
+<rect class="box" x="593.3" y="10" width="266.7" height="88" rx="6"><title>3回程度</title></rect>
+<text class="t-number" x="609.3" y="46">3<tspan class="t-small">回程度</tspan></text>
+<text class="t-small" x="609.3" y="72">事務局が示す年内の開催の予定</text>
+</svg>
 </div>
+<figcaption>作業部会は5人の構成員で始まり、年内に3回程度開かれる予定です。</figcaption>
+</figure>
 
 <h2>経過</h2>
 <div class="table-wrap">
@@ -279,12 +277,39 @@ main.wrap { padding-top: 32px; }
 </ul>
 
 <h2>法律上の整理</h2>
-<div class="cards">
-<div class="card"><h3>原則</h3><p>通信の秘密は電気通信事業法で守られます。アクセス遮断は、すべての利用者のアクセス先を同意なく確認することが前提になるため、通信の秘密の侵害に当たる、と整理されています</p></div>
-<div class="card"><h3>例外として挙がるもの</h3><p>当事者の同意、別の法律の根拠、通信事業者の業務上の必要（設備への攻撃元の検知など）、緊急避難</p></div>
-<div class="card"><h3>知る権利</h3><p>遮断の一覧次第で、あらゆる情報への接続が止められるため、知る権利を制約するおそれがあります</p></div>
-<div class="card"><h3>技術の限界</h3><p>遮断には回避の手段があり、有効性を高めるための技術的な課題もあります</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="アクセス遮断は原則として通信の秘密の侵害に当たり、例外、知る権利、技術の限界が論点です。 原則：通信の秘密は電気通信事業法で守られます。アクセス遮断は、すべての利用者のアクセス先を同意なく確認することが前提になるため、通信の秘密の侵害に当たる、と整理されています 例外として挙がるもの：当事者の同意、別の法律の根拠、通信事業者の業務上の必要（設備への攻撃元の検知など）、緊急避難 知る権利：遮断の一覧次第で、あらゆる情報への接続が止められるため、知る権利を制約するおそれがあります 技術の限界：遮断には回避の手段があり、有効性を高めるための技術的な課題もあります">
+<rect class="box" x="20.0" y="10" width="198.0" height="176" rx="6"><title>原則</title></rect>
+<text class="t-strong" x="34.0" y="32">原則</text>
+<text x="34.0" y="56">通信の秘密は電気通信事業法</text>
+<text x="34.0" y="74">で守られます。アクセス遮断</text>
+<text x="34.0" y="92">は、すべての利用者のアクセ</text>
+<text x="34.0" y="110">ス先を同意なく確認すること</text>
+<text x="34.0" y="128">が前提になるため、通信の秘</text>
+<text x="34.0" y="146">密の侵害に当たる、と整理さ</text>
+<text x="34.0" y="164">れています</text>
+<rect class="box" x="234.0" y="10" width="198.0" height="176" rx="6"><title>例外として挙がるもの</title></rect>
+<text class="t-strong" x="248.0" y="32">例外として挙がるもの</text>
+<text x="248.0" y="56">当事者の同意、別の法律の根</text>
+<text x="248.0" y="74">拠、通信事業者の業務上の必</text>
+<text x="248.0" y="92">要（設備への攻撃元の検知な</text>
+<text x="248.0" y="110">ど）、緊急避難</text>
+<rect class="box" x="448.0" y="10" width="198.0" height="176" rx="6"><title>知る権利</title></rect>
+<text class="t-strong" x="462.0" y="32">知る権利</text>
+<text x="462.0" y="56">遮断の一覧次第で、あらゆる</text>
+<text x="462.0" y="74">情報への接続が止められるた</text>
+<text x="462.0" y="92">め、知る権利を制約するおそ</text>
+<text x="462.0" y="110">れがあります</text>
+<rect class="box" x="662.0" y="10" width="198.0" height="176" rx="6"><title>技術の限界</title></rect>
+<text class="t-strong" x="676.0" y="32">技術の限界</text>
+<text x="676.0" y="56">遮断には回避の手段があり、</text>
+<text x="676.0" y="74">有効性を高めるための技術的</text>
+<text x="676.0" y="92">な課題もあります</text>
+</svg>
 </div>
+<figcaption>アクセス遮断は原則として通信の秘密の侵害に当たり、例外、知る権利、技術の限界が論点です。</figcaption>
+</figure>
 
 <h2>これまでの遮断の議論</h2>
 

@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -304,7 +290,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>条件の違う2つの集団の値です。Microsoft は導入しなかった場合との比較、802人の研究は導入前のベースラインとの比較です。</figcaption>
 </figure>
 <details class="slide-detail"><summary>論文1（Microsoft）・論文2（802人の企業）を開く</summary>
-<div class="cards"><div class="card"><h4>論文1（Microsoft）</h4><p>2026年1月〜4月の約4か月。数万人のエンジニア、Claude Code と GitHub Copilot CLI。1日あたりのマージPR数が約+24.0%（95%信用区間 +14.5%〜+33.7%）。週5日以上の利用では約+50.1%（同一人物内の関連で、因果ではない）。著者は、自社のツールを販売・推奨する利害関係を認めている。</p></div><div class="card"><h4>論文2（802人の企業）</h4><p>2024年1月〜2026年4月。開発者802人、364リポジトリ、196,212件のPR。1人あたりの月間PR数が21.2件から44.3件の2.09倍。組織全体の月次ショックを吸収する最も保守的な設定では1.46倍。企業全体のPR数は3.1倍。</p></div></div>
+<ul>
+<li><strong>論文1（Microsoft）</strong>：2026年1月〜4月の約4か月。数万人のエンジニア、Claude Code と GitHub Copilot CLI。1日あたりのマージPR数が約+24.0%（95%信用区間 +14.5%〜+33.7%）。週5日以上の利用では約+50.1%（同一人物内の関連で、因果ではない）。著者は、自社のツールを販売・推奨する利害関係を認めている。</li>
+<li><strong>論文2（802人の企業）</strong>：2024年1月〜2026年4月。開発者802人、364リポジトリ、196,212件のPR。1人あたりの月間PR数が21.2件から44.3件の2.09倍。組織全体の月次ショックを吸収する最も保守的な設定では1.46倍。企業全体のPR数は3.1倍。</li>
+</ul>
 </details>
 <h2>レビューが追いつかない</h2>
 <p class="slide-claim">802人の研究では、PRが3.1倍に増えたのに、レビューをする人は1.5倍にしか増えず、人間のレビューは薄くなりました。</p>
@@ -330,7 +319,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>人間のレビューを受けたPRは89%から68%に減り、自動の AI レビューを受けたPRは約19%から約84%に増えて、人間を上回りました。</figcaption>
 </figure>
 <details class="slide-detail"><summary>実質的なレビュー・AIが作ったPRを開く</summary>
-<div class="cards"><div class="card"><h4>実質的なレビュー</h4><p>コメントを伴う人間のレビューは約39%から約21%に減りました。コメントなしの承認は約50%でほぼ横ばいです。</p></div><div class="card"><h4>AIが作ったPR</h4><p>最初の人間のレビューからマージまでが約20%長く、総サイクル時間は約22%長くなりました。マージ率はほぼ同じで、リバート率は低いものの、欠陥や保守性は捉えていません。</p></div></div>
+<ul>
+<li><strong>実質的なレビュー</strong>：コメントを伴う人間のレビューは約39%から約21%に減りました。コメントなしの承認は約50%でほぼ横ばいです。</li>
+<li><strong>AIが作ったPR</strong>：最初の人間のレビューからマージまでが約20%長く、総サイクル時間は約22%長くなりました。マージ率はほぼ同じで、リバート率は低いものの、欠陥や保守性は捉えていません。</li>
+</ul>
 </details>
 <h2>Anthropic の事例：1日3万件のマージ</h2>
 <p class="slide-claim">Anthropic は、1日のマージが5か月で10倍以上になり、人間の規模で作られた開発基盤が追いつかなくなったと書いています。</p>
@@ -350,7 +342,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>2026年5月の約2,500件から、9月には3万件を超えました。9月の値は「3万超」のため、3万の位置まで描いています。</figcaption>
 </figure>
 <details class="slide-detail"><summary>何を作り直したか・なぜ作り直したか・レビューと CI／Anthropic が書く、レビューに関する数字と限界を開く</summary>
-<div class="cards"><div class="card"><h4>何を作り直したか</h4><p>同社は、git から自社のソース管理 Scion へ、5か月で、モノレポを移しました。同時に、レビュー用の画面（Antique）、コード検索、権限管理なども作りました。7人のチームが作った、と書いています。</p></div><div class="card"><h4>なぜ作り直したか</h4><p>同社は、コードを書くことは、もはや制約ではなく、制約は、ソース管理、ビルド、CI など、人間の規模のための基盤だと述べます。ピーク時には、数百台の内部のミラーを運用していました。</p></div><div class="card"><h4>レビューと CI</h4><p>全員のマージを順番に待たせる従来のマージ待ち行列は、このスケールでは意味が薄く、マージ後とデプロイ前の自動テストに投資した、と書きます。レビューの道具は、コメントだけの変更と、重要なロジックの変更を区別でき、人間が重要な変更に集中できるとします。</p></div></div>
+<ul>
+<li><strong>何を作り直したか</strong>：同社は、git から自社のソース管理 Scion へ、5か月で、モノレポを移しました。同時に、レビュー用の画面（Antique）、コード検索、権限管理なども作りました。7人のチームが作った、と書いています。</li>
+<li><strong>なぜ作り直したか</strong>：同社は、コードを書くことは、もはや制約ではなく、制約は、ソース管理、ビルド、CI など、人間の規模のための基盤だと述べます。ピーク時には、数百台の内部のミラーを運用していました。</li>
+<li><strong>レビューと CI</strong>：全員のマージを順番に待たせる従来のマージ待ち行列は、このスケールでは意味が薄く、マージ後とデプロイ前の自動テストに投資した、と書きます。レビューの道具は、コメントだけの変更と、重要なロジックの変更を区別でき、人間が重要な変更に集中できるとします。</li>
+</ul>
 <ul>
 <li>別の記事（Anthropic Institute）は、変更が、マージの前に、自動の Claude のレビューで、バグや脆弱性を調べられると書きます。過去の事故の原因になったバグの約3分の1が、本番の前に見つかったはずだ、という振り返りの分析です。</li>
 <li>同じ記事は、1人1日あたりの、マージしたコードの行数が、2026年第2四半期に約8倍で、これは、生産性の向上を過大に示している可能性が高い、と注意しています。</li>
@@ -375,7 +371,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>回答者234人の推定で、計測した件数ではありません。大きなプロジェクトほど、高く推定されています。</figcaption>
 </figure>
 <details class="slide-detail"><summary>貢献の量・効果と課題を開く</summary>
-<div class="cards"><div class="card"><h4>貢献の量</h4><p>メンテナーの59%が、生成 AI の普及後に貢献の量が増えたと答え、大きなプロジェクトでは69%に上ります。</p></div><div class="card"><h4>効果と課題</h4><p>作業時間の節約は、最大で約50%。一方で、PR のレビューの負荷が課題で、プロジェクトに明文の方針があるのは約3分の1です。同調査は、方針の明文化、開示、貢献者による試験と説明を求めています。</p></div></div>
+<ul>
+<li><strong>貢献の量</strong>：メンテナーの59%が、生成 AI の普及後に貢献の量が増えたと答え、大きなプロジェクトでは69%に上ります。</li>
+<li><strong>効果と課題</strong>：作業時間の節約は、最大で約50%。一方で、PR のレビューの負荷が課題で、プロジェクトに明文の方針があるのは約3分の1です。同調査は、方針の明文化、開示、貢献者による試験と説明を求めています。</li>
+</ul>
 </details>
 <h2>広がり方と、広がりの背景（論文1と State of Devs）</h2>
 <p class="slide-claim">採用は、周囲の同僚の利用に強く影響され、開発者の約半数が、コードの75%以上を AI が書いたと答えています。</p>

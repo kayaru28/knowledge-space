@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,30 @@ main.wrap { padding-top: 32px; }
 <p>開発元は、3月の事件のあとリリースの手順を強めていました。しかし攻撃者は、3人の開発者の GitHub CLI の認証情報を手に入れ、そのうち組織の所有者の権限で保護を外して、リリースの仕組みそのものを書き換えました。開発元が10月23日に公開した正式な記録によると、起点は、<strong>5月27日に公開リポジトリへ誤って載った、社内の実験用の基盤（エージェント基盤）のマスターキー</strong>でした。この鍵は失効されないままで、攻撃者は10月10日にそれを使って組織の所有者の GitHub CLI のトークンを得て、CI を使ってさらに2人分を外部へ送らせました。10月21日の最初の投稿は、トークンが社内の LiteLLM のログから取られたと疑っていましたが、のちに訂正されました（10月27日追記）。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">約1<small>時間</small>45<small>分</small></p><p class="stat-label">PyPI で 1.107.0 が公開されていた時間（11:39〜13:23 UTC）</p></div>
-<div class="stat"><p class="stat-value">7<small>つ</small></p><p class="stat-label">マルウェア入りだった PyPI の配布ファイル（wheel）</p></div>
-<div class="stat"><p class="stat-value">3<small>人分</small></p><p class="stat-label">攻撃者が持っていた開発者の GitHub CLI の認証情報</p></div>
-<div class="stat"><p class="stat-value">1.106.2</p><p class="stat-label">開発元が固定するよう求めるバージョン</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="数字で見る。約1時間45分：PyPI で 1.107.0 が公開されていた時間（11:39〜13:23 UTC）。7つ：マルウェア入りだった PyPI の配布ファイル（wheel）。3人分：攻撃者が持っていた開発者の GitHub CLI の認証情報。1.106.2：開発元が固定するよう求めるバージョン。">
+<rect class="box" x="20.0" y="10" width="195.0" height="106" rx="6"><title>約1時間45分</title></rect>
+<text class="t-number" x="36.0" y="46">約1<tspan class="t-small">時間</tspan>45<tspan class="t-small">分</tspan></text>
+<text class="t-small" x="36.0" y="72">PyPI で 1.107.0 が公開されて</text>
+<text class="t-small" x="36.0" y="90">いた時間（11:39〜13:23 UTC）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="106" rx="6"><title>7つ</title></rect>
+<text class="t-number" x="251.0" y="46">7<tspan class="t-small">つ</tspan></text>
+<text class="t-small" x="251.0" y="72">マルウェア入りだった PyPI の</text>
+<text class="t-small" x="251.0" y="90">配布ファイル（wheel）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="106" rx="6"><title>3人分</title></rect>
+<text class="t-number" x="466.0" y="46">3<tspan class="t-small">人分</tspan></text>
+<text class="t-small" x="466.0" y="72">攻撃者が持っていた開発者の</text>
+<text class="t-small" x="466.0" y="90">GitHub CLI の認証情報</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="106" rx="6"><title>1.106.2</title></rect>
+<text class="t-number" x="681.0" y="46">1.106.2</text>
+<text class="t-small" x="681.0" y="72">開発元が固定するよう求めるバー</text>
+<text class="t-small" x="681.0" y="90">ジョン</text>
+</svg>
 </div>
+<figcaption>マルウェア入りの版は約145時間公開され、配布ファイル7つが汚染されていました。</figcaption>
+</figure>
 
 <h2>何が、いつ配布されたか</h2>
 <p>マルウェアは、認証情報を盗み、外部からのプログラムの実行を可能にする道具を読み込むものでした。1.107.0 より前のバージョンは安全で、法人向けの非公開の配布先も影響を受けていません。</p>

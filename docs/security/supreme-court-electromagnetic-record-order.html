@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -302,7 +288,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>請求から準抗告の棄却まで3日、最高裁の取り消しはその約3か月後でした。第797号事件も同じ形です。</figcaption>
 </figure>
 <details class="slide-detail"><summary>請求の中身・命令の内容・2件の違いを開く</summary>
-<div class="cards"><div class="card"><h4>請求の中身</h4><p>勾留中の被疑者から押収したスマートフォン1台について、全データを抽出して解析する必要があるとして、パスコードを入力してロックを解除する作業だけを被疑者に求め、全データの抽出や記録媒体への記録などは、捜査機関が行う前提で請求されました。</p></div><div class="card"><h4>命令の内容</h4><p>提供させる電磁的記録は「スマートフォン1台に記録されたデータ全て」、提供させる者は申立人、方法は「閲読可能な状態の電磁的記録を記録媒体に記録させ、その記録媒体を提出させる方法」でした。</p></div><div class="card"><h4>2件の違い</h4><p>第789号は検察官の請求、第797号は司法警察員の請求です。理由は同じ内容で、主文も同じです。</p></div></div>
+<ul>
+<li><strong>請求の中身</strong>：勾留中の被疑者から押収したスマートフォン1台について、全データを抽出して解析する必要があるとして、パスコードを入力してロックを解除する作業だけを被疑者に求め、全データの抽出や記録媒体への記録などは、捜査機関が行う前提で請求されました。</li>
+<li><strong>命令の内容</strong>：提供させる電磁的記録は「スマートフォン1台に記録されたデータ全て」、提供させる者は申立人、方法は「閲読可能な状態の電磁的記録を記録媒体に記録させ、その記録媒体を提出させる方法」でした。</li>
+<li><strong>2件の違い</strong>：第789号は検察官の請求、第797号は司法警察員の請求です。理由は同じ内容で、主文も同じです。</li>
+</ul>
 </details>
 <h2>判断の理由</h2>
 <p class="slide-claim">最高裁は、命じる「提供行為」は命令を受けた本人が履行するのが前提で、捜査機関が代わりに行う形は想定されていないと判断しました。</p>
@@ -336,7 +326,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>命令に違反すると罰則があるため、本人が何をすべきかが明確で、社会通念上できることでなければならない、というのが核心です。</figcaption>
 </figure>
 <details class="slide-detail"><summary>条文の根拠・事情があっても変わらない・裁判官の審査を開く</summary>
-<div class="cards"><div class="card"><h4>条文の根拠</h4><p>令状の提示に必要な処分や、提供された記録媒体の開封などは認められていますが、提供行為を捜査機関が直接強制する処分を許す規定は設けられていない、と指摘しました。</p></div><div class="card"><h4>事情があっても変わらない</h4><p>被疑者が勾留中であっても、記録媒体を捜査機関がすでに押収していても、前提は変わらない、と書いています。</p></div><div class="card"><h4>裁判官の審査</h4><p>許可状の請求を受けた裁判官は、命令が履行可能かを、捜査機関の提供する疎明資料に基づいて審査しなければならない、としました。</p></div></div>
+<ul>
+<li><strong>条文の根拠</strong>：令状の提示に必要な処分や、提供された記録媒体の開封などは認められていますが、提供行為を捜査機関が直接強制する処分を許す規定は設けられていない、と指摘しました。</li>
+<li><strong>事情があっても変わらない</strong>：被疑者が勾留中であっても、記録媒体を捜査機関がすでに押収していても、前提は変わらない、と書いています。</li>
+<li><strong>裁判官の審査</strong>：許可状の請求を受けた裁判官は、命令が履行可能かを、捜査機関の提供する疎明資料に基づいて審査しなければならない、としました。</li>
+</ul>
 </details>
 <h2>合憲とした点と、決定が述べていないこと</h2>
 <p class="slide-claim">制度は、すでに存在する、客観的に特定された記録の提供を間接的に強制するもので、供述を得ようとするものではないから、合憲です。</p>
@@ -360,7 +354,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>制度は、既存の記録の提供を間接的に強制するもので、供述を得ようとするものではないから、憲法38条1項に反しない、としました。</figcaption>
 </figure>
 <details class="slide-detail"><summary>合憲の理由・審理の範囲／補足の3項目を開く</summary>
-<div class="cards"><div class="card"><h4>合憲の理由</h4><p>命令は、既存の記録の提供を罰則で間接的に強制するもので、被処分者の供述を得ようとするものではないとして、憲法38条1項に反しないとしました。昭和32年の大法廷判決の趣旨を引いています。</p></div><div class="card"><h4>審理の範囲</h4><p>ほかの抗告の趣旨は、実質は法令違反の主張で、特別抗告の理由に当たらないとしつつ、職権で調べて取り消しました。</p></div></div>
+<ul>
+<li><strong>合憲の理由</strong>：命令は、既存の記録の提供を罰則で間接的に強制するもので、被処分者の供述を得ようとするものではないとして、憲法38条1項に反しないとしました。昭和32年の大法廷判決の趣旨を引いています。</li>
+<li><strong>審理の範囲</strong>：ほかの抗告の趣旨は、実質は法令違反の主張で、特別抗告の理由に当たらないとしつつ、職権で調べて取り消しました。</li>
+</ul>
 <ul>
 <li>「それ以外の手法による提供行為の履行が可能であるという疎明がされていない」ため、とあり、本人がすべての提供行為を行える形の請求を、直ちに否定したものではありません。</li>
 <li>決定は、ロックの解除を命ずること自体の可否や、生体認証による解除などについては、述べていません。</li>

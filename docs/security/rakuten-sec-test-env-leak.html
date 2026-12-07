@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -354,7 +340,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>ステージング環境の設定漏れと、本番データの管理の不備が重なり、攻撃者が、加工しない本番データのある検証用データベースに届きました。</figcaption>
 </figure>
 <details class="slide-detail"><summary>本番データを使った理由・社内規定との食い違いを開く</summary>
-<div class="cards"><div class="card"><h4>本番データを使った理由</h4><p>基幹データベースの更新の前後で、結果と性能を一致させるため、本番と同じ内容のデータが必要だと判断し、例外的に、加工せずに使いました。主に、広域被災対応（BCP）の強化のための更新でした。</p></div><div class="card"><h4>社内規定との食い違い</h4><p>原則、テスト環境ではダミーかマスキングしたデータを使います。マスキングしない本番データを使う場合は、事前に「例外手続（異例申請）」をして保全措置をとる、と社内規定にありますが、本件は通常の申請だけで、適切な報告と管理がされていませんでした。</p></div></div>
+<ul>
+<li><strong>本番データを使った理由</strong>：基幹データベースの更新の前後で、結果と性能を一致させるため、本番と同じ内容のデータが必要だと判断し、例外的に、加工せずに使いました。主に、広域被災対応（BCP）の強化のための更新でした。</li>
+<li><strong>社内規定との食い違い</strong>：原則、テスト環境ではダミーかマスキングしたデータを使います。マスキングしない本番データを使う場合は、事前に「例外手続（異例申請）」をして保全措置をとる、と社内規定にありますが、本件は通常の申請だけで、適切な報告と管理がされていませんでした。</li>
+</ul>
 </details>
 <h2>漏えいした情報と、確認されていないこと</h2>
 <p class="slide-claim">漏えいした情報は第2報のとおりで、本番環境の基幹データベースへの侵入と、パスワード・暗証番号の漏えいは、確認されていません。</p>
@@ -389,7 +378,11 @@ main.wrap { padding-top: 32px; }
 <h2>今後の対応と、補償の検討</h2>
 <p class="slide-claim">楽天証券は、預り資産に被害が出た場合には、お客様ごとの事情に応じた補償を検討するとしています。一律の見舞金については、第3報に書かれていません。</p>
 <details class="slide-detail"><summary>補償の検討・再発防止・お客様へのお願いを開く</summary>
-<div class="cards"><div class="card"><h4>補償の検討</h4><p>本事案に起因して、お客様の預り資産に被害が発生した場合には、お客様ごとの事情に応じた被害補償を、真摯に検討する、と書いています。</p></div><div class="card"><h4>再発防止</h4><p>ステージング環境を含む全環境のリアルタイム監視の導入を進め、フォレンジック調査に着手。ダークウェブの監視を24時間体制で続けています。すべての調査結果を踏まえ、モニタリング体制や組織を見直す、としています。</p></div><div class="card"><h4>お客様へのお願い</h4><p>メールには URL を載せていません。電話で個人情報やログインの情報を尋ねることもありません。不審なメール・SMS・電話・郵送物に注意し、取引や出金の一時的な利用停止は、ログイン後の設定で自分で設定できます。パスキー認証の設定も呼びかけています。</p></div></div>
+<ul>
+<li><strong>補償の検討</strong>：本事案に起因して、お客様の預り資産に被害が発生した場合には、お客様ごとの事情に応じた被害補償を、真摯に検討する、と書いています。</li>
+<li><strong>再発防止</strong>：ステージング環境を含む全環境のリアルタイム監視の導入を進め、フォレンジック調査に着手。ダークウェブの監視を24時間体制で続けています。すべての調査結果を踏まえ、モニタリング体制や組織を見直す、としています。</li>
+<li><strong>お客様へのお願い</strong>：メールには URL を載せていません。電話で個人情報やログインの情報を尋ねることもありません。不審なメール・SMS・電話・郵送物に注意し、取引や出金の一時的な利用停止は、ログイン後の設定で自分で設定できます。パスキー認証の設定も呼びかけています。</li>
+</ul>
 </details>
 <h2>読むときの注意</h2>
 <ul>

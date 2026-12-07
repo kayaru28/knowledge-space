@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,21 +238,69 @@ main.wrap { padding-top: 32px; }
 <p>規則の柱は4つです。(1) 国別グループ D:5 かマカオに本社を持つ企業に、<strong>大量の計算能力を出すデータセンター</strong>への輸出に、許可を求める。(2) インドネシア、マレーシア、シンガポール、タイ、ブラジルへの輸出にも、許可を求める。(3) 先端のロジックチップの製造・パッケージの側の確認を厳しくする。(4) <strong>バイデン政権の AI 拡散規則を、正式に廃止</strong>する。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">4<small>つ</small></p><p class="stat-label">規則の柱（遠隔利用の制限、5か国への許可、製造側の確認、AI 拡散規則の廃止）</p></div>
-<div class="stat"><p class="stat-value">1,200<small>万</small></p><p class="stat-label">データセンターが提供する計算能力の、許可が必要になる基準（合計 TPP。連携した複数の施設の合計を含む）</p></div>
-<div class="stat"><p class="stat-value">5<small>か国</small></p><p class="stat-label">新たに、先端半導体の輸出に許可が必要になる国（インドネシア、マレーシア、シンガポール、タイ、ブラジル）</p></div>
-<div class="stat"><p class="stat-value">60<small>日</small></p><p class="stat-label">規則の官報掲載から、意見を受け付ける期間</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 162" role="img" aria-label="数字で見る。4つ：規則の柱（遠隔利用の制限、5か国への許可、製造側の確認、AI 拡散規則の廃止）。1,200万：データセンターが提供する計算能力の、許可が必要になる基準（合計 TPP。連携した複数の施設の合計を含む）。5か国：新たに、先端半導体の輸出に許可が必要になる国（インドネシア、マレーシア、シンガポール、タイ、ブラジル）。60日：規則の官報掲載から、意見を受け付ける期間。">
+<rect class="box" x="20.0" y="10" width="195.0" height="142" rx="6"><title>4つ</title></rect>
+<text class="t-number" x="36.0" y="46">4<tspan class="t-small">つ</tspan></text>
+<text class="t-small" x="36.0" y="72">規則の柱（遠隔利用の制限、5か</text>
+<text class="t-small" x="36.0" y="90">国への許可、製造側の確認、AI</text>
+<text class="t-small" x="36.0" y="108">拡散規則の廃止）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="142" rx="6"><title>1,200万</title></rect>
+<text class="t-number" x="251.0" y="46">1,200<tspan class="t-small">万</tspan></text>
+<text class="t-small" x="251.0" y="72">データセンターが提供する計算</text>
+<text class="t-small" x="251.0" y="90">能力の、許可が必要になる基準</text>
+<text class="t-small" x="251.0" y="108">（合計 TPP。連携した複数の施</text>
+<text class="t-small" x="251.0" y="126">設の合計を含む）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="142" rx="6"><title>5か国</title></rect>
+<text class="t-number" x="466.0" y="46">5<tspan class="t-small">か国</tspan></text>
+<text class="t-small" x="466.0" y="72">新たに、先端半導体の輸出に許</text>
+<text class="t-small" x="466.0" y="90">可が必要になる国（インドネシ</text>
+<text class="t-small" x="466.0" y="108">ア、マレーシア、シンガポール、</text>
+<text class="t-small" x="466.0" y="126">タイ、ブラジル）</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="142" rx="6"><title>60日</title></rect>
+<text class="t-number" x="681.0" y="46">60<tspan class="t-small">日</tspan></text>
+<text class="t-small" x="681.0" y="72">規則の官報掲載から、意見を受</text>
+<text class="t-small" x="681.0" y="90">け付ける期間</text>
+</svg>
 </div>
+<figcaption>規則は4つの柱からなり、新たに5か国への輸出に許可が要るようになります。</figcaption>
+</figure>
 
 <h2>規則の4つの柱</h2>
 
-<div class="cards">
-<div class="card"><h3>1. 遠隔利用の制限</h3><p>国別グループ D:5 かマカオに本社を持つ企業（最終的な親会社を含む）に、大量の計算能力を出すデータセンターへの、先端の AI 半導体と関連品目の輸出・再輸出・国内移転に、許可を求める。データセンターや製造側は、顧客（直接・間接の所有や支配を含む）の確認を、しっかり行う義務を負う</p></div>
-<div class="card"><h3>2. 5か国への許可</h3><p>既存の許可の要件に加えて、インドネシア、マレーシア、シンガポール、タイ、ブラジル（と、商務長官が追加で指定する国）への輸出に許可を求める。転用（迂回）のリスクが、通常より高いと見ているため</p></div>
-<div class="card"><h3>3. 製造側の確認</h3><p>先端のロジックチップを輸出する、前工程の製造業者と、パッケージの業者の側の、確認の推定を改め、設計者向けに、推定をくつがえす道筋を減らす</p></div>
-<div class="card"><h3>4. 廃止</h3><p>バイデン政権の AI 拡散規則（Framework for Artificial Intelligence Diffusion）を実施する規制を、正式に廃止する。BIS は、この規則は一度も施行されていないと書く。2025年5月に発表した廃止を、規則の形にそろえた</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 298" role="img" aria-label="規則は、遠隔利用の制限、5か国への許可、製造側の確認、廃止の4つの柱からなります。 1. 遠隔利用の制限：国別グループ D:5 かマカオに本社を持つ企業（最終的な親会社を含む）に、大量の計算能力を出すデータセンターへの、先端の AI 半導体と関連品目の輸出・再輸出・国内移転に、許可を求める。データセンターや製造側は、顧客（直接・間接の所有や支配を含む）の確認を、しっかり行う義務を負う 2. 5か国への許可：既存の許可の要件に加えて、インドネシア、マレーシア、シンガポール、タイ、ブラジル（と、商務長官が追加で指定する国）への輸出に許可を求める。転用（迂回）のリスクが、通常より高いと見ているため 3. 製造側の確認：先端のロジックチップを輸出する、前工程の製造業者と、パッケージの業者の側の、確認の推定を改め、設計者向けに、推定をくつがえす道筋を減らす 4. 廃止：バイデン政権の AI 拡散規則（Framework for Artificial Intelligence Diffusion）を実施する規制を、正式に廃止する。BIS は、この規則は一度も施行されていないと書く。2025年5月に発表した廃止を、規則の形にそろえた">
+<rect class="box" x="20.0" y="10" width="412.0" height="140" rx="6"><title>1. 遠隔利用の制限</title></rect>
+<text class="t-strong" x="34.0" y="32">1. 遠隔利用の制限</text>
+<text x="34.0" y="56">国別グループ D:5 かマカオに本社を持つ企業（最終的な親会社を含</text>
+<text x="34.0" y="74">む）に、大量の計算能力を出すデータセンターへの、先端の AI 半導</text>
+<text x="34.0" y="92">体と関連品目の輸出・再輸出・国内移転に、許可を求める。データセ</text>
+<text x="34.0" y="110">ンターや製造側は、顧客（直接・間接の所有や支配を含む）の確認を、</text>
+<text x="34.0" y="128">しっかり行う義務を負う</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="140" rx="6"><title>2. 5か国への許可</title></rect>
+<text class="t-strong" x="462.0" y="32">2. 5か国への許可</text>
+<text x="462.0" y="56">既存の許可の要件に加えて、インドネシア、マレーシア、シンガポー</text>
+<text x="462.0" y="74">ル、タイ、ブラジル（と、商務長官が追加で指定する国）への輸出に</text>
+<text x="462.0" y="92">許可を求める。転用（迂回）のリスクが、通常より高いと見ているた</text>
+<text x="462.0" y="110">め</text>
+<rect class="box" x="20.0" y="166" width="412.0" height="122" rx="6"><title>3. 製造側の確認</title></rect>
+<text class="t-strong" x="34.0" y="188">3. 製造側の確認</text>
+<text x="34.0" y="212">先端のロジックチップを輸出する、前工程の製造業者と、パッケージ</text>
+<text x="34.0" y="230">の業者の側の、確認の推定を改め、設計者向けに、推定をくつがえす</text>
+<text x="34.0" y="248">道筋を減らす</text>
+<rect class="box" x="448.0" y="166" width="412.0" height="122" rx="6"><title>4. 廃止</title></rect>
+<text class="t-strong" x="462.0" y="188">4. 廃止</text>
+<text x="462.0" y="212">バイデン政権の AI 拡散規則（Framework for Artificial</text>
+<text x="462.0" y="230">Intelligence Diffusion）を実施する規制を、正式に廃止する。</text>
+<text x="462.0" y="248">BIS は、この規則は一度も施行されていないと書く。2025年5月に</text>
+<text x="462.0" y="266">発表した廃止を、規則の形にそろえた</text>
+</svg>
 </div>
+<figcaption>規則は、遠隔利用の制限、5か国への許可、製造側の確認、廃止の4つの柱からなります。</figcaption>
+</figure>
 
 <h2>どんな場合に許可が要るか（遠隔利用の制限）</h2>
 

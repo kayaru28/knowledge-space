@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,30 @@ main.wrap { padding-top: 32px; }
 <p>示された事例は<strong>すべて Anthropic の記述</strong>で、<strong>ほとんどはヒトでの試験の前（前臨床）の段階</strong>です。薬として効くか、安全かが示されたわけではありません。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">6<small>組織</small></p><p class="stat-label">協力した製薬・バイオの組織の数</p></div>
-<div class="stat"><p class="stat-value">約35,000</p><p class="stat-label">Claude が約1か月で作った抗体の設計の数（Divergence Labs）</p></div>
-<div class="stat"><p class="stat-value">89<small>%</small></p><p class="stat-label">製造の書類の確認で減った人の確認時間（Enveda）</p></div>
-<div class="stat"><p class="stat-value">2028<small>年末</small></p><p class="stat-label">自社の候補の治験が早ければ始まる時期</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="数字で見る。6組織：協力した製薬・バイオの組織の数。約35,000：Claude が約1か月で作った抗体の設計の数（Divergence Labs）。89%：製造の書類の確認で減った人の確認時間（Enveda）。2028年末：自社の候補の治験が早ければ始まる時期。">
+<rect class="box" x="20.0" y="10" width="195.0" height="106" rx="6"><title>6組織</title></rect>
+<text class="t-number" x="36.0" y="46">6<tspan class="t-small">組織</tspan></text>
+<text class="t-small" x="36.0" y="72">協力した製薬・バイオの組織の</text>
+<text class="t-small" x="36.0" y="90">数</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="106" rx="6"><title>約35,000</title></rect>
+<text class="t-number" x="251.0" y="46">約35,000</text>
+<text class="t-small" x="251.0" y="72">Claude が約1か月で作った抗体</text>
+<text class="t-small" x="251.0" y="90">の設計の数（Divergence Labs）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="106" rx="6"><title>89%</title></rect>
+<text class="t-number" x="466.0" y="46">89<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="466.0" y="72">製造の書類の確認で減った人の</text>
+<text class="t-small" x="466.0" y="90">確認時間（Enveda）</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="106" rx="6"><title>2028年末</title></rect>
+<text class="t-number" x="681.0" y="46">2028<tspan class="t-small">年末</tspan></text>
+<text class="t-small" x="681.0" y="72">自社の候補の治験が早ければ始</text>
+<text class="t-small" x="681.0" y="90">まる時期</text>
+</svg>
 </div>
+<figcaption>6つの組織との協力で、設計の数と確認の時間に、大きな差が出たと発表されています。</figcaption>
+</figure>
 
 <h2>6つの事例</h2>
 

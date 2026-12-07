@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -251,10 +237,20 @@ main.wrap { padding-top: 32px; }
 <p>2026年11月6日13時27分、信用金庫の共同システム「しんきん共同システム」で障害が起き、西日本エリアの信用金庫の窓口業務とATMなどが使えなくなった。19時05分に復旧作業が完了し、全てのサービスが使えるようになった（約5時間半）。原因はシステム機器の故障で、サイバー攻撃ではないことを確認した、としている。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">約5.6<small>時間</small></p><p class="stat-label">障害が続いた時間（11月6日13時27分〜19時05分）</p></div>
-<div class="stat"><p class="stat-value">1<small>件</small></p><p class="stat-label">公表された原因（システム機器の故障。サイバー攻撃ではない）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 108" role="img" aria-label="数字で見る。約5.6時間：障害が続いた時間（11月6日13時27分〜19時05分）。1件：公表された原因（システム機器の故障。サイバー攻撃ではない）。">
+<rect class="box" x="20.0" y="10" width="410.0" height="88" rx="6"><title>約5.6時間</title></rect>
+<text class="t-number" x="36.0" y="46">約5.6<tspan class="t-small">時間</tspan></text>
+<text class="t-small" x="36.0" y="72">障害が続いた時間（11月6日13時27分〜19時05分）</text>
+<rect class="box" x="450.0" y="10" width="410.0" height="88" rx="6"><title>1件</title></rect>
+<text class="t-number" x="466.0" y="46">1<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="466.0" y="72">公表された原因（システム機器の故障。サイバー攻撃ではない）</text>
+</svg>
 </div>
+<figcaption>障害は約5.6時間続き、原因は機器の故障で、サイバー攻撃ではありません。</figcaption>
+</figure>
 
 <h2>時系列（発表）</h2>
 

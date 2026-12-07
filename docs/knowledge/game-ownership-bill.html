@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,30 @@ main.wrap { padding-top: 32px; }
 <p>背景には、ゲーム会社が、デジタル専用のゲームや機器に移っていることがあります（議員の説明）。デジタルで「買った」ゲームは、多くの場合、物を所有するのではなく、遊ぶことを許された状態（利用の許諾、ライセンス）に近いものです。販売やサービスが終わると遊べなくなることがあり、欧州でも同じ問題が議論されています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">10/15</p><p class="stat-label">法案の提出を発表した日</p></div>
-<div class="stat"><p class="stat-value">発表段階</p><p class="stat-label">提出されたかどうかと法案の本文は、今回は確認できていない</p></div>
-<div class="stat"><p class="stat-value">129万<small>超</small></p><p class="stat-label">欧州の市民イニシアチブ「Stop Destroying Videogames」の有効署名</p></div>
-<div class="stat"><p class="stat-value">24<small>か国</small></p><p class="stat-label">その署名が必要数に達した EU 加盟国</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。10/15：法案の提出を発表した日。発表段階：提出されたかどうかと法案の本文は、今回は確認できていない。129万超：欧州の市民イニシアチブ「Stop Destroying Videogames」の有効署名。24か国：その署名が必要数に達した EU 加盟国。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>10/15</title></rect>
+<text class="t-number" x="36.0" y="46">10/15</text>
+<text class="t-small" x="36.0" y="72">法案の提出を発表した日</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>発表段階</title></rect>
+<text class="t-number" x="251.0" y="46">発表段階</text>
+<text class="t-small" x="251.0" y="72">提出されたかどうかと法案の本</text>
+<text class="t-small" x="251.0" y="90">文は、今回は確認できていない</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>129万超</title></rect>
+<text class="t-number" x="466.0" y="46">129万<tspan class="t-small">超</tspan></text>
+<text class="t-small" x="466.0" y="72">欧州の市民イニシアチブ「Stop</text>
+<text class="t-small" x="466.0" y="90">Destroying Videogames」の有</text>
+<text class="t-small" x="466.0" y="108">効署名</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>24か国</title></rect>
+<text class="t-number" x="681.0" y="46">24<tspan class="t-small">か国</tspan></text>
+<text class="t-small" x="681.0" y="72">その署名が必要数に達した EU</text>
+<text class="t-small" x="681.0" y="90">加盟国</text>
+</svg>
 </div>
+<figcaption>法案の提出は発表の段階で、欧州の市民イニシアチブには129万超の署名が集まりました。</figcaption>
+</figure>
 
 <h2>発表されたこと</h2>
 <p>議員の公式サイトで確認できた範囲です。</p>

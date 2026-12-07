@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -302,7 +288,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>公表から声明までは約1日、コミュニティが整理した版への移行は5日後です。論文の形の証明は出ていません。</figcaption>
 </figure>
 <details class="slide-detail"><summary>主張の範囲・公開の形・共同の位置づけを開く</summary>
-<div class="cards"><div class="card"><h4>主張の範囲</h4><p>Alpöge 氏は注記で、リーマン予想の証明を見つけたと「信じている」と書き、同じ方法で一般化リーマン予想（ディリクレの L 関数）も解けるとし、拡張リーマン予想も「時間をかければ」と期待を書いています。</p></div><div class="card"><h4>公開の形</h4><p>人が読める文書は出さず、Lean のコードだけを出したと本人が書いています。読める文書は、機械的には作れるが、巨大で読めないものになる、とも書いています。</p></div><div class="card"><h4>共同の位置づけ</h4><p>証明は Claude と共同で見つけたもので、Lean への形式化も同じく共同で行った、と本人が書いています。</p></div></div>
+<ul>
+<li><strong>主張の範囲</strong>：Alpöge 氏は注記で、リーマン予想の証明を見つけたと「信じている」と書き、同じ方法で一般化リーマン予想（ディリクレの L 関数）も解けるとし、拡張リーマン予想も「時間をかければ」と期待を書いています。</li>
+<li><strong>公開の形</strong>：人が読める文書は出さず、Lean のコードだけを出したと本人が書いています。読める文書は、機械的には作れるが、巨大で読めないものになる、とも書いています。</li>
+<li><strong>共同の位置づけ</strong>：証明は Claude と共同で見つけたもので、Lean への形式化も同じく共同で行った、と本人が書いています。</li>
+</ul>
 </details>
 <h2>Lean 側が認定したこと</h2>
 <p class="slide-claim">声明は、記述の正しさ、コンパイル、記述の一致、証明の検査の4点を確かめたとして、証明を正しいと認定しました。</p>
@@ -339,7 +329,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>最後の検査は、悪意のあるコードが入り込めない「書き出した証明」に対して行った、と書かれています。</figcaption>
 </figure>
 <details class="slide-detail"><summary>記述の一致・証明の検査・声明の結び／声明の「認定」の範囲（2項目）を開く</summary>
-<div class="cards"><div class="card"><h4>記述の一致</h4><p>コミュニティが、Mathlib だけを読み込む記述のファイルを足し、その記述と Alpöge 氏の定理が同じだと、comparator と con-leche の2つの道具で確かめたと書いています。</p></div><div class="card"><h4>証明の検査</h4><p>書き出した証明を、Lean の公式の核、con-leche、con-ron、異なる言語で作られた第三者の検査器が検査したと書いています。con-leche と con-ron は、集合論に対して「偽の証明を受け入れない」ことの形式的な証明を持つとしています。</p></div><div class="card"><h4>声明の結び</h4><p>「この証明の新しい考え方を説明する数学者の活動を楽しみにしている」と結んでいます。</p></div></div>
+<ul>
+<li><strong>記述の一致</strong>：コミュニティが、Mathlib だけを読み込む記述のファイルを足し、その記述と Alpöge 氏の定理が同じだと、comparator と con-leche の2つの道具で確かめたと書いています。</li>
+<li><strong>証明の検査</strong>：書き出した証明を、Lean の公式の核、con-leche、con-ron、異なる言語で作られた第三者の検査器が検査したと書いています。con-leche と con-ron は、集合論に対して「偽の証明を受け入れない」ことの形式的な証明を持つとしています。</li>
+<li><strong>声明の結び</strong>：「この証明の新しい考え方を説明する数学者の活動を楽しみにしている」と結んでいます。</li>
+</ul>
 <ul>
 <li>声明が認定したのは、リーマン予想の記述と証明です。一般化リーマン予想については、声明では認定の対象として書かれていません。</li>
 <li>コミュニティのリポジトリの README は、リーマン予想（Mathlib の RiemannHypothesis）と、ディリクレの L 関数についての一般化の結果を含む5つの定理を、Lean で証明するものとして掲げています。</li>
@@ -396,7 +390,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>この成果はリーマン予想の証明ではなく、ノート自身も、この技術では予想の証明に至るとは期待しない、と書いています。</figcaption>
 </figure>
 <details class="slide-detail"><summary>別の成果の位置づけ・今回の主張との関係を開く</summary>
-<div class="cards"><div class="card"><h4>別の成果の位置づけ</h4><p>Anthropic の研究ノートは、非公開の研究用の Claude が「リーマン予想に本気で挑戦して」と頼まれた中で、副産物として下限を上げたと書いています。Anthropic の数学者2人が論文を検証し、専門家2人にも見てもらったとしています。</p></div><div class="card"><h4>今回の主張との関係</h4><p>今回の11月20日の主張は、その研究ノートとは別の、予想そのものの証明です。研究ノートは、予想の証明に至るとは期待していないと書いていましたが、その後の主張はそれと異なる内容です。</p></div></div>
+<ul>
+<li><strong>別の成果の位置づけ</strong>：Anthropic の研究ノートは、非公開の研究用の Claude が「リーマン予想に本気で挑戦して」と頼まれた中で、副産物として下限を上げたと書いています。Anthropic の数学者2人が論文を検証し、専門家2人にも見てもらったとしています。</li>
+<li><strong>今回の主張との関係</strong>：今回の11月20日の主張は、その研究ノートとは別の、予想そのものの証明です。研究ノートは、予想の証明に至るとは期待していないと書いていましたが、その後の主張はそれと異なる内容です。</li>
+</ul>
 </details>
 <h2>読むときの注意</h2>
 <ul>

@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,11 +238,26 @@ main.wrap { padding-top: 32px; }
 <p>Google は同社との関係を断ち、Google のアプリを入れた端末を作ることを禁じました。<strong>端末の中のバックドアを取り除く方法や、利用者向けの確認方法は、読んだ範囲では書かれていません</strong>。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">130<small>万台超</small></p><p class="stat-label">XCPE に組み込まれた端末の数（Google の発表）</p></div>
-<div class="stat"><p class="stat-value">1,000<small>万台超</small></p><p class="stat-label">管理用ドメインを止めて、接続を断てると評価する、追加の感染端末の数</p></div>
-<div class="stat"><p class="stat-value">2024<small>年後半</small></p><p class="stat-label">少なくともこの時期から、バックドアが進化してきたと GTIG が書く</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="数字で見る。130万台超：XCPE に組み込まれた端末の数（Google の発表）。1,000万台超：管理用ドメインを止めて、接続を断てると評価する、追加の感染端末の数。2024年後半：少なくともこの時期から、バックドアが進化してきたと GTIG が書く。">
+<rect class="box" x="20.0" y="10" width="266.7" height="106" rx="6"><title>130万台超</title></rect>
+<text class="t-number" x="36.0" y="46">130<tspan class="t-small">万台超</tspan></text>
+<text class="t-small" x="36.0" y="72">XCPE に組み込まれた端末の数（Google の発</text>
+<text class="t-small" x="36.0" y="90">表）</text>
+<rect class="box" x="306.7" y="10" width="266.7" height="106" rx="6"><title>1,000万台超</title></rect>
+<text class="t-number" x="322.7" y="46">1,000<tspan class="t-small">万台超</tspan></text>
+<text class="t-small" x="322.7" y="72">管理用ドメインを止めて、接続を断てると評価</text>
+<text class="t-small" x="322.7" y="90">する、追加の感染端末の数</text>
+<rect class="box" x="593.3" y="10" width="266.7" height="106" rx="6"><title>2024年後半</title></rect>
+<text class="t-number" x="609.3" y="46">2024<tspan class="t-small">年後半</tspan></text>
+<text class="t-small" x="609.3" y="72">少なくともこの時期から、バックドアが進化し</text>
+<text class="t-small" x="609.3" y="90">てきたと GTIG が書く</text>
+</svg>
 </div>
+<figcaption>130万台超の端末が組み込まれ、さらに1,000万台超の接続を断てると評価されています。</figcaption>
+</figure>
 
 <h2>何が起きていたか</h2>
 
@@ -290,12 +291,44 @@ main.wrap { padding-top: 32px; }
 
 <h2>Google がとった対応</h2>
 
-<div class="cards">
-<div class="card"><h3>制御の基盤を止める</h3><p>法的な措置で、Videostrong のボットネットの制御用ドメインとサーバーを止め、さらに、12を超えるマルウェアの種類の管理用ドメインも止めた</p></div>
-<div class="card"><h3>製造元の禁止</h3><p>Videostrong と将来の子会社・関連会社が、認証された Android の端末を作って売ること、ほかの認証されたメーカーにソフトを供給することを禁止</p></div>
-<div class="card"><h3>審査の見直し</h3><p>Videostrong は難読化で試験の隙を突き、最初の起動のあとに悪意のあるコードを読み込んだ。既存の審査の手続きを見直した。Android TV 端末のファームウェアの完全性の確認も改善</p></div>
-<div class="card"><h3>協力</h3><p>日本の警察庁、Lumen、HUMAN Security、Plume、Synthient、TrendAI と協力して分析と妨害を行った</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="Google は、制御の基盤を止め、製造元を禁止し、審査を見直しました。 制御の基盤を止める：法的な措置で、Videostrong のボットネットの制御用ドメインとサーバーを止め、さらに、12を超えるマルウェアの種類の管理用ドメインも止めた 製造元の禁止：Videostrong と将来の子会社・関連会社が、認証された Android の端末を作って売ること、ほかの認証されたメーカーにソフトを供給することを禁止 審査の見直し：Videostrong は難読化で試験の隙を突き、最初の起動のあとに悪意のあるコードを読み込んだ。既存の審査の手続きを見直した。Android TV 端末のファームウェアの完全性の確認も改善 協力：日本の警察庁、Lumen、HUMAN Security、Plume、Synthient、TrendAI と協力して分析と妨害を行った">
+<rect class="box" x="20.0" y="10" width="198.0" height="176" rx="6"><title>制御の基盤を止める</title></rect>
+<text class="t-strong" x="34.0" y="32">制御の基盤を止める</text>
+<text x="34.0" y="56">法的な措置で、</text>
+<text x="34.0" y="74">Videostrong のボットネッ</text>
+<text x="34.0" y="92">トの制御用ドメインとサーバー</text>
+<text x="34.0" y="110">を止め、さらに、12を超える</text>
+<text x="34.0" y="128">マルウェアの種類の管理用ド</text>
+<text x="34.0" y="146">メインも止めた</text>
+<rect class="box" x="234.0" y="10" width="198.0" height="176" rx="6"><title>製造元の禁止</title></rect>
+<text class="t-strong" x="248.0" y="32">製造元の禁止</text>
+<text x="248.0" y="56">Videostrong と将来の子会</text>
+<text x="248.0" y="74">社・関連会社が、認証された</text>
+<text x="248.0" y="92">Android の端末を作って売</text>
+<text x="248.0" y="110">ること、ほかの認証されたメー</text>
+<text x="248.0" y="128">カーにソフトを供給すること</text>
+<text x="248.0" y="146">を禁止</text>
+<rect class="box" x="448.0" y="10" width="198.0" height="176" rx="6"><title>審査の見直し</title></rect>
+<text class="t-strong" x="462.0" y="32">審査の見直し</text>
+<text x="462.0" y="56">Videostrong は難読化で試</text>
+<text x="462.0" y="74">験の隙を突き、最初の起動の</text>
+<text x="462.0" y="92">あとに悪意のあるコードを読</text>
+<text x="462.0" y="110">み込んだ。既存の審査の手続</text>
+<text x="462.0" y="128">きを見直した。Android TV</text>
+<text x="462.0" y="146">端末のファームウェアの完全</text>
+<text x="462.0" y="164">性の確認も改善</text>
+<rect class="box" x="662.0" y="10" width="198.0" height="176" rx="6"><title>協力</title></rect>
+<text class="t-strong" x="676.0" y="32">協力</text>
+<text x="676.0" y="56">日本の警察庁、Lumen、</text>
+<text x="676.0" y="74">HUMAN Security、Plume、</text>
+<text x="676.0" y="92">Synthient、TrendAI と協</text>
+<text x="676.0" y="110">力して分析と妨害を行った</text>
+</svg>
 </div>
+<figcaption>Google は、制御の基盤を止め、製造元を禁止し、審査を見直しました。</figcaption>
+</figure>
 
 <h2>発表に書かれていないこと</h2>
 

@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -377,7 +363,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>パスフレーズの設定がない秘密鍵が、半数を超えています。利用者の情報は「富岳」最大4,222名、「理究」最大375名です。</figcaption>
 </figure>
 <details class="slide-detail"><summary>利用者の情報・確認されていないことを開く</summary>
-<div class="cards"><div class="card"><h4>利用者の情報</h4><p>「富岳」の利用者（最大4,222名）は、氏名、メールアドレス、利用者 ID に加え、第2報で、住所、所属、電話番号などの連絡先と、本人確認状況の記録（使った書類の種類のみ）が加わりました。本人確認書類自体の流出は、確認されていません。「理究」の利用者（最大375名）は、氏名とメールアドレスです。</p></div><div class="card"><h4>確認されていないこと</h4><p>研究成果が外部に流出した具体的な事実は、確認されていません。第三者が取得した認証情報の一部で、ほかのシステムへ接続を試みた痕跡を確認していますが、それ以外の悪用は確認されていません。理研は、漏えいが起きた前提で、緊急対応をしています。</p></div></div>
+<ul>
+<li><strong>利用者の情報</strong>：「富岳」の利用者（最大4,222名）は、氏名、メールアドレス、利用者 ID に加え、第2報で、住所、所属、電話番号などの連絡先と、本人確認状況の記録（使った書類の種類のみ）が加わりました。本人確認書類自体の流出は、確認されていません。「理究」の利用者（最大375名）は、氏名とメールアドレスです。</li>
+<li><strong>確認されていないこと</strong>：研究成果が外部に流出した具体的な事実は、確認されていません。第三者が取得した認証情報の一部で、ほかのシステムへ接続を試みた痕跡を確認していますが、それ以外の悪用は確認されていません。理研は、漏えいが起きた前提で、緊急対応をしています。</li>
+</ul>
 </details>
 <h2>今後の対応と、運用再開の条件</h2>
 <p class="slide-claim">理研は、公開サービスと管理用ネットワークの分離などを講じたうえで、運用の再開を判断するとしています。再開の時期は、示されていません。</p>
@@ -411,7 +400,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>これらを講じたうえで、運用の再開を判断するとしています。再開の時期は、示されていません。</figcaption>
 </figure>
 <details class="slide-detail"><summary>再開の前にすること・調査と体制・利用者へのお願いを開く</summary>
-<div class="cards"><div class="card"><h4>再開の前にすること</h4><p>公開サービスと管理用ネットワークの分離、影響を受けたサーバの再構築、ネットワーク構成の見直し、AI を活用した最先端のセキュリティ対策。運用保守の役割分担の見直しも挙げています。</p></div><div class="card"><h4>調査と体制</h4><p>外部有識者を含む調査委員会を設置し、理研としての改革プランを早急に取りまとめるとしています。二次被害の有無は、関係機関と協力して調査中で、警察の捜査にも協力しています。AI を使った高度なログ解析で、侵入者が対象情報にアクセスした痕跡を特定しました。</p></div><div class="card"><h4>利用者へのお願い</h4><p>「富岳」に保存していた SSH 秘密鍵や認証情報を、接続先で無効にして、必要なものを再発行すること。「富岳」や理研をかたる不審なメールに注意すること。理研がメールでパスワードなどを尋ねることはありません。</p></div></div>
+<ul>
+<li><strong>再開の前にすること</strong>：公開サービスと管理用ネットワークの分離、影響を受けたサーバの再構築、ネットワーク構成の見直し、AI を活用した最先端のセキュリティ対策。運用保守の役割分担の見直しも挙げています。</li>
+<li><strong>調査と体制</strong>：外部有識者を含む調査委員会を設置し、理研としての改革プランを早急に取りまとめるとしています。二次被害の有無は、関係機関と協力して調査中で、警察の捜査にも協力しています。AI を使った高度なログ解析で、侵入者が対象情報にアクセスした痕跡を特定しました。</li>
+<li><strong>利用者へのお願い</strong>：「富岳」に保存していた SSH 秘密鍵や認証情報を、接続先で無効にして、必要なものを再発行すること。「富岳」や理研をかたる不審なメールに注意すること。理研がメールでパスワードなどを尋ねることはありません。</li>
+</ul>
 </details>
 <h2>読むときの注意</h2>
 <ul>

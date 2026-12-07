@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -292,10 +278,66 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>証明は、戦術と自動化が組み立て、小さなカーネルだけが、正しさを機械的に検査する。</figcaption>
 </figure>
-<div class="cards"><div class="card"><h4>カーネル</h4><p>カーネルは、証明が、決められた推論規則だけで組み立てられているかを、1つずつ確かめる小さなプログラムです。処理系の信頼は、この小さな部分に集める設計になっています。Lean では、Mathlib が、コミュニティで保守する、形式化された数学のライブラリにあたります。</p></div><div class="card"><h4>2系統</h4><p>道具は、大きく2系統に分かれます。人が証明を導く対話型（Rocq、Lean、Isabelle）と、機械が証明を探す自動型（Vampire、Z3 など）です。現在は、両者を組み合わせて使うことが多いと、複数の二次情報が一致して述べています。Isabelle の Sledgehammer は、複数の自動証明器を並行で走らせる機能です。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 160" role="img" aria-label="定理証明支援系は、小さなカーネルを持ち、2つの系統に分かれます。 カーネル：カーネルは、証明が、決められた推論規則だけで組み立てられているかを、1つずつ確かめる小さなプログラムです。処理系の信頼は、この小さな部分に集める設計になっています。Lean では、Mathlib が、コミュニティで保守する、形式化された数学のライブラリにあたります。 2系統：道具は、大きく2系統に分かれます。人が証明を導く対話型（Rocq、Lean、Isabelle）と、機械が証明を探す自動型（Vampire、Z3 など）です。現在は、両者を組み合わせて使うことが多いと、複数の二次情報が一致して述べています。Isabelle の Sledgehammer は、複数の自動証明器を並行で走らせる機能です。">
+<rect class="box" x="20.0" y="10" width="412.0" height="140" rx="6"><title>カーネル</title></rect>
+<text class="t-strong" x="34.0" y="32">カーネル</text>
+<text x="34.0" y="56">カーネルは、証明が、決められた推論規則だけで組み立てられている</text>
+<text x="34.0" y="74">かを、1つずつ確かめる小さなプログラムです。処理系の信頼は、こ</text>
+<text x="34.0" y="92">の小さな部分に集める設計になっています。Lean では、Mathlib</text>
+<text x="34.0" y="110">が、コミュニティで保守する、形式化された数学のライブラリにあた</text>
+<text x="34.0" y="128">ります。</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="140" rx="6"><title>2系統</title></rect>
+<text class="t-strong" x="462.0" y="32">2系統</text>
+<text x="462.0" y="56">道具は、大きく2系統に分かれます。人が証明を導く対話型（Rocq、</text>
+<text x="462.0" y="74">Lean、Isabelle）と、機械が証明を探す自動型（Vampire、Z3 な</text>
+<text x="462.0" y="92">ど）です。現在は、両者を組み合わせて使うことが多いと、複数の二</text>
+<text x="462.0" y="110">次情報が一致して述べています。Isabelle の Sledgehammer は、</text>
+<text x="462.0" y="128">複数の自動証明器を並行で走らせる機能です。</text>
+</svg>
+</div>
+<figcaption>定理証明支援系は、小さなカーネルを持ち、2つの系統に分かれます。</figcaption>
+</figure>
 <h3>どんな形か</h3>
 <p class="slide-claim">利用者は形式言語で定理と証明を書き、処理系は、カーネルが通したかどうかを返します。</p>
-<div class="cards"><div class="card"><h4>利用者が書くもの</h4><p>形式言語で書いた定理の述べ方と、証明です（戦術の並び、または探索で見つかった証明の記録）。</p></div><div class="card"><h4>処理系が返すもの</h4><p>カーネルが通したか、通さなかったかを返します。通らなければ、どこで止まったかが示されます。</p></div><div class="card"><h4>作業の環境</h4><p>Isabelle は、jEdit と Visual Studio Code に対応します。Lean は、Visual Studio Code の開発環境が広く導入されていると、Lean FRO の年表は記しています。</p></div><div class="card"><h4>プログラムの取り出し（Rocq）</h4><p>検査を通した証明から、OCaml、Haskell、Scheme のプログラムを取り出す機能も持ちます。検査済みのプログラムを得るための仕組みです。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="利用者が証明を書き、処理系が結果を返し、プログラムを取り出せるものもあります。 利用者が書くもの：形式言語で書いた定理の述べ方と、証明です（戦術の並び、または探索で見つかった証明の記録）。 処理系が返すもの：カーネルが通したか、通さなかったかを返します。通らなければ、どこで止まったかが示されます。 作業の環境：Isabelle は、jEdit と Visual Studio Code に対応します。Lean は、Visual Studio Code の開発環境が広く導入されていると、Lean FRO の年表は記しています。 プログラムの取り出し（Rocq）：検査を通した証明から、OCaml、Haskell、Scheme のプログラムを取り出す機能も持ちます。検査済みのプログラムを得るための仕組みです。">
+<rect class="box" x="20.0" y="10" width="198.0" height="176" rx="6"><title>利用者が書くもの</title></rect>
+<text class="t-strong" x="34.0" y="32">利用者が書くもの</text>
+<text x="34.0" y="56">形式言語で書いた定理の述べ</text>
+<text x="34.0" y="74">方と、証明です（戦術の並び、</text>
+<text x="34.0" y="92">または探索で見つかった証明</text>
+<text x="34.0" y="110">の記録）。</text>
+<rect class="box" x="234.0" y="10" width="198.0" height="176" rx="6"><title>処理系が返すもの</title></rect>
+<text class="t-strong" x="248.0" y="32">処理系が返すもの</text>
+<text x="248.0" y="56">カーネルが通したか、通さな</text>
+<text x="248.0" y="74">かったかを返します。通らな</text>
+<text x="248.0" y="92">ければ、どこで止まったかが</text>
+<text x="248.0" y="110">示されます。</text>
+<rect class="box" x="448.0" y="10" width="198.0" height="176" rx="6"><title>作業の環境</title></rect>
+<text class="t-strong" x="462.0" y="32">作業の環境</text>
+<text x="462.0" y="56">Isabelle は、jEdit と</text>
+<text x="462.0" y="74">Visual Studio Code に対</text>
+<text x="462.0" y="92">応します。Lean は、Visual</text>
+<text x="462.0" y="110">Studio Code の開発環境が</text>
+<text x="462.0" y="128">広く導入されていると、</text>
+<text x="462.0" y="146">Lean FRO の年表は記してい</text>
+<text x="462.0" y="164">ます。</text>
+<rect class="box" x="662.0" y="10" width="198.0" height="176" rx="6"><title>プログラムの取り出し（Rocq）</title></rect>
+<text class="t-strong" x="676.0" y="32">プログラムの取り出し</text>
+<text class="t-strong" x="676.0" y="50">（Rocq）</text>
+<text x="676.0" y="74">検査を通した証明から、</text>
+<text x="676.0" y="92">OCaml、Haskell、Scheme</text>
+<text x="676.0" y="110">のプログラムを取り出す機能</text>
+<text x="676.0" y="128">も持ちます。検査済みのプロ</text>
+<text x="676.0" y="146">グラムを得るための仕組みで</text>
+<text x="676.0" y="164">す。</text>
+</svg>
+</div>
+<figcaption>利用者が証明を書き、処理系が結果を返し、プログラムを取り出せるものもあります。</figcaption>
+</figure>
 <h3>どう作られたか</h3>
 <p class="slide-claim">Rocq は1984年、Lean は2013年に始まり、Isabelle はケンブリッジ大学とミュンヘン工科大学で始まりました。</p>
 <figure class="viz">
@@ -336,7 +378,40 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>Rocq は1984年から、Lean は2013年から。Lean FRO は2023年に発足した。</figcaption>
 </figure>
-<div class="cards"><div class="card"><h4>Rocq Prover</h4><p>1984年に、フランスの INRIA-Rocquencourt で、構成の計算の実装として始まり、1991年に、帰納的構成の計算に拡張されました。40年以上の研究の結果で、200人を超える人が開発に関わっています。以前の名前は Coq で、新しい名前は、元の研究拠点に由来します。OCaml で書かれ、LGPL 2.1 で配布されます。</p></div><div class="card"><h4>Lean</h4><p>2013年に作られました。作者は、Microsoft Research と SRI International で自動推論と定理証明を扱った経歴を持ち、現在は Amazon Web Services に所属します。Lean FRO は、拡張のしやすさ、使いやすさ、文書、証明の自動化を改善する非営利組織です。</p></div><div class="card"><h4>Isabelle</h4><p>ケンブリッジ大学とミュンヘン工科大学で始まり、現在は世界の機関と個人の貢献を含みます。始まった年は、確かめていません。2026年10月に、Isabelle2026 が公開されました。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 232" role="img" aria-label="Rocq、Lean、Isabelle は、それぞれ別の経緯で作られました。 Rocq Prover：1984年に、フランスの INRIA-Rocquencourt で、構成の計算の実装として始まり、1991年に、帰納的構成の計算に拡張されました。40年以上の研究の結果で、200人を超える人が開発に関わっています。以前の名前は Coq で、新しい名前は、元の研究拠点に由来します。OCaml で書かれ、LGPL 2.1 で配布されます。 Lean：2013年に作られました。作者は、Microsoft Research と SRI International で自動推論と定理証明を扱った経歴を持ち、現在は Amazon Web Services に所属します。Lean FRO は、拡張のしやすさ、使いやすさ、文書、証明の自動化を改善する非営利組織です。 Isabelle：ケンブリッジ大学とミュンヘン工科大学で始まり、現在は世界の機関と個人の貢献を含みます。始まった年は、確かめていません。2026年10月に、Isabelle2026 が公開されました。">
+<rect class="box" x="20.0" y="10" width="269.3" height="212" rx="6"><title>Rocq Prover</title></rect>
+<text class="t-strong" x="34.0" y="32">Rocq Prover</text>
+<text x="34.0" y="56">1984年に、フランスの</text>
+<text x="34.0" y="74">INRIA-Rocquencourt で、構成の計算の</text>
+<text x="34.0" y="92">実装として始まり、1991年に、帰納的構</text>
+<text x="34.0" y="110">成の計算に拡張されました。40年以上の</text>
+<text x="34.0" y="128">研究の結果で、200人を超える人が開発に</text>
+<text x="34.0" y="146">関わっています。以前の名前は Coq で、</text>
+<text x="34.0" y="164">新しい名前は、元の研究拠点に由来します。</text>
+<text x="34.0" y="182">OCaml で書かれ、LGPL 2.1 で配布され</text>
+<text x="34.0" y="200">ます。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="212" rx="6"><title>Lean</title></rect>
+<text class="t-strong" x="319.3" y="32">Lean</text>
+<text x="319.3" y="56">2013年に作られました。作者は、</text>
+<text x="319.3" y="74">Microsoft Research と SRI</text>
+<text x="319.3" y="92">International で自動推論と定理証明を</text>
+<text x="319.3" y="110">扱った経歴を持ち、現在は Amazon Web</text>
+<text x="319.3" y="128">Services に所属します。Lean FRO は、</text>
+<text x="319.3" y="146">拡張のしやすさ、使いやすさ、文書、証明</text>
+<text x="319.3" y="164">の自動化を改善する非営利組織です。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="212" rx="6"><title>Isabelle</title></rect>
+<text class="t-strong" x="604.7" y="32">Isabelle</text>
+<text x="604.7" y="56">ケンブリッジ大学とミュンヘン工科大学で</text>
+<text x="604.7" y="74">始まり、現在は世界の機関と個人の貢献を</text>
+<text x="604.7" y="92">含みます。始まった年は、確かめていませ</text>
+<text x="604.7" y="110">ん。2026年10月に、Isabelle2026 が公</text>
+<text x="604.7" y="128">開されました。</text>
+</svg>
+</div>
+<figcaption>Rocq、Lean、Isabelle は、それぞれ別の経緯で作られました。</figcaption>
+</figure>
 <h3>どう動くか</h3>
 <p class="slide-claim">対話型は、人が証明を導いて検査にかけ、自動型は、機械が証明を探し、AI が作った証明も、検査にかけて確かめます。</p>
 <figure class="viz">
@@ -392,7 +467,29 @@ main.wrap { padding-top: 32px; }
 <details class="slide-detail"><summary>自動型の探索の種類（SAT・SMT・一階述語論理）と、AlphaProof の訓練の数字を開く</summary><p>自動型は、命題論理の探索（SAT）、算術などの理論を含めた探索（SMT）、一階述語論理の探索などで、機械が証明を探します。探索の結果を、対話型の処理系の検査にかけて確かめる使い方もあります。Isabelle の2026年版は、SMT の結果の再構成（cvc5）の改善を、更新点に挙げています。</p><p>AlphaProof は、この繰り返しで、IMO の前の数週間に、数百万の問題を証明または反証して訓練された、と DeepMind は述べています。</p></details>
 <h3>何のためか</h3>
 <p class="slide-claim">数学の証明の検査、ソフトウェアとハードウェアの検証、AI が作った証明の検査のために使います。</p>
-<div class="cards"><div class="card"><h4>数学の証明の検査</h4><p>人の目で確かめるには、非常に時間がかかる証明を、機械で確かめます。</p></div><div class="card"><h4>ソフトウェアとハードウェアの検証</h4><p>プログラムが、仕様どおりに動くことを、証明で示します。完全な形式検証は、誤りがないことを保証する唯一の既知の方法だと、seL4 の論文は述べています。</p></div><div class="card"><h4>AI が作った証明の検査</h4><p>形式言語の証明は、正しさを機械で検査できます。自然言語の方法は、もっともらしいが誤った途中の推論を作りうる、と DeepMind は述べています。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 142" role="img" aria-label="数学の証明、ソフトウェアとハードウェア、AI の証明の検査に使います。 数学の証明の検査：人の目で確かめるには、非常に時間がかかる証明を、機械で確かめます。 ソフトウェアとハードウェアの検証：プログラムが、仕様どおりに動くことを、証明で示します。完全な形式検証は、誤りがないことを保証する唯一の既知の方法だと、seL4 の論文は述べています。 AI が作った証明の検査：形式言語の証明は、正しさを機械で検査できます。自然言語の方法は、もっともらしいが誤った途中の推論を作りうる、と DeepMind は述べています。">
+<rect class="box" x="20.0" y="10" width="269.3" height="122" rx="6"><title>数学の証明の検査</title></rect>
+<text class="t-strong" x="34.0" y="32">数学の証明の検査</text>
+<text x="34.0" y="56">人の目で確かめるには、非常に時間がかか</text>
+<text x="34.0" y="74">る証明を、機械で確かめます。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="122" rx="6"><title>ソフトウェアとハードウェアの検証</title></rect>
+<text class="t-strong" x="319.3" y="32">ソフトウェアとハードウェアの検証</text>
+<text x="319.3" y="56">プログラムが、仕様どおりに動くことを、</text>
+<text x="319.3" y="74">証明で示します。完全な形式検証は、誤り</text>
+<text x="319.3" y="92">がないことを保証する唯一の既知の方法だ</text>
+<text x="319.3" y="110">と、seL4 の論文は述べています。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="122" rx="6"><title>AI が作った証明の検査</title></rect>
+<text class="t-strong" x="604.7" y="32">AI が作った証明の検査</text>
+<text x="604.7" y="56">形式言語の証明は、正しさを機械で検査で</text>
+<text x="604.7" y="74">きます。自然言語の方法は、もっともらし</text>
+<text x="604.7" y="92">いが誤った途中の推論を作りうる、と</text>
+<text x="604.7" y="110">DeepMind は述べています。</text>
+</svg>
+</div>
+<figcaption>数学の証明、ソフトウェアとハードウェア、AI の証明の検査に使います。</figcaption>
+</figure>
 <h2>似ているものと、違い</h2>
 <p class="slide-claim">証明を作る主体と、正しさを確かめる主体が、対話型・自動型・テスト・AI の自然言語の証明で違います（位置づけは筆者の整理）。</p>
 <figure class="viz">
@@ -423,7 +520,29 @@ main.wrap { padding-top: 32px; }
 <figcaption>対話型は人が導いて機械が検査し、AI の自然言語の証明は、機械が書いて人が読む。</figcaption>
 </figure>
 <p>言葉の上で、紛らわしいものがあります。</p>
-<div class="cards"><div class="card"><h4>Coq と Rocq</h4><p>同じ処理系です。Coq は以前の名前で、9.0 から Rocq Prover になりました。</p></div><div class="card"><h4>「AI が証明した」</h4><p>自然言語の証明なのか、形式言語で検査された証明なのかで、意味が変わります。</p></div><div class="card"><h4>形式検証とテスト</h4><p>テストは、実行した入力についてしか確かめません。形式検証は、定理が述べるすべての場合を対象にします。ただし、保証するのは、述べた定理が成り立つことで、定理の述べ方自体が正しいかは、別の確認が要ります。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 178" role="img" aria-label="Coq と Rocq、「AI が証明した」、テストとの違いを区別します。 Coq と Rocq：同じ処理系です。Coq は以前の名前で、9.0 から Rocq Prover になりました。 「AI が証明した」：自然言語の証明なのか、形式言語で検査された証明なのかで、意味が変わります。 形式検証とテスト：テストは、実行した入力についてしか確かめません。形式検証は、定理が述べるすべての場合を対象にします。ただし、保証するのは、述べた定理が成り立つことで、定理の述べ方自体が正しいかは、別の確認が要ります。">
+<rect class="box" x="20.0" y="10" width="269.3" height="158" rx="6"><title>Coq と Rocq</title></rect>
+<text class="t-strong" x="34.0" y="32">Coq と Rocq</text>
+<text x="34.0" y="56">同じ処理系です。Coq は以前の名前で、</text>
+<text x="34.0" y="74">9.0 から Rocq Prover になりました。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="158" rx="6"><title>「AI が証明した」</title></rect>
+<text class="t-strong" x="319.3" y="32">「AI が証明した」</text>
+<text x="319.3" y="56">自然言語の証明なのか、形式言語で検査さ</text>
+<text x="319.3" y="74">れた証明なのかで、意味が変わります。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="158" rx="6"><title>形式検証とテスト</title></rect>
+<text class="t-strong" x="604.7" y="32">形式検証とテスト</text>
+<text x="604.7" y="56">テストは、実行した入力についてしか確か</text>
+<text x="604.7" y="74">めません。形式検証は、定理が述べるすべ</text>
+<text x="604.7" y="92">ての場合を対象にします。ただし、保証す</text>
+<text x="604.7" y="110">るのは、述べた定理が成り立つことで、定</text>
+<text x="604.7" y="128">理の述べ方自体が正しいかは、別の確認が</text>
+<text x="604.7" y="146">要ります。</text>
+</svg>
+</div>
+<figcaption>Coq と Rocq、「AI が証明した」、テストとの違いを区別します。</figcaption>
+</figure>
 <details class="slide-detail"><summary>比較表（対話型・自動型・テスト・AI の自然言語の証明。軸は筆者の整理）を開く</summary><div class="table-wrap">
 <table>
 <caption>各公式の文書と論文より（比べる軸は筆者の整理。優劣は示さない）</caption>
@@ -474,10 +593,75 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>2024年は、人の翻訳と Lean の検査を通った。2025年は、翻訳も形式言語も使わず、人が読んで採点した。</figcaption>
 </figure>
-<div class="cards"><div class="card"><h4>計算機の要件</h4><p>Isabelle は、小さな実験で 4 GB のメモリと 2 コア、中くらいの案件で 8 GB と 4 コア、大きな案件で 16〜32 GB と 8 コアを示しています。</p></div><div class="card"><h4>版の組み合わせ</h4><p>検証した成果物は、処理系とライブラリの版に依存します。CompCert は、3.16 が Rocq 9.0、3.17 が 9.1、3.18 が 9.2 に対応します。</p></div><div class="card"><h4>述べた定理を、人が確かめること</h4><p>証明が通っても、定理の述べ方が意図どおりかは、機械には判定できません。</p></div><div class="card"><h4>習得に必要な時間</h4><p>確かめていません。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 160" role="img" aria-label="使う前に、計算機、版の組み合わせ、定理の述べ方、習得の時間を確かめます。 計算機の要件：Isabelle は、小さな実験で 4 GB のメモリと 2 コア、中くらいの案件で 8 GB と 4 コア、大きな案件で 16〜32 GB と 8 コアを示しています。 版の組み合わせ：検証した成果物は、処理系とライブラリの版に依存します。CompCert は、3.16 が Rocq 9.0、3.17 が 9.1、3.18 が 9.2 に対応します。 述べた定理を、人が確かめること：証明が通っても、定理の述べ方が意図どおりかは、機械には判定できません。 習得に必要な時間：確かめていません。">
+<rect class="box" x="20.0" y="10" width="198.0" height="140" rx="6"><title>計算機の要件</title></rect>
+<text class="t-strong" x="34.0" y="32">計算機の要件</text>
+<text x="34.0" y="56">Isabelle は、小さな実験で</text>
+<text x="34.0" y="74">4 GB のメモリと 2 コア、中</text>
+<text x="34.0" y="92">くらいの案件で 8 GB と 4 コ</text>
+<text x="34.0" y="110">ア、大きな案件で 16〜32</text>
+<text x="34.0" y="128">GB と 8 コアを示しています。</text>
+<rect class="box" x="234.0" y="10" width="198.0" height="140" rx="6"><title>版の組み合わせ</title></rect>
+<text class="t-strong" x="248.0" y="32">版の組み合わせ</text>
+<text x="248.0" y="56">検証した成果物は、処理系と</text>
+<text x="248.0" y="74">ライブラリの版に依存します。</text>
+<text x="248.0" y="92">CompCert は、3.16 が</text>
+<text x="248.0" y="110">Rocq 9.0、3.17 が 9.1、</text>
+<text x="248.0" y="128">3.18 が 9.2 に対応します。</text>
+<rect class="box" x="448.0" y="10" width="198.0" height="140" rx="6"><title>述べた定理を、人が確かめること</title></rect>
+<text class="t-strong" x="462.0" y="32">述べた定理を、人が確かめ</text>
+<text class="t-strong" x="462.0" y="50">ること</text>
+<text x="462.0" y="74">証明が通っても、定理の述べ</text>
+<text x="462.0" y="92">方が意図どおりかは、機械に</text>
+<text x="462.0" y="110">は判定できません。</text>
+<rect class="box" x="662.0" y="10" width="198.0" height="140" rx="6"><title>習得に必要な時間</title></rect>
+<text class="t-strong" x="676.0" y="32">習得に必要な時間</text>
+<text x="676.0" y="56">確かめていません。</text>
+</svg>
+</div>
+<figcaption>使う前に、計算機、版の組み合わせ、定理の述べ方、習得の時間を確かめます。</figcaption>
+</figure>
 <h3>使った結果</h3>
 <p class="slide-claim">四色定理、Feit-Thompson 定理、seL4、CompCert で、機械で検査した証明が完成しています。</p>
-<div class="cards"><div class="card"><h4>四色定理（2005年）</h4><p>Microsoft Research の研究者らが、Coq で、形式証明を完成させました。</p></div><div class="card"><h4>Feit-Thompson 定理</h4><p>奇数位数の有限群は可解である、という定理です。同じグループが、6年以上かけて、Coq で形式証明しました。</p></div><div class="card"><h4>seL4（OS カーネル）</h4><p>抽象的な仕様から、C の実装まで、機械で検査した証明を作りました。論文は、汎用の OS カーネルの機能の正しさの、最初の形式証明だと述べています。</p></div><div class="card"><h4>CompCert（C コンパイラ）</h4><p>ISO C 2011 のほぼすべてを対象とする、検証済みのコンパイラです。2026年3月に、航空機（ATR 42/72）の制御計算機の認定を通し、DO-178C などの認証の根拠を使えた、と公式サイトは報告しています。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 232" role="img" aria-label="四色定理、Feit-Thompson 定理、seL4、CompCert が、検証された代表です。 四色定理（2005年）：Microsoft Research の研究者らが、Coq で、形式証明を完成させました。 Feit-Thompson 定理：奇数位数の有限群は可解である、という定理です。同じグループが、6年以上かけて、Coq で形式証明しました。 seL4（OS カーネル）：抽象的な仕様から、C の実装まで、機械で検査した証明を作りました。論文は、汎用の OS カーネルの機能の正しさの、最初の形式証明だと述べています。 CompCert（C コンパイラ）：ISO C 2011 のほぼすべてを対象とする、検証済みのコンパイラです。2026年3月に、航空機（ATR 42/72）の制御計算機の認定を通し、DO-178C などの認証の根拠を使えた、と公式サイトは報告しています。">
+<rect class="box" x="20.0" y="10" width="198.0" height="212" rx="6"><title>四色定理（2005年）</title></rect>
+<text class="t-strong" x="34.0" y="32">四色定理（2005年）</text>
+<text x="34.0" y="56">Microsoft Research の研</text>
+<text x="34.0" y="74">究者らが、Coq で、形式証明</text>
+<text x="34.0" y="92">を完成させました。</text>
+<rect class="box" x="234.0" y="10" width="198.0" height="212" rx="6"><title>Feit-Thompson 定理</title></rect>
+<text class="t-strong" x="248.0" y="32">Feit-Thompson 定理</text>
+<text x="248.0" y="56">奇数位数の有限群は可解であ</text>
+<text x="248.0" y="74">る、という定理です。同じグ</text>
+<text x="248.0" y="92">ループが、6年以上かけて、</text>
+<text x="248.0" y="110">Coq で形式証明しました。</text>
+<rect class="box" x="448.0" y="10" width="198.0" height="212" rx="6"><title>seL4（OS カーネル）</title></rect>
+<text class="t-strong" x="462.0" y="32">seL4（OS カーネル）</text>
+<text x="462.0" y="56">抽象的な仕様から、C の実装</text>
+<text x="462.0" y="74">まで、機械で検査した証明を</text>
+<text x="462.0" y="92">作りました。論文は、汎用の</text>
+<text x="462.0" y="110">OS カーネルの機能の正しさ</text>
+<text x="462.0" y="128">の、最初の形式証明だと述べ</text>
+<text x="462.0" y="146">ています。</text>
+<rect class="box" x="662.0" y="10" width="198.0" height="212" rx="6"><title>CompCert（C コンパイラ）</title></rect>
+<text class="t-strong" x="676.0" y="32">CompCert（C コンパイ</text>
+<text class="t-strong" x="676.0" y="50">ラ）</text>
+<text x="676.0" y="74">ISO C 2011 のほぼすべてを</text>
+<text x="676.0" y="92">対象とする、検証済みのコン</text>
+<text x="676.0" y="110">パイラです。2026年3月に、</text>
+<text x="676.0" y="128">航空機（ATR 42/72）の制御</text>
+<text x="676.0" y="146">計算機の認定を通し、</text>
+<text x="676.0" y="164">DO-178C などの認証の根拠</text>
+<text x="676.0" y="182">を使えた、と公式サイトは報</text>
+<text x="676.0" y="200">告しています。</text>
+</svg>
+</div>
+<figcaption>四色定理、Feit-Thompson 定理、seL4、CompCert が、検証された代表です。</figcaption>
+</figure>
 <h2>具体例と、使いどころ・限界</h2>
 <h3>代表例</h3>
 <p class="slide-claim">処理系は Lean・Rocq Prover・Isabelle、自動型は Vampire と Z3 で、AI に関わる主な例を、発表の順に3つ挙げます。</p>
@@ -502,7 +686,38 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>同じモデルでも、問題集で大きく違う。PutnamBench は 49 ÷ 658 ≒ 7.4%（筆者の計算）。問題集ごとに難しさが違い、試行回数の条件は確かめていない。</figcaption>
 </figure>
-<div class="cards"><div class="card"><h4>AlphaProof</h4><p>2つの代数と1つの整数論を、答えを決めて、その正しさを証明する形で解きました。幾何は AlphaGeometry 2 が解き、組合せ論の2問は解けませんでした。</p></div><div class="card"><h4>フェルマーの最終定理の形式化（Anthropic の報告）</h4><p>Claude が、約11日で、ほぼ自律的に、1,300万行の Lean を書き、29,500の中間の定理を証明して、最初から最後まで機械で検査された証明を作った、と Anthropic は述べています。Anthropic の記事は、新しいのは新しい数学ではなく、検査（形式化）だと位置づけています。報告の当事者は Anthropic で、独立した検証は、確かめていません。</p></div><div class="card"><h4>リーマン予想（Lean 公式の年表）</h4><p>2026年11月に、リーマン予想の、Lean で検査された証明が公開された、という記載があります。確かめられたのは、公式の年表にその記載があることだけで、証明の中身は確かめていません。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 250" role="img" aria-label="AlphaProof、フェルマーの最終定理、リーマン予想が、最近の代表例です。 AlphaProof：2つの代数と1つの整数論を、答えを決めて、その正しさを証明する形で解きました。幾何は AlphaGeometry 2 が解き、組合せ論の2問は解けませんでした。 フェルマーの最終定理の形式化（Anthropic の報告）：Claude が、約11日で、ほぼ自律的に、1,300万行の Lean を書き、29,500の中間の定理を証明して、最初から最後まで機械で検査された証明を作った、と Anthropic は述べています。Anthropic の記事は、新しいのは新しい数学ではなく、検査（形式化）だと位置づけています。報告の当事者は Anthropic で、独立した検証は、確かめていません。 リーマン予想（Lean 公式の年表）：2026年11月に、リーマン予想の、Lean で検査された証明が公開された、という記載があります。確かめられたのは、公式の年表にその記載があることだけで、証明の中身は確かめていません。">
+<rect class="box" x="20.0" y="10" width="269.3" height="230" rx="6"><title>AlphaProof</title></rect>
+<text class="t-strong" x="34.0" y="32">AlphaProof</text>
+<text x="34.0" y="56">2つの代数と1つの整数論を、答えを決め</text>
+<text x="34.0" y="74">て、その正しさを証明する形で解きました。</text>
+<text x="34.0" y="92">幾何は AlphaGeometry 2 が解き、組合せ</text>
+<text x="34.0" y="110">論の2問は解けませんでした。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="230" rx="6"><title>フェルマーの最終定理の形式化（Anthropic の報告）</title></rect>
+<text class="t-strong" x="319.3" y="32">フェルマーの最終定理の形式化</text>
+<text class="t-strong" x="319.3" y="50">（Anthropic の報告）</text>
+<text x="319.3" y="74">Claude が、約11日で、ほぼ自律的に、1,</text>
+<text x="319.3" y="92">300万行の Lean を書き、29,500の中間の</text>
+<text x="319.3" y="110">定理を証明して、最初から最後まで機械で</text>
+<text x="319.3" y="128">検査された証明を作った、と Anthropic</text>
+<text x="319.3" y="146">は述べています。Anthropic の記事は、</text>
+<text x="319.3" y="164">新しいのは新しい数学ではなく、検査（形</text>
+<text x="319.3" y="182">式化）だと位置づけています。報告の当事</text>
+<text x="319.3" y="200">者は Anthropic で、独立した検証は、確</text>
+<text x="319.3" y="218">かめていません。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="230" rx="6"><title>リーマン予想（Lean 公式の年表）</title></rect>
+<text class="t-strong" x="604.7" y="32">リーマン予想（Lean 公式の年表）</text>
+<text x="604.7" y="56">2026年11月に、リーマン予想の、Lean で</text>
+<text x="604.7" y="74">検査された証明が公開された、という記載</text>
+<text x="604.7" y="92">があります。確かめられたのは、公式の年</text>
+<text x="604.7" y="110">表にその記載があることだけで、証明の中</text>
+<text x="604.7" y="128">身は確かめていません。</text>
+</svg>
+</div>
+<figcaption>AlphaProof、フェルマーの最終定理、リーマン予想が、最近の代表例です。</figcaption>
+</figure>
 <details class="slide-detail"><summary>AI の例の比較表（各社と各論文が自ら報告した成績）を開く</summary><p>処理系は Lean（Mathlib とあわせて）、Rocq Prover、Isabelle。自動型は、一階述語論理の Vampire と、SMT ソルバーの Z3 です。AI に関わる主な例を、確かめた範囲で、発表の順に並べます。条件が違うので、成績どうしは比べません。</p><div class="table-wrap">
 <table>
 <caption>各社の記事と論文の要旨より（成績は、各社と各論文が自ら報告した数字）</caption>
@@ -517,7 +732,27 @@ main.wrap { padding-top: 32px; }
 </div></details>
 <h3>使いどころ</h3>
 <p class="slide-claim">誤りが許されない基盤の部品、人の目では確かめきれない長い証明、AI の出力の検査に向きます（筆者の整理）。</p>
-<div class="cards"><div class="card"><h4>誤りが許されない基盤の部品</h4><p>OS のカーネル（seL4）や、コンパイラです（CompCert）。CompCert は、航空機の制御計算機の認定で、実際に使われました。</p></div><div class="card"><h4>長い証明</h4><p>人の目では確かめきれない、四色定理や、Feit-Thompson 定理です。</p></div><div class="card"><h4>AI の出力の検査</h4><p>AI が大量の証明を作る場合に、検査器が、正しいものだけを通します。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 142" role="img" aria-label="誤りが許されない基盤、長い証明、AI の出力の検査で使います。 誤りが許されない基盤の部品：OS のカーネル（seL4）や、コンパイラです（CompCert）。CompCert は、航空機の制御計算機の認定で、実際に使われました。 長い証明：人の目では確かめきれない、四色定理や、Feit-Thompson 定理です。 AI の出力の検査：AI が大量の証明を作る場合に、検査器が、正しいものだけを通します。">
+<rect class="box" x="20.0" y="10" width="269.3" height="122" rx="6"><title>誤りが許されない基盤の部品</title></rect>
+<text class="t-strong" x="34.0" y="32">誤りが許されない基盤の部品</text>
+<text x="34.0" y="56">OS のカーネル（seL4）や、コンパイラで</text>
+<text x="34.0" y="74">す（CompCert）。CompCert は、航空機</text>
+<text x="34.0" y="92">の制御計算機の認定で、実際に使われまし</text>
+<text x="34.0" y="110">た。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="122" rx="6"><title>長い証明</title></rect>
+<text class="t-strong" x="319.3" y="32">長い証明</text>
+<text x="319.3" y="56">人の目では確かめきれない、四色定理や、</text>
+<text x="319.3" y="74">Feit-Thompson 定理です。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="122" rx="6"><title>AI の出力の検査</title></rect>
+<text class="t-strong" x="604.7" y="32">AI の出力の検査</text>
+<text x="604.7" y="56">AI が大量の証明を作る場合に、検査器が、</text>
+<text x="604.7" y="74">正しいものだけを通します。</text>
+</svg>
+</div>
+<figcaption>誤りが許されない基盤、長い証明、AI の出力の検査で使います。</figcaption>
+</figure>
 <h3>限界と注意</h3>
 <p class="slide-claim">証明が通っても、定理の述べ方が意図どおりかは、機械には判定できず、AI の成績は条件が違い、当事者の記述は独立には検証されていません。</p>
 <figure class="viz">
@@ -546,7 +781,33 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>証明が結ぶのは、仕様と C の実装まで。コンパイラ、アセンブリのコード、ハードウェアは、仮定になっている。</figcaption>
 </figure>
-<div class="cards"><div class="card"><h4>定理の述べ方</h4><p>機械が判定できません。証明が通っても、述べた定理が、意図した内容かどうかは、人が確かめます。</p></div><div class="card"><h4>形式化の手間</h4><p>2024年は、問題の形式言語への翻訳が、人の手作業でした。2025年以降は、AI が形式化まで行う例が出ていますが、成果の多くは、各社と各論文の自己申告です。</p></div><div class="card"><h4>AI の成績の条件</h4><p>AlphaProof は最長3日、Gemini Deep Think は4.5時間で、形式言語を使うかどうかも違います。DeepSeek-Prover-V2 の通過率は、試行の回数によって変わると考えられますが、論文の表で、条件を確かめていません。</p></div><div class="card"><h4>当事者の記述</h4><p>Lean の年表は Lean FRO 自身の記載で、Anthropic の記事の当事者は Anthropic です。いずれも、独立した検証は、確かめていません。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 262" role="img" aria-label="定理の述べ方や形式化の手間など、4つの注意点があります。 定理の述べ方：機械が判定できません。証明が通っても、述べた定理が、意図した内容かどうかは、人が確かめます。 形式化の手間：2024年は、問題の形式言語への翻訳が、人の手作業でした。2025年以降は、AI が形式化まで行う例が出ていますが、成果の多くは、各社と各論文の自己申告です。 AI の成績の条件：AlphaProof は最長3日、Gemini Deep Think は4.5時間で、形式言語を使うかどうかも違います。DeepSeek-Prover-V2 の通過率は、試行の回数によって変わると考えられますが、論文の表で、条件を確かめていません。 当事者の記述：Lean の年表は Lean FRO 自身の記載で、Anthropic の記事の当事者は Anthropic です。いずれも、独立した検証は、確かめていません。">
+<rect class="box" x="20.0" y="10" width="412.0" height="104" rx="6"><title>定理の述べ方</title></rect>
+<text class="t-strong" x="34.0" y="32">定理の述べ方</text>
+<text x="34.0" y="56">機械が判定できません。証明が通っても、述べた定理が、意図した内</text>
+<text x="34.0" y="74">容かどうかは、人が確かめます。</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="104" rx="6"><title>形式化の手間</title></rect>
+<text class="t-strong" x="462.0" y="32">形式化の手間</text>
+<text x="462.0" y="56">2024年は、問題の形式言語への翻訳が、人の手作業でした。2025年</text>
+<text x="462.0" y="74">以降は、AI が形式化まで行う例が出ていますが、成果の多くは、各</text>
+<text x="462.0" y="92">社と各論文の自己申告です。</text>
+<rect class="box" x="20.0" y="130" width="412.0" height="122" rx="6"><title>AI の成績の条件</title></rect>
+<text class="t-strong" x="34.0" y="152">AI の成績の条件</text>
+<text x="34.0" y="176">AlphaProof は最長3日、Gemini Deep Think は4.5時間で、形式</text>
+<text x="34.0" y="194">言語を使うかどうかも違います。DeepSeek-Prover-V2 の通過率は、</text>
+<text x="34.0" y="212">試行の回数によって変わると考えられますが、論文の表で、条件を確</text>
+<text x="34.0" y="230">かめていません。</text>
+<rect class="box" x="448.0" y="130" width="412.0" height="122" rx="6"><title>当事者の記述</title></rect>
+<text class="t-strong" x="462.0" y="152">当事者の記述</text>
+<text x="462.0" y="176">Lean の年表は Lean FRO 自身の記載で、Anthropic の記事の当事</text>
+<text x="462.0" y="194">者は Anthropic です。いずれも、独立した検証は、確かめていませ</text>
+<text x="462.0" y="212">ん。</text>
+</svg>
+</div>
+<figcaption>定理の述べ方や形式化の手間など、4つの注意点があります。</figcaption>
+</figure>
 <h2>読むときの注意</h2>
 <ul>
 <li>2026年12月4日時点の、公式の文書、論文、発表にもとづきます。処理系の版や、AI の成績は、変わります。</li>

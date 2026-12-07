@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -368,7 +354,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>最初の大型の打ち上げは、New Glenn で2029年第1四半期の目標です。衛星の数や金額は、書かれていません。</figcaption>
 </figure>
 <details class="slide-detail"><summary>発表の内容・書かれていないことを開く</summary>
-<div class="cards"><div class="card"><h4>発表の内容</h4><p>衛星は、それぞれデータセンターのラック1台ほどの能力を持ち、太陽同期軌道（太陽光を多く受けられる軌道）に投入します。この専用の打ち上げは、ほかの衛星と打ち上げの提携先との継続的な作業の上に成り、長期の計画の重要な節目だ、と書いています。</p></div><div class="card"><h4>書かれていないこと</h4><p>衛星の数、提携の金額、軌道の高度は、ブログに書かれていません。New Glenn の運用状況も、このブログには出てきません。</p></div></div>
+<ul>
+<li><strong>発表の内容</strong>：衛星は、それぞれデータセンターのラック1台ほどの能力を持ち、太陽同期軌道（太陽光を多く受けられる軌道）に投入します。この専用の打ち上げは、ほかの衛星と打ち上げの提携先との継続的な作業の上に成り、長期の計画の重要な節目だ、と書いています。</li>
+<li><strong>書かれていないこと</strong>：衛星の数、提携の金額、軌道の高度は、ブログに書かれていません。New Glenn の運用状況も、このブログには出てきません。</li>
+</ul>
 </details>
 <h2>計画の狙いと課題（9月24日のブログ）</h2>
 <p class="slide-claim">低軌道は、ほぼ常に太陽光を受けられますが、振動、放射線、真空での冷却に TPU が耐えられるかを、試験で確かめる段階です。</p>

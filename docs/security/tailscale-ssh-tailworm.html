@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,11 +238,23 @@ main.wrap { padding-top: 32px; }
 <p>公式の説明では、これは「誰が接続できるか」を決める認証や方針の確認が破られたものではなく、<strong>接続が認められたあとの権限の境界</strong>の問題です。認証されていない攻撃者が任意のサーバーに入れるものではなく、「ワーム」でもない、と説明しています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">4<small>件</small></p><p class="stat-label">10月26日付の勧告の数</p></div>
-<div class="stat"><p class="stat-value">2<small>時間</small></p><p class="stat-label">報告を受け取ってから、研究者が公開するまで</p></div>
-<div class="stat"><p class="stat-value">v1.104.4</p><p class="stat-label">修正が入ったクライアントのバージョン</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 108" role="img" aria-label="数字で見る。4件：10月26日付の勧告の数。2時間：報告を受け取ってから、研究者が公開するまで。v1.104.4：修正が入ったクライアントのバージョン。">
+<rect class="box" x="20.0" y="10" width="266.7" height="88" rx="6"><title>4件</title></rect>
+<text class="t-number" x="36.0" y="46">4<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="36.0" y="72">10月26日付の勧告の数</text>
+<rect class="box" x="306.7" y="10" width="266.7" height="88" rx="6"><title>2時間</title></rect>
+<text class="t-number" x="322.7" y="46">2<tspan class="t-small">時間</tspan></text>
+<text class="t-small" x="322.7" y="72">報告を受け取ってから、研究者が公開するまで</text>
+<rect class="box" x="593.3" y="10" width="266.7" height="88" rx="6"><title>v1.104.4</title></rect>
+<text class="t-number" x="609.3" y="46">v1.104.4</text>
+<text class="t-small" x="609.3" y="72">修正が入ったクライアントのバージョン</text>
+</svg>
 </div>
+<figcaption>4件の勧告が出て、修正は v1.104.4 に入りました。</figcaption>
+</figure>
 
 <h2>経過</h2>
 
@@ -276,24 +274,40 @@ main.wrap { padding-top: 32px; }
 
 <h2>4件の勧告の内容</h2>
 
-<div class="cards">
-<div class="card">
-<h3>Serve の HTTP/2：権限情報の混ざり</h3>
-<p>同じ接続の複数の通信が状態を共有していたため、ある掲載先の権限情報（Tailscale-App-Capabilities）が別の掲載先に混ざることがあった。影響は、TLS つきの Serve で、権限の要件が違う掲載先を2つ以上持つ機器。</p>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 334" role="img" aria-label="4件の勧告は、Serve と SSH の、それぞれ2つの不備を直すものです。 Serve の HTTP/2：権限情報の混ざり：同じ接続の複数の通信が状態を共有していたため、ある掲載先の権限情報（Tailscale-App-Capabilities）が別の掲載先に混ざることがあった。影響は、TLS つきの Serve で、権限の要件が違う掲載先を2つ以上持つ機器。 Serve の Unix ソケット先：root だけの入口に届く：TCP の転送が Unix ソケットを root として呼び出し、tailscaled のローカルAPIの入口にそのまま届いた。もう1つは、設定のあとでパスをシンボリックリンクに差し替えて確認をすり抜けられた。公式は、前者は機器の乗っ取りにつながりうると説明している。対象は、設定を書ける操作者がいる、または掲載先のパスに書き込める利用者がいる機器。 SSH のセッション：メモリが増え続ける：認証されたピアが、画面サイズの変更や環境変数の追加を続けると、tailscaled のメモリが増え続け、切断後も戻らなかった。メモリ不足で tailscaled が落ちると、その機器の Tailscale の接続がすべて止まる。方針で許された SSH のセッションが必要。 SSH の Unix ソケット転送：root だけのソケットに届く：root で動く SSH サーバーが、パスの文字列だけを確認して、操作は root として行っていた。転送（ローカル・リモート）で、Docker のソケットや tailscaled のローカルAPIといった root だけのソケットに届く。対象は、SSH が有効で、方針で転送を許している機器。">
+<rect class="box" x="20.0" y="10" width="412.0" height="158" rx="6"><title>Serve の HTTP/2：権限情報の混ざり</title></rect>
+<text class="t-strong" x="34.0" y="32">Serve の HTTP/2：権限情報の混ざり</text>
+<text x="34.0" y="56">同じ接続の複数の通信が状態を共有していたため、ある掲載先の権限</text>
+<text x="34.0" y="74">情報（Tailscale-App-Capabilities）が別の掲載先に混ざること</text>
+<text x="34.0" y="92">があった。影響は、TLS つきの Serve で、権限の要件が違う掲載先</text>
+<text x="34.0" y="110">を2つ以上持つ機器。</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="158" rx="6"><title>Serve の Unix ソケット先：root だけの入口に届く</title></rect>
+<text class="t-strong" x="462.0" y="32">Serve の Unix ソケット先：root だけの入口に届く</text>
+<text x="462.0" y="56">TCP の転送が Unix ソケットを root として呼び出し、tailscaled</text>
+<text x="462.0" y="74">のローカルAPIの入口にそのまま届いた。もう1つは、設定のあとで</text>
+<text x="462.0" y="92">パスをシンボリックリンクに差し替えて確認をすり抜けられた。公式</text>
+<text x="462.0" y="110">は、前者は機器の乗っ取りにつながりうると説明している。対象は、</text>
+<text x="462.0" y="128">設定を書ける操作者がいる、または掲載先のパスに書き込める利用者</text>
+<text x="462.0" y="146">がいる機器。</text>
+<rect class="box" x="20.0" y="184" width="412.0" height="140" rx="6"><title>SSH のセッション：メモリが増え続ける</title></rect>
+<text class="t-strong" x="34.0" y="206">SSH のセッション：メモリが増え続ける</text>
+<text x="34.0" y="230">認証されたピアが、画面サイズの変更や環境変数の追加を続けると、</text>
+<text x="34.0" y="248">tailscaled のメモリが増え続け、切断後も戻らなかった。メモリ不</text>
+<text x="34.0" y="266">足で tailscaled が落ちると、その機器の Tailscale の接続がすべ</text>
+<text x="34.0" y="284">て止まる。方針で許された SSH のセッションが必要。</text>
+<rect class="box" x="448.0" y="184" width="412.0" height="140" rx="6"><title>SSH の Unix ソケット転送：root だけのソケットに届く</title></rect>
+<text class="t-strong" x="462.0" y="206">SSH の Unix ソケット転送：root だけのソケットに届く</text>
+<text x="462.0" y="230">root で動く SSH サーバーが、パスの文字列だけを確認して、操作</text>
+<text x="462.0" y="248">は root として行っていた。転送（ローカル・リモート）で、</text>
+<text x="462.0" y="266">Docker のソケットや tailscaled のローカルAPIといった root だ</text>
+<text x="462.0" y="284">けのソケットに届く。対象は、SSH が有効で、方針で転送を許して</text>
+<text x="462.0" y="302">いる機器。</text>
+</svg>
 </div>
-<div class="card">
-<h3>Serve の Unix ソケット先：root だけの入口に届く</h3>
-<p>TCP の転送が Unix ソケットを root として呼び出し、tailscaled のローカルAPIの入口にそのまま届いた。もう1つは、設定のあとでパスをシンボリックリンクに差し替えて確認をすり抜けられた。公式は、前者は機器の乗っ取りにつながりうると説明している。対象は、設定を書ける操作者がいる、または掲載先のパスに書き込める利用者がいる機器。</p>
-</div>
-<div class="card">
-<h3>SSH のセッション：メモリが増え続ける</h3>
-<p>認証されたピアが、画面サイズの変更や環境変数の追加を続けると、tailscaled のメモリが増え続け、切断後も戻らなかった。メモリ不足で tailscaled が落ちると、その機器の Tailscale の接続がすべて止まる。方針で許された SSH のセッションが必要。</p>
-</div>
-<div class="card">
-<h3>SSH の Unix ソケット転送：root だけのソケットに届く</h3>
-<p>root で動く SSH サーバーが、パスの文字列だけを確認して、操作は root として行っていた。転送（ローカル・リモート）で、Docker のソケットや tailscaled のローカルAPIといった root だけのソケットに届く。対象は、SSH が有効で、方針で転送を許している機器。</p>
-</div>
-</div>
+<figcaption>4件の勧告は、Serve と SSH の、それぞれ2つの不備を直すものです。</figcaption>
+</figure>
 
 <h2>公式の説明の要点</h2>
 

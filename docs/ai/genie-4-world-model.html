@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,11 +238,25 @@ main.wrap { padding-top: 32px; }
 <p>もう1つの特徴は、Gemini が世界の外から筋書きを見張っていることです。目標を段取りに分け、映像を確かめながら計画を直していきます。ただし、今使えるのは<strong>信頼できるテスターだけの研究プレビュー</strong>です。公式ブログも、短い時間では整合しているが、長く動かすと細部が崩れる、と限界を認めています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">4<small>つ</small></p><p class="stat-label">公式ブログが挙げた強化点（リアルタイムの操作、物理と人の動き、音声、Gemini との連携）</p></div>
-<div class="stat"><p class="stat-value">10<small>月</small>27<small>日</small></p><p class="stat-label">発表の日（2026年）</p></div>
-<div class="stat"><p class="stat-value">限定</p><p class="stat-label">いま使えるのは信頼できるテスターだけ（研究プレビュー）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="数字で見る。4つ：公式ブログが挙げた強化点（リアルタイムの操作、物理と人の動き、音声、Gemini との連携）。10月27日：発表の日（2026年）。限定：いま使えるのは信頼できるテスターだけ（研究プレビュー）。">
+<rect class="box" x="20.0" y="10" width="266.7" height="106" rx="6"><title>4つ</title></rect>
+<text class="t-number" x="36.0" y="46">4<tspan class="t-small">つ</tspan></text>
+<text class="t-small" x="36.0" y="72">公式ブログが挙げた強化点（リアルタイムの操</text>
+<text class="t-small" x="36.0" y="90">作、物理と人の動き、音声、Gemini との連携）</text>
+<rect class="box" x="306.7" y="10" width="266.7" height="106" rx="6"><title>10月27日</title></rect>
+<text class="t-number" x="322.7" y="46">10<tspan class="t-small">月</tspan>27<tspan class="t-small">日</tspan></text>
+<text class="t-small" x="322.7" y="72">発表の日（2026年）</text>
+<rect class="box" x="593.3" y="10" width="266.7" height="106" rx="6"><title>限定</title></rect>
+<text class="t-number" x="609.3" y="46">限定</text>
+<text class="t-small" x="609.3" y="72">いま使えるのは信頼できるテスターだけ（研究</text>
+<text class="t-small" x="609.3" y="90">プレビュー）</text>
+</svg>
 </div>
+<figcaption>強化点は4つで、いまは信頼できるテスターだけが使えます。</figcaption>
+</figure>
 
 <h2>何が発表されたのか</h2>
 
@@ -269,12 +269,33 @@ main.wrap { padding-top: 32px; }
 
 <h2>強化された4つの点</h2>
 
-<div class="cards">
-<div class="card"><h3>リアルタイムで世界を作り変える</h3><p>自然な言葉で、天気を変える、カメラを動かす、人や物を登場させる、といった変更ができる。Gemini が文脈に合わせて指示を補い、指示の合間も、世界が筋の通った形で進むように見守る。</p></div>
-<div class="card"><h3>物理と人の動きのリアルさ</h3><p>空気の流れや衝突などの物理を再現する。最も大きな進歩として、人物が自然に動き、環境に応じて反応し、リアルタイムで操作できる点を挙げている。</p></div>
-<div class="card"><h3>音を作る</h3><p>Genie 4 は、リアルタイムの世界モデルとして、初めて音声を最初から生成する、と述べている。世界ごとの環境音と、その場で変わる会話。</p></div>
-<div class="card"><h3>Gemini との連携で複雑な出来事を再現</h3><p>Gemini 3.8 Flash が、Genie 4 が世界を作る間、映像を見て、目標を段取りに分け、各段取りの成否を確かめる。世界が変わったりユーザーが割り込んだりすると、計画をその場で直す。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 244" role="img" aria-label="Genie 4 は、4つの点で強化されました。 リアルタイムで世界を作り変える：自然な言葉で、天気を変える、カメラを動かす、人や物を登場させる、といった変更ができる。Gemini が文脈に合わせて指示を補い、指示の合間も、世界が筋の通った形で進むように見守る。 物理と人の動きのリアルさ：空気の流れや衝突などの物理を再現する。最も大きな進歩として、人物が自然に動き、環境に応じて反応し、リアルタイムで操作できる点を挙げている。 音を作る：Genie 4 は、リアルタイムの世界モデルとして、初めて音声を最初から生成する、と述べている。世界ごとの環境音と、その場で変わる会話。 Gemini との連携で複雑な出来事を再現：Gemini 3.8 Flash が、Genie 4 が世界を作る間、映像を見て、目標を段取りに分け、各段取りの成否を確かめる。世界が変わったりユーザーが割り込んだりすると、計画をその場で直す。">
+<rect class="box" x="20.0" y="10" width="412.0" height="104" rx="6"><title>リアルタイムで世界を作り変える</title></rect>
+<text class="t-strong" x="34.0" y="32">リアルタイムで世界を作り変える</text>
+<text x="34.0" y="56">自然な言葉で、天気を変える、カメラを動かす、人や物を登場させる、</text>
+<text x="34.0" y="74">といった変更ができる。Gemini が文脈に合わせて指示を補い、指示</text>
+<text x="34.0" y="92">の合間も、世界が筋の通った形で進むように見守る。</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="104" rx="6"><title>物理と人の動きのリアルさ</title></rect>
+<text class="t-strong" x="462.0" y="32">物理と人の動きのリアルさ</text>
+<text x="462.0" y="56">空気の流れや衝突などの物理を再現する。最も大きな進歩として、人</text>
+<text x="462.0" y="74">物が自然に動き、環境に応じて反応し、リアルタイムで操作できる点</text>
+<text x="462.0" y="92">を挙げている。</text>
+<rect class="box" x="20.0" y="130" width="412.0" height="104" rx="6"><title>音を作る</title></rect>
+<text class="t-strong" x="34.0" y="152">音を作る</text>
+<text x="34.0" y="176">Genie 4 は、リアルタイムの世界モデルとして、初めて音声を最初</text>
+<text x="34.0" y="194">から生成する、と述べている。世界ごとの環境音と、その場で変わる</text>
+<text x="34.0" y="212">会話。</text>
+<rect class="box" x="448.0" y="130" width="412.0" height="104" rx="6"><title>Gemini との連携で複雑な出来事を再現</title></rect>
+<text class="t-strong" x="462.0" y="152">Gemini との連携で複雑な出来事を再現</text>
+<text x="462.0" y="176">Gemini 3.8 Flash が、Genie 4 が世界を作る間、映像を見て、目</text>
+<text x="462.0" y="194">標を段取りに分け、各段取りの成否を確かめる。世界が変わったりユー</text>
+<text x="462.0" y="212">ザーが割り込んだりすると、計画をその場で直す。</text>
+</svg>
 </div>
+<figcaption>Genie 4 は、4つの点で強化されました。</figcaption>
+</figure>
 
 <h2>ロボットの研究での使い方</h2>
 

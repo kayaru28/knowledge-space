@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -253,12 +239,31 @@ main.wrap { padding-top: 32px; }
 <p>法律が定める1件あたりの上限（5,000ドル）で計算した制裁金は、2,194億9,860万ドルでした。命令は、これを250億ドルに減額しています。年利15%の利息が付きます。州司法省は、米国の歴史で、企業に科された最大級の制裁金の一つだと述べています。差止め（業務の変更の命令）は、追加の審理まで、裁判所が判断を留保しています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">250<small>億ドル</small></p><p class="stat-label">裁判所が命じた民事制裁金（上限で計算した額から減額）</p></div>
-<div class="stat"><p class="stat-value">43,899,725<small>件</small></p><p class="stat-label">陪審が認定した、故意の違反の件数</p></div>
-<div class="stat"><p class="stat-value">5,000<small>ドル</small></p><p class="stat-label">不公正取引慣行法が定める、違反1件あたりの制裁金の上限</p></div>
-<div class="stat"><p class="stat-value">26<small>件</small></p><p class="stat-label">陪審が、違法かつ故意と認めた説明の数（2010年5月〜2021年8月）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。250億ドル：裁判所が命じた民事制裁金（上限で計算した額から減額）。43,899,725件：陪審が認定した、故意の違反の件数。5,000ドル：不公正取引慣行法が定める、違反1件あたりの制裁金の上限。26件：陪審が、違法かつ故意と認めた説明の数（2010年5月〜2021年8月）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>250億ドル</title></rect>
+<text class="t-number" x="36.0" y="46">250<tspan class="t-small">億ドル</tspan></text>
+<text class="t-small" x="36.0" y="72">裁判所が命じた民事制裁金（上</text>
+<text class="t-small" x="36.0" y="90">限で計算した額から減額）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>43,899,725件</title></rect>
+<text class="t-number" x="251.0" y="46">43,899,725<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="251.0" y="72">陪審が認定した、故意の違反の</text>
+<text class="t-small" x="251.0" y="90">件数</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>5,000ドル</title></rect>
+<text class="t-number" x="466.0" y="46">5,000<tspan class="t-small">ドル</tspan></text>
+<text class="t-small" x="466.0" y="72">不公正取引慣行法が定める、違</text>
+<text class="t-small" x="466.0" y="90">反1件あたりの制裁金の上限</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>26件</title></rect>
+<text class="t-number" x="681.0" y="46">26<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="681.0" y="72">陪審が、違法かつ故意と認めた</text>
+<text class="t-small" x="681.0" y="90">説明の数（2010年5月〜2021年8</text>
+<text class="t-small" x="681.0" y="108">月）</text>
+</svg>
 </div>
+<figcaption>裁判所は、陪審が認定した違反の件数をもとに、250億ドルの制裁金を命じました。</figcaption>
+</figure>
 
 <h2>制裁金の計算</h2>
 
@@ -291,12 +296,35 @@ main.wrap { padding-top: 32px; }
 </ul>
 
 <h2>裁判所が認めたこと</h2>
-<div class="cards">
-<div class="card"><h3>26件の説明、11年以上</h3><p>陪審が違法かつ故意と認めた説明は26件で、2010年5月24日から2021年8月18日までに及びます。プラットフォームやニュースルーム、決算説明会、テレビや新聞のインタビュー、会議などで広められ、最高経営責任者と、当時の最高執行責任者の発言も含まれます。</p></div>
-<div class="card"><h3>「友達の情報の共有」</h3><p>2014年に共有を終了すると述べたが、実際は、公表の1年以上前から、優遇するビジネスパートナーには、利用者に知らせずに、アクセスを続ける計画だったと、命令は認めています。</p></div>
-<div class="card"><h3>ケンブリッジ・アナリティカのあと</h3><p>2018年3月の件のあとに、第三者のアプリを調べ、悪用された利用者に知らせると約束しました。しかし、悪用の範囲を狭める形に内部の定義を変え、知らせたのは2つのアプリだけで、悪用が疑われるアプリは数千件特定していたと、命令は認めています。</p></div>
-<div class="card"><h3>州の規模</h3><p>ニューメキシコ州の月間利用者は1,386,648人（2020年6月30日時点）で、州の人口は約210万人です。命令は、これを説明が届く見込みの範囲としました。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 280" role="img" aria-label="陪審は、Meta の26件の説明を、11年以上にわたる違法かつ故意のものと認めました。 26件の説明、11年以上：陪審が違法かつ故意と認めた説明は26件で、2010年5月24日から2021年8月18日までに及びます。プラットフォームやニュースルーム、決算説明会、テレビや新聞のインタビュー、会議などで広められ、最高経営責任者と、当時の最高執行責任者の発言も含まれます。 「友達の情報の共有」：2014年に共有を終了すると述べたが、実際は、公表の1年以上前から、優遇するビジネスパートナーには、利用者に知らせずに、アクセスを続ける計画だったと、命令は認めています。 ケンブリッジ・アナリティカのあと：2018年3月の件のあとに、第三者のアプリを調べ、悪用された利用者に知らせると約束しました。しかし、悪用の範囲を狭める形に内部の定義を変え、知らせたのは2つのアプリだけで、悪用が疑われるアプリは数千件特定していたと、命令は認めています。 州の規模：ニューメキシコ州の月間利用者は1,386,648人（2020年6月30日時点）で、州の人口は約210万人です。命令は、これを説明が届く見込みの範囲としました。">
+<rect class="box" x="20.0" y="10" width="412.0" height="122" rx="6"><title>26件の説明、11年以上</title></rect>
+<text class="t-strong" x="34.0" y="32">26件の説明、11年以上</text>
+<text x="34.0" y="56">陪審が違法かつ故意と認めた説明は26件で、2010年5月24日から</text>
+<text x="34.0" y="74">2021年8月18日までに及びます。プラットフォームやニュースルーム、</text>
+<text x="34.0" y="92">決算説明会、テレビや新聞のインタビュー、会議などで広められ、最</text>
+<text x="34.0" y="110">高経営責任者と、当時の最高執行責任者の発言も含まれます。</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="122" rx="6"><title>「友達の情報の共有」</title></rect>
+<text class="t-strong" x="462.0" y="32">「友達の情報の共有」</text>
+<text x="462.0" y="56">2014年に共有を終了すると述べたが、実際は、公表の1年以上前から、</text>
+<text x="462.0" y="74">優遇するビジネスパートナーには、利用者に知らせずに、アクセスを</text>
+<text x="462.0" y="92">続ける計画だったと、命令は認めています。</text>
+<rect class="box" x="20.0" y="148" width="412.0" height="122" rx="6"><title>ケンブリッジ・アナリティカのあと</title></rect>
+<text class="t-strong" x="34.0" y="170">ケンブリッジ・アナリティカのあと</text>
+<text x="34.0" y="194">2018年3月の件のあとに、第三者のアプリを調べ、悪用された利用者</text>
+<text x="34.0" y="212">に知らせると約束しました。しかし、悪用の範囲を狭める形に内部の</text>
+<text x="34.0" y="230">定義を変え、知らせたのは2つのアプリだけで、悪用が疑われるアプ</text>
+<text x="34.0" y="248">リは数千件特定していたと、命令は認めています。</text>
+<rect class="box" x="448.0" y="148" width="412.0" height="122" rx="6"><title>州の規模</title></rect>
+<text class="t-strong" x="462.0" y="170">州の規模</text>
+<text x="462.0" y="194">ニューメキシコ州の月間利用者は1,386,648人（2020年6月30日時点）</text>
+<text x="462.0" y="212">で、州の人口は約210万人です。命令は、これを説明が届く見込みの</text>
+<text x="462.0" y="230">範囲としました。</text>
+</svg>
 </div>
+<figcaption>陪審は、Meta の26件の説明を、11年以上にわたる違法かつ故意のものと認めました。</figcaption>
+</figure>
 
 <h2>州司法省の説明</h2>
 <ul>

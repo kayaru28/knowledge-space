@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,33 @@ main.wrap { padding-top: 32px; }
 <p>公式ブログが最も強調するのは、サイバーセキュリティです。閉じたモデルが「拒否」するために使えない作業も、重みを公開するモデルなら、利用者の側の方針で動かせる、という主張です。ただし、<strong>数字はすべて自社の報告</strong>です。公式が「今月末に公開する」と書いた重みは、10月29日に公開されました（10月31日に更新）。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">1<small>兆</small></p><p class="stat-label">総パラメータ（1回の処理で使うのは520億）</p></div>
-<div class="stat"><p class="stat-value">3,800<small>基</small></p><p class="stat-label">学習に使った NVIDIA Grace Blackwell GPU（欧州の自社データセンター）</p></div>
-<div class="stat"><p class="stat-value">82<small>%</small></p><p class="stat-label">サイバー指数の一部の試験（実在の脆弱性の再現と修正）での正答率。公式は「全モデルで最高」と説明</p></div>
-<div class="stat"><p class="stat-value">160<small>言語超</small></p><p class="stat-label">学習データに含まれた言語の数（EUの全公用語を含む）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 162" role="img" aria-label="数字で見る。1兆：総パラメータ（1回の処理で使うのは520億）。3,800基：学習に使った NVIDIA Grace Blackwell GPU（欧州の自社データセンター）。82%：サイバー指数の一部の試験（実在の脆弱性の再現と修正）での正答率。公式は「全モデルで最高」と説明。160言語超：学習データに含まれた言語の数（EUの全公用語を含む）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="142" rx="6"><title>1兆</title></rect>
+<text class="t-number" x="36.0" y="46">1<tspan class="t-small">兆</tspan></text>
+<text class="t-small" x="36.0" y="72">総パラメータ（1回の処理で使う</text>
+<text class="t-small" x="36.0" y="90">のは520億）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="142" rx="6"><title>3,800基</title></rect>
+<text class="t-number" x="251.0" y="46">3,800<tspan class="t-small">基</tspan></text>
+<text class="t-small" x="251.0" y="72">学習に使った NVIDIA Grace</text>
+<text class="t-small" x="251.0" y="90">Blackwell GPU（欧州の自社デー</text>
+<text class="t-small" x="251.0" y="108">タセンター）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="142" rx="6"><title>82%</title></rect>
+<text class="t-number" x="466.0" y="46">82<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="466.0" y="72">サイバー指数の一部の試験（実</text>
+<text class="t-small" x="466.0" y="90">在の脆弱性の再現と修正）での</text>
+<text class="t-small" x="466.0" y="108">正答率。公式は「全モデルで最</text>
+<text class="t-small" x="466.0" y="126">高」と説明</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="142" rx="6"><title>160言語超</title></rect>
+<text class="t-number" x="681.0" y="46">160<tspan class="t-small">言語超</tspan></text>
+<text class="t-small" x="681.0" y="72">学習データに含まれた言語の数</text>
+<text class="t-small" x="681.0" y="90">（EUの全公用語を含む）</text>
+</svg>
 </div>
+<figcaption>総パラメータ1兆のモデルを、3,800基の GPU で学習しました。</figcaption>
+</figure>
 
 <h2>何が発表されたのか</h2>
 

@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -253,12 +239,31 @@ main.wrap { padding-top: 32px; }
 <p>修正版は、Movable Type 9.3.2、9.0.12、8.8.8 と、Movable Type Premium 9.3.2、9.0.12、2.20 です。クラウド版は、12月1日のメンテナンスで修正済みです。すぐに更新できないときの回避策は、<strong>mt-wizard.cgi を削除する</strong>ことです。サポートが終わった Movable Type 3.3 以降のすべてのバージョンも、この脆弱性の影響を受けます。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">9.8</p><p class="stat-label">深刻度（CVSS v3 の基本値。IPA と JVN は「緊急」）</p></div>
-<div class="stat"><p class="stat-value">3.3<small>以降</small></p><p class="stat-label">影響を受ける Movable Type のバージョン（サポートが終わった版も含む）</p></div>
-<div class="stat"><p class="stat-value">1<small>つ</small></p><p class="stat-label">回避策で消すファイル（mt-wizard.cgi）</p></div>
-<div class="stat"><p class="stat-value">12<small>月1日</small></p><p class="stat-label">開発元、JPCERT/CC、IPA、JVN が同じ日に公表</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。9.8：深刻度（CVSS v3 の基本値。IPA と JVN は「緊急」）。3.3以降：影響を受ける Movable Type のバージョン（サポートが終わった版も含む）。1つ：回避策で消すファイル（mt-wizard.cgi）。12月1日：開発元、JPCERT/CC、IPA、JVN が同じ日に公表。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>9.8</title></rect>
+<text class="t-number" x="36.0" y="46">9.8</text>
+<text class="t-small" x="36.0" y="72">深刻度（CVSS v3 の基本値。</text>
+<text class="t-small" x="36.0" y="90">IPA と JVN は「緊急」）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>3.3以降</title></rect>
+<text class="t-number" x="251.0" y="46">3.3<tspan class="t-small">以降</tspan></text>
+<text class="t-small" x="251.0" y="72">影響を受ける Movable Type の</text>
+<text class="t-small" x="251.0" y="90">バージョン（サポートが終わっ</text>
+<text class="t-small" x="251.0" y="108">た版も含む）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>1つ</title></rect>
+<text class="t-number" x="466.0" y="46">1<tspan class="t-small">つ</tspan></text>
+<text class="t-small" x="466.0" y="72">回避策で消すファイル</text>
+<text class="t-small" x="466.0" y="90">（mt-wizard.cgi）</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>12月1日</title></rect>
+<text class="t-number" x="681.0" y="46">12<tspan class="t-small">月1日</tspan></text>
+<text class="t-small" x="681.0" y="72">開発元、JPCERT/CC、IPA、</text>
+<text class="t-small" x="681.0" y="90">JVN が同じ日に公表</text>
+</svg>
 </div>
+<figcaption>深刻度は9.8で、3.3以降のすべての版が影響を受けます。</figcaption>
+</figure>
 
 <h2>何が起きたか</h2>
 <ul>
@@ -346,12 +351,45 @@ main.wrap { padding-top: 32px; }
 <figcaption>開発元は、更新を基本とし、更新できない間の回避策と、攻撃を受けたかの確認を、あわせて示しています。</figcaption>
 </figure>
 
-<div class="cards">
-<div class="card"><h3>更新する</h3><p>修正版（9.3.2、9.0.12、8.8.8。Premium は 9.3.2、9.0.12、2.20）に更新します。ソフトウェア版は、データベースのバックアップを必ず取ったうえで、上書きではなく、別のディレクトリにインストールする形を、開発元が強く勧めています。</p></div>
-<div class="card"><h3>更新できない間</h3><p>回避策として、mt-wizard.cgi を削除します。削除してよいか、ほかに影響がないかは、開発元の案内で確認してください。</p></div>
-<div class="card"><h3>攻撃を受けていないか確認する</h3><p>アクセスログなどで、mt-wizard.cgi への不審なリクエストの有無を確認します。</p></div>
-<div class="card"><h3>古い版を使っている場合</h3><p>サポートが終わった版（3.3 以降）も影響を受けます。修正版が出るとは書かれていないので、開発元の案内を確認し、対策を講じます。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 232" role="img" aria-label="備えは、更新し、更新できない間は回避し、攻撃の跡を確かめることです。 更新する：修正版（9.3.2、9.0.12、8.8.8。Premium は 9.3.2、9.0.12、2.20）に更新します。ソフトウェア版は、データベースのバックアップを必ず取ったうえで、上書きではなく、別のディレクトリにインストールする形を、開発元が強く勧めています。 更新できない間：回避策として、mt-wizard.cgi を削除します。削除してよいか、ほかに影響がないかは、開発元の案内で確認してください。 攻撃を受けていないか確認する：アクセスログなどで、mt-wizard.cgi への不審なリクエストの有無を確認します。 古い版を使っている場合：サポートが終わった版（3.3 以降）も影響を受けます。修正版が出るとは書かれていないので、開発元の案内を確認し、対策を講じます。">
+<rect class="box" x="20.0" y="10" width="198.0" height="212" rx="6"><title>更新する</title></rect>
+<text class="t-strong" x="34.0" y="32">更新する</text>
+<text x="34.0" y="56">修正版（9.3.2、9.0.12、</text>
+<text x="34.0" y="74">8.8.8。Premium は 9.3.2、</text>
+<text x="34.0" y="92">9.0.12、2.20）に更新しま</text>
+<text x="34.0" y="110">す。ソフトウェア版は、デー</text>
+<text x="34.0" y="128">タベースのバックアップを必</text>
+<text x="34.0" y="146">ず取ったうえで、上書きでは</text>
+<text x="34.0" y="164">なく、別のディレクトリにイ</text>
+<text x="34.0" y="182">ンストールする形を、開発元</text>
+<text x="34.0" y="200">が強く勧めています。</text>
+<rect class="box" x="234.0" y="10" width="198.0" height="212" rx="6"><title>更新できない間</title></rect>
+<text class="t-strong" x="248.0" y="32">更新できない間</text>
+<text x="248.0" y="56">回避策として、</text>
+<text x="248.0" y="74">mt-wizard.cgi を削除しま</text>
+<text x="248.0" y="92">す。削除してよいか、ほかに</text>
+<text x="248.0" y="110">影響がないかは、開発元の案</text>
+<text x="248.0" y="128">内で確認してください。</text>
+<rect class="box" x="448.0" y="10" width="198.0" height="212" rx="6"><title>攻撃を受けていないか確認する</title></rect>
+<text class="t-strong" x="462.0" y="32">攻撃を受けていないか確認</text>
+<text class="t-strong" x="462.0" y="50">する</text>
+<text x="462.0" y="74">アクセスログなどで、</text>
+<text x="462.0" y="92">mt-wizard.cgi への不審な</text>
+<text x="462.0" y="110">リクエストの有無を確認しま</text>
+<text x="462.0" y="128">す。</text>
+<rect class="box" x="662.0" y="10" width="198.0" height="212" rx="6"><title>古い版を使っている場合</title></rect>
+<text class="t-strong" x="676.0" y="32">古い版を使っている場合</text>
+<text x="676.0" y="56">サポートが終わった版（3.3</text>
+<text x="676.0" y="74">以降）も影響を受けます。修</text>
+<text x="676.0" y="92">正版が出るとは書かれていな</text>
+<text x="676.0" y="110">いので、開発元の案内を確認</text>
+<text x="676.0" y="128">し、対策を講じます。</text>
+</svg>
 </div>
+<figcaption>備えは、更新し、更新できない間は回避し、攻撃の跡を確かめることです。</figcaption>
+</figure>
 
 <div class="note">
 <p><strong>筆者の整理</strong>：開発元が攻撃を観測していて、特別な権限が要らない評価（CVSS v3.0 で 9.8）なので、公開を待たずに、すぐ確かめる対象になります。回避策が1つのファイルの削除で済むため、更新に時間がかかる環境でも、まず入口を塞げます。このサイトの月次のまとめでは、Movable Type の別の脆弱性が、10月7日（IPA）と11月18日にも載っています。今回の脆弱性とは、別の話題です。</p>

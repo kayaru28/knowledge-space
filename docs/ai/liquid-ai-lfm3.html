@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,31 @@ main.wrap { padding-top: 32px; }
 <p>公式ブログの主張は「大きな万能モデルより、小さなモデルを自分の用途に合わせて鍛える」ことです。示された数字は<strong>すべて自社の評価</strong>で、ベンチマークによっては、他社の大きなモデルに劣る項目も表に載っています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">22<small>兆</small></p><p class="stat-label">事前学習のトークン数（土台の LFM3-1.7B-Base）</p></div>
-<div class="stat"><p class="stat-value">35<small>%</small></p><p class="stat-label">旧世代の LFM2.5-2.6B より少ないパラメータで、上回ると説明（LFM3-1.7B）</p></div>
-<div class="stat"><p class="stat-value">約1<small>GB</small></p><p class="stat-label">文字のモデルが4ビットの精度で収まる大きさ</p></div>
-<div class="stat"><p class="stat-value">6<small>つ</small></p><p class="stat-label">最初に公開された約2B級のモデルの数</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。22兆：事前学習のトークン数（土台の LFM3-1.7B-Base）。35%：旧世代の LFM2.5-2.6B より少ないパラメータで、上回ると説明（LFM3-1.7B）。約1GB：文字のモデルが4ビットの精度で収まる大きさ。6つ：最初に公開された約2B級のモデルの数。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>22兆</title></rect>
+<text class="t-number" x="36.0" y="46">22<tspan class="t-small">兆</tspan></text>
+<text class="t-small" x="36.0" y="72">事前学習のトークン数（土台の</text>
+<text class="t-small" x="36.0" y="90">LFM3-1.7B-Base）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>35%</title></rect>
+<text class="t-number" x="251.0" y="46">35<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="251.0" y="72">旧世代の LFM2.5-2.6B より少</text>
+<text class="t-small" x="251.0" y="90">ないパラメータで、上回ると説</text>
+<text class="t-small" x="251.0" y="108">明（LFM3-1.7B）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>約1GB</title></rect>
+<text class="t-number" x="466.0" y="46">約1<tspan class="t-small">GB</tspan></text>
+<text class="t-small" x="466.0" y="72">文字のモデルが4ビットの精度で</text>
+<text class="t-small" x="466.0" y="90">収まる大きさ</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>6つ</title></rect>
+<text class="t-number" x="681.0" y="46">6<tspan class="t-small">つ</tspan></text>
+<text class="t-small" x="681.0" y="72">最初に公開された約2B級のモデ</text>
+<text class="t-small" x="681.0" y="90">ルの数</text>
+</svg>
 </div>
+<figcaption>約2B級のモデルが6つ公開され、文字のモデルは4ビットで約1GB に収まります。</figcaption>
+</figure>
 
 <h2>6つのモデル</h2>
 

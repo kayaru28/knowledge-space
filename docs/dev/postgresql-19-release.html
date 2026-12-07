@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -298,7 +284,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>Beta 4 の発表は候補版を10月初めとしていましたが、正式版は11月19日でした。</figcaption>
 </figure>
 <details class="slide-detail"><summary>差し戻された機能・公式が述べる理由・遅れの原因を開く</summary>
-<div class="cards"><div class="card"><h4>差し戻された機能</h4><p>Beta 4 の発表は、SQL/PGQ（プロパティグラフ問い合わせ）、データチェックサムのオンラインでの有効化・無効化、FOR PORTION OF による時間範囲の更新・削除、パーティションの MERGE と SPLIT を差し戻した、と書いています。pg_get_role_ddl() など3つの関数の削除も含みます。</p></div><div class="card"><h4>公式が述べる理由</h4><p>コミュニティは「まず信頼できること」と「予測できるリリースの日程」を重んじ、機能を後の版に回すことにした、と書いています。個々の機能の差し戻しの理由は、発表には書かれていません。</p></div><div class="card"><h4>遅れの原因</h4><p>報道では、AI によるコードレビューで多くの不具合が見つかったことが原因と伝えられています。公式の発表は、そのように書いていません。本稿では、その報道の内容を確かめていません。</p></div></div>
+<ul>
+<li><strong>差し戻された機能</strong>：Beta 4 の発表は、SQL/PGQ（プロパティグラフ問い合わせ）、データチェックサムのオンラインでの有効化・無効化、FOR PORTION OF による時間範囲の更新・削除、パーティションの MERGE と SPLIT を差し戻した、と書いています。pg_get_role_ddl() など3つの関数の削除も含みます。</li>
+<li><strong>公式が述べる理由</strong>：コミュニティは「まず信頼できること」と「予測できるリリースの日程」を重んじ、機能を後の版に回すことにした、と書いています。個々の機能の差し戻しの理由は、発表には書かれていません。</li>
+<li><strong>遅れの原因</strong>：報道では、AI によるコードレビューで多くの不具合が見つかったことが原因と伝えられています。公式の発表は、そのように書いていません。本稿では、その報道の内容を確かめていません。</li>
+</ul>
 </details>
 <h2>運用を楽にする変更</h2>
 <p class="slide-claim">REPACK は、VACUUM FULL と CLUSTER の代わりに、読み書きを止めずにテーブルの無駄を取り除きます。</p>
@@ -332,7 +322,12 @@ main.wrap { padding-top: 32px; }
 <figcaption>REPACK に CONCURRENTLY を付けると、読み書きを止めずにテーブルの肥大化を取り除けます。VACUUM FULL と CLUSTER は互換のために残ります。</figcaption>
 </figure>
 <details class="slide-detail"><summary>REPACK (CONCURRENTLY)・pg_plan_advice・オートバキューム・監視を開く</summary>
-<div class="cards"><div class="card"><h4>REPACK (CONCURRENTLY)</h4><p>更新と削除が多いテーブルに溜まる無駄な領域（肥大化）を取り除き、索引の順にデータを並べ替えることもできます。CONCURRENTLY を付けると、読み書きを止めません。VACUUM FULL と CLUSTER は、互換のために残ります。</p></div><div class="card"><h4>pg_plan_advice</h4><p>実行計画の選び方を安定させ、別の計画を試すための拡張です。組になる pg_stash_advice が、助言を保存して問い合わせの識別子で自動的に適用するため、アプリケーションを変えずに遅い計画を直せる、と書いています。</p></div><div class="card"><h4>オートバキューム</h4><p>インデックスの処理を並列のワーカーで行えるようになり、処理する表の優先順位を点数で決めます。</p></div><div class="card"><h4>監視</h4><p>pg_stat_lock、pg_stat_recovery、pg_stat_autovacuum_scores の3つのビューと、EXPLAIN ANALYZE の IO オプションが加わりました。</p></div></div>
+<ul>
+<li><strong>REPACK (CONCURRENTLY)</strong>：更新と削除が多いテーブルに溜まる無駄な領域（肥大化）を取り除き、索引の順にデータを並べ替えることもできます。CONCURRENTLY を付けると、読み書きを止めません。VACUUM FULL と CLUSTER は、互換のために残ります。</li>
+<li><strong>pg_plan_advice</strong>：実行計画の選び方を安定させ、別の計画を試すための拡張です。組になる pg_stash_advice が、助言を保存して問い合わせの識別子で自動的に適用するため、アプリケーションを変えずに遅い計画を直せる、と書いています。</li>
+<li><strong>オートバキューム</strong>：インデックスの処理を並列のワーカーで行えるようになり、処理する表の優先順位を点数で決めます。</li>
+<li><strong>監視</strong>：pg_stat_lock、pg_stat_recovery、pg_stat_autovacuum_scores の3つのビューと、EXPLAIN ANALYZE の IO オプションが加わりました。</li>
+</ul>
 </details>
 <h2>分散と開発の変更</h2>
 <p class="slide-claim">論理レプリケーションの再起動が不要になり、スタンバイでの「自分の書き込みを読む」整合性が加わりました。</p>
@@ -366,7 +361,12 @@ main.wrap { padding-top: 32px; }
 <figcaption>最初の論理レプリケーションスロットを作ると、WAL のレベルが自動で上がり、再起動が要らなくなります。一括挿入の約2倍は、テストでの値です。</figcaption>
 </figure>
 <details class="slide-detail"><summary>論理レプリケーション・スタンバイの整合性・開発しやすさ・性能を開く</summary>
-<div class="cards"><div class="card"><h4>論理レプリケーション</h4><p>最初の論理レプリケーションスロットを作ると、WAL のレベルが自動で logical に上がり、サーバーの再起動が要らなくなります。シーケンスの値の複製、除外する表を指定する EXCEPT、外部サーバーからの接続設定の取得も加わりました。</p></div><div class="card"><h4>スタンバイの整合性</h4><p>WAIT FOR LSN で、スタンバイが指定の位置まで WAL を再生するのを待ってから読めるため、プライマリに書いたデータを読めます。</p></div><div class="card"><h4>開発しやすさ</h4><p>INSERT ... ON CONFLICT DO SELECT で、競合した既存の行を RETURNING で受け取れ、「あれば取得、なければ作成」を1回の往復で行えます。COPY での JSON 出力、ウィンドウ関数の IGNORE NULLS も加わりました。</p></div><div class="card"><h4>性能</h4><p>外部キーの検査の改善により、テストでは一括挿入が約2倍になったと書いています。NOT IN の反結合への変換、結合前の先行集計も入りました。</p></div></div>
+<ul>
+<li><strong>論理レプリケーション</strong>：最初の論理レプリケーションスロットを作ると、WAL のレベルが自動で logical に上がり、サーバーの再起動が要らなくなります。シーケンスの値の複製、除外する表を指定する EXCEPT、外部サーバーからの接続設定の取得も加わりました。</li>
+<li><strong>スタンバイの整合性</strong>：WAIT FOR LSN で、スタンバイが指定の位置まで WAL を再生するのを待ってから読めるため、プライマリに書いたデータを読めます。</li>
+<li><strong>開発しやすさ</strong>：INSERT ... ON CONFLICT DO SELECT で、競合した既存の行を RETURNING で受け取れ、「あれば取得、なければ作成」を1回の往復で行えます。COPY での JSON 出力、ウィンドウ関数の IGNORE NULLS も加わりました。</li>
+<li><strong>性能</strong>：外部キーの検査の改善により、テストでは一括挿入が約2倍になったと書いています。NOT IN の反結合への変換、結合前の先行集計も入りました。</li>
+</ul>
 </details>
 <h2>互換性への注意</h2>
 <p class="slide-claim">MD5 認証の警告、RADIUS 認証の削除、JIT の既定の無効化が、アップグレードで影響する変更です。</p>

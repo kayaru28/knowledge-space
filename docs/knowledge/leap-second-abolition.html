@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,29 @@ main.wrap { padding-top: 32px; }
 <p>そのかわり、UTC と地球の自転に基づく時刻（UT1）との差を、最大3,600秒（1時間）まで許します。決議文は、これで数世紀にわたって UTC の連続性が保たれるとしています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">2027/5/20</p><p class="stat-label">連続した UTC が発効する日</p></div>
-<div class="stat"><p class="stat-value">3,600<small>秒</small></p><p class="stat-label">UT1 と UTC の差の上限（1時間）</p></div>
-<div class="stat"><p class="stat-value">30<small>%</small></p><p class="stat-label">2035年までに負のうるう秒が必要になる確率の推定（2025年3月のワークショップ）</p></div>
-<div class="stat"><p class="stat-value">30<small>年</small></p><p class="stat-label">議論が続いた年数（CCTF 議長の声明）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。2027/5/20：連続した UTC が発効する日。3,600秒：UT1 と UTC の差の上限（1時間）。30%：2035年までに負のうるう秒が必要になる確率の推定（2025年3月のワークショップ）。30年：議論が続いた年数（CCTF 議長の声明）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>2027/5/20</title></rect>
+<text class="t-number" x="36.0" y="46">2027/5/20</text>
+<text class="t-small" x="36.0" y="72">連続した UTC が発効する日</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>3,600秒</title></rect>
+<text class="t-number" x="251.0" y="46">3,600<tspan class="t-small">秒</tspan></text>
+<text class="t-small" x="251.0" y="72">UT1 と UTC の差の上限（1時間）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>30%</title></rect>
+<text class="t-number" x="466.0" y="46">30<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="466.0" y="72">2035年までに負のうるう秒が必</text>
+<text class="t-small" x="466.0" y="90">要になる確率の推定（2025年3月</text>
+<text class="t-small" x="466.0" y="108">のワークショップ）</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>30年</title></rect>
+<text class="t-number" x="681.0" y="46">30<tspan class="t-small">年</tspan></text>
+<text class="t-small" x="681.0" y="72">議論が続いた年数（CCTF 議長</text>
+<text class="t-small" x="681.0" y="90">の声明）</text>
+</svg>
 </div>
+<figcaption>2027年5月20日から UTC は連続になり、UT1 との差は1時間まで許されます。</figcaption>
+</figure>
 
 <h2>決まったこと</h2>
 
@@ -371,20 +374,85 @@ main.wrap { padding-top: 32px; }
 </ul>
 
 <h2>影響を受けるところ</h2>
-<div class="cards">
-<div class="card"><h3>通信・情報システム・金融・交通・エネルギー</h3><p>同期に、連続した時刻が使えるようになります。うるう秒の処理を前提にした設計や設定がある場合は、見直しの対象になります。</p><p>これは決議の趣旨からの筆者の整理で、決議文に具体的な技術的措置は書かれていません。</p></div>
-<div class="card"><h3>ITU-R（無線の時刻信号）</h3><p>無線送信での UT1−UTC の伝送規格を更新する検討をしています。WRC-23 の決議655が、2035年（遅くとも2040年）までの移行期間を定めています。</p></div>
-<div class="card"><h3>IERS（地球回転の観測機関）</h3><p>CGPM の決議に沿って、うるう秒の運用と告知を変更する意向を示していると、決議5の前文は述べています。</p></div>
-<div class="card"><h3>月の時刻</h3><p>決議6が、国際月面基準時スケールの定義と、UTC へのトレーサビリティを扱います。月面の測位・航法・時刻のシステムに共通の基準時刻が要るためです。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 250" role="img" aria-label="うるう秒の廃止は、システム、無線の時刻信号、地球回転の観測、月の時刻に影響します。 通信・情報システム・金融・交通・エネルギー：同期に、連続した時刻が使えるようになります。うるう秒の処理を前提にした設計や設定がある場合は、見直しの対象になります。。これは決議の趣旨からの筆者の整理で、決議文に具体的な技術的措置は書かれていません。 ITU-R（無線の時刻信号）：無線送信での UT1−UTC の伝送規格を更新する検討をしています。WRC-23 の決議655が、2035年（遅くとも2040年）までの移行期間を定めています。 IERS（地球回転の観測機関）：CGPM の決議に沿って、うるう秒の運用と告知を変更する意向を示していると、決議5の前文は述べています。 月の時刻：決議6が、国際月面基準時スケールの定義と、UTC へのトレーサビリティを扱います。月面の測位・航法・時刻のシステムに共通の基準時刻が要るためです。">
+<rect class="box" x="20.0" y="10" width="198.0" height="230" rx="6"><title>通信・情報システム・金融・交通・エネルギー</title></rect>
+<text class="t-strong" x="34.0" y="32">通信・情報システム・金融・</text>
+<text class="t-strong" x="34.0" y="50">交通・エネルギー</text>
+<text x="34.0" y="74">同期に、連続した時刻が使え</text>
+<text x="34.0" y="92">るようになります。うるう秒</text>
+<text x="34.0" y="110">の処理を前提にした設計や設</text>
+<text x="34.0" y="128">定がある場合は、見直しの対</text>
+<text x="34.0" y="146">象になります。</text>
+<text x="34.0" y="164">これは決議の趣旨からの筆者</text>
+<text x="34.0" y="182">の整理で、決議文に具体的な</text>
+<text x="34.0" y="200">技術的措置は書かれていませ</text>
+<text x="34.0" y="218">ん。</text>
+<rect class="box" x="234.0" y="10" width="198.0" height="230" rx="6"><title>ITU-R（無線の時刻信号）</title></rect>
+<text class="t-strong" x="248.0" y="32">ITU-R（無線の時刻信号）</text>
+<text x="248.0" y="56">無線送信での UT1−UTC の伝</text>
+<text x="248.0" y="74">送規格を更新する検討をして</text>
+<text x="248.0" y="92">います。WRC-23 の決議655</text>
+<text x="248.0" y="110">が、2035年（遅くとも2040</text>
+<text x="248.0" y="128">年）までの移行期間を定めて</text>
+<text x="248.0" y="146">います。</text>
+<rect class="box" x="448.0" y="10" width="198.0" height="230" rx="6"><title>IERS（地球回転の観測機関）</title></rect>
+<text class="t-strong" x="462.0" y="32">IERS（地球回転の観測機</text>
+<text class="t-strong" x="462.0" y="50">関）</text>
+<text x="462.0" y="74">CGPM の決議に沿って、うる</text>
+<text x="462.0" y="92">う秒の運用と告知を変更する</text>
+<text x="462.0" y="110">意向を示していると、決議5</text>
+<text x="462.0" y="128">の前文は述べています。</text>
+<rect class="box" x="662.0" y="10" width="198.0" height="230" rx="6"><title>月の時刻</title></rect>
+<text class="t-strong" x="676.0" y="32">月の時刻</text>
+<text x="676.0" y="56">決議6が、国際月面基準時ス</text>
+<text x="676.0" y="74">ケールの定義と、UTC への</text>
+<text x="676.0" y="92">トレーサビリティを扱います。</text>
+<text x="676.0" y="110">月面の測位・航法・時刻のシ</text>
+<text x="676.0" y="128">ステムに共通の基準時刻が要</text>
+<text x="676.0" y="146">るためです。</text>
+</svg>
 </div>
+<figcaption>うるう秒の廃止は、システム、無線の時刻信号、地球回転の観測、月の時刻に影響します。</figcaption>
+</figure>
 
 <h2>関連して決まったこと</h2>
-<div class="cards">
-<div class="card"><h3>決議4：秒の将来の定義</h3>
-<ul><li>2030年の第29回 CGPM に、秒の新しい定義を提案する下地をつくる</li><li>光周波数標準の中には、系統的な不確かさが、現行の定義（セシウム原子泉時計）の最良の実現より、約2桁小さいものがある</li><li>成功のために定めた必須の基準のうち2つは、まだ満たされていない。CCTF 議長は、2030年までに満たせる可能性があるとしている</li><li>候補は2つ：(1) 1つの光の原子遷移の周波数を定義定数にする、(2) 指定した原子遷移の光周波数の重み付き幾何平均を定義定数にする</li></ul></div>
-<div class="card"><h3>決議6：月の基準時刻</h3>
-<ul><li>国際月面基準時スケールの定義と、UTC へのトレーサビリティを扱う</li><li>宇宙機関に、月のプロジェクトの経験を共有するよう促す。特に、月の時刻を UTC に正確に関連づける方法と、相対論的な効果や不確かさの扱い</li><li>競合する時刻スケールが乱立するのを避ける、一貫した国際的なアプローチを目指す</li></ul></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 250" role="img" aria-label="あわせて、秒の将来の定義と月の基準時刻についても決議されました。 決議4：秒の将来の定義：2030年の第29回 CGPM に、秒の新しい定義を提案する下地をつくる。光周波数標準の中には、系統的な不確かさが、現行の定義（セシウム原子泉時計）の最良の実現より、約2桁小さいものがある。成功のために定めた必須の基準のうち2つは、まだ満たされていない。CCTF 議長は、2030年までに満たせる可能性があるとしている。候補は2つ：(1) 1つの光の原子遷移の周波数を定義定数にする、(2) 指定した原子遷移の光周波数の重み付き幾何平均を定義定数にする 決議6：月の基準時刻：国際月面基準時スケールの定義と、UTC へのトレーサビリティを扱う。宇宙機関に、月のプロジェクトの経験を共有するよう促す。特に、月の時刻を UTC に正確に関連づける方法と、相対論的な効果や不確かさの扱い。競合する時刻スケールが乱立するのを避ける、一貫した国際的なアプローチを目指す">
+<rect class="box" x="20.0" y="10" width="412.0" height="230" rx="6"><title>決議4：秒の将来の定義</title></rect>
+<text class="t-strong" x="34.0" y="32">決議4：秒の将来の定義</text>
+<text x="34.0" y="56">・</text>
+<text x="46.0" y="56">2030年の第29回 CGPM に、秒の新しい定義を提案する下地をつく</text>
+<text x="46.0" y="74">る</text>
+<text x="34.0" y="92">・</text>
+<text x="46.0" y="92">光周波数標準の中には、系統的な不確かさが、現行の定義（セシウ</text>
+<text x="46.0" y="110">ム原子泉時計）の最良の実現より、約2桁小さいものがある</text>
+<text x="34.0" y="128">・</text>
+<text x="46.0" y="128">成功のために定めた必須の基準のうち2つは、まだ満たされていな</text>
+<text x="46.0" y="146">い。CCTF 議長は、2030年までに満たせる可能性があるとしてい</text>
+<text x="46.0" y="164">る</text>
+<text x="34.0" y="182">・</text>
+<text x="46.0" y="182">候補は2つ：(1) 1つの光の原子遷移の周波数を定義定数にする、(</text>
+<text x="46.0" y="200">2) 指定した原子遷移の光周波数の重み付き幾何平均を定義定数に</text>
+<text x="46.0" y="218">する</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="230" rx="6"><title>決議6：月の基準時刻</title></rect>
+<text class="t-strong" x="462.0" y="32">決議6：月の基準時刻</text>
+<text x="462.0" y="56">・</text>
+<text x="474.0" y="56">国際月面基準時スケールの定義と、UTC へのトレーサビリティを</text>
+<text x="474.0" y="74">扱う</text>
+<text x="462.0" y="92">・</text>
+<text x="474.0" y="92">宇宙機関に、月のプロジェクトの経験を共有するよう促す。特に、</text>
+<text x="474.0" y="110">月の時刻を UTC に正確に関連づける方法と、相対論的な効果や不</text>
+<text x="474.0" y="128">確かさの扱い</text>
+<text x="462.0" y="146">・</text>
+<text x="474.0" y="146">競合する時刻スケールが乱立するのを避ける、一貫した国際的なア</text>
+<text x="474.0" y="164">プローチを目指す</text>
+</svg>
 </div>
+<figcaption>あわせて、秒の将来の定義と月の基準時刻についても決議されました。</figcaption>
+</figure>
 
 <h2>用語メモ</h2>
 <dl class="terms">

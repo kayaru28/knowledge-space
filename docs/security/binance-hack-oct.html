@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,37 @@ main.wrap { padding-top: 32px; }
 <p>ブロックチェーン分析企業の TRM Labs と Chainalysis は、<strong>北朝鮮の集団 TraderTraitor によるもの</strong>と評価しています。凍結は約27〜30億ドル分で進みましたが、凍結できない資産（約24億ドル分）は攻撃者の手元にあります。10月31日には、米国の FBI が<strong>北朝鮮による犯行だと公式に発表</strong>しました（FBI は、この活動を TraderTraitor と呼びます）。原因は、Binance が「エンジニアのノート PC の侵害から、サービスのコンテナに到達した可能性」という初期の見立てを示す一方、TRM Labs は「署名の仕組みの侵害の可能性が最も高い」と評価していて、確定していません。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">約63<small>億ドル</small></p><p class="stat-label">流出した額の推定（Binance の発表。分析企業は約63.6〜64億ドル）。暗号資産の窃盗として過去最大とされる</p></div>
-<div class="stat"><p class="stat-value">約20<small>分</small></p><p class="stat-label">TRM Labs によると、大半の資産が動いた時間（10月29日 協定世界時の20時5分から）</p></div>
-<div class="stat"><p class="stat-value">27〜30<small>億ドル</small></p><p class="stat-label">凍結された額。Binance は約30億、TRM Labs は約27億、Chainalysis は約28億と、数え方と時点が違う</p></div>
-<div class="stat"><p class="stat-value">10</p><p class="stat-label">資産が動いたブロックチェーンの数（TRM Labs）。Ethereum、Bitcoin、Tron、Solana などにまたがる</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 162" role="img" aria-label="数字で見る。約63億ドル：流出した額の推定（Binance の発表。分析企業は約63.6〜64億ドル）。暗号資産の窃盗として過去最大とされる。約20分：TRM Labs によると、大半の資産が動いた時間（10月29日 協定世界時の20時5分から）。27〜30億ドル：凍結された額。Binance は約30億、TRM Labs は約27億、Chainalysis は約28億と、数え方と時点が違う。10：資産が動いたブロックチェーンの数（TRM Labs）。Ethereum、Bitcoin、Tron、Solana などにまたがる。">
+<rect class="box" x="20.0" y="10" width="195.0" height="142" rx="6"><title>約63億ドル</title></rect>
+<text class="t-number" x="36.0" y="46">約63<tspan class="t-small">億ドル</tspan></text>
+<text class="t-small" x="36.0" y="72">流出した額の推定（Binance の</text>
+<text class="t-small" x="36.0" y="90">発表。分析企業は約63.6〜64億</text>
+<text class="t-small" x="36.0" y="108">ドル）。暗号資産の窃盗として</text>
+<text class="t-small" x="36.0" y="126">過去最大とされる</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="142" rx="6"><title>約20分</title></rect>
+<text class="t-number" x="251.0" y="46">約20<tspan class="t-small">分</tspan></text>
+<text class="t-small" x="251.0" y="72">TRM Labs によると、大半の資</text>
+<text class="t-small" x="251.0" y="90">産が動いた時間（10月29日 協定</text>
+<text class="t-small" x="251.0" y="108">世界時の20時5分から）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="142" rx="6"><title>27〜30億ドル</title></rect>
+<text class="t-number" x="466.0" y="46">27〜30<tspan class="t-small">億ドル</tspan></text>
+<text class="t-small" x="466.0" y="72">凍結された額。Binance は約30</text>
+<text class="t-small" x="466.0" y="90">億、TRM Labs は約27億、</text>
+<text class="t-small" x="466.0" y="108">Chainalysis は約28億と、数え</text>
+<text class="t-small" x="466.0" y="126">方と時点が違う</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="142" rx="6"><title>10</title></rect>
+<text class="t-number" x="681.0" y="46">10</text>
+<text class="t-small" x="681.0" y="72">資産が動いたブロックチェーン</text>
+<text class="t-small" x="681.0" y="90">の数（TRM Labs）。Ethereum、</text>
+<text class="t-small" x="681.0" y="108">Bitcoin、Tron、Solana など</text>
+<text class="t-small" x="681.0" y="126">にまたがる</text>
+</svg>
 </div>
+<figcaption>約63億ドルが流出し、大半は約20分で動かされ、27〜30億ドルが凍結されました。</figcaption>
+</figure>
 
 <h2>3つの発表を読み比べる</h2>
 <div class="table-wrap">

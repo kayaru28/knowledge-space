@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -266,7 +252,38 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>イベントは、スプリントの中で行います。</figcaption>
 </figure>
-<div class="cards"><div class="card"><h4>3つの役割</h4><p>プロダクトオーナー（1人）、スクラムマスター（1人）、開発者です。合わせてスクラムチームです。</p></div><div class="card"><h4>5つのイベント</h4><p>スプリントと、その中のスプリントプランニング、デイリースクラム、スプリントレビュー、スプリントレトロスペクティブです。</p></div><div class="card"><h4>3つの作成物</h4><p>プロダクトバックログとプロダクトゴール、スプリントバックログとスプリントゴール、インクリメントと完成の定義です（それぞれの約束つき）。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 218" role="img" aria-label="スクラムは、3つの役割、5つのイベント、3つの作成物でできています。 3つの役割：プロダクトオーナー（1人）、スクラムマスター（1人）、開発者です。合わせてスクラムチームです。 5つのイベント：スプリントと、その中のスプリントプランニング、デイリースクラム、スプリントレビュー、スプリントレトロスペクティブです。 3つの作成物：プロダクトバックログとプロダクトゴール、スプリントバックログとスプリントゴール、インクリメントと完成の定義です（それぞれの約束つき）。">
+<defs><marker id="arrow-scrum-194" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="310.0" y="10" width="260" height="36" rx="6"><title>スクラム</title></rect>
+<text class="t-strong" x="440.0" y="33" text-anchor="middle">スクラム</text>
+<line class="arrow" x1="440.0" y1="46" x2="440.0" y2="64"/>
+<line class="arrow" x1="155.3" y1="64" x2="724.7" y2="64"/>
+<line class="arrow" x1="155.3" y1="64" x2="155.3" y2="83" marker-end="url(#arrow-scrum-194)"/>
+<rect class="box" x="20.0" y="86" width="270.7" height="122" rx="6"><title>3つの役割</title></rect>
+<text class="t-strong" x="34.0" y="108">3つの役割</text>
+<text x="34.0" y="132">プロダクトオーナー（1人）、スクラムマ</text>
+<text x="34.0" y="150">スター（1人）、開発者です。合わせてス</text>
+<text x="34.0" y="168">クラムチームです。</text>
+<line class="arrow" x1="440.0" y1="64" x2="440.0" y2="83" marker-end="url(#arrow-scrum-194)"/>
+<rect class="box" x="304.7" y="86" width="270.7" height="122" rx="6"><title>5つのイベント</title></rect>
+<text class="t-strong" x="318.7" y="108">5つのイベント</text>
+<text x="318.7" y="132">スプリントと、その中のスプリントプラン</text>
+<text x="318.7" y="150">ニング、デイリースクラム、スプリントレ</text>
+<text x="318.7" y="168">ビュー、スプリントレトロスペクティブで</text>
+<text x="318.7" y="186">す。</text>
+<line class="arrow" x1="724.7" y1="64" x2="724.7" y2="83" marker-end="url(#arrow-scrum-194)"/>
+<rect class="box" x="589.3" y="86" width="270.7" height="122" rx="6"><title>3つの作成物</title></rect>
+<text class="t-strong" x="603.3" y="108">3つの作成物</text>
+<text x="603.3" y="132">プロダクトバックログとプロダクトゴール、</text>
+<text x="603.3" y="150">スプリントバックログとスプリントゴール、</text>
+<text x="603.3" y="168">インクリメントと完成の定義です（それぞ</text>
+<text x="603.3" y="186">れの約束つき）。</text>
+</svg>
+</div>
+<figcaption>スクラムは、3つの役割、5つのイベント、3つの作成物でできています。</figcaption>
+</figure>
 <details class="slide-detail"><summary>3つの役割の責任（表）を開く</summary><div class="table-wrap">
 <table>
 <caption>各資料より（比べる軸は筆者の整理）</caption>
@@ -280,11 +297,41 @@ main.wrap { padding-top: 32px; }
 </div></details>
 <h3>どんな形か</h3>
 <p class="slide-claim">スプリントは1か月以内の固定の長さで、チームは通常10人以下で、イベントには時間の上限があります。</p>
-<div class="stats"><div class="stat"><p class="stat-value">1か月以内</p><p class="stat-label">スプリントの固定の長さ</p></div><div class="stat"><p class="stat-value">10人以下</p><p class="stat-label">チームの人数（通常）</p></div><div class="stat"><p class="stat-value">15分</p><p class="stat-label">毎日の確認（デイリースクラム）</p></div></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 108" role="img" aria-label="数字で見る。1か月以内：スプリントの固定の長さ。10人以下：チームの人数（通常）。15分：毎日の確認（デイリースクラム）。">
+<rect class="box" x="20.0" y="10" width="266.7" height="88" rx="6"><title>1か月以内</title></rect>
+<text class="t-number" x="36.0" y="46">1か月以内</text>
+<text class="t-small" x="36.0" y="72">スプリントの固定の長さ</text>
+<rect class="box" x="306.7" y="10" width="266.7" height="88" rx="6"><title>10人以下</title></rect>
+<text class="t-number" x="322.7" y="46">10人以下</text>
+<text class="t-small" x="322.7" y="72">チームの人数（通常）</text>
+<rect class="box" x="593.3" y="10" width="266.7" height="88" rx="6"><title>15分</title></rect>
+<text class="t-number" x="609.3" y="46">15分</text>
+<text class="t-small" x="609.3" y="72">毎日の確認（デイリースクラム）</text>
+</svg>
+</div>
+<figcaption>スプリントは1か月以内、チームは通常10人以下、毎日の確認は15分です。</figcaption>
+</figure>
 <details class="slide-detail"><summary>スプリントの続き方、チームの決め方、イベントの時間の上限（8・4・3時間）を開く</summary><ul><li>スプリントは、終わると、すぐ次が始まります。</li><li>チームには、下位のチームや階層はありません。必要な技能がそろい（機能横断）、誰が何をいつどう行うかを自分たちで決めます。</li><li>イベントには時間の上限があります。1か月のスプリントでは、計画が8時間、レビューが4時間、振り返りが3時間までで、毎日の確認は15分です。</li></ul></details>
 <h3>どう作られたか</h3>
 <p class="slide-claim">Ken Schwaber と Jeff Sutherland が1990年代の初めに作り、ガイドは無償で公開されています。</p>
-<div class="cards"><div class="card"><h4>経緯</h4><p>1990年代の初めに作られました。1995年に初めて公に発表し、2010年にガイドの初版を書きました。</p></div><div class="card"><h4>提供元・ライセンス</h4><p>提供元は著者の2人で、ガイドは無償です。クリエイティブ・コモンズの表示・継承ライセンスで公開されています。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 106" role="img" aria-label="スクラムは1990年代の初めに作られ、ガイドは著者の2人が無償で公開しています。 経緯：1990年代の初めに作られました。1995年に初めて公に発表し、2010年にガイドの初版を書きました。 提供元・ライセンス：提供元は著者の2人で、ガイドは無償です。クリエイティブ・コモンズの表示・継承ライセンスで公開されています。">
+<rect class="box" x="20.0" y="10" width="412.0" height="86" rx="6"><title>経緯</title></rect>
+<text class="t-strong" x="34.0" y="32">経緯</text>
+<text x="34.0" y="56">1990年代の初めに作られました。1995年に初めて公に発表し、2010</text>
+<text x="34.0" y="74">年にガイドの初版を書きました。</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="86" rx="6"><title>提供元・ライセンス</title></rect>
+<text class="t-strong" x="462.0" y="32">提供元・ライセンス</text>
+<text x="462.0" y="56">提供元は著者の2人で、ガイドは無償です。クリエイティブ・コモン</text>
+<text x="462.0" y="74">ズの表示・継承ライセンスで公開されています。</text>
+</svg>
+</div>
+<figcaption>スクラムは1990年代の初めに作られ、ガイドは著者の2人が無償で公開しています。</figcaption>
+</figure>
 <h3>どう動くか</h3>
 <p class="slide-claim">スプリントは、バックログの並べ替え、計画、毎日の確認、レビューと振り返りの順に回ります。</p>
 <figure class="viz">
@@ -311,7 +358,27 @@ main.wrap { padding-top: 32px; }
 <details class="slide-detail"><summary>各イベントでやること、インクリメントの条件、スプリントの中止（6項目）を開く</summary><ul><li>プロダクトオーナーが、プロダクトバックログに仕事を順に並べます。</li><li>スプリントプランニングで、このスプリントがなぜ価値があるか、何を完成できるか、どう進めるかを決めます。</li><li>開発者は毎日のデイリースクラムで、スプリントゴールへの進みを確かめ、計画を直します。</li><li>完成の定義を満たした項目が、インクリメントになります。満たさない項目は、出せず、レビューにも出せません。</li><li>スプリントレビューで、成果を利害関係者と確かめて次を考え、レトロスペクティブで、質と効果を高める改善を計画します。</li><li>スプリントを中止できるのは、プロダクトオーナーだけです。</li></ul></details>
 <h3>何のためか</h3>
 <p class="slide-claim">複雑な問題に、適応しながら価値を生むためです。</p>
-<div class="cards"><div class="card"><h4>土台の考え</h4><p>経験から学び、観察にもとづいて決める考え（経験主義）と、無駄を減らすリーン思考にもとづきます。透明性、検査、適応の3つが柱です。</p></div><div class="card"><h4>予測しやすさ</h4><p>反復して少しずつ積み上げることで、予測しやすくし、リスクを抑えます。</p></div><div class="card"><h4>5つの価値</h4><p>確約、集中、公開、尊敬、勇気を大事にします。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 142" role="img" aria-label="スクラムは、経験に基づく考えで、予測しやすさと5つの価値を土台にします。 土台の考え：経験から学び、観察にもとづいて決める考え（経験主義）と、無駄を減らすリーン思考にもとづきます。透明性、検査、適応の3つが柱です。 予測しやすさ：反復して少しずつ積み上げることで、予測しやすくし、リスクを抑えます。 5つの価値：確約、集中、公開、尊敬、勇気を大事にします。">
+<rect class="box" x="20.0" y="10" width="269.3" height="122" rx="6"><title>土台の考え</title></rect>
+<text class="t-strong" x="34.0" y="32">土台の考え</text>
+<text x="34.0" y="56">経験から学び、観察にもとづいて決める考</text>
+<text x="34.0" y="74">え（経験主義）と、無駄を減らすリーン思</text>
+<text x="34.0" y="92">考にもとづきます。透明性、検査、適応の</text>
+<text x="34.0" y="110">3つが柱です。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="122" rx="6"><title>予測しやすさ</title></rect>
+<text class="t-strong" x="319.3" y="32">予測しやすさ</text>
+<text x="319.3" y="56">反復して少しずつ積み上げることで、予測</text>
+<text x="319.3" y="74">しやすくし、リスクを抑えます。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="122" rx="6"><title>5つの価値</title></rect>
+<text class="t-strong" x="604.7" y="32">5つの価値</text>
+<text x="604.7" y="56">確約、集中、公開、尊敬、勇気を大事にし</text>
+<text x="604.7" y="74">ます。</text>
+</svg>
+</div>
+<figcaption>スクラムは、経験に基づく考えで、予測しやすさと5つの価値を土台にします。</figcaption>
+</figure>
 <h2>似ているものと、違い</h2>
 <p class="slide-claim">スクラムは、1か月以内の固定のスプリントと3つの役割を持ち、カンバンやウォーターフォールとは、区切りと役割が違います（比べる軸は筆者の整理）。</p>
 <figure class="viz">
@@ -341,18 +408,88 @@ main.wrap { padding-top: 32px; }
 <h2>使う前の条件と、使った結果</h2>
 <h3>使う前の条件</h3>
 <p class="slide-claim">枠組みをそのまま使うことと、見える状態、尊重、自己決定、完成の定義が条件です。</p>
-<div class="cards"><div class="card"><h4>そのまま使う</h4><p>枠組みを、そのまま使います。核の考えを変えたり、要素を省いたりすると、問題が隠れて効果が限られる、とされます。</p></div><div class="card"><h4>見える状態</h4><p>仕事の進み方と作成物が、見える状態であることです。</p></div><div class="card"><h4>決定の尊重</h4><p>組織全体が、プロダクトオーナーの決定を尊重することです。</p></div><div class="card"><h4>自分たちで決める</h4><p>チームが、自分たちで進め方を決められることです。</p></div><div class="card"><h4>完成の定義</h4><p>完成の定義があることです。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 226" role="img" aria-label="使う前に、ルールをそのまま使い、見える状態と完成の定義を決めます。 そのまま使う：枠組みを、そのまま使います。核の考えを変えたり、要素を省いたりすると、問題が隠れて効果が限られる、とされます。 見える状態：仕事の進み方と作成物が、見える状態であることです。 決定の尊重：組織全体が、プロダクトオーナーの決定を尊重することです。 自分たちで決める：チームが、自分たちで進め方を決められることです。 完成の定義：完成の定義があることです。">
+<rect class="box" x="20.0" y="10" width="269.3" height="104" rx="6"><title>そのまま使う</title></rect>
+<text class="t-strong" x="34.0" y="32">そのまま使う</text>
+<text x="34.0" y="56">枠組みを、そのまま使います。核の考えを</text>
+<text x="34.0" y="74">変えたり、要素を省いたりすると、問題が</text>
+<text x="34.0" y="92">隠れて効果が限られる、とされます。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="104" rx="6"><title>見える状態</title></rect>
+<text class="t-strong" x="319.3" y="32">見える状態</text>
+<text x="319.3" y="56">仕事の進み方と作成物が、見える状態であ</text>
+<text x="319.3" y="74">ることです。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="104" rx="6"><title>決定の尊重</title></rect>
+<text class="t-strong" x="604.7" y="32">決定の尊重</text>
+<text x="604.7" y="56">組織全体が、プロダクトオーナーの決定を</text>
+<text x="604.7" y="74">尊重することです。</text>
+<rect class="box" x="20.0" y="130" width="269.3" height="86" rx="6"><title>自分たちで決める</title></rect>
+<text class="t-strong" x="34.0" y="152">自分たちで決める</text>
+<text x="34.0" y="176">チームが、自分たちで進め方を決められる</text>
+<text x="34.0" y="194">ことです。</text>
+<rect class="box" x="305.3" y="130" width="269.3" height="86" rx="6"><title>完成の定義</title></rect>
+<text class="t-strong" x="319.3" y="152">完成の定義</text>
+<text x="319.3" y="176">完成の定義があることです。</text>
+</svg>
+</div>
+<figcaption>使う前に、ルールをそのまま使い、見える状態と完成の定義を決めます。</figcaption>
+</figure>
 <h3>使った結果</h3>
 <p class="slide-claim">少なくとも毎月、ゴールへの進み方を検査して調整でき、スプリントごとに使えるインクリメントができます。</p>
 <h2>具体例と、使いどころ・限界</h2>
 <h3>代表例</h3>
 <p class="slide-claim">ガイドは、4つの場所で最初に試して実証したと挙げ、ソフトウェア以外の複雑な仕事にも広がったと書いています。</p>
-<div class="cards"><div class="card"><h4>最初に試した場所</h4><p>ガイドは、Individual Inc.、Newspage、Fidelity Investments、IDX の4つを挙げます。</p></div><div class="card"><h4>広がり</h4><p>ソフトウェアの製品開発が出発点ですが、研究や分析など、複雑な仕事のさまざまな分野で使われるようになったと書いています。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 106" role="img" aria-label="スクラムは、最初に試した場所から広がりました。 最初に試した場所：ガイドは、Individual Inc.、Newspage、Fidelity Investments、IDX の4つを挙げます。 広がり：ソフトウェアの製品開発が出発点ですが、研究や分析など、複雑な仕事のさまざまな分野で使われるようになったと書いています。">
+<rect class="box" x="20.0" y="10" width="412.0" height="86" rx="6"><title>最初に試した場所</title></rect>
+<text class="t-strong" x="34.0" y="32">最初に試した場所</text>
+<text x="34.0" y="56">ガイドは、Individual Inc.、Newspage、Fidelity</text>
+<text x="34.0" y="74">Investments、IDX の4つを挙げます。</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="86" rx="6"><title>広がり</title></rect>
+<text class="t-strong" x="462.0" y="32">広がり</text>
+<text x="462.0" y="56">ソフトウェアの製品開発が出発点ですが、研究や分析など、複雑な仕</text>
+<text x="462.0" y="74">事のさまざまな分野で使われるようになったと書いています。</text>
+</svg>
+</div>
+<figcaption>スクラムは、最初に試した場所から広がりました。</figcaption>
+</figure>
 <h3>使いどころ</h3>
 <p class="slide-claim">先を見通しにくい複雑な問題と、短い間隔で成果を確かめて方向を直したいときに向きます。</p>
 <h3>限界と注意</h3>
 <p class="slide-claim">一部だけの実施はスクラムではなく、枠組みは意図して不完全で、スプリントの長さにも注意が要ります。</p>
-<div class="cards"><div class="card"><h4>一部だけの実施</h4><p>できるが、それはスクラムではない、とされます。</p></div><div class="card"><h4>意図して不完全</h4><p>細かい手順や手法は定めず、使う人が足します。</p></div><div class="card"><h4>スプリントが長すぎる</h4><p>ゴールが古くなり、複雑さとリスクが増えます。</p></div><div class="card"><h4>予測の手法</h4><p>進みを予測する手法は役に立つが、経験にもとづく判断の代わりにはならりません。</p></div><div class="card"><h4>レビューは関門ではない</h4><p>スプリントレビューは、価値を出すための関門ではありません。スプリントの途中で届けてもかまいません。</p></div><div class="card"><h4>未確認</h4><p>効果を測った数字は確認していません。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 226" role="img" aria-label="一部だけの実施や長すぎるスプリントなど、6つの注意点があります。 一部だけの実施：できるが、それはスクラムではない、とされます。 意図して不完全：細かい手順や手法は定めず、使う人が足します。 スプリントが長すぎる：ゴールが古くなり、複雑さとリスクが増えます。 予測の手法：進みを予測する手法は役に立つが、経験にもとづく判断の代わりにはならりません。 レビューは関門ではない：スプリントレビューは、価値を出すための関門ではありません。スプリントの途中で届けてもかまいません。 未確認：効果を測った数字は確認していません。">
+<rect class="box" x="20.0" y="10" width="269.3" height="86" rx="6"><title>一部だけの実施</title></rect>
+<text class="t-strong" x="34.0" y="32">一部だけの実施</text>
+<text x="34.0" y="56">できるが、それはスクラムではない、とさ</text>
+<text x="34.0" y="74">れます。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="86" rx="6"><title>意図して不完全</title></rect>
+<text class="t-strong" x="319.3" y="32">意図して不完全</text>
+<text x="319.3" y="56">細かい手順や手法は定めず、使う人が足し</text>
+<text x="319.3" y="74">ます。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="86" rx="6"><title>スプリントが長すぎる</title></rect>
+<text class="t-strong" x="604.7" y="32">スプリントが長すぎる</text>
+<text x="604.7" y="56">ゴールが古くなり、複雑さとリスクが増え</text>
+<text x="604.7" y="74">ます。</text>
+<rect class="box" x="20.0" y="112" width="269.3" height="104" rx="6"><title>予測の手法</title></rect>
+<text class="t-strong" x="34.0" y="134">予測の手法</text>
+<text x="34.0" y="158">進みを予測する手法は役に立つが、経験に</text>
+<text x="34.0" y="176">もとづく判断の代わりにはならりません。</text>
+<rect class="box" x="305.3" y="112" width="269.3" height="104" rx="6"><title>レビューは関門ではない</title></rect>
+<text class="t-strong" x="319.3" y="134">レビューは関門ではない</text>
+<text x="319.3" y="158">スプリントレビューは、価値を出すための</text>
+<text x="319.3" y="176">関門ではありません。スプリントの途中で</text>
+<text x="319.3" y="194">届けてもかまいません。</text>
+<rect class="box" x="590.7" y="112" width="269.3" height="104" rx="6"><title>未確認</title></rect>
+<text class="t-strong" x="604.7" y="134">未確認</text>
+<text x="604.7" y="158">効果を測った数字は確認していません。</text>
+</svg>
+</div>
+<figcaption>一部だけの実施や長すぎるスプリントなど、6つの注意点があります。</figcaption>
+</figure>
 <h2>読むときの注意</h2>
 <ul>
 <li>2026年12月1日時点で読んだ、2020年11月版のガイドにもとづきます。</li>

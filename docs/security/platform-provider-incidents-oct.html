@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -253,12 +239,34 @@ main.wrap { padding-top: 32px; }
 <p>10月28日から31日にかけて、Northflank が「すべての環境変数が復号されたと仮定して更新する」よう利用者に案内し（10月30日）、bunny.net が、インフラ提供元のサーバー管理ソフトウェアへの不正アクセスを受けて TLS 証明書を新しい鍵で再発行しました（10月28日）（10月31日追記）。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">155<small>件</small></p><p class="stat-label">他の顧客の要求のデータが混ざった応答の数（Cloudflare Workers AI の GLM-5.3、8月27日〜9月9日）</p></div>
-<div class="stat"><p class="stat-value">681,280<small>トークン超</small></p><p class="stat-label">問題の起きたプロンプトの長さ（トークン）の下限。これを超える長さの要求が対象</p></div>
-<div class="stat"><p class="stat-value">全員<small>に推奨</small></p><p class="stat-label">Railway が、環境変数と認証情報のすべての更新を勧めている利用者の範囲</p></div>
-<div class="stat"><p class="stat-value">原因<small>は未公表</small></p><p class="stat-label">Dreamhost の事案（パスワードの初期化の理由）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 162" role="img" aria-label="数字で見る。155件：他の顧客の要求のデータが混ざった応答の数（Cloudflare Workers AI の GLM-5.3、8月27日〜9月9日）。681,280トークン超：問題の起きたプロンプトの長さ（トークン）の下限。これを超える長さの要求が対象。全員に推奨：Railway が、環境変数と認証情報のすべての更新を勧めている利用者の範囲。原因は未公表：Dreamhost の事案（パスワードの初期化の理由）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="142" rx="6"><title>155件</title></rect>
+<text class="t-number" x="36.0" y="46">155<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="36.0" y="72">他の顧客の要求のデータが混ざ</text>
+<text class="t-small" x="36.0" y="90">った応答の数（Cloudflare</text>
+<text class="t-small" x="36.0" y="108">Workers AI の GLM-5.3、8月</text>
+<text class="t-small" x="36.0" y="126">27日〜9月9日）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="142" rx="6"><title>681,280トークン超</title></rect>
+<text class="t-number" x="251.0" y="46">681,280<tspan class="t-small">トークン超</tspan></text>
+<text class="t-small" x="251.0" y="72">問題の起きたプロンプトの長さ</text>
+<text class="t-small" x="251.0" y="90">（トークン）の下限。これを超</text>
+<text class="t-small" x="251.0" y="108">える長さの要求が対象</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="142" rx="6"><title>全員に推奨</title></rect>
+<text class="t-number" x="466.0" y="46">全員<tspan class="t-small">に推奨</tspan></text>
+<text class="t-small" x="466.0" y="72">Railway が、環境変数と認証情</text>
+<text class="t-small" x="466.0" y="90">報のすべての更新を勧めている</text>
+<text class="t-small" x="466.0" y="108">利用者の範囲</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="142" rx="6"><title>原因は未公表</title></rect>
+<text class="t-number" x="681.0" y="46">原因<tspan class="t-small">は未公表</tspan></text>
+<text class="t-small" x="681.0" y="72">Dreamhost の事案（パスワード</text>
+<text class="t-small" x="681.0" y="90">の初期化の理由）</text>
+</svg>
 </div>
+<figcaption>Cloudflare では他の顧客のデータが混ざった応答が155件出て、Dreamhost の原因は公表されていません。</figcaption>
+</figure>
 
 <h2>3件の概要</h2>
 

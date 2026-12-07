@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,32 @@ main.wrap { padding-top: 32px; }
 <p>ペンシルベニア州は2020年の州法で、配達ロボットを法律上<strong>「歩行者」</strong>として扱うことにしました。歩道を時速12マイル（約19km）以下で走れ、歩行者と自転車に道を譲ります。日本は2023年4月から、「遠隔操作型小型車」として、<strong>時速6km以下</strong>の小型のロボットが歩道を通れるようにしました。一方、運転手のいないロボタクシーについて、ミネアポリス市議会は10月1日、運転席に人の安全監視員を乗せることを求める条例を7対6で可決しました。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">12<small>マイル/時</small></p><p class="stat-label">ペンシルベニア州の配達ロボットの、歩道での速さの上限（約19km/時）</p></div>
-<div class="stat"><p class="stat-value">6<small>km/時</small></p><p class="stat-label">日本の遠隔操作型小型車の、性能上の最高速度の上限</p></div>
-<div class="stat"><p class="stat-value">550<small>ポンド</small></p><p class="stat-label">ペンシルベニア州の配達ロボットの重さの上限（荷物を除く、約250kg）</p></div>
-<div class="stat"><p class="stat-value">7対6</p><p class="stat-label">ミネアポリス市議会が、ロボタクシーの条例を可決した票</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。12マイル/時：ペンシルベニア州の配達ロボットの、歩道での速さの上限（約19km/時）。6km/時：日本の遠隔操作型小型車の、性能上の最高速度の上限。550ポンド：ペンシルベニア州の配達ロボットの重さの上限（荷物を除く、約250kg）。7対6：ミネアポリス市議会が、ロボタクシーの条例を可決した票。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>12マイル/時</title></rect>
+<text class="t-number" x="36.0" y="46">12<tspan class="t-small">マイル/時</tspan></text>
+<text class="t-small" x="36.0" y="72">ペンシルベニア州の配達ロボッ</text>
+<text class="t-small" x="36.0" y="90">トの、歩道での速さの上限（約</text>
+<text class="t-small" x="36.0" y="108">19km/時）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>6km/時</title></rect>
+<text class="t-number" x="251.0" y="46">6<tspan class="t-small">km/時</tspan></text>
+<text class="t-small" x="251.0" y="72">日本の遠隔操作型小型車の、性</text>
+<text class="t-small" x="251.0" y="90">能上の最高速度の上限</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>550ポンド</title></rect>
+<text class="t-number" x="466.0" y="46">550<tspan class="t-small">ポンド</tspan></text>
+<text class="t-small" x="466.0" y="72">ペンシルベニア州の配達ロボッ</text>
+<text class="t-small" x="466.0" y="90">トの重さの上限（荷物を除く、</text>
+<text class="t-small" x="466.0" y="108">約250kg）</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>7対6</title></rect>
+<text class="t-number" x="681.0" y="46">7対6</text>
+<text class="t-small" x="681.0" y="72">ミネアポリス市議会が、ロボタ</text>
+<text class="t-small" x="681.0" y="90">クシーの条例を可決した票</text>
+</svg>
 </div>
+<figcaption>公共の場のロボットに、速さと重さの上限や、運行の条例が定められ始めています。</figcaption>
+</figure>
 
 <h2>配達ロボット：ペンシルベニア州と日本</h2>
 <p>ペンシルベニア州は2020年11月に成立した州法（Act 106）で、州の車両法の「歩行者」の定義に配達ロボット（Personal Delivery Device）を加えました。2021年1月から施行されています。歩行者として扱うので、車両としての登録はいりません。日本は、2023年4月に施行された改正道路交通法で、遠隔操作で歩道などを通る小型のロボットを「遠隔操作型小型車」と定めました。どちらも、歩行者と同じ場所を通り、歩行者に道を譲るのが基本です。</p>

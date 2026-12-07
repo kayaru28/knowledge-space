@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -253,12 +239,32 @@ main.wrap { padding-top: 32px; }
 <p>Microsoft は、これは、Microsoft 自身の製品やシステムの脆弱性によるものではないと述べています。大半の標的は失敗しましたが、短い時間で、特権を持つクラウドへの永続的なアクセスを得た組織が、多くあったとしています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">3<small>時間未満</small></p><p class="stat-label">狙ってから、特権のアクセスまでの時間（複数の例）</p></div>
-<div class="stat"><p class="stat-value">2,250<small>超</small></p><p class="stat-label">侵害のあと、ARTEX がサインインを試みたテナントの数</p></div>
-<div class="stat"><p class="stat-value">数百</p><p class="stat-label">ARTEX で自動化された攻撃が狙った組織の数（2026年9月ごろから）</p></div>
-<div class="stat"><p class="stat-value">151,000<small>回超</small></p><p class="stat-label">10月10〜14日のパスワードスプレーで、Microsoft が確認した失敗したサインイン</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。3時間未満：狙ってから、特権のアクセスまでの時間（複数の例）。2,250超：侵害のあと、ARTEX がサインインを試みたテナントの数。数百：ARTEX で自動化された攻撃が狙った組織の数（2026年9月ごろから）。151,000回超：10月10〜14日のパスワードスプレーで、Microsoft が確認した失敗したサインイン。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>3時間未満</title></rect>
+<text class="t-number" x="36.0" y="46">3<tspan class="t-small">時間未満</tspan></text>
+<text class="t-small" x="36.0" y="72">狙ってから、特権のアクセスま</text>
+<text class="t-small" x="36.0" y="90">での時間（複数の例）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>2,250超</title></rect>
+<text class="t-number" x="251.0" y="46">2,250<tspan class="t-small">超</tspan></text>
+<text class="t-small" x="251.0" y="72">侵害のあと、ARTEX がサインイ</text>
+<text class="t-small" x="251.0" y="90">ンを試みたテナントの数</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>数百</title></rect>
+<text class="t-number" x="466.0" y="46">数百</text>
+<text class="t-small" x="466.0" y="72">ARTEX で自動化された攻撃が狙</text>
+<text class="t-small" x="466.0" y="90">った組織の数（2026年9月ごろか</text>
+<text class="t-small" x="466.0" y="108">ら）</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>151,000回超</title></rect>
+<text class="t-number" x="681.0" y="46">151,000<tspan class="t-small">回超</tspan></text>
+<text class="t-small" x="681.0" y="72">10月10〜14日のパスワードスプ</text>
+<text class="t-small" x="681.0" y="90">レーで、Microsoft が確認した</text>
+<text class="t-small" x="681.0" y="108">失敗したサインイン</text>
+</svg>
 </div>
+<figcaption>狙ってから特権のアクセスまでは3時間未満で、2,250超のテナントでサインインが試みられました。</figcaption>
+</figure>
 
 <h2>何が起きたのか</h2>
 <ul>
@@ -347,12 +353,31 @@ main.wrap { padding-top: 32px; }
 </figure>
 
 <h2>Microsoft の対策の案内</h2>
-<div class="cards">
-<div class="card"><h3>接続は無効のまま</h3><p>影響を受けた ConnectWise のアプリケーションの接続は、ConnectWise から復旧の案内があるまで、無効のままにします。</p></div>
-<div class="card"><h3>削除の前に保全する</h3><p>企業のアプリケーションを、最初の対応として削除しません。取り返しのつかない変更の前に、設定と証拠を保全します。</p></div>
-<div class="card"><h3>10月15日以降を確認する</h3><p>少なくとも10月15日以降のサービスプリンシパルのサインインを確認します（記録があれば10月1日まで）。成功と失敗を分けて、公表された IP アドレスだけに限らず確認します。</p></div>
-<div class="card"><h3>変更を調べる</h3><p>アプリへの認証情報の追加、新しいアプリや所有者、同意、特権ロールの割り当て、認証方法や条件付きアクセスの変更を調べます。疑わしい活動は、権限を取り消し、認証情報を更新します。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 406" role="img" aria-label="Microsoft は、接続を無効のままにし、保全してから、10月15日以降の変更を調べるよう案内しています。 接続は無効のまま：影響を受けた ConnectWise のアプリケーションの接続は、ConnectWise から復旧の案内があるまで、無効のままにします。 削除の前に保全する：企業のアプリケーションを、最初の対応として削除しません。取り返しのつかない変更の前に、設定と証拠を保全します。 10月15日以降を確認する：少なくとも10月15日以降のサービスプリンシパルのサインインを確認します（記録があれば10月1日まで）。成功と失敗を分けて、公表された IP アドレスだけに限らず確認します。 変更を調べる：アプリへの認証情報の追加、新しいアプリや所有者、同意、特権ロールの割り当て、認証方法や条件付きアクセスの変更を調べます。疑わしい活動は、権限を取り消し、認証情報を更新します。">
+<defs><marker id="arrow-ai-agent-attack-connectwise-97" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20" y="10" width="840" height="68" rx="6"><title>接続は無効のまま</title></rect>
+<text class="t-strong" x="34.0" y="32">接続は無効のまま</text>
+<text x="34.0" y="56">影響を受けた ConnectWise のアプリケーションの接続は、ConnectWise から復旧の案内があるまで、無効のままにします。</text>
+<line class="arrow" x1="440.0" y1="81" x2="440.0" y2="101" marker-end="url(#arrow-ai-agent-attack-connectwise-97)"/>
+<rect class="box" x="20" y="104" width="840" height="68" rx="6"><title>削除の前に保全する</title></rect>
+<text class="t-strong" x="34.0" y="126">削除の前に保全する</text>
+<text x="34.0" y="150">企業のアプリケーションを、最初の対応として削除しません。取り返しのつかない変更の前に、設定と証拠を保全します。</text>
+<line class="arrow" x1="440.0" y1="175" x2="440.0" y2="195" marker-end="url(#arrow-ai-agent-attack-connectwise-97)"/>
+<rect class="box" x="20" y="198" width="840" height="86" rx="6"><title>10月15日以降を確認する</title></rect>
+<text class="t-strong" x="34.0" y="220">10月15日以降を確認する</text>
+<text x="34.0" y="244">少なくとも10月15日以降のサービスプリンシパルのサインインを確認します（記録があれば10月1日まで）。成功と失敗を分けて、公表された IP</text>
+<text x="34.0" y="262">アドレスだけに限らず確認します。</text>
+<line class="arrow" x1="440.0" y1="287" x2="440.0" y2="307" marker-end="url(#arrow-ai-agent-attack-connectwise-97)"/>
+<rect class="box" x="20" y="310" width="840" height="86" rx="6"><title>変更を調べる</title></rect>
+<text class="t-strong" x="34.0" y="332">変更を調べる</text>
+<text x="34.0" y="356">アプリへの認証情報の追加、新しいアプリや所有者、同意、特権ロールの割り当て、認証方法や条件付きアクセスの変更を調べます。疑わしい活動</text>
+<text x="34.0" y="374">は、権限を取り消し、認証情報を更新します。</text>
+</svg>
 </div>
+<figcaption>Microsoft は、接続を無効のままにし、保全してから、10月15日以降の変更を調べるよう案内しています。</figcaption>
+</figure>
 <p>影響を受けるアプリケーションが存在することや、認証が成功したことは、必ずしも、顧客のデータにアクセスされたことを意味しないと、Microsoft は述べています。</p>
 
 <div class="note">

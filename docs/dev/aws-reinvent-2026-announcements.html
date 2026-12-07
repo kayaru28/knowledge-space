@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -308,7 +294,12 @@ main.wrap { padding-top: 32px; }
 <figcaption>ルール、予算、本人確認、セキュリティの見張りの4つの面を、それぞれの発表が受け持ちます。</figcaption>
 </figure>
 <details class="slide-detail"><summary>AWS Greenlight（プレビュー）・Bedrock Gateway と賢い振り分け（限定プレビュー）・IAM Credential Broker（プレビュー）・AWS Continuum の3つの機能／AWS の観測（MadPot）と、「深い信頼」の考え方（2項目）を開く</summary>
-<div class="cards"><div class="card"><h4>AWS Greenlight（プレビュー）</h4><p>組織が自然言語でルールを書くと、自動推論で、毎回同じ結果になる決まった規則に変えて、エージェントを枠と課題の中に収める、と書いています。</p></div><div class="card"><h4>Bedrock Gateway と賢い振り分け（限定プレビュー）</h4><p>ユーザー・グループ・IAM の役割ごとにドルの上限を決め、上限に達すると、モデルに届く前に要求を止めます。変更は CloudTrail に記録されます。要求ごとに、適したモデルへ振り分ける機能もあります。</p></div><div class="card"><h4>IAM Credential Broker（プレビュー）</h4><p>Snowflake、Databricks、Salesforce、Azure や GCP の上のサービスに、アプリごとに OAuth を作り直さずに届くようにします。Okta、Entra ID、Auth0 など、使っている ID の仕組みで認証します。</p></div><div class="card"><h4>AWS Continuum の3つの機能</h4><p>エージェントの安全、脅威、ソフトウェアの供給網（悪意あるパッケージの排除）について、攻撃の速さに機械の速さで対抗する、と書いています。Anthropic の Mythos と OpenAI の GPT-6 Cyber を組み込んでいます。</p></div></div>
+<ul>
+<li><strong>AWS Greenlight（プレビュー）</strong>：組織が自然言語でルールを書くと、自動推論で、毎回同じ結果になる決まった規則に変えて、エージェントを枠と課題の中に収める、と書いています。</li>
+<li><strong>Bedrock Gateway と賢い振り分け（限定プレビュー）</strong>：ユーザー・グループ・IAM の役割ごとにドルの上限を決め、上限に達すると、モデルに届く前に要求を止めます。変更は CloudTrail に記録されます。要求ごとに、適したモデルへ振り分ける機能もあります。</li>
+<li><strong>IAM Credential Broker（プレビュー）</strong>：Snowflake、Databricks、Salesforce、Azure や GCP の上のサービスに、アプリごとに OAuth を作り直さずに届くようにします。Okta、Entra ID、Auth0 など、使っている ID の仕組みで認証します。</li>
+<li><strong>AWS Continuum の3つの機能</strong>：エージェントの安全、脅威、ソフトウェアの供給網（悪意あるパッケージの排除）について、攻撃の速さに機械の速さで対抗する、と書いています。Anthropic の Mythos と OpenAI の GPT-6 Cyber を組み込んでいます。</li>
+</ul>
 <ul>
 <li>AWS の観測網 MadPot の12か月の調査で、インターネットに公開された AI のシステム（自分で動かす推論サーバー、モデルの入口、MCP サーバー）が、攻撃者の標的として最も増えている、と書いています。クラウドの認証情報を持ち、機微なデータにつながるためです。</li>
 <li>AWS は「trust in depth（深い信頼）」として、エージェントに仕事に必要な権限だけを与える、すべての操作を、誰が実行し誰が承認したかまで追える、回避できないルールを置く、規制当局や取締役会が求める証拠を出す、の4つを挙げています。</li>
@@ -346,7 +337,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>Athena は今回プレビューで、EMR と Redshift は「これから」、ほかのサービスは2027年にかけて続く、と書かれています。</figcaption>
 </figure>
 <details class="slide-detail"><summary>速さと費用・AWS Context（一般提供）・そのほかを開く</summary>
-<div class="cards"><div class="card"><h4>速さと費用</h4><p>AWS Builder Center は、Athena の前の版（バージョン3）に比べて、大きなデータで、問い合わせが最大2倍速く、費用が最大50%減る、と書いています。1つの問い合わせを多数のノードに分けて、数十テラバイトでも数秒で返す、としています。</p></div><div class="card"><h4>AWS Context（一般提供）</h4><p>会社のデータの関係、業務の用語、規則、方針を結ぶ「地図」を作り、エージェントが関係のある部分だけを引けるようにします。グラフの作成と保存は無償です。</p></div><div class="card"><h4>そのほか</h4><p>Aurora のデータベースのブランチ（コピーの作成）、S3 Tables との連携などが一覧に載っています。個別の仕様は読んでいません。</p></div></div>
+<ul>
+<li><strong>速さと費用</strong>：AWS Builder Center は、Athena の前の版（バージョン3）に比べて、大きなデータで、問い合わせが最大2倍速く、費用が最大50%減る、と書いています。1つの問い合わせを多数のノードに分けて、数十テラバイトでも数秒で返す、としています。</li>
+<li><strong>AWS Context（一般提供）</strong>：会社のデータの関係、業務の用語、規則、方針を結ぶ「地図」を作り、エージェントが関係のある部分だけを引けるようにします。グラフの作成と保存は無償です。</li>
+<li><strong>そのほか</strong>：Aurora のデータベースのブランチ（コピーの作成）、S3 Tables との連携などが一覧に載っています。個別の仕様は読んでいません。</li>
+</ul>
 </details>
 <h2>開発とオフィスの道具</h2>
 <p class="slide-claim">Project C2 は、22のオープンソースで800件超のバグを見つけたと AWS は書き、限られた顧客から提供を始めます。</p>
@@ -402,7 +397,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>文書（Quick Docs）が12月に限定プレビュー、表計算（Quick Sheets）とスライド（Quick Slides）は2027年1月のプレビューです。</figcaption>
 </figure>
 <details class="slide-detail"><summary>Project C2・Kiro の共有チーム・AWS Quickを開く</summary>
-<div class="cards"><div class="card"><h4>Project C2</h4><p>エージェント型の AI と、数学の論理で性質を証明・反証する自動推論を組み合わせた、バグの探し方です。最先端のモデルでも見逃す、まれなバグを探す、と書きます。22のオープンソースで、競合状態やスレッド安全性などの800件超を見つけた、としています。限られた顧客から提供し、順次広げます。</p></div><div class="card"><h4>Kiro の共有チーム</h4><p>1人の修正が、チームの全員の技能になる、共有の作業場「Kiro Crew」が出ました。コードのレビューや依存関係の更新を、チームの好みに合わせて任せられます。</p></div><div class="card"><h4>AWS Quick</h4><p>AI を前提にした文書・表計算・スライドの3製品を予告しました。法務、通信、金融などの業界ごとの部品も、プレビューで広がっています。</p></div></div>
+<ul>
+<li><strong>Project C2</strong>：エージェント型の AI と、数学の論理で性質を証明・反証する自動推論を組み合わせた、バグの探し方です。最先端のモデルでも見逃す、まれなバグを探す、と書きます。22のオープンソースで、競合状態やスレッド安全性などの800件超を見つけた、としています。限られた顧客から提供し、順次広げます。</li>
+<li><strong>Kiro の共有チーム</strong>：1人の修正が、チームの全員の技能になる、共有の作業場「Kiro Crew」が出ました。コードのレビューや依存関係の更新を、チームの好みに合わせて任せられます。</li>
+<li><strong>AWS Quick</strong>：AI を前提にした文書・表計算・スライドの3製品を予告しました。法務、通信、金融などの業界ごとの部品も、プレビューで広がっています。</li>
+</ul>
 </details>
 <h2>パートナーの提携</h2>
 <p class="slide-claim">Anthropic とは Claude を顧客の自社設備で動かす提携を広げ、OpenAI とは GPT-6 Cyber を Bedrock に載せる提携を広げました。</p>
@@ -432,7 +431,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>Anthropic とは顧客の自社設備で Claude を動かす形、OpenAI とは GPT-6 Cyber を Bedrock に載せる形で、提携を広げました。</figcaption>
 </figure>
 <details class="slide-detail"><summary>Anthropic・OpenAI・AWS のパートナー制度を開く</summary>
-<div class="cards"><div class="card"><h4>Anthropic</h4><p>AWS AI Factories が、顧客の自社のデータセンターの中で、Claude の推論を動かす形を、初めて提供します。また、顧客自身の AWS 環境で動くエージェントを作る「Claude Managed Agents for Amazon Bedrock」を出します。</p></div><div class="card"><h4>OpenAI</h4><p>OpenAI のサイバー向けのモデル GPT-6 Cyber を、Bedrock で使えるようにします。対象の顧客に、最大2,500万ドル分の AWS のクレジットを用意し、Continuum を OpenAI の Daybreak と統合します。両社の FDE（顧客の現場に入る技術者）で、新しい取り組みを進めるとしています。</p></div><div class="card"><h4>AWS のパートナー制度</h4><p>FDE を持つパートナーを認める「FDE Competency」を新設しました。AWS Builder Center は、FDE への10億ドルの投資と合わせて書いています。</p></div></div>
+<ul>
+<li><strong>Anthropic</strong>：AWS AI Factories が、顧客の自社のデータセンターの中で、Claude の推論を動かす形を、初めて提供します。また、顧客自身の AWS 環境で動くエージェントを作る「Claude Managed Agents for Amazon Bedrock」を出します。</li>
+<li><strong>OpenAI</strong>：OpenAI のサイバー向けのモデル GPT-6 Cyber を、Bedrock で使えるようにします。対象の顧客に、最大2,500万ドル分の AWS のクレジットを用意し、Continuum を OpenAI の Daybreak と統合します。両社の FDE（顧客の現場に入る技術者）で、新しい取り組みを進めるとしています。</li>
+<li><strong>AWS のパートナー制度</strong>：FDE を持つパートナーを認める「FDE Competency」を新設しました。AWS Builder Center は、FDE への10億ドルの投資と合わせて書いています。</li>
+</ul>
 </details>
 <h2>読むときの注意</h2>
 <ul>

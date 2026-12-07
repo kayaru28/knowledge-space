@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,33 @@ main.wrap { padding-top: 32px; }
 <p>管理者と利用者が表示を止める設定は、10月27日から使えます。<strong>何もしなければ、公開チャンネルはオンのまま</strong>です（EU、英国、カナダ、ブラジル、オーストラリア、韓国では、メンバーのメッセージは初期状態でオフ）。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">11/16</p><p class="stat-label">すべての発見対象のサーバーに、Web ページができる日。チャンネルの要約も出始める</p></div>
-<div class="stat"><p class="stat-value">12月中旬</p><p class="stat-label">公開チャンネルのメッセージが、Web 検索に出始める時期（段階的）</p></div>
-<div class="stat"><p class="stat-value">63,000<small>超</small></p><p class="stat-label">対象になる発見対象のサーバーの数。1,000人以上のメンバーが条件</p></div>
-<div class="stat"><p class="stat-value">10/27</p><p class="stat-label">管理者と利用者が、表示を止める設定を使い始められる日</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。11/16：すべての発見対象のサーバーに、Web ページができる日。チャンネルの要約も出始める。12月中旬：公開チャンネルのメッセージが、Web 検索に出始める時期（段階的）。63,000超：対象になる発見対象のサーバーの数。1,000人以上のメンバーが条件。10/27：管理者と利用者が、表示を止める設定を使い始められる日。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>11/16</title></rect>
+<text class="t-number" x="36.0" y="46">11/16</text>
+<text class="t-small" x="36.0" y="72">すべての発見対象のサーバーに、</text>
+<text class="t-small" x="36.0" y="90">Web ページができる日。チャン</text>
+<text class="t-small" x="36.0" y="108">ネルの要約も出始める</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>12月中旬</title></rect>
+<text class="t-number" x="251.0" y="46">12月中旬</text>
+<text class="t-small" x="251.0" y="72">公開チャンネルのメッセージが、</text>
+<text class="t-small" x="251.0" y="90">Web 検索に出始める時期（段階</text>
+<text class="t-small" x="251.0" y="108">的）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>63,000超</title></rect>
+<text class="t-number" x="466.0" y="46">63,000<tspan class="t-small">超</tspan></text>
+<text class="t-small" x="466.0" y="72">対象になる発見対象のサーバー</text>
+<text class="t-small" x="466.0" y="90">の数。1,000人以上のメンバーが</text>
+<text class="t-small" x="466.0" y="108">条件</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>10/27</title></rect>
+<text class="t-number" x="681.0" y="46">10/27</text>
+<text class="t-small" x="681.0" y="72">管理者と利用者が、表示を止め</text>
+<text class="t-small" x="681.0" y="90">る設定を使い始められる日</text>
+</svg>
 </div>
+<figcaption>6万3,000超のサーバーに Web ページができ、12月中旬から検索に出始めます。</figcaption>
+</figure>
 
 <h2>何がいつ変わるか</h2>
 <div class="table-wrap">

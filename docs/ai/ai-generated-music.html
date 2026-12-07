@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -348,7 +334,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>6月に初めて半分を超え、月平均で1日約9万曲になりました。6月の値は「50超」のため、50の位置まで描いています。</figcaption>
 </figure>
 <details class="slide-detail"><summary>再生と不正・外す・消すを開く</summary>
-<div class="cards"><div class="card"><h4>再生と不正</h4><p>AI の曲の再生は全体の1〜3%。そのうち最大85%（2025年、月による）が不正な再生と判定され、報酬の対象から外されました。2025年には1,340万曲を AI の曲として検出し、ラベルを付けました。</p></div><div class="card"><h4>外す・消す</h4><p>AI と判定した曲は、自動のおすすめと編集部のプレイリストから外しています（2025年1月〜2026年8月で4,200万曲以上）。2026年内に、利用者が検索から AI の曲を外す切り替えを用意します。不正な再生に使われた曲と、6か月以上再生されていない AI の曲は削除します。</p></div></div>
+<ul>
+<li><strong>再生と不正</strong>：AI の曲の再生は全体の1〜3%。そのうち最大85%（2025年、月による）が不正な再生と判定され、報酬の対象から外されました。2025年には1,340万曲を AI の曲として検出し、ラベルを付けました。</li>
+<li><strong>外す・消す</strong>：AI と判定した曲は、自動のおすすめと編集部のプレイリストから外しています（2025年1月〜2026年8月で4,200万曲以上）。2026年内に、利用者が検索から AI の曲を外す切り替えを用意します。不正な再生に使われた曲と、6か月以上再生されていない AI の曲は削除します。</li>
+</ul>
 </details>
 <h2>Spotify：おすすめから外し、知らせる（10月20日）</h2>
 <p class="slide-claim">Spotify は、AI の曲を一律には禁止せず、おすすめから外し、誰が作ったかを知らせる方向で対応しています。</p>
@@ -368,7 +357,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>おすすめから外した数と、規則違反で削除した数は、別の数です。</figcaption>
 </figure>
 <details class="slide-detail"><summary>見分け方・知らせる仕組みを開く</summary>
-<div class="cards"><div class="card"><h4>見分け方</h4><p>聞き手の反応、投稿の傾向、曲の情報、複数の外部の検出ツールの情報を組み合わせます。検出技術には限界があり、生成 AI が進むほど難しくなる、としています。</p></div><div class="card"><h4>知らせる仕組み</h4><p>AI Credits（役割や楽器ごとに、AI で作ったかをアーティストが申告）、AI Persona バッジ（アーティストの人格が AI で作られたとみられる場合。既定ではおすすめに入れない）、30万人以上を確認済みにした Verified by Spotify があります。</p></div></div>
+<ul>
+<li><strong>見分け方</strong>：聞き手の反応、投稿の傾向、曲の情報、複数の外部の検出ツールの情報を組み合わせます。検出技術には限界があり、生成 AI が進むほど難しくなる、としています。</li>
+<li><strong>知らせる仕組み</strong>：AI Credits（役割や楽器ごとに、AI で作ったかをアーティストが申告）、AI Persona バッジ（アーティストの人格が AI で作られたとみられる場合。既定ではおすすめに入れない）、30万人以上を確認済みにした Verified by Spotify があります。</li>
+</ul>
 </details>
 <h2>YouTube：ラベル、収益分配の除外、歌声の検出</h2>
 <p class="slide-claim">YouTube は、AI の曲にラベルを付けたうえで、12月4日に、すべて AI の曲をサブスクの収益の分配から外す方針と、歌声の検出ツールを発表しました。</p>
@@ -400,7 +392,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>ラベルで知らせ、サブスクの収益の分配から外し、歌声をまねた曲を探します。広告の収益や「すべて AI」の定義、適用の日付は、発表に書かれていません。</figcaption>
 </figure>
 <details class="slide-detail"><summary>ラベル（10月14日）・収益分配（12月4日）・歌声の検出（12月4日）／YouTube の発表で、おすすめについて書かれていること（1項目）を開く</summary>
-<div class="cards"><div class="card"><h4>ラベル（10月14日）</h4><p>YouTube Music が、主に生成 AI で作られた曲にラベルを付け始めました。再生画面にラベルが出て、タップすると説明が出ます。音楽の提携先と協力し、自社の検出ツールも使います。</p></div><div class="card"><h4>収益分配（12月4日）</h4><p>ファンが払う音楽サブスクの収益が人間のアーティストに届くよう、すべて AI で作られた曲を、サブスクの分配から外す変更を「いま展開中」と書いています。広告の収益や、「すべて AI」の定義、適用の日付は、発表に書かれていません。</p></div><div class="card"><h4>歌声の検出（12月4日）</h4><p>アーティストと代理人向けに、AI で歌声をまねたコンテンツを自動で探すツールの展開を始めました。見つかると、アーティストが、削除を求めるか、そのままにするかを選びます。参加するアーティストが対象です。</p></div></div>
+<ul>
+<li><strong>ラベル（10月14日）</strong>：YouTube Music が、主に生成 AI で作られた曲にラベルを付け始めました。再生画面にラベルが出て、タップすると説明が出ます。音楽の提携先と協力し、自社の検出ツールも使います。</li>
+<li><strong>収益分配（12月4日）</strong>：ファンが払う音楽サブスクの収益が人間のアーティストに届くよう、すべて AI で作られた曲を、サブスクの分配から外す変更を「いま展開中」と書いています。広告の収益や、「すべて AI」の定義、適用の日付は、発表に書かれていません。</li>
+<li><strong>歌声の検出（12月4日）</strong>：アーティストと代理人向けに、AI で歌声をまねたコンテンツを自動で探すツールの展開を始めました。見つかると、アーティストが、削除を求めるか、そのままにするかを選びます。参加するアーティストが対象です。</li>
+</ul>
 <ul>
 <li>YouTube と YouTube Music のおすすめは、人間が作った質の高い音楽をつなぎ、AI で作られた質の低い曲の広がりを減らす、と書いています。年初に CEO が、質の低い AI コンテンツへの対策を最優先の課題の1つにした、とも書いています。</li>
 </ul>
@@ -426,7 +422,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>11月6日は、1日で6割を超えました。一方、AI のタグが付いた曲の96%は、直近3か月に1回も再生されていません。</figcaption>
 </figure>
 <details class="slide-detail"><summary>何が変わるか・数字と検出を開く</summary>
-<div class="cards"><div class="card"><h4>何が変わるか</h4><p>12月9日から、すべて AI で作られた曲を削除し、新しく届く曲も受け付けません。配信会社（ディストリビューター）が、曲の情報に「AI だけで作った」と書いて届けた場合も、届けを断ります。AI の道具を使っても、それだけで作ったのではない曲は、引き続き認められます。</p></div><div class="card"><h4>数字と検出</h4><p>AI のタグが付いた曲は約2,700万曲（カタログの6.3%）で、94%が Suno 由来とされています。なりすましの疑いで、すでに6.5万曲超を自動で削除しました。検出は、Ircam Amplify の技術です。責任者は、削除は約2,900万曲、受け付けない曲は1日8〜8.5万曲と見込む、と投稿しています。</p></div></div>
+<ul>
+<li><strong>何が変わるか</strong>：12月9日から、すべて AI で作られた曲を削除し、新しく届く曲も受け付けません。配信会社（ディストリビューター）が、曲の情報に「AI だけで作った」と書いて届けた場合も、届けを断ります。AI の道具を使っても、それだけで作ったのではない曲は、引き続き認められます。</li>
+<li><strong>数字と検出</strong>：AI のタグが付いた曲は約2,700万曲（カタログの6.3%）で、94%が Suno 由来とされています。なりすましの疑いで、すでに6.5万曲超を自動で削除しました。検出は、Ircam Amplify の技術です。責任者は、削除は約2,900万曲、受け付けない曲は1日8〜8.5万曲と見込む、と投稿しています。</li>
+</ul>
 </details>
 <h2>4社の比較</h2>
 <p class="slide-claim">4社とも AI の曲を使うこと自体を一律には禁じていませんが、TIDAL だけは、すべて AI の曲の受け付けを止めます。</p>

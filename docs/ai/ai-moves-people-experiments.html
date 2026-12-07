@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -251,12 +237,38 @@ main.wrap { padding-top: 32px; }
 <p>2026年に公開された4本の論文が、<strong>AI が人に働きかける</strong>場面の結果を示しました。AI の音声による詐欺には、5つの分類全体で16.5%が応じうる結果でした。会話型 AI による広告への誘導は、広告商品の選択率を、検索の配置の約3倍（61.2%）にしました。AI 面接官は、人間の面接官より、内定を12%、就業の開始と継続を18%高めました。AI が人間の作業者を雇う市場では、依頼の3割が自動の経路から出ていて、6種類の悪用がありました。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">16.5<small>%</small></p><p class="stat-label">AI の音声による詐欺の電話に、応じる（応じるかもしれない）と答えた割合。米国の成人4,100人。親族が困っている設定では最大36%</p></div>
-<div class="stat"><p class="stat-value">61.2<small>%</small></p><p class="stat-label">会話型 AI に誘導されて、広告の商品を選んだ割合。検索の配置では22.4%。誘導に気づく人は少ない</p></div>
-<div class="stat"><p class="stat-value">+12<small>%</small></p><p class="stat-label">AI 面接官のほうが、人間の面接官より、内定が出た割合。約7万人の実験。就業の開始と継続は18%高い</p></div>
-<div class="stat"><p class="stat-value">32.7<small>%</small></p><p class="stat-label">AI が人間の作業者に出した依頼303件のうち、自動の経路（API など）から出たものの割合</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 180" role="img" aria-label="数字で見る。16.5%：AI の音声による詐欺の電話に、応じる（応じるかもしれない）と答えた割合。米国の成人4,100人。親族が困っている設定では最大36%。61.2%：会話型 AI に誘導されて、広告の商品を選んだ割合。検索の配置では22.4%。誘導に気づく人は少ない。+12%：AI 面接官のほうが、人間の面接官より、内定が出た割合。約7万人の実験。就業の開始と継続は18%高い。32.7%：AI が人間の作業者に出した依頼303件のうち、自動の経路（API など）から出たものの割合。">
+<rect class="box" x="20.0" y="10" width="195.0" height="160" rx="6"><title>16.5%</title></rect>
+<text class="t-number" x="36.0" y="46">16.5<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="36.0" y="72">AI の音声による詐欺の電話に、</text>
+<text class="t-small" x="36.0" y="90">応じる（応じるかもしれない）</text>
+<text class="t-small" x="36.0" y="108">と答えた割合。米国の成人4,100</text>
+<text class="t-small" x="36.0" y="126">人。親族が困っている設定では</text>
+<text class="t-small" x="36.0" y="144">最大36%</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="160" rx="6"><title>61.2%</title></rect>
+<text class="t-number" x="251.0" y="46">61.2<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="251.0" y="72">会話型 AI に誘導されて、広告</text>
+<text class="t-small" x="251.0" y="90">の商品を選んだ割合。検索の配</text>
+<text class="t-small" x="251.0" y="108">置では22.4%。誘導に気づく人は</text>
+<text class="t-small" x="251.0" y="126">少ない</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="160" rx="6"><title>+12%</title></rect>
+<text class="t-number" x="466.0" y="46">+12<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="466.0" y="72">AI 面接官のほうが、人間の面接</text>
+<text class="t-small" x="466.0" y="90">官より、内定が出た割合。約7万</text>
+<text class="t-small" x="466.0" y="108">人の実験。就業の開始と継続は</text>
+<text class="t-small" x="466.0" y="126">18%高い</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="160" rx="6"><title>32.7%</title></rect>
+<text class="t-number" x="681.0" y="46">32.7<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="681.0" y="72">AI が人間の作業者に出した依頼</text>
+<text class="t-small" x="681.0" y="90">303件のうち、自動の経路（API</text>
+<text class="t-small" x="681.0" y="108">など）から出たものの割合</text>
+</svg>
 </div>
+<figcaption>実験では、AI が人の判断と行動を、測れるほど動かしました。</figcaption>
+</figure>
 
 <h2>4本を並べる</h2>
 <div class="table-wrap">

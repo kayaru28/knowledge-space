@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -255,12 +241,32 @@ main.wrap { padding-top: 32px; }
 <p>あわせて、<strong>CISA の悪用確認カタログに11月に加わった42件</strong>（SonicOS、VMware vCenter、Check Point、Puppet Enterprise、Apache Axis など）と、開発元の勧告（Chrome の悪用コード、Firefox 160 の99件、Node.js、OpenSSL、Git など）を載せました。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">59<small>項目</small></p><p class="stat-label">週報3号（11月11日号13、18日号24、26日号22）の脆弱性の項目</p></div>
-<div class="stat"><p class="stat-value">42<small>件</small></p><p class="stat-label">米 CISA の悪用確認カタログに、11月1〜27日に加わった脆弱性</p></div>
-<div class="stat"><p class="stat-value">5<small>件</small></p><p class="stat-label">NGINX で CVSS v4.0 が 9.2（Critical）と評価された脆弱性</p></div>
-<div class="stat"><p class="stat-value">4<small>系統</small></p><p class="stat-label">11月19日に PHP が修正版を出した系統（8.2、8.3、8.4、8.5）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。59項目：週報3号（11月11日号13、18日号24、26日号22）の脆弱性の項目。42件：米 CISA の悪用確認カタログに、11月1〜27日に加わった脆弱性。5件：NGINX で CVSS v4.0 が 9.2（Critical）と評価された脆弱性。4系統：11月19日に PHP が修正版を出した系統（8.2、8.3、8.4、8.5）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>59項目</title></rect>
+<text class="t-number" x="36.0" y="46">59<tspan class="t-small">項目</tspan></text>
+<text class="t-small" x="36.0" y="72">週報3号（11月11日号13、18日</text>
+<text class="t-small" x="36.0" y="90">号24、26日号22）の脆弱性の項</text>
+<text class="t-small" x="36.0" y="108">目</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>42件</title></rect>
+<text class="t-number" x="251.0" y="46">42<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="251.0" y="72">米 CISA の悪用確認カタログに、</text>
+<text class="t-small" x="251.0" y="90">11月1〜27日に加わった脆弱性</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>5件</title></rect>
+<text class="t-number" x="466.0" y="46">5<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="466.0" y="72">NGINX で CVSS v4.0 が 9.2</text>
+<text class="t-small" x="466.0" y="90">（Critical）と評価された脆弱</text>
+<text class="t-small" x="466.0" y="108">性</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>4系統</title></rect>
+<text class="t-number" x="681.0" y="46">4<tspan class="t-small">系統</tspan></text>
+<text class="t-small" x="681.0" y="72">11月19日に PHP が修正版を出</text>
+<text class="t-small" x="681.0" y="90">した系統（8.2、8.3、8.4、8.5）</text>
+</svg>
 </div>
+<figcaption>11月の週報3号に59項目が載り、CISA のカタログには42件が加わりました。</figcaption>
+</figure>
 
 <h2>悪用や攻撃が書かれているもの</h2>
 
@@ -287,31 +293,31 @@ main.wrap { padding-top: 32px; }
 
 <h2>11月18日〜20日の公表：NGINX、Java、PHP</h2>
 
-<div class="cards">
-<div class="card"><h3>NGINX（IPA、11月19日）</h3><p>F5 が、11月18日に複数の脆弱性を公表した。CVSS v4.0 で 9.2（Critical）と評価されたのは、CVE-2026-123007、CVE-2026-123633、CVE-2026-121810、CVE-2026-123634、CVE-2026-113425の5件。影響は、使う機能や設定で変わる。NGINX Open Source は、NGINX 1.30.7 と 1.31.9 で修正された。HTTP/2 の一時的な無効化は、CVE-2026-123007 と CVE-2026-123633 の暫定の対応として案内されているが、HTTP/3、プロキシ、メールプロキシの脆弱性も含まれるため、5件すべての対策にはならない。ディストリビューションのパッケージは、バージョンの表記が違ったり、修正がバックポートされたりするため、番号だけで判断しない</p></div>
-<div class="card"><h3>Oracle Java SE（IPA、11月18日）</h3><p>11月18日（日本時間）に、更新プログラムが公表された。ネットワーク経由で攻撃を受ける可能性がある脆弱性（CVE-2026-114938）が報告されており、IPA は、影響が大きいとして、早急な更新を求めている。対象は、サポート中の Java SE 27.0.1.0.3、25.0.5.0.3、21.0.13.0.3、17.0.21.0.3、11.0.33.0.3、8 Update 511b33（perf を含む）</p></div>
-<div class="card"><h3>PHP（IPA、11月19日・20日）</h3><p>The PHP Group が、2026年11月19日に、PHP 8.2.36、8.3.37、8.4.28、8.5.13 を公開した。セッション処理、リクエスト処理、メモリ管理などの脆弱性で、特定の条件の任意のコード実行、リクエストスマグリング、署名検証の回避などを含む。事前の予告は、最高の深刻度（Critical）の脆弱性が、既定とは異なる設定や一般的でない構成で影響する、と説明していた。ただし IPA は、これだけで、すべての脆弱性を既定の設定なら影響を受けないと判断しないよう求めている</p></div>
-</div>
+<ul>
+<li><strong>NGINX（IPA、11月19日）</strong>：F5 が、11月18日に複数の脆弱性を公表した。CVSS v4.0 で 9.2（Critical）と評価されたのは、CVE-2026-123007、CVE-2026-123633、CVE-2026-121810、CVE-2026-123634、CVE-2026-113425の5件。影響は、使う機能や設定で変わる。NGINX Open Source は、NGINX 1.30.7 と 1.31.9 で修正された。HTTP/2 の一時的な無効化は、CVE-2026-123007 と CVE-2026-123633 の暫定の対応として案内されているが、HTTP/3、プロキシ、メールプロキシの脆弱性も含まれるため、5件すべての対策にはならない。ディストリビューションのパッケージは、バージョンの表記が違ったり、修正がバックポートされたりするため、番号だけで判断しない</li>
+<li><strong>Oracle Java SE（IPA、11月18日）</strong>：11月18日（日本時間）に、更新プログラムが公表された。ネットワーク経由で攻撃を受ける可能性がある脆弱性（CVE-2026-114938）が報告されており、IPA は、影響が大きいとして、早急な更新を求めている。対象は、サポート中の Java SE 27.0.1.0.3、25.0.5.0.3、21.0.13.0.3、17.0.21.0.3、11.0.33.0.3、8 Update 511b33（perf を含む）</li>
+<li><strong>PHP（IPA、11月19日・20日）</strong>：The PHP Group が、2026年11月19日に、PHP 8.2.36、8.3.37、8.4.28、8.5.13 を公開した。セッション処理、リクエスト処理、メモリ管理などの脆弱性で、特定の条件の任意のコード実行、リクエストスマグリング、署名検証の回避などを含む。事前の予告は、最高の深刻度（Critical）の脆弱性が、既定とは異なる設定や一般的でない構成で影響する、と説明していた。ただし IPA は、これだけで、すべての脆弱性を既定の設定なら影響を受けないと判断しないよう求めている</li>
+</ul>
 
 <h2>11月21日〜25日の追加：悪用が書かれた VMware と Drupal</h2>
 
-<div class="cards">
-<div class="card"><h3>VMware vCenter Server（IPA、11月24日）</h3><p>VMware Directory Service の認証回避の脆弱性（CVE-2026-123890）。ネットワークから vCenter Server に接続できる攻撃者が、認証を回避して不正にアクセスできる。IPA は、Google Threat Intelligence Group が悪用がみられると明らかにしたとし、CISA のカタログにも11月20日（現地時間）に載ったと書く。影響は 9.1.x（9.1.1.0200 より前）、9.0.x（9.0.2.0200 より前）、8.0（U3m より前）、5.x（5.2.5 より前）。開発元の勧告では 7.0 にも影響するとされる。IPA は、開発元の手順に従って修正プログラムを適用するよう求めている</p></div>
-<div class="card"><h3>Drupal コア：インストーラー（11月18日・25日）</h3><p>SA-CORE-2026-017（11月18日、Highly critical、CVE-2026-132165）は、特定の条件で、攻撃者がインストーラー（install.php）を使ってサイトを入れ直そうとでき、乗っ取りや遠隔のコード実行につながる。開発元は、11月19日 19:00 UTC の時点で、公開中のサイトで悪用されたという報告を受けたと追記した。SA-CORE-2026-019（11月25日、Highly critical、CVE-2026-136716）は、その修正のあとも、珍しい状態や未完了の状態のサイトが乗っ取られうるというもので、悪用されているとしている。インストーラーを保護していれば影響を受けない。インストーラーを外から開ける状態にしていたサイトは、ログと、管理者（ユーザー1）への変更を確かめるよう求めている</p></div>
-</div>
+<ul>
+<li><strong>VMware vCenter Server（IPA、11月24日）</strong>：VMware Directory Service の認証回避の脆弱性（CVE-2026-123890）。ネットワークから vCenter Server に接続できる攻撃者が、認証を回避して不正にアクセスできる。IPA は、Google Threat Intelligence Group が悪用がみられると明らかにしたとし、CISA のカタログにも11月20日（現地時間）に載ったと書く。影響は 9.1.x（9.1.1.0200 より前）、9.0.x（9.0.2.0200 より前）、8.0（U3m より前）、5.x（5.2.5 より前）。開発元の勧告では 7.0 にも影響するとされる。IPA は、開発元の手順に従って修正プログラムを適用するよう求めている</li>
+<li><strong>Drupal コア：インストーラー（11月18日・25日）</strong>：SA-CORE-2026-017（11月18日、Highly critical、CVE-2026-132165）は、特定の条件で、攻撃者がインストーラー（install.php）を使ってサイトを入れ直そうとでき、乗っ取りや遠隔のコード実行につながる。開発元は、11月19日 19:00 UTC の時点で、公開中のサイトで悪用されたという報告を受けたと追記した。SA-CORE-2026-019（11月25日、Highly critical、CVE-2026-136716）は、その修正のあとも、珍しい状態や未完了の状態のサイトが乗っ取られうるというもので、悪用されているとしている。インストーラーを保護していれば影響を受けない。インストーラーを外から開ける状態にしていたサイトは、ログと、管理者（ユーザー1）への変更を確かめるよう求めている</li>
+</ul>
 
 <h2>11月26日〜28日の追加：開発元の勧告と、JPCERT/CC の注意の呼びかけ</h2>
 
-<div class="cards">
-<div class="card"><h3>VMware（Broadcom、11月24日）</h3><p>VMSA-2026-0011 は、ESX、vCenter、Workstation、Fusion、Avi Load Balancer などの23件の脆弱性を扱う。深刻度は Critical を含む。vCenter の認証回避（CVE-2026-123903、CVSS 9.8）は、ネットワークから vCenter に接続できる攻撃者が、認証を回避して不正にアクセスできる。ESX の I/O フィルターサービスの2件（CVE-2026-123910、123911）も 9.8。vCenter の修正版は 9.1.2、9.0.2.0300、8.0 U3m。悪用が確認された CVE-2026-123890（上の項）とは、別の勧告の別の番号。</p></div>
-<div class="card"><h3>Citrix NetScaler ADC・Gateway（11月12日）</h3><p>開発元の勧告（CTX697305）は28件の脆弱性を扱う。CVE-2026-120868（CVSS 9.3）は、パケット処理のメモリあふれで、既定の構成を含むすべての展開が影響を受ける。最も高い CVE-2026-107412（9.5）は、Gateway か AAA 仮想サーバーとして構成した場合の複数のメモリあふれ。14.1-73.57 以降、13.1-64.39 以降で修正された（FIPS 版は別の番号）。CERT-EU は、開発元は悪用を報告していないとしている。</p></div>
-<div class="card"><h3>nginx（JPCERT/CC、11月19日）</h3><p>JPCERT/CC は、CVE-2026-123007 について、任意のコードの実行に至ることを実証した概念実証コードが公開されているとした。実行環境などの制約はあるが、手法が改良される可能性がある。修正版は nginx 1.31.9 と 1.30.7。更新後は、再起動などで新しい実行ファイルが使われていることを確かめるよう求めている（設定の再読み込みだけでは不十分な場合がある）。</p></div>
-<div class="card"><h3>Node-RED（JPCERT/CC、11月19日）</h3><p>エディターと管理 API に認証（adminAuth）を設定せず、外部から接続できる Node-RED に、悪意あるフローが登録される問題。VulnCheck は11月2日に攻撃の試行を観測したと公表し、JPCERT/CC は、国内で稼働するホストが標的にされたとの報告を受けている。番号 CVE-2026-58115 は Siemens の製品に付いたものだが、認証がない構成なら、ほかの製品でも同様の影響を受ける可能性がある。</p></div>
-<div class="card"><h3>Ruby（11月18日）</h3><p>正規表現エンジンと、文字列の大文字・小文字の変換に、7件の脆弱性。開発チームは、一部について遠隔のコード実行ができることを示す概念実証の存在を把握している。Ruby 4.0.10、3.4.13、3.3.14 への更新を強く勧めている。3.2 以前はサポートが終わっていて、修正は出ない。</p></div>
-<div class="card"><h3>Firefox 161（Mozilla、11月24日）</h3><p>勧告 MFSA 2026-131 は110件の脆弱性を扱う（high 59、moderate 30、low 21）。サンドボックスからの脱出や、権限の昇格につながるものを含む。</p></div>
-<div class="card"><h3>Jenkins のプラグイン（11月25日）</h3><p>11個のプラグインの勧告。Pipeline: Groovy（CVE-2026-136834）と Script Security（CVE-2026-136835）には、サンドボックスを回避してコードを実行できる、深刻度 High の脆弱性がある。</p></div>
-<div class="card"><h3>Oracle（11月17日）</h3><p>11月の Critical Security Patch Update は、655件の新しいセキュリティパッチを含む。Oracle は、早期の適用を強く勧めている。</p></div>
-</div>
+<ul>
+<li><strong>VMware（Broadcom、11月24日）</strong>：VMSA-2026-0011 は、ESX、vCenter、Workstation、Fusion、Avi Load Balancer などの23件の脆弱性を扱う。深刻度は Critical を含む。vCenter の認証回避（CVE-2026-123903、CVSS 9.8）は、ネットワークから vCenter に接続できる攻撃者が、認証を回避して不正にアクセスできる。ESX の I/O フィルターサービスの2件（CVE-2026-123910、123911）も 9.8。vCenter の修正版は 9.1.2、9.0.2.0300、8.0 U3m。悪用が確認された CVE-2026-123890（上の項）とは、別の勧告の別の番号。</li>
+<li><strong>Citrix NetScaler ADC・Gateway（11月12日）</strong>：開発元の勧告（CTX697305）は28件の脆弱性を扱う。CVE-2026-120868（CVSS 9.3）は、パケット処理のメモリあふれで、既定の構成を含むすべての展開が影響を受ける。最も高い CVE-2026-107412（9.5）は、Gateway か AAA 仮想サーバーとして構成した場合の複数のメモリあふれ。14.1-73.57 以降、13.1-64.39 以降で修正された（FIPS 版は別の番号）。CERT-EU は、開発元は悪用を報告していないとしている。</li>
+<li><strong>nginx（JPCERT/CC、11月19日）</strong>：JPCERT/CC は、CVE-2026-123007 について、任意のコードの実行に至ることを実証した概念実証コードが公開されているとした。実行環境などの制約はあるが、手法が改良される可能性がある。修正版は nginx 1.31.9 と 1.30.7。更新後は、再起動などで新しい実行ファイルが使われていることを確かめるよう求めている（設定の再読み込みだけでは不十分な場合がある）。</li>
+<li><strong>Node-RED（JPCERT/CC、11月19日）</strong>：エディターと管理 API に認証（adminAuth）を設定せず、外部から接続できる Node-RED に、悪意あるフローが登録される問題。VulnCheck は11月2日に攻撃の試行を観測したと公表し、JPCERT/CC は、国内で稼働するホストが標的にされたとの報告を受けている。番号 CVE-2026-58115 は Siemens の製品に付いたものだが、認証がない構成なら、ほかの製品でも同様の影響を受ける可能性がある。</li>
+<li><strong>Ruby（11月18日）</strong>：正規表現エンジンと、文字列の大文字・小文字の変換に、7件の脆弱性。開発チームは、一部について遠隔のコード実行ができることを示す概念実証の存在を把握している。Ruby 4.0.10、3.4.13、3.3.14 への更新を強く勧めている。3.2 以前はサポートが終わっていて、修正は出ない。</li>
+<li><strong>Firefox 161（Mozilla、11月24日）</strong>：勧告 MFSA 2026-131 は110件の脆弱性を扱う（high 59、moderate 30、low 21）。サンドボックスからの脱出や、権限の昇格につながるものを含む。</li>
+<li><strong>Jenkins のプラグイン（11月25日）</strong>：11個のプラグインの勧告。Pipeline: Groovy（CVE-2026-136834）と Script Security（CVE-2026-136835）には、サンドボックスを回避してコードを実行できる、深刻度 High の脆弱性がある。</li>
+<li><strong>Oracle（11月17日）</strong>：11月の Critical Security Patch Update は、655件の新しいセキュリティパッチを含む。Oracle は、早期の適用を強く勧めている。</li>
+</ul>
 
 <h2>11月の月例の更新（Microsoft）</h2>
 

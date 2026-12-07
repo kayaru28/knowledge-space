@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -304,7 +290,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>辞任から復職までは11日です。調査は、復職のあとも続くと発表されています。黒い印の11月24日は報道による出来事です。</figcaption>
 </figure>
 <details class="slide-detail"><summary>11月8日・11月10日・11月12日を開く</summary>
-<div class="cards"><div class="card"><h4>11月8日</h4><p>取締役会が、「CEO が外国の情報機関の働きかけの対象になった」という最近の報道を受けて、独立した調査を始めると声明を出しました。独立取締役の委員会が、外部の弁護士の補助を受けて監督します。国家や会社の機密が損なわれたと信じる理由はない、としています。同じ日、フアン氏が社員へ電子メールを送り、責任は自分にあると述べ、調査への協力を約束しました。</p></div><div class="card"><h4>11月10日</h4><p>独立取締役が、元連邦検事代行のジューン・H・キム氏と、その所属する法律事務所に、徹底した独立の調査を依頼したと発表しました。</p></div><div class="card"><h4>11月12日</h4><p>フアン氏が、社長、CEO、取締役を直ちに辞任したと、取締役会が発表しました。</p></div></div>
+<ul>
+<li><strong>11月8日</strong>：取締役会が、「CEO が外国の情報機関の働きかけの対象になった」という最近の報道を受けて、独立した調査を始めると声明を出しました。独立取締役の委員会が、外部の弁護士の補助を受けて監督します。国家や会社の機密が損なわれたと信じる理由はない、としています。同じ日、フアン氏が社員へ電子メールを送り、責任は自分にあると述べ、調査への協力を約束しました。</li>
+<li><strong>11月10日</strong>：独立取締役が、元連邦検事代行のジューン・H・キム氏と、その所属する法律事務所に、徹底した独立の調査を依頼したと発表しました。</li>
+<li><strong>11月12日</strong>：フアン氏が、社長、CEO、取締役を直ちに辞任したと、取締役会が発表しました。</li>
+</ul>
 </details>
 <h2>辞任の発表で決まったこと（11月12日）</h2>
 <p class="slide-claim">辞任の発表と同時に、暫定の体制と、決算の予定が示されました。</p>
@@ -356,7 +346,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>売上1,158億ドルのうち、データセンターが1,076億ドルです。売上は前年の同じ四半期から103%増え、第4四半期の見通しは1,300億ドル（前後3%）です。「そのほか」は本稿の差し引きの値です。</figcaption>
 </figure>
 <details class="slide-detail"><summary>決算の中身・新しい委員会を開く</summary>
-<div class="cards"><div class="card"><h4>決算の中身</h4><p>粗利益率は GAAP 74.8%、非 GAAP 74.9%。第3四半期に、自社株買いと配当で281億ドルを株主に還元しました。見通しは、データセンターの計算の売上のうち、中国向けを含めない前提です。発表文には、暫定 CEO のクレス氏のコメントが載りました。</p></div><div class="card"><h4>新しい委員会</h4><p>国家安全保障・輸出管理の監督委員会が設けられました。委員長はスザンヌ・ノラ・ジョンソン氏で、少なくとも四半期に1回、経営陣との会合と、経営陣を外した会合を開きます。既存の担当チームは、暫定 CEO とこの委員会に直接報告します。11月8日の調査との関係は、発表に書かれていません。</p></div></div>
+<ul>
+<li><strong>決算の中身</strong>：粗利益率は GAAP 74.8%、非 GAAP 74.9%。第3四半期に、自社株買いと配当で281億ドルを株主に還元しました。見通しは、データセンターの計算の売上のうち、中国向けを含めない前提です。発表文には、暫定 CEO のクレス氏のコメントが載りました。</li>
+<li><strong>新しい委員会</strong>：国家安全保障・輸出管理の監督委員会が設けられました。委員長はスザンヌ・ノラ・ジョンソン氏で、少なくとも四半期に1回、経営陣との会合と、経営陣を外した会合を開きます。既存の担当チームは、暫定 CEO とこの委員会に直接報告します。11月8日の調査との関係は、発表に書かれていません。</li>
+</ul>
 </details>
 <h2>11月23日：復職の発表</h2>
 <p class="slide-claim">取締役会は全会一致で復職を決め、調査は最後まで進めると発表しました。</p>
@@ -390,7 +383,12 @@ main.wrap { padding-top: 32px; }
 <figcaption>誰が、どのような意見を出したかは、書かれていません。独立取締役だけの委員会の調査は、最後まで進めるとしています。</figcaption>
 </figure>
 <details class="slide-detail"><summary>決め方・政府からの意見・体制・調査を開く</summary>
-<div class="cards"><div class="card"><h4>決め方</h4><p>全会一致。フアン氏との一連の協議と面談を経て、率直さと、会社を率いる能力に納得した、と書いています。</p></div><div class="card"><h4>政府からの意見</h4><p>決定の過程で、米国政府の高いレベルから意見を受け、復職は国家安全保障上のリスクにならないと確信している、と書いています。誰が、どのような意見を出したかは、書かれていません。</p></div><div class="card"><h4>体制</h4><p>ジョーンズ氏は議長に残ります。クレス氏には、CFO の職務に加えて暫定 CEO を務めたことへの謝意を示しました。最高コンプライアンス責任者の人選を始めます。</p></div><div class="card"><h4>調査</h4><p>独立取締役だけの委員会による調査は、最後まで進めます。進行中の政府の調査や照会にも協力します。</p></div></div>
+<ul>
+<li><strong>決め方</strong>：全会一致。フアン氏との一連の協議と面談を経て、率直さと、会社を率いる能力に納得した、と書いています。</li>
+<li><strong>政府からの意見</strong>：決定の過程で、米国政府の高いレベルから意見を受け、復職は国家安全保障上のリスクにならないと確信している、と書いています。誰が、どのような意見を出したかは、書かれていません。</li>
+<li><strong>体制</strong>：ジョーンズ氏は議長に残ります。クレス氏には、CFO の職務に加えて暫定 CEO を務めたことへの謝意を示しました。最高コンプライアンス責任者の人選を始めます。</li>
+<li><strong>調査</strong>：独立取締役だけの委員会による調査は、最後まで進めます。進行中の政府の調査や照会にも協力します。</li>
+</ul>
 </details>
 <h2>復職の経緯をめぐる報道（公式の資料はない）</h2>
 <p class="slide-claim">復職の経緯は、独立した複数の報道機関が一致して伝える範囲では、大統領の発言と、24日の全社員集会の2点です。</p>

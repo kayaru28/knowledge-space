@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -253,12 +239,30 @@ main.wrap { padding-top: 32px; }
 <p>中身は、不正なデータを「形式の誤り」として拒否せず、「入力がまだ足りない」と扱ったため、デコーダーが8バイトの内部の領域に、入力を書き足し続けてしまうことです。Node.js は、報告者として「OpenAI Codex Security」（AI を使った脆弱性の調査道具）を挙げています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">1.0.3〜1.2.0</p><p class="stat-label">影響を受ける Brotli のバージョン（1.0.10 と 1.1.1 は修正済み）</p></div>
-<div class="stat"><p class="stat-value">3<small>系統</small></p><p class="stat-label">修正された Node.js の系統（22.x、24.x、26.x）</p></div>
-<div class="stat"><p class="stat-value">8<small>バイト</small></p><p class="stat-label">あふれた内部の領域の大きさ</p></div>
-<div class="stat"><p class="stat-value">3<small>日</small></p><p class="stat-label">Node.js の修正から、Bun のアドバイザリまで（10月21〜23日）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。1.0.3〜1.2.0：影響を受ける Brotli のバージョン（1.0.10 と 1.1.1 は修正済み）。3系統：修正された Node.js の系統（22.x、24.x、26.x）。8バイト：あふれた内部の領域の大きさ。3日：Node.js の修正から、Bun のアドバイザリまで（10月21〜23日）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>1.0.3〜1.2.0</title></rect>
+<text class="t-number" x="36.0" y="46">1.0.3〜1.2.0</text>
+<text class="t-small" x="36.0" y="72">影響を受ける Brotli のバージ</text>
+<text class="t-small" x="36.0" y="90">ョン（1.0.10 と 1.1.1 は修正</text>
+<text class="t-small" x="36.0" y="108">済み）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>3系統</title></rect>
+<text class="t-number" x="251.0" y="46">3<tspan class="t-small">系統</tspan></text>
+<text class="t-small" x="251.0" y="72">修正された Node.js の系統</text>
+<text class="t-small" x="251.0" y="90">（22.x、24.x、26.x）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>8バイト</title></rect>
+<text class="t-number" x="466.0" y="46">8<tspan class="t-small">バイト</tspan></text>
+<text class="t-small" x="466.0" y="72">あふれた内部の領域の大きさ</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>3日</title></rect>
+<text class="t-number" x="681.0" y="46">3<tspan class="t-small">日</tspan></text>
+<text class="t-small" x="681.0" y="72">Node.js の修正から、Bun のア</text>
+<text class="t-small" x="681.0" y="90">ドバイザリまで（10月21〜23日）</text>
+</svg>
 </div>
+<figcaption>影響は Brotli の 1.0.3〜1.2.0 に及び、Node.js は3つの系統で修正されました。</figcaption>
+</figure>
 
 <h2>何が起きたか</h2>
 
@@ -354,21 +358,21 @@ main.wrap { padding-top: 32px; }
 <p>Node.js の発表は、修正した系統を 26.x、24.x、22.x としていて、それより古い系統には触れていません。Python のパッケージは、新しい版が公開されたことだけを確認しています。どの版が影響を受けるかは、各パッケージの公式の案内で確かめてください。</p>
 
 <h2>10月25〜26日に広がった対応：JPCERT/CC、Microsoft の .NET、PHP の Windows 版（10月27日に追加）</h2>
-<div class="cards">
-<div class="card"><h3>JPCERT/CC の注意喚起（10月26日）</h3><p>影響を受けるアプリが、細工された Brotli 形式のデータを展開すると、メモリの破損により、異常終了、メモリ上の情報の漏えい、任意のコード実行につながる可能性があるとして、速やかな対策の適用と侵害の有無の調査を求めた。対象の Brotli は、v1.2.0 から v1.2.1 より前、v1.1.0 から v1.1.1 より前、v1.0.3 から v1.0.10 より前。Google は緩和策を提供していないので、Brotli を組み込んだ製品の緩和策は、各開発者の情報を確認するよう案内している。この欠陥は、Node.js の公表に関連して「Node2Shell」と呼ばれていたが、原因は Brotli の C 言語実装にあり、HTTP 通信で使われるため複数の製品が影響を受けるとして、「HTTP2Shell」とも呼ばれている、と説明している。</p></div>
-<div class="card"><h3>Microsoft の .NET（10月25日〔世界標準時〕の定例外の更新）</h3><p>.NET 8（8.0.33）、.NET 9（9.0.22）、.NET 10（10.0.14）と、.NET 11 の RC3 を公開。.NET の Brotli の使い方にバッファオーバーフローがあり、認証なしの攻撃者がプロセスのメモリを読み取ったり壊したりでき、情報漏えい、サービス拒否、権限昇格につながるおそれがある。影響を受けうるのは、ASP.NET Core のリクエストの展開、HttpClient の応答の自動展開、System.IO.Compression の Brotli の API を通して Brotli のデータを処理するアプリケーション。リクエストの展開と応答の自動展開は、既定では有効になっていない。.NET Framework は影響を受けない。自己完結型のアプリケーションは、更新したランタイムで作り直して公開し直す必要があり、コンテナは新しいイメージで作り直す。同じ更新に、Linux の .NET の配布物の所有者の問題（CVE-2026-114148）の修正と、10月13日の更新で十分に直っていなかった2件（CVE-2026-70197、CVE-2026-102870）の修正が含まれる。</p></div>
-<div class="card"><h3>PHP の Windows 版（10月26日）</h3><p>PHP 8.5.12-1、8.4.27-1、8.3.36-1、8.2.35-1 を公開。Brotli 1.2.1 を含み、この欠陥を直している。Windows 版の PHP では、cURL 拡張で HTTP の応答の自動展開を有効にしたときに、問題のデコーダーに届く。既定では無効だが、アプリケーションや HTTP クライアントのライブラリが有効にすることがある。末尾の「-1」は、PHP のバージョンは変えず、依存ライブラリだけを更新して作り直した Windows 版であることを示す。</p></div>
-</div>
+<ul>
+<li><strong>JPCERT/CC の注意喚起（10月26日）</strong>：影響を受けるアプリが、細工された Brotli 形式のデータを展開すると、メモリの破損により、異常終了、メモリ上の情報の漏えい、任意のコード実行につながる可能性があるとして、速やかな対策の適用と侵害の有無の調査を求めた。対象の Brotli は、v1.2.0 から v1.2.1 より前、v1.1.0 から v1.1.1 より前、v1.0.3 から v1.0.10 より前。Google は緩和策を提供していないので、Brotli を組み込んだ製品の緩和策は、各開発者の情報を確認するよう案内している。この欠陥は、Node.js の公表に関連して「Node2Shell」と呼ばれていたが、原因は Brotli の C 言語実装にあり、HTTP 通信で使われるため複数の製品が影響を受けるとして、「HTTP2Shell」とも呼ばれている、と説明している。</li>
+<li><strong>Microsoft の .NET（10月25日〔世界標準時〕の定例外の更新）</strong>：.NET 8（8.0.33）、.NET 9（9.0.22）、.NET 10（10.0.14）と、.NET 11 の RC3 を公開。.NET の Brotli の使い方にバッファオーバーフローがあり、認証なしの攻撃者がプロセスのメモリを読み取ったり壊したりでき、情報漏えい、サービス拒否、権限昇格につながるおそれがある。影響を受けうるのは、ASP.NET Core のリクエストの展開、HttpClient の応答の自動展開、System.IO.Compression の Brotli の API を通して Brotli のデータを処理するアプリケーション。リクエストの展開と応答の自動展開は、既定では有効になっていない。.NET Framework は影響を受けない。自己完結型のアプリケーションは、更新したランタイムで作り直して公開し直す必要があり、コンテナは新しいイメージで作り直す。同じ更新に、Linux の .NET の配布物の所有者の問題（CVE-2026-114148）の修正と、10月13日の更新で十分に直っていなかった2件（CVE-2026-70197、CVE-2026-102870）の修正が含まれる。</li>
+<li><strong>PHP の Windows 版（10月26日）</strong>：PHP 8.5.12-1、8.4.27-1、8.3.36-1、8.2.35-1 を公開。Brotli 1.2.1 を含み、この欠陥を直している。Windows 版の PHP では、cURL 拡張で HTTP の応答の自動展開を有効にしたときに、問題のデコーダーに届く。既定では無効だが、アプリケーションや HTTP クライアントのライブラリが有効にすることがある。末尾の「-1」は、PHP のバージョンは変えず、依存ライブラリだけを更新して作り直した Windows 版であることを示す。</li>
+</ul>
 <div class="note">
 <p>筆者の整理：同じ欠陥の修正が、Node.js、Bun、Python のパッケージに続いて、.NET と PHP の Windows 版にも広がった。展開の機能が「既定で有効か」は製品で違う。Bun の fetch は既定で Brotli を受け入れるが、.NET のリクエストの展開と応答の自動展開、PHP の cURL の自動展開は既定では無効。影響を受けるかは、設定やライブラリの使い方で決まる。10月26日までの公式の発表（JPCERT/CC、Microsoft、PHP）には、実際の悪用や被害の報告は書かれていなかったが、10月27日に米国の CISA が悪用の確認を示した（次の節）。</p>
 </div>
 
 <h2>米国の CISA が「悪用が確認された」と位置づけた（10月28日に追加）</h2>
-<div class="cards">
-<div class="card"><h3>CISA の KEV への追加（10月27日）</h3><p>CISA は、CVE-2026-111497 を「悪用が確認された脆弱性のカタログ（KEV）」に加えた。カタログでの名称は「Google Brotli の戻り値が確認されない脆弱性」。説明は、認証なしの遠隔の攻撃者が、細工した Brotli 形式のデータで、隣のデコーダーの状態のメモリを壊す、メモリの内容を読み出す、サービス拒否を起こす、場合によっては任意のコードを実行できる、というもの。連邦機関の対応の期限は11月10日。ランサムウェアの攻撃への利用は「不明」。</p></div>
-<div class="card"><h3>カタログの注記</h3><p>この欠陥は、オープンソースの部品やライブラリに関するもので、さまざまな製品で使われうる、と注記している。参考として Google の Brotli v1.2.1 のリリースを挙げている。つまり、悪用の確認は Brotli そのものについてで、どの製品経由の攻撃かは、カタログには書かれていない。</p></div>
-<div class="card"><h3>PowerShell の更新（10月25日）</h3><p>PowerShell 7.6.9、7.5.13、7.4.22 が、10月25日に GitHub で公開された。リリースノートに書かれた変更は、7.6.9 が .NET SDK 10.0.403、7.5.13 が 9.0.320、7.4.22 が 8.0.427 への更新。リリースノートに Brotli の記載はなく、Microsoft の勧告の本文は、この記事では取得できていない（未確認）。</p></div>
-</div>
+<ul>
+<li><strong>CISA の KEV への追加（10月27日）</strong>：CISA は、CVE-2026-111497 を「悪用が確認された脆弱性のカタログ（KEV）」に加えた。カタログでの名称は「Google Brotli の戻り値が確認されない脆弱性」。説明は、認証なしの遠隔の攻撃者が、細工した Brotli 形式のデータで、隣のデコーダーの状態のメモリを壊す、メモリの内容を読み出す、サービス拒否を起こす、場合によっては任意のコードを実行できる、というもの。連邦機関の対応の期限は11月10日。ランサムウェアの攻撃への利用は「不明」。</li>
+<li><strong>カタログの注記</strong>：この欠陥は、オープンソースの部品やライブラリに関するもので、さまざまな製品で使われうる、と注記している。参考として Google の Brotli v1.2.1 のリリースを挙げている。つまり、悪用の確認は Brotli そのものについてで、どの製品経由の攻撃かは、カタログには書かれていない。</li>
+<li><strong>PowerShell の更新（10月25日）</strong>：PowerShell 7.6.9、7.5.13、7.4.22 が、10月25日に GitHub で公開された。リリースノートに書かれた変更は、7.6.9 が .NET SDK 10.0.403、7.5.13 が 9.0.320、7.4.22 が 8.0.427 への更新。リリースノートに Brotli の記載はなく、Microsoft の勧告の本文は、この記事では取得できていない（未確認）。</li>
+</ul>
 
 <h2>深刻度の数値（11月4日に追加）</h2>
 <ul>
@@ -387,13 +391,50 @@ main.wrap { padding-top: 32px; }
 </ul>
 
 <h2>どう備えるか</h2>
-<div class="cards">
-<div class="card"><h3>更新する</h3><p>Node.js は 22.23.4、24.22.1、26.12.1 に、Bun は 1.4.4 に更新します。Python のパッケージ Brotli と brotlicffi は、新しい版が出ているので、使っている環境に入っていないかを調べます。</p></div>
-<div class="card"><h3>.NET と PHP の Windows 版</h3><p>.NET は 8.0.33、9.0.22、10.0.14（11 は RC3）に更新します。自己完結型のアプリケーションは、更新したランタイムで作り直して公開し直し、コンテナは新しいイメージで作り直します。Windows 版の PHP は、末尾が「-1」の新しいビルドに入れ替え、cURL 拡張で応答の自動展開を有効にしているかを確かめます。</p></div>
-<div class="card"><h3>作り直す</h3><p>コンテナのイメージと、bun build --compile で作った実行ファイルは、中に部品を含んでいるため、作り直すまで影響が残ります。</p></div>
-<div class="card"><h3>同梱を調べる</h3><p>自分のソフトウェアが、Brotli を直接の依存でも、間接の依存でも、含んでいないかを調べます。同梱する製品は、提供元の更新が必要です。</p></div>
-<div class="card"><h3>更新できない間（Bun）</h3><p>fetch に decompress: false を渡すと、その要求では Brotli を受け入れず、応答を展開しません。信頼できないデータを、Brotli の機能に渡さないようにします。プロセス全体に効く回避策はありません。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 370" role="img" aria-label="備えは、更新すること、作り直すこと、同梱を調べることが中心です。 更新する：Node.js は 22.23.4、24.22.1、26.12.1 に、Bun は 1.4.4 に更新します。Python のパッケージ Brotli と brotlicffi は、新しい版が出ているので、使っている環境に入っていないかを調べます。 .NET と PHP の Windows 版：.NET は 8.0.33、9.0.22、10.0.14（11 は RC3）に更新します。自己完結型のアプリケーションは、更新したランタイムで作り直して公開し直し、コンテナは新しいイメージで作り直します。Windows 版の PHP は、末尾が「-1」の新しいビルドに入れ替え、cURL 拡張で応答の自動展開を有効にしているかを確かめます。 作り直す：コンテナのイメージと、bun build --compile で作った実行ファイルは、中に部品を含んでいるため、作り直すまで影響が残ります。 同梱を調べる：自分のソフトウェアが、Brotli を直接の依存でも、間接の依存でも、含んでいないかを調べます。同梱する製品は、提供元の更新が必要です。 更新できない間（Bun）：fetch に decompress: false を渡すと、その要求では Brotli を受け入れず、応答を展開しません。信頼できないデータを、Brotli の機能に渡さないようにします。プロセス全体に効く回避策はありません。">
+<rect class="box" x="20.0" y="10" width="269.3" height="194" rx="6"><title>更新する</title></rect>
+<text class="t-strong" x="34.0" y="32">更新する</text>
+<text x="34.0" y="56">Node.js は 22.23.4、24.22.1、</text>
+<text x="34.0" y="74">26.12.1 に、Bun は 1.4.4 に更新します。</text>
+<text x="34.0" y="92">Python のパッケージ Brotli と</text>
+<text x="34.0" y="110">brotlicffi は、新しい版が出ているので、</text>
+<text x="34.0" y="128">使っている環境に入っていないかを調べま</text>
+<text x="34.0" y="146">す。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="194" rx="6"><title>.NET と PHP の Windows 版</title></rect>
+<text class="t-strong" x="319.3" y="32">.NET と PHP の Windows 版</text>
+<text x="319.3" y="56">.NET は 8.0.33、9.0.22、10.0.14（11</text>
+<text x="319.3" y="74">は RC3）に更新します。自己完結型のア</text>
+<text x="319.3" y="92">プリケーションは、更新したランタイムで</text>
+<text x="319.3" y="110">作り直して公開し直し、コンテナは新しい</text>
+<text x="319.3" y="128">イメージで作り直します。Windows 版の</text>
+<text x="319.3" y="146">PHP は、末尾が「-1」の新しいビルドに</text>
+<text x="319.3" y="164">入れ替え、cURL 拡張で応答の自動展開を</text>
+<text x="319.3" y="182">有効にしているかを確かめます。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="194" rx="6"><title>作り直す</title></rect>
+<text class="t-strong" x="604.7" y="32">作り直す</text>
+<text x="604.7" y="56">コンテナのイメージと、bun build</text>
+<text x="604.7" y="74">--compile で作った実行ファイルは、中</text>
+<text x="604.7" y="92">に部品を含んでいるため、作り直すまで影</text>
+<text x="604.7" y="110">響が残ります。</text>
+<rect class="box" x="20.0" y="220" width="269.3" height="140" rx="6"><title>同梱を調べる</title></rect>
+<text class="t-strong" x="34.0" y="242">同梱を調べる</text>
+<text x="34.0" y="266">自分のソフトウェアが、Brotli を直接の</text>
+<text x="34.0" y="284">依存でも、間接の依存でも、含んでいない</text>
+<text x="34.0" y="302">かを調べます。同梱する製品は、提供元の</text>
+<text x="34.0" y="320">更新が必要です。</text>
+<rect class="box" x="305.3" y="220" width="269.3" height="140" rx="6"><title>更新できない間（Bun）</title></rect>
+<text class="t-strong" x="319.3" y="242">更新できない間（Bun）</text>
+<text x="319.3" y="266">fetch に decompress: false を渡すと、</text>
+<text x="319.3" y="284">その要求では Brotli を受け入れず、応答</text>
+<text x="319.3" y="302">を展開しません。信頼できないデータを、</text>
+<text x="319.3" y="320">Brotli の機能に渡さないようにします。</text>
+<text x="319.3" y="338">プロセス全体に効く回避策はありません。</text>
+</svg>
 </div>
+<figcaption>備えは、更新すること、作り直すこと、同梱を調べることが中心です。</figcaption>
+</figure>
 
 <div class="note">
 <p><strong>筆者の整理</strong>：欠陥は部品（Brotli）にありますが、直すのは、その部品を同梱するソフトウェアのそれぞれです。更新したつもりでも、イメージや実行ファイルは、作り直すまで直りません。HTTP の応答の展開のような、普段は意識しない処理が、入口になりました。Node.js の発表は、この欠陥の報告者を、AI を使った脆弱性の調査道具（OpenAI Codex Security）としています。AI が脆弱性を見つける時代の守り方は、別のまとめ（AI が脆弱性を見つける時代の守り方）でも扱っています。また、同じ Node.js のリリースには、DNS や TLS の検証の欠陥など、ほかの修正も入っています。ひとつの欠陥だけを見て、更新を見送らないことも大切です。</p>

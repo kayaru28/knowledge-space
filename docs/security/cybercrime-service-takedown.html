@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,30 @@ main.wrap { padding-top: 32px; }
 <p>詐欺のメッセージは、被害者が目にする一部にすぎません。その裏には、アカウント、フィッシングキット、偽サイトのテンプレートを売る「サービス経済」があります。今回の措置は、メッセージの送り手ではなく、<strong>供給者</strong>を狙ったものです。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">10億<small>通以上</small></p><p class="stat-label">2026年1月以降、3つのサービスが可能にした悪意あるメッセージ</p></div>
-<div class="stat"><p class="stat-value">75,000<small>以上</small></p><p class="stat-label">標的にされた組織</p></div>
-<div class="stat"><p class="stat-value">20,000<small>以上</small></p><p class="stat-label">無効にした YAM Store 関連のアカウント</p></div>
-<div class="stat"><p class="stat-value">100,000<small>以上</small></p><p class="stat-label">ブロックした、なりすましや詐欺に使われたドメイン</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。10億通以上：2026年1月以降、3つのサービスが可能にした悪意あるメッセージ。75,000以上：標的にされた組織。20,000以上：無効にした YAM Store 関連のアカウント。100,000以上：ブロックした、なりすましや詐欺に使われたドメイン。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>10億通以上</title></rect>
+<text class="t-number" x="36.0" y="46">10億<tspan class="t-small">通以上</tspan></text>
+<text class="t-small" x="36.0" y="72">2026年1月以降、3つのサービス</text>
+<text class="t-small" x="36.0" y="90">が可能にした悪意あるメッセー</text>
+<text class="t-small" x="36.0" y="108">ジ</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>75,000以上</title></rect>
+<text class="t-number" x="251.0" y="46">75,000<tspan class="t-small">以上</tspan></text>
+<text class="t-small" x="251.0" y="72">標的にされた組織</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>20,000以上</title></rect>
+<text class="t-number" x="466.0" y="46">20,000<tspan class="t-small">以上</tspan></text>
+<text class="t-small" x="466.0" y="72">無効にした YAM Store 関連の</text>
+<text class="t-small" x="466.0" y="90">アカウント</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>100,000以上</title></rect>
+<text class="t-number" x="681.0" y="46">100,000<tspan class="t-small">以上</tspan></text>
+<text class="t-small" x="681.0" y="72">ブロックした、なりすましや詐</text>
+<text class="t-small" x="681.0" y="90">欺に使われたドメイン</text>
+</svg>
 </div>
+<figcaption>3つのサービスは、2026年1月以降に10億通以上の悪意あるメッセージを可能にしていました。</figcaption>
+</figure>
 
 <h2>3つのサービス</h2>
 
@@ -392,11 +396,29 @@ main.wrap { padding-top: 32px; }
 <figcaption>アカウントとドメインでは、単位が違うものの、止めた対象の数には5倍の差があります。数字は、Microsoft の発表にあるものです。</figcaption>
 </figure>
 
-<div class="cards">
-<div class="card"><h3>法的手続き</h3><p>米国フロリダ州南部地区連邦地方裁判所の命令に基づき、3つのサービスの基盤になっていたドメインを差し押さえ、リダイレクトしました。</p></div>
-<div class="card"><h3>アカウントとインフラ</h3><p>YAM Store に関連する20,000以上のアカウントを無効にしました。Microsoft のサービス上でホストされていたインフラを削除し、解体を継続的に進めています。</p></div>
-<div class="card"><h3>ドメインのブロック</h3><p>なりすましや詐欺に使われていた100,000以上のドメインをブロックしました。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 142" role="img" aria-label="措置は、法的手続き、アカウントとインフラの停止、ドメインのブロックの3つです。 法的手続き：米国フロリダ州南部地区連邦地方裁判所の命令に基づき、3つのサービスの基盤になっていたドメインを差し押さえ、リダイレクトしました。 アカウントとインフラ：YAM Store に関連する20,000以上のアカウントを無効にしました。Microsoft のサービス上でホストされていたインフラを削除し、解体を継続的に進めています。 ドメインのブロック：なりすましや詐欺に使われていた100,000以上のドメインをブロックしました。">
+<rect class="box" x="20.0" y="10" width="269.3" height="122" rx="6"><title>法的手続き</title></rect>
+<text class="t-strong" x="34.0" y="32">法的手続き</text>
+<text x="34.0" y="56">米国フロリダ州南部地区連邦地方裁判所の</text>
+<text x="34.0" y="74">命令に基づき、3つのサービスの基盤にな</text>
+<text x="34.0" y="92">っていたドメインを差し押さえ、リダイレ</text>
+<text x="34.0" y="110">クトしました。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="122" rx="6"><title>アカウントとインフラ</title></rect>
+<text class="t-strong" x="319.3" y="32">アカウントとインフラ</text>
+<text x="319.3" y="56">YAM Store に関連する20,000以上のアカ</text>
+<text x="319.3" y="74">ウントを無効にしました。Microsoft の</text>
+<text x="319.3" y="92">サービス上でホストされていたインフラを</text>
+<text x="319.3" y="110">削除し、解体を継続的に進めています。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="122" rx="6"><title>ドメインのブロック</title></rect>
+<text class="t-strong" x="604.7" y="32">ドメインのブロック</text>
+<text x="604.7" y="56">なりすましや詐欺に使われていた100,000</text>
+<text x="604.7" y="74">以上のドメインをブロックしました。</text>
+</svg>
 </div>
+<figcaption>措置は、法的手続き、アカウントとインフラの停止、ドメインのブロックの3つです。</figcaption>
+</figure>
 
 <h3>被害の規模（2026年1月以降）</h3>
 <ul>
@@ -408,12 +430,61 @@ main.wrap { padding-top: 32px; }
 
 <h2>手口</h2>
 <p>キットが提供するテンプレートは、銀行、小売、運輸、通信、宅配、警察、税務などの官公庁を装います。メッセージは、次のような内容で、クリック、個人情報の入力、支払いを促します。</p>
-<div class="cards">
-<div class="card"><h3>装う内容</h3><ul><li>偽の配送通知</li><li>通行料や罰金の未払い通知</li><li>税金の還付</li><li>アカウントの確認</li></ul></div>
-<div class="card"><h3>見破られないための仕組み</h3><ul><li>国別のジオフェンシング</li><li>偽の CAPTCHA</li><li>IP のブロック／許可リスト</li><li>研究者の検知を避ける設定</li></ul></div>
-<div class="card"><h3>下流の攻撃</h3><ul><li>緊急性を煽るメッセージ</li><li>悪性リンク経由の認証情報の窃取</li><li>デバイスコードフィッシング（トークンの取得）</li><li>盗んだ決済情報による不正購入や金融詐欺</li></ul></div>
-<div class="card"><h3>Iron Man System の機能</h3><ul><li>被害者の操作を、リアルタイムで監視・制御できる方式（WebSocket）</li><li>Telegram による即時の通知</li><li>パネルは主に中国のホスティング事業者に置かれている</li></ul></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 232" role="img" aria-label="手口は、正規の内容を装い、見破られない仕組みを使って、下流の攻撃につなげるものです。 装う内容：偽の配送通知。通行料や罰金の未払い通知。税金の還付。アカウントの確認 見破られないための仕組み：国別のジオフェンシング。偽の CAPTCHA。IP のブロック／許可リスト。研究者の検知を避ける設定 下流の攻撃：緊急性を煽るメッセージ。悪性リンク経由の認証情報の窃取。デバイスコードフィッシング（トークンの取得）。盗んだ決済情報による不正購入や金融詐欺 Iron Man System の機能：被害者の操作を、リアルタイムで監視・制御できる方式（WebSocket）。Telegram による即時の通知。パネルは主に中国のホスティング事業者に置かれている">
+<rect class="box" x="20.0" y="10" width="198.0" height="212" rx="6"><title>装う内容</title></rect>
+<text class="t-strong" x="34.0" y="32">装う内容</text>
+<text x="34.0" y="56">・</text>
+<text x="46.0" y="56">偽の配送通知</text>
+<text x="34.0" y="74">・</text>
+<text x="46.0" y="74">通行料や罰金の未払い通知</text>
+<text x="34.0" y="92">・</text>
+<text x="46.0" y="92">税金の還付</text>
+<text x="34.0" y="110">・</text>
+<text x="46.0" y="110">アカウントの確認</text>
+<rect class="box" x="234.0" y="10" width="198.0" height="212" rx="6"><title>見破られないための仕組み</title></rect>
+<text class="t-strong" x="248.0" y="32">見破られないための仕組み</text>
+<text x="248.0" y="56">・</text>
+<text x="260.0" y="56">国別のジオフェンシング</text>
+<text x="248.0" y="74">・</text>
+<text x="260.0" y="74">偽の CAPTCHA</text>
+<text x="248.0" y="92">・</text>
+<text x="260.0" y="92">IP のブロック／許可リス</text>
+<text x="260.0" y="110">ト</text>
+<text x="248.0" y="128">・</text>
+<text x="260.0" y="128">研究者の検知を避ける設定</text>
+<rect class="box" x="448.0" y="10" width="198.0" height="212" rx="6"><title>下流の攻撃</title></rect>
+<text class="t-strong" x="462.0" y="32">下流の攻撃</text>
+<text x="462.0" y="56">・</text>
+<text x="474.0" y="56">緊急性を煽るメッセージ</text>
+<text x="462.0" y="74">・</text>
+<text x="474.0" y="74">悪性リンク経由の認証情報</text>
+<text x="474.0" y="92">の窃取</text>
+<text x="462.0" y="110">・</text>
+<text x="474.0" y="110">デバイスコードフィッシン</text>
+<text x="474.0" y="128">グ（トークンの取得）</text>
+<text x="462.0" y="146">・</text>
+<text x="474.0" y="146">盗んだ決済情報による不正</text>
+<text x="474.0" y="164">購入や金融詐欺</text>
+<rect class="box" x="662.0" y="10" width="198.0" height="212" rx="6"><title>Iron Man System の機能</title></rect>
+<text class="t-strong" x="676.0" y="32">Iron Man System の機</text>
+<text class="t-strong" x="676.0" y="50">能</text>
+<text x="676.0" y="74">・</text>
+<text x="688.0" y="74">被害者の操作を、リアルタ</text>
+<text x="688.0" y="92">イムで監視・制御できる方</text>
+<text x="688.0" y="110">式（WebSocket）</text>
+<text x="676.0" y="128">・</text>
+<text x="688.0" y="128">Telegram による即時の通</text>
+<text x="688.0" y="146">知</text>
+<text x="676.0" y="164">・</text>
+<text x="688.0" y="164">パネルは主に中国のホステ</text>
+<text x="688.0" y="182">ィング事業者に置かれてい</text>
+<text x="688.0" y="200">る</text>
+</svg>
 </div>
+<figcaption>手口は、正規の内容を装い、見破られない仕組みを使って、下流の攻撃につなげるものです。</figcaption>
+</figure>
 
 <h3>YAM Store がアカウントを手に入れる5つの段階</h3>
 <ol>
@@ -426,13 +497,40 @@ main.wrap { padding-top: 32px; }
 
 <h2>組織の対策</h2>
 <p>Microsoft の Security ブログが挙げている推奨策です。侵害の指標（IoC）の一覧は、本文には載っていません。</p>
-<div class="cards">
-<div class="card"><h3>ユーザー教育</h3><p>緊急性や公式を装う文面を疑い、送信者や企業に、別の経路で確認します。サインインのときは、対象のアプリを確認します。</p></div>
-<div class="card"><h3>メール保護</h3><p>Exchange Online Protection と Defender for Office 365 の推奨設定を確認します。Safe Links を、内部の受信者にも適用します。</p></div>
-<div class="card"><h3>権限</h3><p>最小権限とゼロトラストの原則を適用し、Global Administrator の権限を絞ります。</p></div>
-<div class="card"><h3>認証</h3><p>パスキーと MFA を導入し、特権アカウントには、耐フィッシング性の高い MFA を条件付きアクセスで要求します。MFA やパスキーの登録は、信頼できる場所とデバイスからのみ許可します。</p></div>
-<div class="card"><h3>ネットワーク</h3><p>ネットワーク保護を有効にし、悪性ドメインへのアクセスを防ぎます。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 298" role="img" aria-label="組織の対策は、教育、メール、権限、認証、ネットワークの5つの面にわたります。 ユーザー教育：緊急性や公式を装う文面を疑い、送信者や企業に、別の経路で確認します。サインインのときは、対象のアプリを確認します。 メール保護：Exchange Online Protection と Defender for Office 365 の推奨設定を確認します。Safe Links を、内部の受信者にも適用します。 権限：最小権限とゼロトラストの原則を適用し、Global Administrator の権限を絞ります。 認証：パスキーと MFA を導入し、特権アカウントには、耐フィッシング性の高い MFA を条件付きアクセスで要求します。MFA やパスキーの登録は、信頼できる場所とデバイスからのみ許可します。 ネットワーク：ネットワーク保護を有効にし、悪性ドメインへのアクセスを防ぎます。">
+<rect class="box" x="20.0" y="10" width="269.3" height="122" rx="6"><title>ユーザー教育</title></rect>
+<text class="t-strong" x="34.0" y="32">ユーザー教育</text>
+<text x="34.0" y="56">緊急性や公式を装う文面を疑い、送信者や</text>
+<text x="34.0" y="74">企業に、別の経路で確認します。サインイ</text>
+<text x="34.0" y="92">ンのときは、対象のアプリを確認します。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="122" rx="6"><title>メール保護</title></rect>
+<text class="t-strong" x="319.3" y="32">メール保護</text>
+<text x="319.3" y="56">Exchange Online Protection と</text>
+<text x="319.3" y="74">Defender for Office 365 の推奨設定を</text>
+<text x="319.3" y="92">確認します。Safe Links を、内部の受信</text>
+<text x="319.3" y="110">者にも適用します。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="122" rx="6"><title>権限</title></rect>
+<text class="t-strong" x="604.7" y="32">権限</text>
+<text x="604.7" y="56">最小権限とゼロトラストの原則を適用し、</text>
+<text x="604.7" y="74">Global Administrator の権限を絞りま</text>
+<text x="604.7" y="92">す。</text>
+<rect class="box" x="20.0" y="148" width="269.3" height="140" rx="6"><title>認証</title></rect>
+<text class="t-strong" x="34.0" y="170">認証</text>
+<text x="34.0" y="194">パスキーと MFA を導入し、特権アカウン</text>
+<text x="34.0" y="212">トには、耐フィッシング性の高い MFA を</text>
+<text x="34.0" y="230">条件付きアクセスで要求します。MFA や</text>
+<text x="34.0" y="248">パスキーの登録は、信頼できる場所とデバ</text>
+<text x="34.0" y="266">イスからのみ許可します。</text>
+<rect class="box" x="305.3" y="148" width="269.3" height="140" rx="6"><title>ネットワーク</title></rect>
+<text class="t-strong" x="319.3" y="170">ネットワーク</text>
+<text x="319.3" y="194">ネットワーク保護を有効にし、悪性ドメイ</text>
+<text x="319.3" y="212">ンへのアクセスを防ぎます。</text>
+</svg>
 </div>
+<figcaption>組織の対策は、教育、メール、権限、認証、ネットワークの5つの面にわたります。</figcaption>
+</figure>
 <p>個人が自分を守るための具体的な手順は、On the Issues の発表には示されておらず、Microsoft Threat Intelligence の別のブログを参照するよう案内されています。上のユーザー教育の「疑う、別の経路で確認する」が、個人にも当てはまる基本です。</p>
 
 <h2>用語メモ</h2>

@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -319,7 +305,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>手作業のプロンプトから、自律的な攻撃の枠組みへ移っている、というのが GTIG の評価です。</figcaption>
 </figure>
 <details class="slide-detail"><summary>ゼロデイと n-day・LLMJackingを開く</summary>
-<div class="cards"><div class="card"><h4>ゼロデイと n-day</h4><p>公開された脆弱性とその悪用は、2026年1月から8月でほぼ2倍。ゼロデイの悪用は、月平均が8件から11件へのわずかな増加でしたが、8月に22件に急増しました。n-day（修正済みの脆弱性）は、調べる材料が限られるため、LLM で素早く悪用の道具にしやすい、と見ています。</p></div><div class="card"><h4>LLMJacking</h4><p>利益目的の攻撃者が、クラウドの環境を侵害し、計算資源や LLM の利用枠を使い切りました。1日に10万ドルを超える不正な請求が出た例があり、最も深刻な例では、対処までの累計が100万ドルに達しました。</p></div></div>
+<ul>
+<li><strong>ゼロデイと n-day</strong>：公開された脆弱性とその悪用は、2026年1月から8月でほぼ2倍。ゼロデイの悪用は、月平均が8件から11件へのわずかな増加でしたが、8月に22件に急増しました。n-day（修正済みの脆弱性）は、調べる材料が限られるため、LLM で素早く悪用の道具にしやすい、と見ています。</li>
+<li><strong>LLMJacking</strong>：利益目的の攻撃者が、クラウドの環境を侵害し、計算資源や LLM の利用枠を使い切りました。1日に10万ドルを超える不正な請求が出た例があり、最も深刻な例では、対処までの累計が100万ドルに達しました。</li>
+</ul>
 </details>
 <h2>完全な自動化の例：exploit_agent</h2>
 <p class="slide-claim">GTIG は、検証用のサーバーで、パッチの前後のコードを継続して比べ、悪用のコードを書き、自動で実行する枠組みを見つけました。</p>
@@ -438,7 +427,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>手口は変わらず、速度と規模が増しているため、多層防御がいっそう重要だ、と CISA は説明しています。連邦政府機関、自治体、重要インフラでの対応を挙げています。</figcaption>
 </figure>
 <details class="slide-detail"><summary>CISA の整理・求めている対策・検知と対応を開く</summary>
-<div class="cards"><div class="card"><h4>CISA の整理</h4><p>枠組みは、攻撃者の手口（TTP）や狙う脆弱性を変えません。その代わり、攻撃の速度と規模を増し、標的になる組織の数と、攻撃の経路の種類を増やしています。そのため、多層防御がいっそう重要だとしています。</p></div><div class="card"><h4>求めている対策</h4><p>インターネットに公開する資産を減らす、リスクの高い脆弱性から更新する、フィッシングに強い多要素認証にして古い認証をなくす、最小権限にする、ネットワークを分ける。</p></div><div class="card"><h4>検知と対応</h4><p>ログを、守られた別の基盤に集める。短時間に集中する操作と、無効にされたセキュリティ製品を監視する。外向きの通信を調べる。対応計画を訓練し、封じ込めの担当者と、証拠の保全の手順を決めておく。</p></div></div>
+<ul>
+<li><strong>CISA の整理</strong>：枠組みは、攻撃者の手口（TTP）や狙う脆弱性を変えません。その代わり、攻撃の速度と規模を増し、標的になる組織の数と、攻撃の経路の種類を増やしています。そのため、多層防御がいっそう重要だとしています。</li>
+<li><strong>求めている対策</strong>：インターネットに公開する資産を減らす、リスクの高い脆弱性から更新する、フィッシングに強い多要素認証にして古い認証をなくす、最小権限にする、ネットワークを分ける。</li>
+<li><strong>検知と対応</strong>：ログを、守られた別の基盤に集める。短時間に集中する操作と、無効にされたセキュリティ製品を監視する。外向きの通信を調べる。対応計画を訓練し、封じ込めの担当者と、証拠の保全の手順を決めておく。</li>
+</ul>
 </details>
 <h2>Google が書く対策</h2>
 <p class="slide-claim">Google は、攻撃を見分ける検知ルールと、設計上の防御の手引きを公開したと書いています。</p>

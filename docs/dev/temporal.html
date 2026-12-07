@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -300,14 +286,115 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>Temporal Service は、サーバーと、データベースからなります。利用者のコードは、利用者が運用する Worker Process で動き、サービスは、利用者のコードを自分では実行しません。緑の枠が、Temporal Service です。</figcaption>
 </figure>
-<div class="cards"><div class="card"><h4>Temporal Service</h4><p>Temporal Server（Go で書かれている）と、データベースからなります。公式の用語では、以前の Temporal Cluster を、いまは Temporal Service と呼びます。</p></div><div class="card"><h4>Temporal Server の内部サービス</h4><p>Frontend、History、Matching、Internal Workers です。History が Workflow Execution を管理して状態を保存し、Matching が、Worker がポーリングする Task Queue を管理します。</p></div><div class="card"><h4>データベース</h4><p>実行の状態と履歴を保存する永続化ストアと、実行の一覧や検索のための可視性（Visibility）ストアです。</p></div><div class="card"><h4>Worker Process</h4><p>利用者が運用し、SDK を使って、Workflow と Activity のコードを動かします。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 308" role="img" aria-label="Temporal は、サービス、サーバーの内部、データベース、Worker のプロセスでできています。 Temporal Service：Temporal Server（Go で書かれている）と、データベースからなります。公式の用語では、以前の Temporal Cluster を、いまは Temporal Service と呼びます。 Temporal Server の内部サービス：Frontend、History、Matching、Internal Workers です。History が Workflow Execution を管理して状態を保存し、Matching が、Worker がポーリングする Task Queue を管理します。 データベース：実行の状態と履歴を保存する永続化ストアと、実行の一覧や検索のための可視性（Visibility）ストアです。 Worker Process：利用者が運用し、SDK を使って、Workflow と Activity のコードを動かします。">
+<defs><marker id="arrow-temporal-200" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="310.0" y="10" width="260" height="36" rx="6"><title>Temporal</title></rect>
+<text class="t-strong" x="440.0" y="33" text-anchor="middle">Temporal</text>
+<line class="arrow" x1="440.0" y1="46" x2="440.0" y2="64"/>
+<line class="arrow" x1="119.8" y1="64" x2="760.2" y2="64"/>
+<line class="arrow" x1="119.8" y1="64" x2="119.8" y2="83" marker-end="url(#arrow-temporal-200)"/>
+<rect class="box" x="20.0" y="86" width="199.5" height="212" rx="6"><title>Temporal Service</title></rect>
+<text class="t-strong" x="34.0" y="108">Temporal Service</text>
+<text x="34.0" y="132">Temporal Server（Go で書</text>
+<text x="34.0" y="150">かれている）と、データベー</text>
+<text x="34.0" y="168">スからなります。公式の用語</text>
+<text x="34.0" y="186">では、以前の Temporal</text>
+<text x="34.0" y="204">Cluster を、いまは</text>
+<text x="34.0" y="222">Temporal Service と呼びま</text>
+<text x="34.0" y="240">す。</text>
+<line class="arrow" x1="333.2" y1="64" x2="333.2" y2="83" marker-end="url(#arrow-temporal-200)"/>
+<rect class="box" x="233.5" y="86" width="199.5" height="212" rx="6"><title>Temporal Server の内部サービス</title></rect>
+<text class="t-strong" x="247.5" y="108">Temporal Server の内</text>
+<text class="t-strong" x="247.5" y="126">部サービス</text>
+<text x="247.5" y="150">Frontend、History、</text>
+<text x="247.5" y="168">Matching、Internal</text>
+<text x="247.5" y="186">Workers です。History が</text>
+<text x="247.5" y="204">Workflow Execution を管</text>
+<text x="247.5" y="222">理して状態を保存し、</text>
+<text x="247.5" y="240">Matching が、Worker がポー</text>
+<text x="247.5" y="258">リングする Task Queue を管</text>
+<text x="247.5" y="276">理します。</text>
+<line class="arrow" x1="546.8" y1="64" x2="546.8" y2="83" marker-end="url(#arrow-temporal-200)"/>
+<rect class="box" x="447.0" y="86" width="199.5" height="212" rx="6"><title>データベース</title></rect>
+<text class="t-strong" x="461.0" y="108">データベース</text>
+<text x="461.0" y="132">実行の状態と履歴を保存する</text>
+<text x="461.0" y="150">永続化ストアと、実行の一覧</text>
+<text x="461.0" y="168">や検索のための可視性</text>
+<text x="461.0" y="186">（Visibility）ストアです。</text>
+<line class="arrow" x1="760.2" y1="64" x2="760.2" y2="83" marker-end="url(#arrow-temporal-200)"/>
+<rect class="box" x="660.5" y="86" width="199.5" height="212" rx="6"><title>Worker Process</title></rect>
+<text class="t-strong" x="674.5" y="108">Worker Process</text>
+<text x="674.5" y="132">利用者が運用し、SDK を使</text>
+<text x="674.5" y="150">って、Workflow と</text>
+<text x="674.5" y="168">Activity のコードを動かし</text>
+<text x="674.5" y="186">ます。</text>
+</svg>
+</div>
+<figcaption>Temporal は、サービス、サーバーの内部、データベース、Worker のプロセスでできています。</figcaption>
+</figure>
 <h3>どんな形か</h3>
 <p class="slide-claim">利用者のアプリは、SDK を gRPC のクライアントとして使い、操作の窓口は、SDK、Web UI、CLI の3つです。</p>
-<div class="cards"><div class="card"><h4>アプリから</h4><p>利用者のアプリは、SDK を gRPC のクライアントとして使い、Workflow の開始、取り消し、操作をします。</p></div><div class="card"><h4>操作の窓口</h4><p>SDK、Web UI、CLI です（temporal コマンド）。動いている Workflow には、Signal、Update、Query を送れます。</p></div><div class="card"><h4>書く言語</h4><p>Workflow と Activity は、汎用言語のコードで書きます。SDK は8つ（Go、Java、.NET、PHP、Python、Ruby、Rust、TypeScript）あり、言語の違う Workflow どうしが、互いに呼び出せます。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 160" role="img" aria-label="Temporal は、アプリから操作の窓口を通して使い、複数の言語で書けます。 アプリから：利用者のアプリは、SDK を gRPC のクライアントとして使い、Workflow の開始、取り消し、操作をします。 操作の窓口：SDK、Web UI、CLI です（temporal コマンド）。動いている Workflow には、Signal、Update、Query を送れます。 書く言語：Workflow と Activity は、汎用言語のコードで書きます。SDK は8つ（Go、Java、.NET、PHP、Python、Ruby、Rust、TypeScript）あり、言語の違う Workflow どうしが、互いに呼び出せます。">
+<rect class="box" x="20.0" y="10" width="269.3" height="140" rx="6"><title>アプリから</title></rect>
+<text class="t-strong" x="34.0" y="32">アプリから</text>
+<text x="34.0" y="56">利用者のアプリは、SDK を gRPC のクラ</text>
+<text x="34.0" y="74">イアントとして使い、Workflow の開始、</text>
+<text x="34.0" y="92">取り消し、操作をします。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="140" rx="6"><title>操作の窓口</title></rect>
+<text class="t-strong" x="319.3" y="32">操作の窓口</text>
+<text x="319.3" y="56">SDK、Web UI、CLI です（temporal コ</text>
+<text x="319.3" y="74">マンド）。動いている Workflow には、</text>
+<text x="319.3" y="92">Signal、Update、Query を送れます。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="140" rx="6"><title>書く言語</title></rect>
+<text class="t-strong" x="604.7" y="32">書く言語</text>
+<text x="604.7" y="56">Workflow と Activity は、汎用言語のコー</text>
+<text x="604.7" y="74">ドで書きます。SDK は8つ（Go、Java、</text>
+<text x="604.7" y="92">.NET、PHP、Python、Ruby、Rust、</text>
+<text x="604.7" y="110">TypeScript）あり、言語の違う</text>
+<text x="604.7" y="128">Workflow どうしが、互いに呼び出せます。</text>
+</svg>
+</div>
+<figcaption>Temporal は、アプリから操作の窓口を通して使い、複数の言語で書けます。</figcaption>
+</figure>
 <details class="slide-detail"><summary>SDK 8つの版（公式の開発ガイドの表示。2026年11月25日に取得）を開く</summary><p>Go v1.51.0、Java v1.41.1、.NET v1.22.0、PHP v2.20、Python v1.36.1、Ruby v1.11.0、Rust v1.3.0、TypeScript v1.26.0 です。</p></details>
 <h3>どう作られたか</h3>
 <p class="slide-claim">Uber の Cadence から分かれて作られ、サーバーは MIT ライセンスで、提供の形は、自前運用とクラウド版の2つです。</p>
-<div class="cards"><div class="card"><h4>成り立ち</h4><p>Uber の Cadence から分かれて作られました。開発元の Temporal Technologies は、Cadence の作者たちのスタートアップです。会社の紹介によれば、創業者の2人は、2015年に Uber で Cadence を共同で作りました。ライセンスに、Uber Technologies（2020年）の著作権表示が残ります。</p></div><div class="card"><h4>提供元・ライセンス</h4><p>提供元は Temporal Technologies Inc. で、サーバーは MIT ライセンスです。SDK は、Java が Apache License 2.0、Go、TypeScript、Python、.NET、Ruby、PHP、コアが MIT です。</p></div><div class="card"><h4>提供の形</h4><p>利用者がサーバーとデータベースを運用する形と、提供元が運用するクラウド版（Temporal Cloud）の2つです。クラウド版は従量課金で、Actions と Storage の消費と、サポートプランの組み合わせです。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 214" role="img" aria-label="Temporal は Uber の Cadence から分かれ、自前の運用とクラウド版の2つで提供されています。 成り立ち：Uber の Cadence から分かれて作られました。開発元の Temporal Technologies は、Cadence の作者たちのスタートアップです。会社の紹介によれば、創業者の2人は、2015年に Uber で Cadence を共同で作りました。ライセンスに、Uber Technologies（2020年）の著作権表示が残ります。 提供元・ライセンス：提供元は Temporal Technologies Inc. で、サーバーは MIT ライセンスです。SDK は、Java が Apache License 2.0、Go、TypeScript、Python、.NET、Ruby、PHP、コアが MIT です。 提供の形：利用者がサーバーとデータベースを運用する形と、提供元が運用するクラウド版（Temporal Cloud）の2つです。クラウド版は従量課金で、Actions と Storage の消費と、サポートプランの組み合わせです。">
+<rect class="box" x="20.0" y="10" width="269.3" height="194" rx="6"><title>成り立ち</title></rect>
+<text class="t-strong" x="34.0" y="32">成り立ち</text>
+<text x="34.0" y="56">Uber の Cadence から分かれて作られま</text>
+<text x="34.0" y="74">した。開発元の Temporal Technologies</text>
+<text x="34.0" y="92">は、Cadence の作者たちのスタートアッ</text>
+<text x="34.0" y="110">プです。会社の紹介によれば、創業者の2</text>
+<text x="34.0" y="128">人は、2015年に Uber で Cadence を共同</text>
+<text x="34.0" y="146">で作りました。ライセンスに、Uber</text>
+<text x="34.0" y="164">Technologies（2020年）の著作権表示が</text>
+<text x="34.0" y="182">残ります。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="194" rx="6"><title>提供元・ライセンス</title></rect>
+<text class="t-strong" x="319.3" y="32">提供元・ライセンス</text>
+<text x="319.3" y="56">提供元は Temporal Technologies Inc.</text>
+<text x="319.3" y="74">で、サーバーは MIT ライセンスです。</text>
+<text x="319.3" y="92">SDK は、Java が Apache License 2.0、</text>
+<text x="319.3" y="110">Go、TypeScript、Python、.NET、</text>
+<text x="319.3" y="128">Ruby、PHP、コアが MIT です。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="194" rx="6"><title>提供の形</title></rect>
+<text class="t-strong" x="604.7" y="32">提供の形</text>
+<text x="604.7" y="56">利用者がサーバーとデータベースを運用す</text>
+<text x="604.7" y="74">る形と、提供元が運用するクラウド版</text>
+<text x="604.7" y="92">（Temporal Cloud）の2つです。クラウ</text>
+<text x="604.7" y="110">ド版は従量課金で、Actions と Storage</text>
+<text x="604.7" y="128">の消費と、サポートプランの組み合わせで</text>
+<text x="604.7" y="146">す。</text>
+</svg>
+</div>
+<figcaption>Temporal は Uber の Cadence から分かれ、自前の運用とクラウド版の2つで提供されています。</figcaption>
+</figure>
 <h3>どう動くか</h3>
 <p class="slide-claim">実行の履歴を記録し、失敗のあとは、コードを最初から実行して、履歴で以前の状態に戻します（リプレイ）。</p>
 <figure class="viz">
@@ -357,7 +444,24 @@ main.wrap { padding-top: 32px; }
 <details class="slide-detail"><summary>イベントソーシング、リプレイ、決定的であること、Worker の動き、再試行（5項目）を開く</summary><ul><li><strong>イベントソーシング</strong>：Workflow Execution ごとに、イベントの履歴（Event History）を追記します。</li><li><strong>失敗のあと</strong>：Workflow のコードを最初から実行し、履歴を使って、以前の状態に戻します（リプレイ）。履歴に記録済みの結果を使うので、記録済みの Activity は再実行しません。</li><li><strong>決定的であること</strong>：リプレイのため、Workflow のコードは、同じ履歴で、同じ判断をする必要があります。時刻、乱数、ネットワーク呼び出しなど、実行のたびに変わりうるものは、Workflow のコードに直接書かず、SDK の機能や Activity で扱います。</li><li><strong>Worker の動き</strong>：Task Queue をポーリングして、Workflow Task と Activity Task を受け取ります。Workflow Task は、コードが止まるところまで進め、続きの指示（コマンド）をサービスに返します。Activity Task は、Activity を実行して、結果を返します。</li><li><strong>再試行</strong>：Activity が失敗すると、再試行の方針（Retry Policy）に従って、自動で再試行されます。再試行に備えて、Activity のコードは、冪等にすることが勧められています。</li></ul></details>
 <h3>何のためか</h3>
 <p class="slide-claim">再試行や状態の管理などの処理を、アプリのコードから基盤に移し、長い処理を完了まで実行するためです。</p>
-<div class="cards"><div class="card"><h4>基盤に移すもの</h4><p>公式は、再試行のループ、状態の表、スケジューラ、人の承認を待つ受け口、取り消しの処理、バックグラウンドジョブ、AI エージェントの長い処理を、アプリのコードから基盤に移すことを、目的に挙げます。</p></div><div class="card"><h4>狙い</h4><p>数秒から数か月（Workflows のページは、数年）にわたる処理を、クラッシュやネットワーク断があっても、完了まで実行することを狙います。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 142" role="img" aria-label="Temporal は、長い処理の状態を基盤に移し、完了まで実行させることを狙います。 基盤に移すもの：公式は、再試行のループ、状態の表、スケジューラ、人の承認を待つ受け口、取り消しの処理、バックグラウンドジョブ、AI エージェントの長い処理を、アプリのコードから基盤に移すことを、目的に挙げます。 狙い：数秒から数か月（Workflows のページは、数年）にわたる処理を、クラッシュやネットワーク断があっても、完了まで実行することを狙います。">
+<rect class="box" x="20.0" y="10" width="412.0" height="122" rx="6"><title>基盤に移すもの</title></rect>
+<text class="t-strong" x="34.0" y="32">基盤に移すもの</text>
+<text x="34.0" y="56">公式は、再試行のループ、状態の表、スケジューラ、人の承認を待つ</text>
+<text x="34.0" y="74">受け口、取り消しの処理、バックグラウンドジョブ、AI エージェン</text>
+<text x="34.0" y="92">トの長い処理を、アプリのコードから基盤に移すことを、目的に挙げ</text>
+<text x="34.0" y="110">ます。</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="122" rx="6"><title>狙い</title></rect>
+<text class="t-strong" x="462.0" y="32">狙い</text>
+<text x="462.0" y="56">数秒から数か月（Workflows のページは、数年）にわたる処理を、</text>
+<text x="462.0" y="74">クラッシュやネットワーク断があっても、完了まで実行することを狙</text>
+<text x="462.0" y="92">います。</text>
+</svg>
+</div>
+<figcaption>Temporal は、長い処理の状態を基盤に移し、完了まで実行させることを狙います。</figcaption>
+</figure>
 <h2>似ているものと、違い</h2>
 <p class="slide-claim">AWS Step Functions や Apache Airflow とは、書き方、動かす場所、実行の保証が違います（比べる軸は筆者の整理）。</p>
 <figure class="viz">
@@ -396,7 +500,29 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>3つとも、ワークフローを動かす仕組みですが、書き方と、動かす場所が違います。Temporal は、汎用言語のコードで書き、Worker を利用者が運用します。緑の枠が、Temporal です。</figcaption>
 </figure>
-<div class="cards"><div class="card"><h4>Cadence</h4><p>Temporal の元になったものです。Temporal は、Cadence のフォークとして始まりました。</p></div><div class="card"><h4>JavaScript の日時 API の Temporal</h4><p>名前が同じですが、別のものです。ECMAScript の提案で、日付と時刻を扱う API です。</p></div><div class="card"><h4>Temporal Cloud</h4><p>同じ製品を、提供元が運用するクラウド版です。Worker は、利用者の環境で動きます。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 142" role="img" aria-label="Cadence、JavaScript の日時 API、Temporal Cloud とは、指すものが違います。 Cadence：Temporal の元になったものです。Temporal は、Cadence のフォークとして始まりました。 JavaScript の日時 API の Temporal：名前が同じですが、別のものです。ECMAScript の提案で、日付と時刻を扱う API です。 Temporal Cloud：同じ製品を、提供元が運用するクラウド版です。Worker は、利用者の環境で動きます。">
+<rect class="box" x="20.0" y="10" width="269.3" height="122" rx="6"><title>Cadence</title></rect>
+<text class="t-strong" x="34.0" y="32">Cadence</text>
+<text x="34.0" y="56">Temporal の元になったものです。</text>
+<text x="34.0" y="74">Temporal は、Cadence のフォークとし</text>
+<text x="34.0" y="92">て始まりました。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="122" rx="6"><title>JavaScript の日時 API の Temporal</title></rect>
+<text class="t-strong" x="319.3" y="32">JavaScript の日時 API の</text>
+<text class="t-strong" x="319.3" y="50">Temporal</text>
+<text x="319.3" y="74">名前が同じですが、別のものです。</text>
+<text x="319.3" y="92">ECMAScript の提案で、日付と時刻を扱</text>
+<text x="319.3" y="110">う API です。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="122" rx="6"><title>Temporal Cloud</title></rect>
+<text class="t-strong" x="604.7" y="32">Temporal Cloud</text>
+<text x="604.7" y="56">同じ製品を、提供元が運用するクラウド版</text>
+<text x="604.7" y="74">です。Worker は、利用者の環境で動きま</text>
+<text x="604.7" y="92">す。</text>
+</svg>
+</div>
+<figcaption>Cadence、JavaScript の日時 API、Temporal Cloud とは、指すものが違います。</figcaption>
+</figure>
 <details class="slide-detail"><summary>比較表（AWS Step Functions、Apache Airflow との違い。軸は筆者の整理）を開く</summary><p>横のつながりです。どれも、複数の段階からなる処理を、順に動かす仕組みです。比べる軸は、筆者の整理で、各製品の事実は、各公式の文書によります。優劣は示しません。</p><div class="table-wrap">
 <table>
 <caption>各公式の文書より（比べる軸は筆者の整理）</caption>
@@ -447,20 +573,161 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>Temporal を動かすには、永続化のデータベースが必須です。Worker は、利用者が運用します。ローカルの開発は、開発用のサーバーを1つの実行ファイルで動かせます。緑の枠が、Temporal Service です。</figcaption>
 </figure>
-<div class="cards"><div class="card"><h4>データベース</h4><p>永続化のデータベースが必須です。テストされているのは、Cassandra（v3.11、v4.0、5.0.4 以降）、PostgreSQL（13.18、14.15、15.10、16.6）、MySQL（v5.7、v8.0です。8.0.19 以降）です。SQLite は、開発とテストだけです。</p></div><div class="card"><h4>可視性ストア</h4><p>本番では、Elasticsearch が推奨されます。1.20 以降は、MySQL 8.0.17 以降、PostgreSQL 12 以降、SQLite 3.31.0 以降でも、高度な可視性が使えます。</p></div><div class="card"><h4>Worker</h4><p>利用者が自分で運用します。SDK で、Workflow と Activity のコードを書きます。</p></div><div class="card"><h4>互換と移行</h4><p>サーバーのアップグレードは、minor の版を1つずつ上げます。スキーマの更新のあと、バイナリをローリングで更新し、実行中の Workflow は動き続けます。Worker Versioning は、実行中の Workflow を、開始したときの Worker の版に固定します。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 280" role="img" aria-label="使う前に、データベース、可視性ストア、Worker、互換と移行を用意します。 データベース：永続化のデータベースが必須です。テストされているのは、Cassandra（v3.11、v4.0、5.0.4 以降）、PostgreSQL（13.18、14.15、15.10、16.6）、MySQL（v5.7、v8.0です。8.0.19 以降）です。SQLite は、開発とテストだけです。 可視性ストア：本番では、Elasticsearch が推奨されます。1.20 以降は、MySQL 8.0.17 以降、PostgreSQL 12 以降、SQLite 3.31.0 以降でも、高度な可視性が使えます。 Worker：利用者が自分で運用します。SDK で、Workflow と Activity のコードを書きます。 互換と移行：サーバーのアップグレードは、minor の版を1つずつ上げます。スキーマの更新のあと、バイナリをローリングで更新し、実行中の Workflow は動き続けます。Worker Versioning は、実行中の Workflow を、開始したときの Worker の版に固定します。">
+<rect class="box" x="20.0" y="10" width="412.0" height="122" rx="6"><title>データベース</title></rect>
+<text class="t-strong" x="34.0" y="32">データベース</text>
+<text x="34.0" y="56">永続化のデータベースが必須です。テストされているのは、</text>
+<text x="34.0" y="74">Cassandra（v3.11、v4.0、5.0.4 以降）、PostgreSQL（13.18、</text>
+<text x="34.0" y="92">14.15、15.10、16.6）、MySQL（v5.7、v8.0です。8.0.19 以降）</text>
+<text x="34.0" y="110">です。SQLite は、開発とテストだけです。</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="122" rx="6"><title>可視性ストア</title></rect>
+<text class="t-strong" x="462.0" y="32">可視性ストア</text>
+<text x="462.0" y="56">本番では、Elasticsearch が推奨されます。1.20 以降は、MySQL</text>
+<text x="462.0" y="74">8.0.17 以降、PostgreSQL 12 以降、SQLite 3.31.0 以降でも、</text>
+<text x="462.0" y="92">高度な可視性が使えます。</text>
+<rect class="box" x="20.0" y="148" width="412.0" height="122" rx="6"><title>Worker</title></rect>
+<text class="t-strong" x="34.0" y="170">Worker</text>
+<text x="34.0" y="194">利用者が自分で運用します。SDK で、Workflow と Activity のコー</text>
+<text x="34.0" y="212">ドを書きます。</text>
+<rect class="box" x="448.0" y="148" width="412.0" height="122" rx="6"><title>互換と移行</title></rect>
+<text class="t-strong" x="462.0" y="170">互換と移行</text>
+<text x="462.0" y="194">サーバーのアップグレードは、minor の版を1つずつ上げます。スキー</text>
+<text x="462.0" y="212">マの更新のあと、バイナリをローリングで更新し、実行中の</text>
+<text x="462.0" y="230">Workflow は動き続けます。Worker Versioning は、実行中の</text>
+<text x="462.0" y="248">Workflow を、開始したときの Worker の版に固定します。</text>
+</svg>
+</div>
+<figcaption>使う前に、データベース、可視性ストア、Worker、互換と移行を用意します。</figcaption>
+</figure>
 <h3>使った結果</h3>
 <p class="slide-claim">Workflow は完了まで実行されて履歴が残り、Web UI と検索で確かめられ、データの暗号化は自分で設定します。</p>
-<div class="cards"><div class="card"><h4>完了まで実行</h4><p>Workflow Execution は、完了まで実行され、履歴が残ります。</p></div><div class="card"><h4>確認と操作</h4><p>Web UI で、入力、出力、履歴（どの Activity が、どのエラーで失敗したか）を見られます。CLI で、開始、確認、取り消し、終了ができます。</p></div><div class="card"><h4>検索</h4><p>Search Attributes で、業務のデータを条件に、実行を検索できます。</p></div><div class="card"><h4>データの保護</h4><p>通信は mTLS で保護できるが、既定では、履歴のデータは、サービス側で保存時に読めます。Data Converter で、データを暗号化できます。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 178" role="img" aria-label="使うと、処理は完了まで実行され、確認・操作・検索ができます。 完了まで実行：Workflow Execution は、完了まで実行され、履歴が残ります。 確認と操作：Web UI で、入力、出力、履歴（どの Activity が、どのエラーで失敗したか）を見られます。CLI で、開始、確認、取り消し、終了ができます。 検索：Search Attributes で、業務のデータを条件に、実行を検索できます。 データの保護：通信は mTLS で保護できるが、既定では、履歴のデータは、サービス側で保存時に読めます。Data Converter で、データを暗号化できます。">
+<rect class="box" x="20.0" y="10" width="198.0" height="158" rx="6"><title>完了まで実行</title></rect>
+<text class="t-strong" x="34.0" y="32">完了まで実行</text>
+<text x="34.0" y="56">Workflow Execution は、</text>
+<text x="34.0" y="74">完了まで実行され、履歴が残</text>
+<text x="34.0" y="92">ります。</text>
+<rect class="box" x="234.0" y="10" width="198.0" height="158" rx="6"><title>確認と操作</title></rect>
+<text class="t-strong" x="248.0" y="32">確認と操作</text>
+<text x="248.0" y="56">Web UI で、入力、出力、履</text>
+<text x="248.0" y="74">歴（どの Activity が、ど</text>
+<text x="248.0" y="92">のエラーで失敗したか）を見</text>
+<text x="248.0" y="110">られます。CLI で、開始、</text>
+<text x="248.0" y="128">確認、取り消し、終了ができ</text>
+<text x="248.0" y="146">ます。</text>
+<rect class="box" x="448.0" y="10" width="198.0" height="158" rx="6"><title>検索</title></rect>
+<text class="t-strong" x="462.0" y="32">検索</text>
+<text x="462.0" y="56">Search Attributes で、業</text>
+<text x="462.0" y="74">務のデータを条件に、実行を</text>
+<text x="462.0" y="92">検索できます。</text>
+<rect class="box" x="662.0" y="10" width="198.0" height="158" rx="6"><title>データの保護</title></rect>
+<text class="t-strong" x="676.0" y="32">データの保護</text>
+<text x="676.0" y="56">通信は mTLS で保護できる</text>
+<text x="676.0" y="74">が、既定では、履歴のデータ</text>
+<text x="676.0" y="92">は、サービス側で保存時に読</text>
+<text x="676.0" y="110">めます。Data Converter で、</text>
+<text x="676.0" y="128">データを暗号化できます。</text>
+</svg>
+</div>
+<figcaption>使うと、処理は完了まで実行され、確認・操作・検索ができます。</figcaption>
+</figure>
 <h2>具体例と、使いどころ・限界</h2>
 <h3>代表例</h3>
 <p class="slide-claim">公式の例は注文処理で、最小の動かし方は、開発用のサーバーを起動してサンプルを動かすことです。</p>
-<div class="cards"><div class="card"><h4>公式の例</h4><p>注文処理の Workflow です。公式は、Workflow Type の例として、order processing と customer onboarding を挙げます。Activity の例は、他のサービスの呼び出し、メディアの変換、メールの送信、ユーザー情報の更新、クレジットカードの支払いです。</p></div><div class="card"><h4>最小の動かし方</h4><p>brew install temporal のあと、temporal server start-dev で、開発用のサーバーを起動し、Go または Java のサンプルを動かします。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 142" role="img" aria-label="代表例は、公式の例と、最小の動かし方です。 公式の例：注文処理の Workflow です。公式は、Workflow Type の例として、order processing と customer onboarding を挙げます。Activity の例は、他のサービスの呼び出し、メディアの変換、メールの送信、ユーザー情報の更新、クレジットカードの支払いです。 最小の動かし方：brew install temporal のあと、temporal server start-dev で、開発用のサーバーを起動し、Go または Java のサンプルを動かします。">
+<rect class="box" x="20.0" y="10" width="412.0" height="122" rx="6"><title>公式の例</title></rect>
+<text class="t-strong" x="34.0" y="32">公式の例</text>
+<text x="34.0" y="56">注文処理の Workflow です。公式は、Workflow Type の例として、</text>
+<text x="34.0" y="74">order processing と customer onboarding を挙げます。</text>
+<text x="34.0" y="92">Activity の例は、他のサービスの呼び出し、メディアの変換、メー</text>
+<text x="34.0" y="110">ルの送信、ユーザー情報の更新、クレジットカードの支払いです。</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="122" rx="6"><title>最小の動かし方</title></rect>
+<text class="t-strong" x="462.0" y="32">最小の動かし方</text>
+<text x="462.0" y="56">brew install temporal のあと、temporal server start-dev で、</text>
+<text x="462.0" y="74">開発用のサーバーを起動し、Go または Java のサンプルを動かしま</text>
+<text x="462.0" y="92">す。</text>
+</svg>
+</div>
+<figcaption>代表例は、公式の例と、最小の動かし方です。</figcaption>
+</figure>
 <h3>使いどころ</h3>
 <p class="slide-claim">長く、複数の段階があり、途中で失敗しうる処理に向きます（公式の説明から、筆者がまとめたもの）。</p>
-<div class="cards"><div class="card"><h4>長い処理</h4><p>長く、複数の段階があり、途中で失敗しうる処理です（支払い、注文の処理など）。</p></div><div class="card"><h4>待ちを含む処理</h4><p>人の承認や、数日の待ちを含む処理です。</p></div><div class="card"><h4>補償の処理</h4><p>失敗したときに、前の段階を取り消す補償の処理です（Saga パターン）。</p></div><div class="card"><h4>バックグラウンドジョブ</h4><p>Standalone Activity を、ジョブのキューとして使います。</p></div><div class="card"><h4>AI エージェント</h4><p>AI エージェントの、長く、失敗しやすい呼び出しの連続です。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 208" role="img" aria-label="長い処理、待ちを含む処理、補償の処理などで使います。 長い処理：長く、複数の段階があり、途中で失敗しうる処理です（支払い、注文の処理など）。 待ちを含む処理：人の承認や、数日の待ちを含む処理です。 補償の処理：失敗したときに、前の段階を取り消す補償の処理です（Saga パターン）。 バックグラウンドジョブ：Standalone Activity を、ジョブのキューとして使います。 AI エージェント：AI エージェントの、長く、失敗しやすい呼び出しの連続です。">
+<rect class="box" x="20.0" y="10" width="269.3" height="86" rx="6"><title>長い処理</title></rect>
+<text class="t-strong" x="34.0" y="32">長い処理</text>
+<text x="34.0" y="56">長く、複数の段階があり、途中で失敗しう</text>
+<text x="34.0" y="74">る処理です（支払い、注文の処理など）。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="86" rx="6"><title>待ちを含む処理</title></rect>
+<text class="t-strong" x="319.3" y="32">待ちを含む処理</text>
+<text x="319.3" y="56">人の承認や、数日の待ちを含む処理です。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="86" rx="6"><title>補償の処理</title></rect>
+<text class="t-strong" x="604.7" y="32">補償の処理</text>
+<text x="604.7" y="56">失敗したときに、前の段階を取り消す補償</text>
+<text x="604.7" y="74">の処理です（Saga パターン）。</text>
+<rect class="box" x="20.0" y="112" width="269.3" height="86" rx="6"><title>バックグラウンドジョブ</title></rect>
+<text class="t-strong" x="34.0" y="134">バックグラウンドジョブ</text>
+<text x="34.0" y="158">Standalone Activity を、ジョブのキュー</text>
+<text x="34.0" y="176">として使います。</text>
+<rect class="box" x="305.3" y="112" width="269.3" height="86" rx="6"><title>AI エージェント</title></rect>
+<text class="t-strong" x="319.3" y="134">AI エージェント</text>
+<text x="319.3" y="158">AI エージェントの、長く、失敗しやすい</text>
+<text x="319.3" y="176">呼び出しの連続です。</text>
+</svg>
+</div>
+<figcaption>長い処理、待ちを含む処理、補償の処理などで使います。</figcaption>
+</figure>
 <h3>限界と注意</h3>
 <p class="slide-claim">Workflow のコードは決定的である必要があり、自前運用には、既定の制限と運用の負担があります。</p>
-<div class="cards"><div class="card"><h4>決定的であること</h4><p>Workflow のコードは、決定的である必要があります。時刻、乱数、ネットワーク呼び出しを、直接書かきません。</p></div><div class="card"><h4>自前運用の既定の制限</h4><p>ペイロードは 2 MB でエラー（512 KB で警告）、gRPC のメッセージは 4 MB、1つの Workflow の履歴は 50 MB または 51,200 イベントでエラー、同時に未完了の Activity などは 2,000です（性能のためには 500 以下を推奨）。</p></div><div class="card"><h4>規模（提供元の記述）</h4><p>1つの Worker は、更新の頻度を扱える限り、数百万の未完了の Workflow Execution を扱えます。遅延は少し増えます。</p></div><div class="card"><h4>データの保護</h4><p>既定では、履歴のデータが、サービス側で保存時に読めます。Data Converter で暗号化します。通信は mTLS、認可はプラグインで設定できます。</p></div><div class="card"><h4>運用</h4><p>自前で運用すると、データベース、可視性ストア、各サービスの運用が要ります。クラウド版は、それを提供元が運用します。</p></div><div class="card"><h4>最新のサーバー</h4><p>v1.32.2です（2026年11月2日公開）。リリースノートに、脆弱性の修正が含まれると書かれています（内容は未確認）。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 316" role="img" aria-label="コードは決定的である必要があり、自前の運用には制限と手間があります。 決定的であること：Workflow のコードは、決定的である必要があります。時刻、乱数、ネットワーク呼び出しを、直接書かきません。 自前運用の既定の制限：ペイロードは 2 MB でエラー（512 KB で警告）、gRPC のメッセージは 4 MB、1つの Workflow の履歴は 50 MB または 51,200 イベントでエラー、同時に未完了の Activity などは 2,000です（性能のためには 500 以下を推奨）。 規模（提供元の記述）：1つの Worker は、更新の頻度を扱える限り、数百万の未完了の Workflow Execution を扱えます。遅延は少し増えます。 データの保護：既定では、履歴のデータが、サービス側で保存時に読めます。Data Converter で暗号化します。通信は mTLS、認可はプラグインで設定できます。 運用：自前で運用すると、データベース、可視性ストア、各サービスの運用が要ります。クラウド版は、それを提供元が運用します。 最新のサーバー：v1.32.2です（2026年11月2日公開）。リリースノートに、脆弱性の修正が含まれると書かれています（内容は未確認）。">
+<rect class="box" x="20.0" y="10" width="269.3" height="158" rx="6"><title>決定的であること</title></rect>
+<text class="t-strong" x="34.0" y="32">決定的であること</text>
+<text x="34.0" y="56">Workflow のコードは、決定的である必要</text>
+<text x="34.0" y="74">があります。時刻、乱数、ネットワーク呼</text>
+<text x="34.0" y="92">び出しを、直接書かきません。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="158" rx="6"><title>自前運用の既定の制限</title></rect>
+<text class="t-strong" x="319.3" y="32">自前運用の既定の制限</text>
+<text x="319.3" y="56">ペイロードは 2 MB でエラー（512 KB で</text>
+<text x="319.3" y="74">警告）、gRPC のメッセージは 4 MB、1つ</text>
+<text x="319.3" y="92">の Workflow の履歴は 50 MB または 51,</text>
+<text x="319.3" y="110">200 イベントでエラー、同時に未完了の</text>
+<text x="319.3" y="128">Activity などは 2,000です（性能のため</text>
+<text x="319.3" y="146">には 500 以下を推奨）。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="158" rx="6"><title>規模（提供元の記述）</title></rect>
+<text class="t-strong" x="604.7" y="32">規模（提供元の記述）</text>
+<text x="604.7" y="56">1つの Worker は、更新の頻度を扱える限</text>
+<text x="604.7" y="74">り、数百万の未完了の Workflow</text>
+<text x="604.7" y="92">Execution を扱えます。遅延は少し増え</text>
+<text x="604.7" y="110">ます。</text>
+<rect class="box" x="20.0" y="184" width="269.3" height="122" rx="6"><title>データの保護</title></rect>
+<text class="t-strong" x="34.0" y="206">データの保護</text>
+<text x="34.0" y="230">既定では、履歴のデータが、サービス側で</text>
+<text x="34.0" y="248">保存時に読めます。Data Converter で</text>
+<text x="34.0" y="266">暗号化します。通信は mTLS、認可はプラ</text>
+<text x="34.0" y="284">グインで設定できます。</text>
+<rect class="box" x="305.3" y="184" width="269.3" height="122" rx="6"><title>運用</title></rect>
+<text class="t-strong" x="319.3" y="206">運用</text>
+<text x="319.3" y="230">自前で運用すると、データベース、可視性</text>
+<text x="319.3" y="248">ストア、各サービスの運用が要ります。ク</text>
+<text x="319.3" y="266">ラウド版は、それを提供元が運用します。</text>
+<rect class="box" x="590.7" y="184" width="269.3" height="122" rx="6"><title>最新のサーバー</title></rect>
+<text class="t-strong" x="604.7" y="206">最新のサーバー</text>
+<text x="604.7" y="230">v1.32.2です（2026年11月2日公開）。リ</text>
+<text x="604.7" y="248">リースノートに、脆弱性の修正が含まれる</text>
+<text x="604.7" y="266">と書かれています（内容は未確認）。</text>
+</svg>
+</div>
+<figcaption>コードは決定的である必要があり、自前の運用には制限と手間があります。</figcaption>
+</figure>
 <h2>読むときの注意</h2>
 <ul>
 <li>2026年11月25日時点の、公式の文書にもとづきます。機能や制限は、版で変わります。</li>

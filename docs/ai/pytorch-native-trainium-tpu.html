@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,11 +238,28 @@ main.wrap { padding-top: 32px; }
 <p>10月27日には、Oracle と Google が、<strong>2027年から Oracle Cloud で Google の TPU を提供する</strong>と発表しました。ただし、性能の数字はすべて、公開した会社自身のものです。独立した検証は、読んだ原本からは確認できませんでした。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">2<small>つ</small></p><p class="stat-label">NVIDIA 以外のチップ向けに公開された、PyTorch のネイティブな実装（Trainium 向けと TPU 向け）</p></div>
-<div class="stat"><p class="stat-value">4,917</p><p class="stat-label">TorchTPU の検証で使った Hugging Face のモデル数（Google の数字。落ちずに動いたのは98%）</p></div>
-<div class="stat"><p class="stat-value">2027<small>年</small></p><p class="stat-label">Oracle Cloud が Google TPU の提供を始める予定の年（暦年中）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。2つ：NVIDIA 以外のチップ向けに公開された、PyTorch のネイティブな実装（Trainium 向けと TPU 向け）。4,917：TorchTPU の検証で使った Hugging Face のモデル数（Google の数字。落ちずに動いたのは98%）。2027年：Oracle Cloud が Google TPU の提供を始める予定の年（暦年中）。">
+<rect class="box" x="20.0" y="10" width="266.7" height="124" rx="6"><title>2つ</title></rect>
+<text class="t-number" x="36.0" y="46">2<tspan class="t-small">つ</tspan></text>
+<text class="t-small" x="36.0" y="72">NVIDIA 以外のチップ向けに公開された、</text>
+<text class="t-small" x="36.0" y="90">PyTorch のネイティブな実装（Trainium 向</text>
+<text class="t-small" x="36.0" y="108">けと TPU 向け）</text>
+<rect class="box" x="306.7" y="10" width="266.7" height="124" rx="6"><title>4,917</title></rect>
+<text class="t-number" x="322.7" y="46">4,917</text>
+<text class="t-small" x="322.7" y="72">TorchTPU の検証で使った Hugging Face の</text>
+<text class="t-small" x="322.7" y="90">モデル数（Google の数字。落ちずに動いたの</text>
+<text class="t-small" x="322.7" y="108">は98%）</text>
+<rect class="box" x="593.3" y="10" width="266.7" height="124" rx="6"><title>2027年</title></rect>
+<text class="t-number" x="609.3" y="46">2027<tspan class="t-small">年</tspan></text>
+<text class="t-small" x="609.3" y="72">Oracle Cloud が Google TPU の提供を始め</text>
+<text class="t-small" x="609.3" y="90">る予定の年（暦年中）</text>
+</svg>
 </div>
+<figcaption>NVIDIA 以外のチップ向けに、PyTorch のネイティブの対応が2つ公開されました。</figcaption>
+</figure>
 
 <h2>背景：なぜ「PyTorch のまま」が要点なのか</h2>
 
@@ -285,11 +288,41 @@ main.wrap { padding-top: 32px; }
 
 <h2>TorchNeuron（AWS）：公開ベータ</h2>
 
-<div class="cards">
-<div class="card"><h3>使い方</h3><p>モデルを <code>.to('neuron')</code> に置くと、Trainium で動きます。torch.compile は、バックエンドに neuron を指定します。<code>torch.nn</code>、<code>torch.distributed</code>、<code>torch.profiler</code> などの標準の API が、neuron のデバイスで動きます。PyTorch の自動読み込みで登録されるため、専用の import は要りません。対象は PyTorch 2.14 で、それより前の XLA ベースの torch-neuronx は、別の系統として提供が続きます。</p></div>
-<div class="card"><h3>実行方式</h3><p>eager は、演算ごとに実行ファイル（NEFF）を作って動かします。torch.compile は、Dynamo で計算グラフを捕まえ、Neuron のコンパイラが NEFF にします。adaptive eager は、小さな部分グラフをまとめて作る実験的な方式で、既定では無効です。</p></div>
-<div class="card"><h3>独自のカーネル</h3><p>NKI で、eager と torch.compile の両方に独自の演算を足せます。学習で使うには、backward 側の実装（register_autograd）が要ります。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 268" role="img" aria-label="TorchNeuron では、モデルを neuron に置くだけで Trainium で動き、独自のカーネルも足せます。 使い方：モデルを .to(&#x27;neuron&#x27;) に置くと、Trainium で動きます。torch.compile は、バックエンドに neuron を指定します。torch.nn、torch.distributed、torch.profiler などの標準の API が、neuron のデバイスで動きます。PyTorch の自動読み込みで登録されるため、専用の import は要りません。対象は PyTorch 2.14 で、それより前の XLA ベースの torch-neuronx は、別の系統として提供が続きます。 実行方式：eager は、演算ごとに実行ファイル（NEFF）を作って動かします。torch.compile は、Dynamo で計算グラフを捕まえ、Neuron のコンパイラが NEFF にします。adaptive eager は、小さな部分グラフをまとめて作る実験的な方式で、既定では無効です。 独自のカーネル：NKI で、eager と torch.compile の両方に独自の演算を足せます。学習で使うには、backward 側の実装（register_autograd）が要ります。">
+<rect class="box" x="20.0" y="10" width="269.3" height="248" rx="6"><title>使い方</title></rect>
+<text class="t-strong" x="34.0" y="32">使い方</text>
+<text x="34.0" y="56">モデルを .to(&#x27;neuron&#x27;) に置くと、</text>
+<text x="34.0" y="74">Trainium で動きます。torch.compile</text>
+<text x="34.0" y="92">は、バックエンドに neuron を指定します。</text>
+<text x="34.0" y="110">torch.nn、torch.distributed、</text>
+<text x="34.0" y="128">torch.profiler などの標準の API が、</text>
+<text x="34.0" y="146">neuron のデバイスで動きます。PyTorch</text>
+<text x="34.0" y="164">の自動読み込みで登録されるため、専用の</text>
+<text x="34.0" y="182">import は要りません。対象は PyTorch</text>
+<text x="34.0" y="200">2.14 で、それより前の XLA ベースの</text>
+<text x="34.0" y="218">torch-neuronx は、別の系統として提供</text>
+<text x="34.0" y="236">が続きます。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="248" rx="6"><title>実行方式</title></rect>
+<text class="t-strong" x="319.3" y="32">実行方式</text>
+<text x="319.3" y="56">eager は、演算ごとに実行ファイル</text>
+<text x="319.3" y="74">（NEFF）を作って動かします。</text>
+<text x="319.3" y="92">torch.compile は、Dynamo で計算グラ</text>
+<text x="319.3" y="110">フを捕まえ、Neuron のコンパイラが</text>
+<text x="319.3" y="128">NEFF にします。adaptive eager は、小</text>
+<text x="319.3" y="146">さな部分グラフをまとめて作る実験的な方</text>
+<text x="319.3" y="164">式で、既定では無効です。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="248" rx="6"><title>独自のカーネル</title></rect>
+<text class="t-strong" x="604.7" y="32">独自のカーネル</text>
+<text x="604.7" y="56">NKI で、eager と torch.compile の両</text>
+<text x="604.7" y="74">方に独自の演算を足せます。学習で使うに</text>
+<text x="604.7" y="92">は、backward 側の実装</text>
+<text x="604.7" y="110">（register_autograd）が要ります。</text>
+</svg>
 </div>
+<figcaption>TorchNeuron では、モデルを neuron に置くだけで Trainium で動き、独自のカーネルも足せます。</figcaption>
+</figure>
 
 <h3>制限と検証</h3>
 
@@ -302,10 +335,27 @@ main.wrap { padding-top: 32px; }
 
 <h2>TorchTPU（Google）：開発中のオープンソース</h2>
 
-<div class="cards">
-<div class="card"><h3>設計の原則</h3><p>PyTorch の実行環境に JAX を持ち込まない。eager を堅くする。torch.compile は Dynamo ベースで、JAX のコンパイルに近い性能を目指す。DDP、FSDP、DTensor などの分散に対応する。移植は <code>model.to("cuda")</code> を <code>model.to("tpu")</code> に替える程度を目指します。ただし、最高性能は、形状や分割が GPU 向けに偏っているため、それだけでは出ないと書いています。</p></div>
-<div class="card"><h3>対応の範囲</h3><p>eager と compiled の両方。約450の Aten 演算。JAX/Pallas と Helion で独自のカーネルが書けます。Hugging Face の Transformers v5、Diffusers、Kernels と連携し、ダウンロード上位5,000のモデルが、そのまま動くと書いています。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 178" role="img" aria-label="TorchTPU は、設計の原則を決めたうえで、対応の範囲を広げている途中です。 設計の原則：PyTorch の実行環境に JAX を持ち込まない。eager を堅くする。torch.compile は Dynamo ベースで、JAX のコンパイルに近い性能を目指す。DDP、FSDP、DTensor などの分散に対応する。移植は model.to(&quot;cuda&quot;) を model.to(&quot;tpu&quot;) に替える程度を目指します。ただし、最高性能は、形状や分割が GPU 向けに偏っているため、それだけでは出ないと書いています。 対応の範囲：eager と compiled の両方。約450の Aten 演算。JAX/Pallas と Helion で独自のカーネルが書けます。Hugging Face の Transformers v5、Diffusers、Kernels と連携し、ダウンロード上位5,000のモデルが、そのまま動くと書いています。">
+<rect class="box" x="20.0" y="10" width="412.0" height="158" rx="6"><title>設計の原則</title></rect>
+<text class="t-strong" x="34.0" y="32">設計の原則</text>
+<text x="34.0" y="56">PyTorch の実行環境に JAX を持ち込まない。eager を堅くする。</text>
+<text x="34.0" y="74">torch.compile は Dynamo ベースで、JAX のコンパイルに近い性能</text>
+<text x="34.0" y="92">を目指す。DDP、FSDP、DTensor などの分散に対応する。移植は</text>
+<text x="34.0" y="110">model.to(&quot;cuda&quot;) を model.to(&quot;tpu&quot;) に替える程度を目指しま</text>
+<text x="34.0" y="128">す。ただし、最高性能は、形状や分割が GPU 向けに偏っているため、</text>
+<text x="34.0" y="146">それだけでは出ないと書いています。</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="158" rx="6"><title>対応の範囲</title></rect>
+<text class="t-strong" x="462.0" y="32">対応の範囲</text>
+<text x="462.0" y="56">eager と compiled の両方。約450の Aten 演算。JAX/Pallas と</text>
+<text x="462.0" y="74">Helion で独自のカーネルが書けます。Hugging Face の</text>
+<text x="462.0" y="92">Transformers v5、Diffusers、Kernels と連携し、ダウンロード</text>
+<text x="462.0" y="110">上位5,000のモデルが、そのまま動くと書いています。</text>
+</svg>
 </div>
+<figcaption>TorchTPU は、設計の原則を決めたうえで、対応の範囲を広げている途中です。</figcaption>
+</figure>
 
 <h3>検証の数字（Google）</h3>
 

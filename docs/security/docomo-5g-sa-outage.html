@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,32 @@ main.wrap { padding-top: 32px; }
 <p>復旧の報で公表された原因は、1・2回目が5G SA の契約者を収容する交換機の輻輳（要求が集中して処理しきれなくなること）、3回目が同じ交換機への通信の集中。不正アクセスやサイバー攻撃を示す事象は、3回とも、確認されていない、としている。影響を受けなかったのも3回とも同じで、5G SA の契約者以外の 5G と 4G のサービス、ドコモの回線を使う MVNO、緊急通報。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">3<small>回</small></p><p class="stat-label">5G SA の障害（11月5日、11日、16日）</p></div>
-<div class="stat"><p class="stat-value">14<small>時間</small></p><p class="stat-label">1回目の障害が続いた時間（11月5日11時18分ごろ〜6日1時20分ごろ）</p></div>
-<div class="stat"><p class="stat-value">8<small>時間43分</small></p><p class="stat-label">2回目の障害が続いた時間（11月11日10時34分〜19時17分）</p></div>
-<div class="stat"><p class="stat-value">0<small>件</small></p><p class="stat-label">不正アクセスやサイバー攻撃を示す事象（3回とも確認されていない）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。3回：5G SA の障害（11月5日、11日、16日）。14時間：1回目の障害が続いた時間（11月5日11時18分ごろ〜6日1時20分ごろ）。8時間43分：2回目の障害が続いた時間（11月11日10時34分〜19時17分）。0件：不正アクセスやサイバー攻撃を示す事象（3回とも確認されていない）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>3回</title></rect>
+<text class="t-number" x="36.0" y="46">3<tspan class="t-small">回</tspan></text>
+<text class="t-small" x="36.0" y="72">5G SA の障害（11月5日、11日、</text>
+<text class="t-small" x="36.0" y="90">16日）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>14時間</title></rect>
+<text class="t-number" x="251.0" y="46">14<tspan class="t-small">時間</tspan></text>
+<text class="t-small" x="251.0" y="72">1回目の障害が続いた時間（11月</text>
+<text class="t-small" x="251.0" y="90">5日11時18分ごろ〜6日1時20分</text>
+<text class="t-small" x="251.0" y="108">ごろ）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>8時間43分</title></rect>
+<text class="t-number" x="466.0" y="46">8<tspan class="t-small">時間43分</tspan></text>
+<text class="t-small" x="466.0" y="72">2回目の障害が続いた時間（11月</text>
+<text class="t-small" x="466.0" y="90">11日10時34分〜19時17分）</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>0件</title></rect>
+<text class="t-number" x="681.0" y="46">0<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="681.0" y="72">不正アクセスやサイバー攻撃を</text>
+<text class="t-small" x="681.0" y="90">示す事象（3回とも確認されてい</text>
+<text class="t-small" x="681.0" y="108">ない）</text>
+</svg>
 </div>
+<figcaption>5G SA の障害は3回起き、どれもサイバー攻撃を示す事象は確認されていません。</figcaption>
+</figure>
 
 <h2>1回目：11月5日（約14時間）</h2>
 

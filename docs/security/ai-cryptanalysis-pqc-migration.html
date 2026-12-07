@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -337,7 +323,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>評価と方針は書かれていますが、どの暗号が、いつまでに、どう変わるかは書かれていません。</figcaption>
 </figure>
 <details class="slide-detail"><summary>評価・今の脅威の程度・求めていること／声明に「ない」ことを確かめた範囲（2項目）を開く</summary>
-<div class="cards"><div class="card"><h4>評価</h4><p>最先端の AI モデルが、数学の未解決の問題を解いてきており、それが通信などを守る暗号に「実際の意味」を持つ、と書きます。米国の AI 企業が「現在使われている一部の暗号の安全性に影響する発見」を公表した、とも書きます。</p></div><div class="card"><h4>今の脅威の程度</h4><p>AI 企業と相談した現在の評価として、最近の進展は、その暗号への「差し迫った広範な脅威ではない」としています。</p></div><div class="card"><h4>求めていること</h4><p>AI の急速な進展を踏まえ、産業界と政府が協力して、デジタル基盤とサイバーセキュリティの能力を「速やかに」更新すべきだ、と書きます。</p></div></div>
+<ul>
+<li><strong>評価</strong>：最先端の AI モデルが、数学の未解決の問題を解いてきており、それが通信などを守る暗号に「実際の意味」を持つ、と書きます。米国の AI 企業が「現在使われている一部の暗号の安全性に影響する発見」を公表した、とも書きます。</li>
+<li><strong>今の脅威の程度</strong>：AI 企業と相談した現在の評価として、最近の進展は、その暗号への「差し迫った広範な脅威ではない」としています。</li>
+<li><strong>求めていること</strong>：AI の急速な進展を踏まえ、産業界と政府が協力して、デジタル基盤とサイバーセキュリティの能力を「速やかに」更新すべきだ、と書きます。</li>
+</ul>
 <ul>
 <li>確かめたのは、ホワイトハウスのサイトに載る声明の本文（2ページ）です。同じ日に出たとされる NSA の勧告は、NSA の公式ページが自動取得を拒否したため、読めていません。</li>
 <li>声明は、どの企業の、どの発見かを書いていません。報道や解説にある企業名や技術の名前は、この声明からは確認できません。</li>
@@ -367,7 +357,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>どちらも、実際に動いているシステムには当たりません。HAWK は候補の方式で、AES は10回の処理のうち7回に縮めた版です。</figcaption>
 </figure>
 <details class="slide-detail"><summary>HAWK・AES・費用と検証／発見の過程と、Anthropic が書く含意（3項目）を開く</summary>
-<div class="cards"><div class="card"><h4>HAWK</h4><p>NIST の追加署名方式の公募の、第3ラウンドの候補です。Anthropic は、約60時間の作業で、鍵の回復に必要な量を約半分にする攻撃を見つけた、と述べます。攻撃は HAWK 専用で、ほかの NIST の耐量子の候補や格子暗号一般には影響しない、と書いています。</p></div><div class="card"><h4>AES</h4><p>10回の処理のうち7回に縮めた版が対象で、全体を破るものではありません。Anthropic は、全体を破る場合でも実施に数億ドルかかり、似た方式には影響しない、と脚注で書きます。</p></div><div class="card"><h4>費用と検証</h4><p>それぞれ約10万ドルの API の費用がかかった、と述べます。AES の結果は、発見に約1週間、2人の研究者が正しさを確かめるのに約1か月かかった、と書いています。</p></div></div>
+<ul>
+<li><strong>HAWK</strong>：NIST の追加署名方式の公募の、第3ラウンドの候補です。Anthropic は、約60時間の作業で、鍵の回復に必要な量を約半分にする攻撃を見つけた、と述べます。攻撃は HAWK 専用で、ほかの NIST の耐量子の候補や格子暗号一般には影響しない、と書いています。</li>
+<li><strong>AES</strong>：10回の処理のうち7回に縮めた版が対象で、全体を破るものではありません。Anthropic は、全体を破る場合でも実施に数億ドルかかり、似た方式には影響しない、と脚注で書きます。</li>
+<li><strong>費用と検証</strong>：それぞれ約10万ドルの API の費用がかかった、と述べます。AES の結果は、発見に約1週間、2人の研究者が正しさを確かめるのに約1か月かかった、と書いています。</li>
+</ul>
 <ul>
 <li>発見の過程：HAWK は人が最小限の助言をしながらの半自律、AES は、研究者が作った枠組みの上で、ほぼ自律で見つけた、と書いています。AES では、出力のトークンが合計で10億に達した、と述べます。</li>
 <li>含意：Anthropic は、AI で仕様を見直すことは、新しい暗号の標準を作る上で強力な道具になると考える一方、AI が暗号の設計の欠陥を、人の専門家の見直しをすり抜けたものまで見つけうる、と述べます。</li>

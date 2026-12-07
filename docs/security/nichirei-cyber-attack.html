@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,11 +238,25 @@ main.wrap { padding-top: 32px; }
 <p>その後、<strong>9月18日の第7報で、個人情報の漏えいを確認した</strong>と公表しています。攻撃の手口やランサムウェアかどうかは、公表されていません。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">11<small>日</small></p><p class="stat-label">システムの遮断（7月13日）から、全拠点の通常稼働（7月24日）まで</p></div>
-<div class="stat"><p class="stat-value">7<small>回</small></p><p class="stat-label">公式の公表（第1報〜第7報）</p></div>
-<div class="stat"><p class="stat-value">43,709<small>件</small></p><p class="stat-label">漏えいが確認された従業員・家族・求職者などの情報（最多の区分）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="数字で見る。11日：システムの遮断（7月13日）から、全拠点の通常稼働（7月24日）まで。7回：公式の公表（第1報〜第7報）。43,709件：漏えいが確認された従業員・家族・求職者などの情報（最多の区分）。">
+<rect class="box" x="20.0" y="10" width="266.7" height="106" rx="6"><title>11日</title></rect>
+<text class="t-number" x="36.0" y="46">11<tspan class="t-small">日</tspan></text>
+<text class="t-small" x="36.0" y="72">システムの遮断（7月13日）から、全拠点の通</text>
+<text class="t-small" x="36.0" y="90">常稼働（7月24日）まで</text>
+<rect class="box" x="306.7" y="10" width="266.7" height="106" rx="6"><title>7回</title></rect>
+<text class="t-number" x="322.7" y="46">7<tspan class="t-small">回</tspan></text>
+<text class="t-small" x="322.7" y="72">公式の公表（第1報〜第7報）</text>
+<rect class="box" x="593.3" y="10" width="266.7" height="106" rx="6"><title>43,709件</title></rect>
+<text class="t-number" x="609.3" y="46">43,709<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="609.3" y="72">漏えいが確認された従業員・家族・求職者など</text>
+<text class="t-small" x="609.3" y="90">の情報（最多の区分）</text>
+</svg>
 </div>
+<figcaption>システムの遮断から11日で通常稼働に戻り、公表は7回に及びました。</figcaption>
+</figure>
 
 <h2>7つの公表の経過</h2>
 

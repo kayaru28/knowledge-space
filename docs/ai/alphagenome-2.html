@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,21 +238,66 @@ main.wrap { padding-top: 32px; }
 <p>DeepMind は、遺伝子の発現を変える変異を、前の最先端のモデルの<strong>ほぼ2倍</strong>見つけられると書いています。1億を超える個々の細胞のデータ（68の組織にわたる）で学習し、<strong>非商用の研究</strong>には API で、商用の研究には Google Cloud の限定プレビューで提供しています。これは DeepMind 自身の報告です。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">1億<small>超</small></p><p class="stat-label">学習に使った個々の細胞のプロファイル数（本文の別の箇所では 1億700万。68の組織）</p></div>
-<div class="stat"><p class="stat-value">30 vs 16<small>%</small></p><p class="stat-label">TenK10K で、因果の変異を見つけた割合（AlphaGenome 2 と、単一細胞のデータで調整した前のモデル）</p></div>
-<div class="stat"><p class="stat-value">43 vs 23<small>%</small></p><p class="stat-label">同じく、遺伝子への効果の向き（増えるか減るか）を当てた割合</p></div>
-<div class="stat"><p class="stat-value">28<small>種</small></p><p class="stat-label">TenK10K が含む、免疫の細胞の種類</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 162" role="img" aria-label="数字で見る。1億超：学習に使った個々の細胞のプロファイル数（本文の別の箇所では 1億700万。68の組織）。30 vs 16%：TenK10K で、因果の変異を見つけた割合（AlphaGenome 2 と、単一細胞のデータで調整した前のモデル）。43 vs 23%：同じく、遺伝子への効果の向き（増えるか減るか）を当てた割合。28種：TenK10K が含む、免疫の細胞の種類。">
+<rect class="box" x="20.0" y="10" width="195.0" height="142" rx="6"><title>1億超</title></rect>
+<text class="t-number" x="36.0" y="46">1億<tspan class="t-small">超</tspan></text>
+<text class="t-small" x="36.0" y="72">学習に使った個々の細胞のプロ</text>
+<text class="t-small" x="36.0" y="90">ファイル数（本文の別の箇所で</text>
+<text class="t-small" x="36.0" y="108">は 1億700万。68の組織）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="142" rx="6"><title>30 vs 16%</title></rect>
+<text class="t-number" x="251.0" y="46">30 vs 16<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="251.0" y="72">TenK10K で、因果の変異を見つ</text>
+<text class="t-small" x="251.0" y="90">けた割合（AlphaGenome 2 と、</text>
+<text class="t-small" x="251.0" y="108">単一細胞のデータで調整した前</text>
+<text class="t-small" x="251.0" y="126">のモデル）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="142" rx="6"><title>43 vs 23%</title></rect>
+<text class="t-number" x="466.0" y="46">43 vs 23<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="466.0" y="72">同じく、遺伝子への効果の向き</text>
+<text class="t-small" x="466.0" y="90">（増えるか減るか）を当てた割</text>
+<text class="t-small" x="466.0" y="108">合</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="142" rx="6"><title>28種</title></rect>
+<text class="t-number" x="681.0" y="46">28<tspan class="t-small">種</tspan></text>
+<text class="t-small" x="681.0" y="72">TenK10K が含む、免疫の細胞の</text>
+<text class="t-small" x="681.0" y="90">種類</text>
+</svg>
 </div>
+<figcaption>TenK10K では、因果の変異を見つけた割合も、効果の向きを当てた割合も、ほぼ倍になりました。</figcaption>
+</figure>
 
 <h2>何が変わったか</h2>
 
-<div class="cards">
-<div class="card"><h3>条件つきのモデル</h3><p>前のモデルは、100万文字の DNA から、多数の組織・細胞株の実験の結果を、並列に予測していた。今回は、「組織・細胞の種類・状態」のどれかを1つ条件として DNA と一緒に入力し、その条件での効果を予測する。能力が分散して、近い細胞の違いを捉えにくい問題を、設計の変更で改めた、と説明している</p></div>
-<div class="card"><h3>細胞の状態を持ち込める</h3><p>参照用の細胞の種類の一覧から選ぶか、研究者自身の単一細胞の実験から、細胞の状態を表す入力を、その場で作れる。数十個の細胞の遺伝子の活動のデータでも、再学習なしで、新しい細胞の状態に適用できる、と書く</p></div>
-<div class="card"><h3>欠けたデータの補完</h3><p>細胞の状態と出力を分けるため、遺伝子の活動だけを入力しても、染色質へのアクセスのしやすさなど、測っていない性質を予測できる。次にどの実験をするかの優先づけに使える、と書く</p></div>
-<div class="card"><h3>DNA メチル化を追加</h3><p>遺伝子の発現、ヒストンの修飾、染色質へのアクセスのしやすさに加えて、要望の多かった DNA メチル化も予測する</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 280" role="img" aria-label="AlphaGenome 2 は、条件つきのモデルになり、細胞の状態やメチル化を扱えるようになりました。 条件つきのモデル：前のモデルは、100万文字の DNA から、多数の組織・細胞株の実験の結果を、並列に予測していた。今回は、「組織・細胞の種類・状態」のどれかを1つ条件として DNA と一緒に入力し、その条件での効果を予測する。能力が分散して、近い細胞の違いを捉えにくい問題を、設計の変更で改めた、と説明している 細胞の状態を持ち込める：参照用の細胞の種類の一覧から選ぶか、研究者自身の単一細胞の実験から、細胞の状態を表す入力を、その場で作れる。数十個の細胞の遺伝子の活動のデータでも、再学習なしで、新しい細胞の状態に適用できる、と書く 欠けたデータの補完：細胞の状態と出力を分けるため、遺伝子の活動だけを入力しても、染色質へのアクセスのしやすさなど、測っていない性質を予測できる。次にどの実験をするかの優先づけに使える、と書く DNA メチル化を追加：遺伝子の発現、ヒストンの修飾、染色質へのアクセスのしやすさに加えて、要望の多かった DNA メチル化も予測する">
+<rect class="box" x="20.0" y="10" width="412.0" height="140" rx="6"><title>条件つきのモデル</title></rect>
+<text class="t-strong" x="34.0" y="32">条件つきのモデル</text>
+<text x="34.0" y="56">前のモデルは、100万文字の DNA から、多数の組織・細胞株の実験</text>
+<text x="34.0" y="74">の結果を、並列に予測していた。今回は、「組織・細胞の種類・状態」</text>
+<text x="34.0" y="92">のどれかを1つ条件として DNA と一緒に入力し、その条件での効果</text>
+<text x="34.0" y="110">を予測する。能力が分散して、近い細胞の違いを捉えにくい問題を、</text>
+<text x="34.0" y="128">設計の変更で改めた、と説明している</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="140" rx="6"><title>細胞の状態を持ち込める</title></rect>
+<text class="t-strong" x="462.0" y="32">細胞の状態を持ち込める</text>
+<text x="462.0" y="56">参照用の細胞の種類の一覧から選ぶか、研究者自身の単一細胞の実験</text>
+<text x="462.0" y="74">から、細胞の状態を表す入力を、その場で作れる。数十個の細胞の遺</text>
+<text x="462.0" y="92">伝子の活動のデータでも、再学習なしで、新しい細胞の状態に適用で</text>
+<text x="462.0" y="110">きる、と書く</text>
+<rect class="box" x="20.0" y="166" width="412.0" height="104" rx="6"><title>欠けたデータの補完</title></rect>
+<text class="t-strong" x="34.0" y="188">欠けたデータの補完</text>
+<text x="34.0" y="212">細胞の状態と出力を分けるため、遺伝子の活動だけを入力しても、染</text>
+<text x="34.0" y="230">色質へのアクセスのしやすさなど、測っていない性質を予測できる。</text>
+<text x="34.0" y="248">次にどの実験をするかの優先づけに使える、と書く</text>
+<rect class="box" x="448.0" y="166" width="412.0" height="104" rx="6"><title>DNA メチル化を追加</title></rect>
+<text class="t-strong" x="462.0" y="188">DNA メチル化を追加</text>
+<text x="462.0" y="212">遺伝子の発現、ヒストンの修飾、染色質へのアクセスのしやすさに加</text>
+<text x="462.0" y="230">えて、要望の多かった DNA メチル化も予測する</text>
+</svg>
 </div>
+<figcaption>AlphaGenome 2 は、条件つきのモデルになり、細胞の状態やメチル化を扱えるようになりました。</figcaption>
+</figure>
 
 <h2>DeepMind が示す性能</h2>
 

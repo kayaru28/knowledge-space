@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,11 +238,27 @@ main.wrap { padding-top: 32px; }
 <p><strong>Bun 1.4.4</strong>（10月22日）には、Prettier と互換のコード整形ツール <strong>bun fmt</strong> が入りました。Prettier の整形テストの99.1%で出力が一致し、Prettier 本体のリポジトリでは、確認が286倍速かった、と Bun は書いています（Bun の測定です）。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">2027<small>年10月</small></p><p class="stat-label">DuckDB 2.0 LTS のサポートが続く期間の下限（少なくとも）</p></div>
-<div class="stat"><p class="stat-value">99.1<small>%</small></p><p class="stat-label">bun fmt が Prettier 3.9.9 の整形テスト 9,731件のうち、出力が完全に一致した割合</p></div>
-<div class="stat"><p class="stat-value">286<small>倍</small></p><p class="stat-label">Prettier 本体のリポジトリ（2,616ファイル）で、確認（--check）が Prettier より速かった倍率（59.7ミリ秒と17.1秒）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。2027年10月：DuckDB 2.0 LTS のサポートが続く期間の下限（少なくとも）。99.1%：bun fmt が Prettier 3.9.9 の整形テスト 9,731件のうち、出力が完全に一致した割合。286倍：Prettier 本体のリポジトリ（2,616ファイル）で、確認（--check）が Prettier より速かった倍率（59.7ミリ秒と17.1秒）。">
+<rect class="box" x="20.0" y="10" width="266.7" height="124" rx="6"><title>2027年10月</title></rect>
+<text class="t-number" x="36.0" y="46">2027<tspan class="t-small">年10月</tspan></text>
+<text class="t-small" x="36.0" y="72">DuckDB 2.0 LTS のサポートが続く期間の下</text>
+<text class="t-small" x="36.0" y="90">限（少なくとも）</text>
+<rect class="box" x="306.7" y="10" width="266.7" height="124" rx="6"><title>99.1%</title></rect>
+<text class="t-number" x="322.7" y="46">99.1<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="322.7" y="72">bun fmt が Prettier 3.9.9 の整形テスト 9,</text>
+<text class="t-small" x="322.7" y="90">731件のうち、出力が完全に一致した割合</text>
+<rect class="box" x="593.3" y="10" width="266.7" height="124" rx="6"><title>286倍</title></rect>
+<text class="t-number" x="609.3" y="46">286<tspan class="t-small">倍</tspan></text>
+<text class="t-small" x="609.3" y="72">Prettier 本体のリポジトリ（2,616ファイル）</text>
+<text class="t-small" x="609.3" y="90">で、確認（--check）が Prettier より速かっ</text>
+<text class="t-small" x="609.3" y="108">た倍率（59.7ミリ秒と17.1秒）</text>
+</svg>
 </div>
+<figcaption>DuckDB 2.0 LTS は少なくとも2027年10月まで支えられ、bun fmt は Prettier の整形テストの99.1%を通りました。</figcaption>
+</figure>
 
 <h2>DuckDB 2.0 LTS</h2>
 
@@ -276,14 +278,72 @@ main.wrap { padding-top: 32px; }
 
 <h3>主な新機能</h3>
 
-<div class="cards">
-<div class="card"><h3>Quack：サーバーとして使う</h3><p>1.5.3 で導入されたプロトコルが洗練され、性能と安定性が上がりました。<code>quack</code> 拡張でサーバーを立てられ、既定では localhost だけで待ち受けます。他のマシンから接続するには、TLS を終端するリバースプロキシの背後に置くことが推奨されています。新しい <code>CONNECT</code> 文で、リモートの DB へのアタッチと切り替えを1コマンドでできます（PostgreSQL や MySQL も対象）。リモートでは、テーブルを転送せず、サーバーに直接クエリを送る最適化（pushdown）が働きます。</p></div>
-<div class="card"><h3>非同期 I/O</h3><p>Parquet、CSV、ネイティブの格納形式の読み取りに適用されます。I/O の層が問い合わせ処理から独立し、複数の要求を同時に出せます。<code>s3://</code> などのオブジェクトストレージ上のクエリが大きく速くなるとされますが、具体的な倍率は本文にありません。</p></div>
-<div class="card"><h3>VARIANT 型</h3><p>共通の構造を見つけて分解して持ち、圧縮と実行速度を上げる型です。Parquet でも、分解した形での読み書きに対応します。<code>variant_*</code> の関数が加わりました。</p></div>
-<div class="card"><h3>エージェントモード（CLI）</h3><p>コーディングエージェントからの実行を検出して、自動で切り替わります。コンパクトな Markdown の表で出力し、切り詰めを明示し、暴走したクエリを早く止め、エラーを JSON で返します。長いクエリは、実行前に想定の費用を報告します。TPC-H の実験では、モデルが読む DuckDB の出力量が59%減りました。<code>-agent</code> で有効、<code>-no-agent</code> で無効です。</p></div>
-<div class="card"><h3>トリガー</h3><p><code>BEFORE</code>／<code>AFTER</code>、<code>FOR EACH ROW</code>／<code>FOR EACH STATEMENT</code>、<code>REFERENCING OLD/NEW TABLE</code>、イベントごとに複数のトリガー、<code>RETURNING</code> に対応します。制限として、<code>BEFORE ... FOR EACH ROW</code> と <code>UPDATE ... FOR EACH ROW</code> はまだ未対応です。</p></div>
-<div class="card"><h3>PEG パーサ</h3><p>新しい SQL パーサが既定になりました。以前は YACC/Bison の LALR(1) でした。文法の拡張が可能になり、エラーの位置が正確になります。旧パーサには <code>SET enable_legacy_parser = true;</code> で戻せます。意図した差分は、移行ガイドに書かれています。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 514" role="img" aria-label="DuckDB 2.0 は、サーバーとしての利用やエージェントモードなど、6つの新機能を加えました。 Quack：サーバーとして使う：1.5.3 で導入されたプロトコルが洗練され、性能と安定性が上がりました。quack 拡張でサーバーを立てられ、既定では localhost だけで待ち受けます。他のマシンから接続するには、TLS を終端するリバースプロキシの背後に置くことが推奨されています。新しい CONNECT 文で、リモートの DB へのアタッチと切り替えを1コマンドでできます（PostgreSQL や MySQL も対象）。リモートでは、テーブルを転送せず、サーバーに直接クエリを送る最適化（pushdown）が働きます。 非同期 I/O：Parquet、CSV、ネイティブの格納形式の読み取りに適用されます。I/O の層が問い合わせ処理から独立し、複数の要求を同時に出せます。s3:// などのオブジェクトストレージ上のクエリが大きく速くなるとされますが、具体的な倍率は本文にありません。 VARIANT 型：共通の構造を見つけて分解して持ち、圧縮と実行速度を上げる型です。Parquet でも、分解した形での読み書きに対応します。variant_* の関数が加わりました。 エージェントモード（CLI）：コーディングエージェントからの実行を検出して、自動で切り替わります。コンパクトな Markdown の表で出力し、切り詰めを明示し、暴走したクエリを早く止め、エラーを JSON で返します。長いクエリは、実行前に想定の費用を報告します。TPC-H の実験では、モデルが読む DuckDB の出力量が59%減りました。-agent で有効、-no-agent で無効です。 トリガー：BEFORE／AFTER、FOR EACH ROW／FOR EACH STATEMENT、REFERENCING OLD/NEW TABLE、イベントごとに複数のトリガー、RETURNING に対応します。制限として、BEFORE ... FOR EACH ROW と UPDATE ... FOR EACH ROW はまだ未対応です。 PEG パーサ：新しい SQL パーサが既定になりました。以前は YACC/Bison の LALR(1) でした。文法の拡張が可能になり、エラーの位置が正確になります。旧パーサには SET enable_legacy_parser = true; で戻せます。意図した差分は、移行ガイドに書かれています。">
+<rect class="box" x="20.0" y="10" width="269.3" height="266" rx="6"><title>Quack：サーバーとして使う</title></rect>
+<text class="t-strong" x="34.0" y="32">Quack：サーバーとして使う</text>
+<text x="34.0" y="56">1.5.3 で導入されたプロトコルが洗練され、</text>
+<text x="34.0" y="74">性能と安定性が上がりました。quack 拡張</text>
+<text x="34.0" y="92">でサーバーを立てられ、既定では</text>
+<text x="34.0" y="110">localhost だけで待ち受けます。他のマ</text>
+<text x="34.0" y="128">シンから接続するには、TLS を終端する</text>
+<text x="34.0" y="146">リバースプロキシの背後に置くことが推奨</text>
+<text x="34.0" y="164">されています。新しい CONNECT 文で、</text>
+<text x="34.0" y="182">リモートの DB へのアタッチと切り替えを</text>
+<text x="34.0" y="200">1コマンドでできます（PostgreSQL や</text>
+<text x="34.0" y="218">MySQL も対象）。リモートでは、テーブ</text>
+<text x="34.0" y="236">ルを転送せず、サーバーに直接クエリを送</text>
+<text x="34.0" y="254">る最適化（pushdown）が働きます。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="266" rx="6"><title>非同期 I/O</title></rect>
+<text class="t-strong" x="319.3" y="32">非同期 I/O</text>
+<text x="319.3" y="56">Parquet、CSV、ネイティブの格納形式の</text>
+<text x="319.3" y="74">読み取りに適用されます。I/O の層が問</text>
+<text x="319.3" y="92">い合わせ処理から独立し、複数の要求を同</text>
+<text x="319.3" y="110">時に出せます。s3:// などのオブジェクト</text>
+<text x="319.3" y="128">ストレージ上のクエリが大きく速くなると</text>
+<text x="319.3" y="146">されますが、具体的な倍率は本文にありま</text>
+<text x="319.3" y="164">せん。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="266" rx="6"><title>VARIANT 型</title></rect>
+<text class="t-strong" x="604.7" y="32">VARIANT 型</text>
+<text x="604.7" y="56">共通の構造を見つけて分解して持ち、圧縮</text>
+<text x="604.7" y="74">と実行速度を上げる型です。Parquet で</text>
+<text x="604.7" y="92">も、分解した形での読み書きに対応します。</text>
+<text x="604.7" y="110">variant_* の関数が加わりました。</text>
+<rect class="box" x="20.0" y="292" width="269.3" height="212" rx="6"><title>エージェントモード（CLI）</title></rect>
+<text class="t-strong" x="34.0" y="314">エージェントモード（CLI）</text>
+<text x="34.0" y="338">コーディングエージェントからの実行を検</text>
+<text x="34.0" y="356">出して、自動で切り替わります。コンパク</text>
+<text x="34.0" y="374">トな Markdown の表で出力し、切り詰め</text>
+<text x="34.0" y="392">を明示し、暴走したクエリを早く止め、エ</text>
+<text x="34.0" y="410">ラーを JSON で返します。長いクエリは、</text>
+<text x="34.0" y="428">実行前に想定の費用を報告します。</text>
+<text x="34.0" y="446">TPC-H の実験では、モデルが読む</text>
+<text x="34.0" y="464">DuckDB の出力量が59%減りました。</text>
+<text x="34.0" y="482">-agent で有効、-no-agent で無効です。</text>
+<rect class="box" x="305.3" y="292" width="269.3" height="212" rx="6"><title>トリガー</title></rect>
+<text class="t-strong" x="319.3" y="314">トリガー</text>
+<text x="319.3" y="338">BEFORE／AFTER、FOR EACH ROW／</text>
+<text x="319.3" y="356">FOR EACH STATEMENT、</text>
+<text x="319.3" y="374">REFERENCING OLD/NEW TABLE、イ</text>
+<text x="319.3" y="392">ベントごとに複数のトリガー、</text>
+<text x="319.3" y="410">RETURNING に対応します。制限として、</text>
+<text x="319.3" y="428">BEFORE ... FOR EACH ROW と</text>
+<text x="319.3" y="446">UPDATE ... FOR EACH ROW はまだ未対</text>
+<text x="319.3" y="464">応です。</text>
+<rect class="box" x="590.7" y="292" width="269.3" height="212" rx="6"><title>PEG パーサ</title></rect>
+<text class="t-strong" x="604.7" y="314">PEG パーサ</text>
+<text x="604.7" y="338">新しい SQL パーサが既定になりました。</text>
+<text x="604.7" y="356">以前は YACC/Bison の LALR(1) でした。</text>
+<text x="604.7" y="374">文法の拡張が可能になり、エラーの位置が</text>
+<text x="604.7" y="392">正確になります。旧パーサには SET</text>
+<text x="604.7" y="410">enable_legacy_parser = true; で戻せ</text>
+<text x="604.7" y="428">ます。意図した差分は、移行ガイドに書か</text>
+<text x="604.7" y="446">れています。</text>
+</svg>
 </div>
+<figcaption>DuckDB 2.0 は、サーバーとしての利用やエージェントモードなど、6つの新機能を加えました。</figcaption>
+</figure>
 
 <ul>
 <li><strong>拡張の開発・配布</strong>：C API v2 を刷新し（意見募集中）、独自の拡張リポジトリを登録して、署名つきの拡張を配れます。作業中の機能で、構文が変わる可能性があります。</li>
@@ -293,10 +353,23 @@ main.wrap { padding-top: 32px; }
 
 <h3>移行の注意</h3>
 
-<div class="cards">
-<div class="card"><h3>ファイルの互換性は一方向</h3><p>2.0 より前の DuckDB は、<strong>2.0 が作ったデータベースのファイルを読めません</strong>。2.0 は既存のファイルを読み書きでき、そのファイルは旧版でも引き続き読めます。</p></div>
-<div class="card"><h3>検証と待つ時期</h3><p>本番の移行の前に、シャドー環境での検証が推奨されています。ミッションクリティカルな用途では、11月に予定される最初のパッチリリースまで待つことが勧められています。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 124" role="img" aria-label="ファイルの互換性は一方向なので、検証してから移る必要があります。 ファイルの互換性は一方向：2.0 より前の DuckDB は、2.0 が作ったデータベースのファイルを読めません。2.0 は既存のファイルを読み書きでき、そのファイルは旧版でも引き続き読めます。 検証と待つ時期：本番の移行の前に、シャドー環境での検証が推奨されています。ミッションクリティカルな用途では、11月に予定される最初のパッチリリースまで待つことが勧められています。">
+<rect class="box" x="20.0" y="10" width="412.0" height="104" rx="6"><title>ファイルの互換性は一方向</title></rect>
+<text class="t-strong" x="34.0" y="32">ファイルの互換性は一方向</text>
+<text x="34.0" y="56">2.0 より前の DuckDB は、2.0 が作ったデータベースのファイルを</text>
+<text x="34.0" y="74">読めません。2.0 は既存のファイルを読み書きでき、そのファイルは</text>
+<text x="34.0" y="92">旧版でも引き続き読めます。</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="104" rx="6"><title>検証と待つ時期</title></rect>
+<text class="t-strong" x="462.0" y="32">検証と待つ時期</text>
+<text x="462.0" y="56">本番の移行の前に、シャドー環境での検証が推奨されています。ミッ</text>
+<text x="462.0" y="74">ションクリティカルな用途では、11月に予定される最初のパッチリ</text>
+<text x="462.0" y="92">リースまで待つことが勧められています。</text>
+</svg>
 </div>
+<figcaption>ファイルの互換性は一方向なので、検証してから移る必要があります。</figcaption>
+</figure>
 
 <h3>取り除かれる・変わるもの</h3>
 

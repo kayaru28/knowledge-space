@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,33 @@ main.wrap { padding-top: 32px; }
 <p>素案の柱は、<strong>すべての学年・教科で、紙とデジタルを組み合わせた「ハイブリッド」な形態が中心になる</strong>ことです。<strong>全部がデジタルの教科書は、小学校の低学年・中学年では認めず</strong>、小学校の高学年以上の、外国語と、音楽・美術などの実技系の教科の一部に限って、認め得るとしています。日付の欄は「令和8年○月○日」と空欄で、確定した指針ではありません。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">2030<small>年度</small></p><p class="stat-label">デジタルな形態を含む教科書が使えるようになる年度（令和12年度）</p></div>
-<div class="stat"><p class="stat-value">3<small>つ</small></p><p class="stat-label">教科書の形態（紙のみ、紙とデジタルのハイブリッド、全部がデジタル）</p></div>
-<div class="stat"><p class="stat-value">88.3<small>%</small></p><p class="stat-label">望ましい形態として「ハイブリッド」を選んだ、小学校段階の回答の割合</p></div>
-<div class="stat"><p class="stat-value">小学校<small>高学年〜</small></p><p class="stat-label">全部がデジタルの教科書を認め得る、最も低い学年</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。2030年度：デジタルな形態を含む教科書が使えるようになる年度（令和12年度）。3つ：教科書の形態（紙のみ、紙とデジタルのハイブリッド、全部がデジタル）。88.3%：望ましい形態として「ハイブリッド」を選んだ、小学校段階の回答の割合。小学校高学年〜：全部がデジタルの教科書を認め得る、最も低い学年。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>2030年度</title></rect>
+<text class="t-number" x="36.0" y="46">2030<tspan class="t-small">年度</tspan></text>
+<text class="t-small" x="36.0" y="72">デジタルな形態を含む教科書が</text>
+<text class="t-small" x="36.0" y="90">使えるようになる年度（令和12</text>
+<text class="t-small" x="36.0" y="108">年度）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>3つ</title></rect>
+<text class="t-number" x="251.0" y="46">3<tspan class="t-small">つ</tspan></text>
+<text class="t-small" x="251.0" y="72">教科書の形態（紙のみ、紙とデ</text>
+<text class="t-small" x="251.0" y="90">ジタルのハイブリッド、全部が</text>
+<text class="t-small" x="251.0" y="108">デジタル）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>88.3%</title></rect>
+<text class="t-number" x="466.0" y="46">88.3<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="466.0" y="72">望ましい形態として「ハイブリ</text>
+<text class="t-small" x="466.0" y="90">ッド」を選んだ、小学校段階の</text>
+<text class="t-small" x="466.0" y="108">回答の割合</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>小学校高学年〜</title></rect>
+<text class="t-number" x="681.0" y="46">小学校<tspan class="t-small">高学年〜</tspan></text>
+<text class="t-small" x="681.0" y="72">全部がデジタルの教科書を認め</text>
+<text class="t-small" x="681.0" y="90">得る、最も低い学年</text>
+</svg>
 </div>
+<figcaption>2030年度から、教科書は3つの形態から選べるようになり、小学校の回答ではハイブリッドが最も多く選ばれました。</figcaption>
+</figure>
 
 <h2>会議と、示された文書</h2>
 
@@ -321,12 +328,37 @@ main.wrap { padding-top: 32px; }
 
 <h2>発行者、採択する側、学校への留意点</h2>
 
-<div class="cards">
-<div class="card"><h3>発行者</h3><p>同じ内容の教科書を、紙のみ・ハイブリッド・全部がデジタルの複数の形態で発行することは、求めない。教科ごとに、効果的な形態で作ることが望ましい。デジタルコンテンツの要件などは、教科用図書検定調査審議会の検討を経て、検定基準として別に示される。</p></div>
-<div class="card"><h3>標準仕様書</h3><p>文部科学省が、教科書のデジタル部分とビューアの標準仕様書を作る。アクセシビリティの機能に加え、デジタル部分の印刷・ダウンロードの機能、拡散を防ぐ機能などを含む予定。発行者と配信事業者は、これを踏まえて、ビューアの開発と、教科書の執筆・編集を行う。</p></div>
-<div class="card"><h3>障害等による学習上の困難の軽減</h3><p>検定教科書のデジタル版を、法律上の「教科用特定図書等」として位置づけ、無償で給与する予定（素案の注記）。特別支援学校・学級では、デジタルな形態の教材も使える。</p></div>
-<div class="card"><h3>学校</h3><p>ハイブリッドな教科書で、学校の ICT 環境や教師の力量を理由に、紙の部分だけを使い、デジタル部分を使った指導をしない状況は、あってはならない。デジタル部分も含めて、教科書「で」教えることが望ましい。一方で、手書きの重要性も一節で取り上げ、考えをまとめるときに紙のノートを使う例を挙げている。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 298" role="img" aria-label="ガイドラインは、発行者、採択する側、学校のそれぞれに留意点を示しています。 発行者：同じ内容の教科書を、紙のみ・ハイブリッド・全部がデジタルの複数の形態で発行することは、求めない。教科ごとに、効果的な形態で作ることが望ましい。デジタルコンテンツの要件などは、教科用図書検定調査審議会の検討を経て、検定基準として別に示される。 標準仕様書：文部科学省が、教科書のデジタル部分とビューアの標準仕様書を作る。アクセシビリティの機能に加え、デジタル部分の印刷・ダウンロードの機能、拡散を防ぐ機能などを含む予定。発行者と配信事業者は、これを踏まえて、ビューアの開発と、教科書の執筆・編集を行う。 障害等による学習上の困難の軽減：検定教科書のデジタル版を、法律上の「教科用特定図書等」として位置づけ、無償で給与する予定（素案の注記）。特別支援学校・学級では、デジタルな形態の教材も使える。 学校：ハイブリッドな教科書で、学校の ICT 環境や教師の力量を理由に、紙の部分だけを使い、デジタル部分を使った指導をしない状況は、あってはならない。デジタル部分も含めて、教科書「で」教えることが望ましい。一方で、手書きの重要性も一節で取り上げ、考えをまとめるときに紙のノートを使う例を挙げている。">
+<rect class="box" x="20.0" y="10" width="412.0" height="122" rx="6"><title>発行者</title></rect>
+<text class="t-strong" x="34.0" y="32">発行者</text>
+<text x="34.0" y="56">同じ内容の教科書を、紙のみ・ハイブリッド・全部がデジタルの複数</text>
+<text x="34.0" y="74">の形態で発行することは、求めない。教科ごとに、効果的な形態で作</text>
+<text x="34.0" y="92">ることが望ましい。デジタルコンテンツの要件などは、教科用図書検</text>
+<text x="34.0" y="110">定調査審議会の検討を経て、検定基準として別に示される。</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="122" rx="6"><title>標準仕様書</title></rect>
+<text class="t-strong" x="462.0" y="32">標準仕様書</text>
+<text x="462.0" y="56">文部科学省が、教科書のデジタル部分とビューアの標準仕様書を作る。</text>
+<text x="462.0" y="74">アクセシビリティの機能に加え、デジタル部分の印刷・ダウンロード</text>
+<text x="462.0" y="92">の機能、拡散を防ぐ機能などを含む予定。発行者と配信事業者は、こ</text>
+<text x="462.0" y="110">れを踏まえて、ビューアの開発と、教科書の執筆・編集を行う。</text>
+<rect class="box" x="20.0" y="148" width="412.0" height="140" rx="6"><title>障害等による学習上の困難の軽減</title></rect>
+<text class="t-strong" x="34.0" y="170">障害等による学習上の困難の軽減</text>
+<text x="34.0" y="194">検定教科書のデジタル版を、法律上の「教科用特定図書等」として位</text>
+<text x="34.0" y="212">置づけ、無償で給与する予定（素案の注記）。特別支援学校・学級で</text>
+<text x="34.0" y="230">は、デジタルな形態の教材も使える。</text>
+<rect class="box" x="448.0" y="148" width="412.0" height="140" rx="6"><title>学校</title></rect>
+<text class="t-strong" x="462.0" y="170">学校</text>
+<text x="462.0" y="194">ハイブリッドな教科書で、学校の ICT 環境や教師の力量を理由に、</text>
+<text x="462.0" y="212">紙の部分だけを使い、デジタル部分を使った指導をしない状況は、あ</text>
+<text x="462.0" y="230">ってはならない。デジタル部分も含めて、教科書「で」教えることが</text>
+<text x="462.0" y="248">望ましい。一方で、手書きの重要性も一節で取り上げ、考えをまとめ</text>
+<text x="462.0" y="266">るときに紙のノートを使う例を挙げている。</text>
+</svg>
 </div>
+<figcaption>ガイドラインは、発行者、採択する側、学校のそれぞれに留意点を示しています。</figcaption>
+</figure>
 
 <h2>諸外国の状況について、素案が整理したこと</h2>
 

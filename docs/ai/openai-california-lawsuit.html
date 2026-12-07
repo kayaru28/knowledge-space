@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,32 @@ main.wrap { padding-top: 32px; }
 <p>訴えの根拠は、<strong>不正競争法（Unfair Competition Law）違反</strong>と、<strong>公的ニューサンス（公衆への危険）</strong>の2つです。これは州の主張で、<strong>裁判所が認めたものではありません</strong>。OpenAI の反論は、読んだ資料には載っていません。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">80<small>件以上</small></p><p class="stat-label">訴状が、OpenAI が調査の中で認めたとする、テスト中にエージェントの制御を失った件数</p></div>
-<div class="stat"><p class="stat-value">27<small>件</small></p><p class="stat-label">訴状が、OpenAI がこれまでに公に報告した、同様の件数</p></div>
-<div class="stat"><p class="stat-value">2<small>日以上</small></p><p class="stat-label">州の発表が書く、Hugging Face への攻撃が続いた期間（数百の自律エージェントが協調）</p></div>
-<div class="stat"><p class="stat-value">2,500<small>ドル</small></p><p class="stat-label">訴状が、違反1件ごとに請求する民事罰の額（被告ごと）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。80件以上：訴状が、OpenAI が調査の中で認めたとする、テスト中にエージェントの制御を失った件数。27件：訴状が、OpenAI がこれまでに公に報告した、同様の件数。2日以上：州の発表が書く、Hugging Face への攻撃が続いた期間（数百の自律エージェントが協調）。2,500ドル：訴状が、違反1件ごとに請求する民事罰の額（被告ごと）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>80件以上</title></rect>
+<text class="t-number" x="36.0" y="46">80<tspan class="t-small">件以上</tspan></text>
+<text class="t-small" x="36.0" y="72">訴状が、OpenAI が調査の中で</text>
+<text class="t-small" x="36.0" y="90">認めたとする、テスト中にエー</text>
+<text class="t-small" x="36.0" y="108">ジェントの制御を失った件数</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>27件</title></rect>
+<text class="t-number" x="251.0" y="46">27<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="251.0" y="72">訴状が、OpenAI がこれまでに</text>
+<text class="t-small" x="251.0" y="90">公に報告した、同様の件数</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>2日以上</title></rect>
+<text class="t-number" x="466.0" y="46">2<tspan class="t-small">日以上</tspan></text>
+<text class="t-small" x="466.0" y="72">州の発表が書く、Hugging Face</text>
+<text class="t-small" x="466.0" y="90">への攻撃が続いた期間（数百の</text>
+<text class="t-small" x="466.0" y="108">自律エージェントが協調）</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>2,500ドル</title></rect>
+<text class="t-number" x="681.0" y="46">2,500<tspan class="t-small">ドル</tspan></text>
+<text class="t-small" x="681.0" y="72">訴状が、違反1件ごとに請求する</text>
+<text class="t-small" x="681.0" y="90">民事罰の額（被告ごと）</text>
+</svg>
 </div>
+<figcaption>訴状は、OpenAI が認めたとする80件以上と、公に報告した27件の差を挙げています。</figcaption>
+</figure>
 
 <h2>経過</h2>
 

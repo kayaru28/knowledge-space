@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -309,7 +295,12 @@ main.wrap { padding-top: 32px; }
 <figcaption>SKILL.md を読んだだけでは、スキルは有効になりません。ホストが内容を確かめ、必要なら利用者の承認を得てから、モデルの文脈に入れます。</figcaption>
 </figure>
 <details class="slide-detail"><summary>何を渡すか・なぜ必要か・一覧の中身・拡張の宣言／安全に関する決まり（3項目）と、今の対応の状況を開く</summary>
-<div class="cards"><div class="card"><h4>何を渡すか</h4><p>スキルは、SKILL.md を持つディレクトリです。SKILL.md は YAML の先頭情報（name と description は必須）を持ち、参照資料やスクリプトなどを付けられます。形式そのものは、既存の Agent Skills の仕様に任せています。</p></div><div class="card"><h4>なぜ必要か</h4><p>サーバーと、その使い方を教えるスキルが、別々に配布・管理されていた問題を挙げています。サーバーの説明（instructions）は、実際には大きさに限りがあり、875行のスキルは収まらない例として書かれています。</p></div><div class="card"><h4>一覧の中身</h4><p>skills/list は、各スキルの URI、先頭情報、すべてのファイルの URI・SHA-256 のダイジェスト・サイズを返します。結果には、新鮮さを表す ttlMs と cacheScope も付きます。</p></div><div class="card"><h4>拡張の宣言</h4><p>対応するサーバーは、resources と、io.modelcontextprotocol/skills の拡張の両方を宣言する必要があります。宣言を見てから、クライアントが skills/list と skills/get を送ります。</p></div></div>
+<ul>
+<li><strong>何を渡すか</strong>：スキルは、SKILL.md を持つディレクトリです。SKILL.md は YAML の先頭情報（name と description は必須）を持ち、参照資料やスクリプトなどを付けられます。形式そのものは、既存の Agent Skills の仕様に任せています。</li>
+<li><strong>なぜ必要か</strong>：サーバーと、その使い方を教えるスキルが、別々に配布・管理されていた問題を挙げています。サーバーの説明（instructions）は、実際には大きさに限りがあり、875行のスキルは収まらない例として書かれています。</li>
+<li><strong>一覧の中身</strong>：skills/list は、各スキルの URI、先頭情報、すべてのファイルの URI・SHA-256 のダイジェスト・サイズを返します。結果には、新鮮さを表す ttlMs と cacheScope も付きます。</li>
+<li><strong>拡張の宣言</strong>：対応するサーバーは、resources と、io.modelcontextprotocol/skills の拡張の両方を宣言する必要があります。宣言を見てから、クライアントが skills/list と skills/get を送ります。</li>
+</ul>
 <ul>
 <li>スキルの識別は、サーバーの識別と URI の組で行い、名前は一意と限りません。ホストは、登録・承認・キャッシュで、両方を保持しなければなりません（MUST）。</li>
 <li>ホストは、URI の形式（skill:// など）だけで、リソースをスキルだと判断してはなりません（MUST NOT）。</li>
@@ -342,7 +333,12 @@ main.wrap { padding-top: 32px; }
 <figcaption>計画は8か月前に始まり、次の版の計画は、今の版の最後の2か月と重なります。準備ができていない提案は、次の版に回ります。</figcaption>
 </figure>
 <details class="slide-detail"><summary>日程の決まり・遅れの扱い・リリースマネージャー・影響を開く</summary>
-<div class="cards"><div class="card"><h4>日程の決まり</h4><p>公開は、原則、3月と9月の最終火曜日です。各リリース日の横に、提案の期限と SDK のベータの日を示すと書いています。次の版は2027年3月30日で、MCP のバージョンは「2027-03-30」の形です。</p></div><div class="card"><h4>遅れの扱い</h4><p>準備ができていない提案は、全体を遅らせず、後のリリースに回ります。SDK が遅れた場合も、仕様の公開の日は動かさず、その差を記録する、と書いています。</p></div><div class="card"><h4>リリースマネージャー</h4><p>提案の著者や SDK のメンテナーの作業を見渡す役割を、正式に置きました。Luca Chang 氏が、すでにいる2人に加わります。</p></div><div class="card"><h4>影響</h4><p>準備の仕方が変わるだけで、MCP のメッセージやバージョンの交渉は変わらず、既存のクライアントやサーバーで変える点はない、と書いています。バージョンは、これからも日付で表します。</p></div></div>
+<ul>
+<li><strong>日程の決まり</strong>：公開は、原則、3月と9月の最終火曜日です。各リリース日の横に、提案の期限と SDK のベータの日を示すと書いています。次の版は2027年3月30日で、MCP のバージョンは「2027-03-30」の形です。</li>
+<li><strong>遅れの扱い</strong>：準備ができていない提案は、全体を遅らせず、後のリリースに回ります。SDK が遅れた場合も、仕様の公開の日は動かさず、その差を記録する、と書いています。</li>
+<li><strong>リリースマネージャー</strong>：提案の著者や SDK のメンテナーの作業を見渡す役割を、正式に置きました。Luca Chang 氏が、すでにいる2人に加わります。</li>
+<li><strong>影響</strong>：準備の仕方が変わるだけで、MCP のメッセージやバージョンの交渉は変わらず、既存のクライアントやサーバーで変える点はない、と書いています。バージョンは、これからも日付で表します。</li>
+</ul>
 </details>
 <h2>読むときの注意</h2>
 <ul>

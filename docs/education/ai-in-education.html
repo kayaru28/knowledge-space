@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,30 @@ main.wrap { padding-top: 32px; }
 <p>使う人も、動かす場所も、段階も違います。校務AIは実証が始まったところで、効果の数字はまだ公表されていません。大学の導入は11月から。受験アプリはすでに無料で公開されています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">3<small>つ</small></p><p class="stat-label">10/13〜10/15 に発表された、教育でのAIの導入</p></div>
-<div class="stat"><p class="stat-value">2027/3/31</p><p class="stat-label">茨木市の校務AIの実証期間の終わり（振り返りを含む）</p></div>
-<div class="stat"><p class="stat-value">30<small>秒以内</small></p><p class="stat-label">SIRUS が数学の記述答案を採点する時間</p></div>
-<div class="stat"><p class="stat-value">約3,000<small>問</small></p><p class="stat-label">SIRUS に収録されたオリジナル問題</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="数字で見る。3つ：10/13〜10/15 に発表された、教育でのAIの導入。2027/3/31：茨木市の校務AIの実証期間の終わり（振り返りを含む）。30秒以内：SIRUS が数学の記述答案を採点する時間。約3,000問：SIRUS に収録されたオリジナル問題。">
+<rect class="box" x="20.0" y="10" width="195.0" height="106" rx="6"><title>3つ</title></rect>
+<text class="t-number" x="36.0" y="46">3<tspan class="t-small">つ</tspan></text>
+<text class="t-small" x="36.0" y="72">10/13〜10/15 に発表された、</text>
+<text class="t-small" x="36.0" y="90">教育でのAIの導入</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="106" rx="6"><title>2027/3/31</title></rect>
+<text class="t-number" x="251.0" y="46">2027/3/31</text>
+<text class="t-small" x="251.0" y="72">茨木市の校務AIの実証期間の終</text>
+<text class="t-small" x="251.0" y="90">わり（振り返りを含む）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="106" rx="6"><title>30秒以内</title></rect>
+<text class="t-number" x="466.0" y="46">30<tspan class="t-small">秒以内</tspan></text>
+<text class="t-small" x="466.0" y="72">SIRUS が数学の記述答案を採点</text>
+<text class="t-small" x="466.0" y="90">する時間</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="106" rx="6"><title>約3,000問</title></rect>
+<text class="t-number" x="681.0" y="46">約3,000<tspan class="t-small">問</tspan></text>
+<text class="t-small" x="681.0" y="72">SIRUS に収録されたオリジナル</text>
+<text class="t-small" x="681.0" y="90">問題</text>
+</svg>
 </div>
+<figcaption>3日間に、教育での AI の導入が3つ発表されました。</figcaption>
+</figure>
 
 <h2>3つの取り組み</h2>
 
@@ -364,20 +368,86 @@ main.wrap { padding-top: 32px; }
 <figcaption>オンプレミス（自組織の設備）で、ローカル環境で運用するのが特徴です。評価の指標は、情報検索や文書作成に要する時間、回答の有用性、操作性、継続利用意向で、教職員へのアンケートとヒアリングで測ります。</figcaption>
 </figure>
 
-<div class="cards">
-<div class="card"><h3>役割分担</h3><ul><li>茨木市：実証フィールドの提供、教職員へのヒアリングや周知に向けた調整</li><li>NTT西日本：実証全体の調整、生成AIアプリケーションの開発、効果検証</li></ul></div>
-<div class="card"><h3>これから</h3><ul><li>実証で得られた知見や教職員の意見を踏まえ、校務AIの有効性と安全な活用方法を検討する</li><li>業務効率化と働き方改革を進め、児童・生徒と向き合う時間の確保を目指す</li><li>効果を示す数字は、まだ公表されていない</li></ul></div>
-<div class="card"><h3>「全国初」の根拠</h3><ul><li>小中学校の現場で、純国産のプライベートLLMを活用した校務AIの実証であること</li><li>NTT西日本調べ（令和8年9月時点）</li></ul></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="茨木市と NTT 西日本が役割を分けて実証を進め、「全国初」の根拠も示しています。 役割分担：茨木市：実証フィールドの提供、教職員へのヒアリングや周知に向けた調整。NTT西日本：実証全体の調整、生成AIアプリケーションの開発、効果検証 これから：実証で得られた知見や教職員の意見を踏まえ、校務AIの有効性と安全な活用方法を検討する。業務効率化と働き方改革を進め、児童・生徒と向き合う時間の確保を目指す。効果を示す数字は、まだ公表されていない 「全国初」の根拠：小中学校の現場で、純国産のプライベートLLMを活用した校務AIの実証であること。NTT西日本調べ（令和8年9月時点）">
+<rect class="box" x="20.0" y="10" width="269.3" height="176" rx="6"><title>役割分担</title></rect>
+<text class="t-strong" x="34.0" y="32">役割分担</text>
+<text x="34.0" y="56">・</text>
+<text x="46.0" y="56">茨木市：実証フィールドの提供、教職員</text>
+<text x="46.0" y="74">へのヒアリングや周知に向けた調整</text>
+<text x="34.0" y="92">・</text>
+<text x="46.0" y="92">NTT西日本：実証全体の調整、生成AI</text>
+<text x="46.0" y="110">アプリケーションの開発、効果検証</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="176" rx="6"><title>これから</title></rect>
+<text class="t-strong" x="319.3" y="32">これから</text>
+<text x="319.3" y="56">・</text>
+<text x="331.3" y="56">実証で得られた知見や教職員の意見を踏</text>
+<text x="331.3" y="74">まえ、校務AIの有効性と安全な活用方</text>
+<text x="331.3" y="92">法を検討する</text>
+<text x="319.3" y="110">・</text>
+<text x="331.3" y="110">業務効率化と働き方改革を進め、児童・</text>
+<text x="331.3" y="128">生徒と向き合う時間の確保を目指す</text>
+<text x="319.3" y="146">・</text>
+<text x="331.3" y="146">効果を示す数字は、まだ公表されていな</text>
+<text x="331.3" y="164">い</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="176" rx="6"><title>「全国初」の根拠</title></rect>
+<text class="t-strong" x="604.7" y="32">「全国初」の根拠</text>
+<text x="604.7" y="56">・</text>
+<text x="616.7" y="56">小中学校の現場で、純国産のプライベー</text>
+<text x="616.7" y="74">トLLMを活用した校務AIの実証である</text>
+<text x="616.7" y="92">こと</text>
+<text x="604.7" y="110">・</text>
+<text x="616.7" y="110">NTT西日本調べ（令和8年9月時点）</text>
+</svg>
 </div>
+<figcaption>茨木市と NTT 西日本が役割を分けて実証を進め、「全国初」の根拠も示しています。</figcaption>
+</figure>
 
 <h2>大学の全学導入：デジタルハリウッド大学</h2>
 <p>デジタルハリウッド大学は、2026年11月から、全学生と全教職員（専任教員と全職員）が、Anthropic の Claude を使える環境を提供すると発表しました。国内の大学で Claude を全学導入するのは、同大学が初めてです（同大学調べ、2026年10月時点）。</p>
-<div class="cards">
-<div class="card"><h3>使い方</h3><ul><li>大学が発行するアカウントから利用する</li><li>2026年9月1日に運用を始めた、全学AI基盤とキャンパスポータルに連携している</li></ul></div>
-<div class="card"><h3>用途</h3><ul><li>学部：3DCG、VFX、ゲーム、映像、Web デザイン、プログラミング、企画・広報 PR など</li><li>大学院：新規事業の企画や試作、調査・分析、論文執筆の補助など</li><li>研究：文献調査、データ分析、論文・レポート執筆の支援</li><li>運営：授業内外の学習支援、制作過程での壁打ち、事務業務の効率化、学生対応の高度化</li></ul></div>
-<div class="card"><h3>教育方針と規程</h3><ul><li>AI の利用を禁じるのではなく、AI の利用を前提に課題を設計し、成果を評価する方向へ、教育を組み替える</li><li>成果物への AI 利用の申告や、第三者の著作物・個人情報の取り扱いに関する学内規程も整備する</li></ul></div>
-<div class="card"><h3>費用と位置づけ</h3><ul><li>学生は費用負担なく、十分な利用枠で使える環境を整えたとしている。具体的な料金や利用上限の数値は記載がない</li><li>文化庁の「文化芸術活動基盤強化基金」を活用した、クリエイター等の育成支援の一環</li></ul></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 316" role="img" aria-label="デジタルハリウッド大学は、使い方・用途・規程・費用を決めて全学で導入しました。 使い方：大学が発行するアカウントから利用する。2026年9月1日に運用を始めた、全学AI基盤とキャンパスポータルに連携している 用途：学部：3DCG、VFX、ゲーム、映像、Web デザイン、プログラミング、企画・広報 PR など。大学院：新規事業の企画や試作、調査・分析、論文執筆の補助など。研究：文献調査、データ分析、論文・レポート執筆の支援。運営：授業内外の学習支援、制作過程での壁打ち、事務業務の効率化、学生対応の高度化 教育方針と規程：AI の利用を禁じるのではなく、AI の利用を前提に課題を設計し、成果を評価する方向へ、教育を組み替える。成果物への AI 利用の申告や、第三者の著作物・個人情報の取り扱いに関する学内規程も整備する 費用と位置づけ：学生は費用負担なく、十分な利用枠で使える環境を整えたとしている。具体的な料金や利用上限の数値は記載がない。文化庁の「文化芸術活動基盤強化基金」を活用した、クリエイター等の育成支援の一環">
+<rect class="box" x="20.0" y="10" width="412.0" height="158" rx="6"><title>使い方</title></rect>
+<text class="t-strong" x="34.0" y="32">使い方</text>
+<text x="34.0" y="56">・</text>
+<text x="46.0" y="56">大学が発行するアカウントから利用する</text>
+<text x="34.0" y="74">・</text>
+<text x="46.0" y="74">2026年9月1日に運用を始めた、全学AI基盤とキャンパスポータル</text>
+<text x="46.0" y="92">に連携している</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="158" rx="6"><title>用途</title></rect>
+<text class="t-strong" x="462.0" y="32">用途</text>
+<text x="462.0" y="56">・</text>
+<text x="474.0" y="56">学部：3DCG、VFX、ゲーム、映像、Web デザイン、プログラミン</text>
+<text x="474.0" y="74">グ、企画・広報 PR など</text>
+<text x="462.0" y="92">・</text>
+<text x="474.0" y="92">大学院：新規事業の企画や試作、調査・分析、論文執筆の補助など</text>
+<text x="462.0" y="110">・</text>
+<text x="474.0" y="110">研究：文献調査、データ分析、論文・レポート執筆の支援</text>
+<text x="462.0" y="128">・</text>
+<text x="474.0" y="128">運営：授業内外の学習支援、制作過程での壁打ち、事務業務の効率</text>
+<text x="474.0" y="146">化、学生対応の高度化</text>
+<rect class="box" x="20.0" y="184" width="412.0" height="122" rx="6"><title>教育方針と規程</title></rect>
+<text class="t-strong" x="34.0" y="206">教育方針と規程</text>
+<text x="34.0" y="230">・</text>
+<text x="46.0" y="230">AI の利用を禁じるのではなく、AI の利用を前提に課題を設計し、</text>
+<text x="46.0" y="248">成果を評価する方向へ、教育を組み替える</text>
+<text x="34.0" y="266">・</text>
+<text x="46.0" y="266">成果物への AI 利用の申告や、第三者の著作物・個人情報の取り扱</text>
+<text x="46.0" y="284">いに関する学内規程も整備する</text>
+<rect class="box" x="448.0" y="184" width="412.0" height="122" rx="6"><title>費用と位置づけ</title></rect>
+<text class="t-strong" x="462.0" y="206">費用と位置づけ</text>
+<text x="462.0" y="230">・</text>
+<text x="474.0" y="230">学生は費用負担なく、十分な利用枠で使える環境を整えたとしてい</text>
+<text x="474.0" y="248">る。具体的な料金や利用上限の数値は記載がない</text>
+<text x="462.0" y="266">・</text>
+<text x="474.0" y="266">文化庁の「文化芸術活動基盤強化基金」を活用した、クリエイター</text>
+<text x="474.0" y="284">等の育成支援の一環</text>
+</svg>
 </div>
+<figcaption>デジタルハリウッド大学は、使い方・用途・規程・費用を決めて全学で導入しました。</figcaption>
+</figure>
 
 <h2>受験アプリ：SIRUS</h2>
 <p>SIRUS（シルス）は、大学受験生向けの数学記述添削AIアプリです。DeNA の新規事業創出を担う子会社 BAKERU が開発し、DeNA が提供しています。手書きの答案をスマートフォンで撮影すると、30秒以内に部分点まで採点します。</p>

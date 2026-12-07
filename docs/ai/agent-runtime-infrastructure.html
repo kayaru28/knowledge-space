@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -253,12 +239,32 @@ main.wrap { padding-top: 32px; }
 <p>10月21日追記：使う側の例として、デジタル庁が政府職員約18万人向けの「ガバメントAI 源内」で AIエージェントの利用環境を始め、外への送信を止めるなどの制限と、立場ごとの決まり（源内基準）を公表しました。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">5<small>件</small></p><p class="stat-label">9/28〜10/9 に出た、エージェントの実行基盤に関する発表</p></div>
-<div class="stat"><p class="stat-value">約6<small>倍</small></p><p class="stat-label">Cloudflare Containers の起動の高速化（中央値 4.049秒 → 648ミリ秒）</p></div>
-<div class="stat"><p class="stat-value">12/31</p><p class="stat-label">Cloudflare の旧 Container / Sandbox クラスの保守が終わる日</p></div>
-<div class="stat"><p class="stat-value">約1<small>年後</small></p><p class="stat-label">Deno ランタイムの開発が終わる時期</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。5件：9/28〜10/9 に出た、エージェントの実行基盤に関する発表。約6倍：Cloudflare Containers の起動の高速化（中央値 4.049秒 → 648ミリ秒）。12/31：Cloudflare の旧 Container / Sandbox クラスの保守が終わる日。約1年後：Deno ランタイムの開発が終わる時期。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>5件</title></rect>
+<text class="t-number" x="36.0" y="46">5<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="36.0" y="72">9/28〜10/9 に出た、エージェン</text>
+<text class="t-small" x="36.0" y="90">トの実行基盤に関する発表</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>約6倍</title></rect>
+<text class="t-number" x="251.0" y="46">約6<tspan class="t-small">倍</tspan></text>
+<text class="t-small" x="251.0" y="72">Cloudflare Containers の起</text>
+<text class="t-small" x="251.0" y="90">動の高速化（中央値 4.049秒 →</text>
+<text class="t-small" x="251.0" y="108">648ミリ秒）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>12/31</title></rect>
+<text class="t-number" x="466.0" y="46">12/31</text>
+<text class="t-small" x="466.0" y="72">Cloudflare の旧 Container /</text>
+<text class="t-small" x="466.0" y="90">Sandbox クラスの保守が終わる</text>
+<text class="t-small" x="466.0" y="108">日</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>約1年後</title></rect>
+<text class="t-number" x="681.0" y="46">約1<tspan class="t-small">年後</tspan></text>
+<text class="t-small" x="681.0" y="72">Deno ランタイムの開発が終わる</text>
+<text class="t-small" x="681.0" y="90">時期</text>
+</svg>
 </div>
+<figcaption>2週間足らずのうちに、エージェントの実行基盤に関わる発表が5件出ました。</figcaption>
+</figure>
 
 <h2>5件の発表</h2>
 <p>次の表は、5件の発表を、公式ブログの記述に沿って整理したものです。</p>
@@ -436,18 +442,13 @@ main.wrap { padding-top: 32px; }
 </figure>
 
 <h2>発表ごとの要点</h2>
-<div class="cards">
-<div class="card"><h3>Microsoft Execution Containers（MXC）</h3>
-<ul><li>公開：10/7（Windows Developer Blog）</li><li>ポリシーはエージェントの制御外にあり、エージェント自身が追加のアクセス権を得ることはできない</li><li>コンテナ：プロセス（Windows 11、macOS、Linux）、セッション・WSL（Windows 11）、MicroVM（Windows 11、Linux。実験的）</li><li>制御できる対象：コンテナ、プロセス、ファイルシステム、ネットワーク、ユーザーインターフェース</li><li>モード：Enforcement（適用）、Learning（未許可をブロックして記録）、Permissive（記録して許可）</li><li>対応：Copilot、OpenClaw、Codex、Replit、LM Studio、Unsloth AI。NVIDIA は OpenShell を統合。Claude Code などは対応予定</li></ul></div>
-<div class="card"><h3>Cloudflare Containers</h3>
-<ul><li>公開：9/30</li><li>実行時に、サンドボックスごとのイメージとインスタンスをコードから選べる</li><li>ファイルシステムのスナップショット（公開ベータ）。作業の中断時に保存し、再開時に復元する</li><li>新機能は ctx.container のみ。旧クラスは 12/31 まで保守</li><li>料金、上限、一般提供の時期は記載なし</li></ul></div>
-<div class="card"><h3>gVisor</h3>
-<ul><li>公開：10/2（申請 9/7、審査 9/22、承認 9/28）</li><li>コンテナと仮想マシンの中間に位置するサンドボックス型のコンテナランタイム</li><li>数週間以内にメンテナ制へ、数か月以内に組織単位の投票へ。リポジトリは google 組織の外へ</li><li>短期の影響は「Not much」（公式）</li></ul></div>
-<div class="card"><h3>Deno が Cloudflare に合流</h3>
-<ul><li>公開：10/9</li><li>workerd と celld を統合し、Workers と Durable Objects のセルフホストを簡素化する</li><li>Durable Objects に注目する理由：安価なサーバーレス実行、永続的な状態、WebSocket、高水準の JavaScript インターフェースがあり、エージェントの実行基盤に有用だとされる</li><li>JSR は継続。rusty_v8 は workerd への統合を目指す</li><li>取引条件の記載はない</li></ul></div>
-<div class="card"><h3>Supabase が Turso を買収</h3>
-<ul><li>公開：10/2</li><li>Turso は SQLite を Rust で作り直している。1台のサーバーで「数百万」のデータベースを管理でき、使われないものは停止する</li><li>エージェントがファイルを作るように、低コストでデータベースを作れる環境を目指す</li><li>Supabase は現在、週に100万以上のデータベースを立ち上げている</li><li>既存ユーザーに変更はない。完了時期、条件、金額は記載なし</li></ul></div>
-</div>
+<ul>
+<li><strong>Microsoft Execution Containers（MXC）</strong><ul><li>公開：10/7（Windows Developer Blog）</li><li>ポリシーはエージェントの制御外にあり、エージェント自身が追加のアクセス権を得ることはできない</li><li>コンテナ：プロセス（Windows 11、macOS、Linux）、セッション・WSL（Windows 11）、MicroVM（Windows 11、Linux。実験的）</li><li>制御できる対象：コンテナ、プロセス、ファイルシステム、ネットワーク、ユーザーインターフェース</li><li>モード：Enforcement（適用）、Learning（未許可をブロックして記録）、Permissive（記録して許可）</li><li>対応：Copilot、OpenClaw、Codex、Replit、LM Studio、Unsloth AI。NVIDIA は OpenShell を統合。Claude Code などは対応予定</li></ul></li>
+<li><strong>Cloudflare Containers</strong><ul><li>公開：9/30</li><li>実行時に、サンドボックスごとのイメージとインスタンスをコードから選べる</li><li>ファイルシステムのスナップショット（公開ベータ）。作業の中断時に保存し、再開時に復元する</li><li>新機能は ctx.container のみ。旧クラスは 12/31 まで保守</li><li>料金、上限、一般提供の時期は記載なし</li></ul></li>
+<li><strong>gVisor</strong><ul><li>公開：10/2（申請 9/7、審査 9/22、承認 9/28）</li><li>コンテナと仮想マシンの中間に位置するサンドボックス型のコンテナランタイム</li><li>数週間以内にメンテナ制へ、数か月以内に組織単位の投票へ。リポジトリは google 組織の外へ</li><li>短期の影響は「Not much」（公式）</li></ul></li>
+<li><strong>Deno が Cloudflare に合流</strong><ul><li>公開：10/9</li><li>workerd と celld を統合し、Workers と Durable Objects のセルフホストを簡素化する</li><li>Durable Objects に注目する理由：安価なサーバーレス実行、永続的な状態、WebSocket、高水準の JavaScript インターフェースがあり、エージェントの実行基盤に有用だとされる</li><li>JSR は継続。rusty_v8 は workerd への統合を目指す</li><li>取引条件の記載はない</li></ul></li>
+<li><strong>Supabase が Turso を買収</strong><ul><li>公開：10/2</li><li>Turso は SQLite を Rust で作り直している。1台のサーバーで「数百万」のデータベースを管理でき、使われないものは停止する</li><li>エージェントがファイルを作るように、低コストでデータベースを作れる環境を目指す</li><li>Supabase は現在、週に100万以上のデータベースを立ち上げている</li><li>既存ユーザーに変更はない。完了時期、条件、金額は記載なし</li></ul></li>
+</ul>
 
 <h2>使う側の設計例：デジタル庁の「源内」</h2>
 <p>10月21日の追記です。ここまでの5件は、基盤を作る側の発表でした。10月20日、使う側の例として、デジタル庁が、政府職員約18万人が使える AI 基盤「ガバメントAI 源内」で、AIエージェントの利用環境の提供を始め、あわせて「ガバメントAI 源内 ガバナンス・セキュリティ・セーフティに関する基準」（源内基準、第1版）を公表しました。AIセーフティ・インスティテュート（AISI）の協力を得て作られ、利用者、管理者、開発者の立場ごとに、責務と守ることを定めています。</p>
@@ -519,11 +520,31 @@ main.wrap { padding-top: 32px; }
 </table>
 </div>
 
-<div class="cards">
-<div class="card"><h3>想定しているリスク</h3><p>誤った判断の連続実行、作業ファイルの誤った消去や改変、権限を超えた処理、機密情報の不適切な扱いなどを挙げています。</p></div>
-<div class="card"><h3>利用者に求めること</h3><p>重要な処理の前に確認または承認する。ファイルの更新や削除など、影響の大きい処理は、利用者が実行するかを判断する。処理が目的や権限の範囲を外れていないかを監督する。</p></div>
-<div class="card"><h3>今後</h3><p>エージェントチャットと源内工房は、「源内OSS Ver.2.0」として、2027年2月ごろに、商用利用もできるライセンスで公開する予定です。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 160" role="img" aria-label="源内の基準は、想定するリスクと利用者に求めることを示し、2027年2月ごろの公開の予定も書いています。 想定しているリスク：誤った判断の連続実行、作業ファイルの誤った消去や改変、権限を超えた処理、機密情報の不適切な扱いなどを挙げています。 利用者に求めること：重要な処理の前に確認または承認する。ファイルの更新や削除など、影響の大きい処理は、利用者が実行するかを判断する。処理が目的や権限の範囲を外れていないかを監督する。 今後：エージェントチャットと源内工房は、「源内OSS Ver.2.0」として、2027年2月ごろに、商用利用もできるライセンスで公開する予定です。">
+<rect class="box" x="20.0" y="10" width="269.3" height="140" rx="6"><title>想定しているリスク</title></rect>
+<text class="t-strong" x="34.0" y="32">想定しているリスク</text>
+<text x="34.0" y="56">誤った判断の連続実行、作業ファイルの誤</text>
+<text x="34.0" y="74">った消去や改変、権限を超えた処理、機密</text>
+<text x="34.0" y="92">情報の不適切な扱いなどを挙げています。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="140" rx="6"><title>利用者に求めること</title></rect>
+<text class="t-strong" x="319.3" y="32">利用者に求めること</text>
+<text x="319.3" y="56">重要な処理の前に確認または承認する。フ</text>
+<text x="319.3" y="74">ァイルの更新や削除など、影響の大きい処</text>
+<text x="319.3" y="92">理は、利用者が実行するかを判断する。処</text>
+<text x="319.3" y="110">理が目的や権限の範囲を外れていないかを</text>
+<text x="319.3" y="128">監督する。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="140" rx="6"><title>今後</title></rect>
+<text class="t-strong" x="604.7" y="32">今後</text>
+<text x="604.7" y="56">エージェントチャットと源内工房は、「源</text>
+<text x="604.7" y="74">内OSS Ver.2.0」として、2027年2月ご</text>
+<text x="604.7" y="92">ろに、商用利用もできるライセンスで公開</text>
+<text x="604.7" y="110">する予定です。</text>
+</svg>
 </div>
+<figcaption>源内の基準は、想定するリスクと利用者に求めることを示し、2027年2月ごろの公開の予定も書いています。</figcaption>
+</figure>
 <div class="note">
 <p>筆者の整理：基盤側の「隔離」の部品（MXC、gVisor、Cloudflare のサンドボックスなど）に対して、源内は、使う側が「どこまで許すか」を、ファイル、通信、実行、記録、人の承認の面で決めた例です。とくに、外への送信を止めて、取得は許して記録する、という線の引き方は具体的です。</p>
 </div>

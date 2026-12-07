@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -302,7 +288,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>期限までに配備できなければ、承認は無効になります。ライセンスの期間は、最初の1基が運用に入った日から15年です。</figcaption>
 </figure>
 <details class="slide-detail"><summary>承認の範囲・保留と追加の条件・退けられた異議／高度の帯と、宇宙ごみ対策の線引き（2項目）を開く</summary>
-<div class="cards"><div class="card"><h4>承認の範囲</h4><p>100万基の衛星が、高度500〜1,002 kmの軌道（各層は幅50 km）にあるものとして承認されました。通信は、主に光の衛星間リンクで行い、電波（Ka帯）は、光のリンクが故障した場合のバックアップの管制用だけに、他の利用者を妨げない・保護を求めない条件で認められました。</p></div><div class="card"><h4>保留と追加の条件</h4><p>高度600 kmを超える衛星の宇宙ごみ対策は、計画が足りないとして、配備の前に変更の申請を出すことが条件になりました。大気圏に再突入させない廃棄の免除の求めは、判断が保留されました。半年ごとに、接近の回数や廃棄した数などを報告する義務もあります。</p></div><div class="card"><h4>退けられた異議</h4><p>Viasat、Amazon の Kuiper Systems、米国天文学会が出していた、承認を拒むべきだという申立ては、退けられました。</p></div></div>
+<ul>
+<li><strong>承認の範囲</strong>：100万基の衛星が、高度500〜1,002 kmの軌道（各層は幅50 km）にあるものとして承認されました。通信は、主に光の衛星間リンクで行い、電波（Ka帯）は、光のリンクが故障した場合のバックアップの管制用だけに、他の利用者を妨げない・保護を求めない条件で認められました。</li>
+<li><strong>保留と追加の条件</strong>：高度600 kmを超える衛星の宇宙ごみ対策は、計画が足りないとして、配備の前に変更の申請を出すことが条件になりました。大気圏に再突入させない廃棄の免除の求めは、判断が保留されました。半年ごとに、接近の回数や廃棄した数などを報告する義務もあります。</li>
+<li><strong>退けられた異議</strong>：Viasat、Amazon の Kuiper Systems、米国天文学会が出していた、承認を拒むべきだという申立ては、退けられました。</li>
+</ul>
 <ul>
 <li>命令文に並ぶ6つの高度の帯は、550〜568 km、565〜585 km、686〜718 km、707〜744 km、946〜978 km、967〜1,002 kmです。うち、前の2つは600 km未満で、宇宙ごみ対策の計画が規則に合うと認められ、残り4つは600 kmを超えます。</li>
 <li>再突入による廃棄の免除は、情報が足りないため判断が保留され、再突入させない衛星を展開する前に、改めて申請して説明する必要があります。</li>
@@ -332,7 +322,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>承認は、打ち上げて運用してよいという電波の権限です。事業の成否は、政府が民間に代わって判断しない、と命令文は書いています。</figcaption>
 </figure>
 <details class="slide-detail"><summary>事業としての実現性・電波以外の影響・承認の性格を開く</summary>
-<div class="cards"><div class="card"><h4>事業としての実現性</h4><p>「データセンターは不要だ」「経済的に成り立たない」という意見に対して、命令文は、事業の成否の判断を民間の事業者に代わって政府が行うことは、しないと書いています。</p></div><div class="card"><h4>電波以外の影響</h4><p>環境への影響（NEPA）の審査を求める主張は退けられ、再突入による大気への影響などは、「記録の上で裏づけがなく、推測」と書かれました。電波の運用に由来しない影響は、FCC の審査の対象外だという立場です。</p></div><div class="card"><h4>承認の性格</h4><p>承認は、衛星を打ち上げて運用してよいという電波の権限で、100万基がいつ飛ぶかを示すものではありません。打ち上げの方法や時期は、命令文には書かれていません。</p></div></div>
+<ul>
+<li><strong>事業としての実現性</strong>：「データセンターは不要だ」「経済的に成り立たない」という意見に対して、命令文は、事業の成否の判断を民間の事業者に代わって政府が行うことは、しないと書いています。</li>
+<li><strong>電波以外の影響</strong>：環境への影響（NEPA）の審査を求める主張は退けられ、再突入による大気への影響などは、「記録の上で裏づけがなく、推測」と書かれました。電波の運用に由来しない影響は、FCC の審査の対象外だという立場です。</li>
+<li><strong>承認の性格</strong>：承認は、衛星を打ち上げて運用してよいという電波の権限で、100万基がいつ飛ぶかを示すものではありません。打ち上げの方法や時期は、命令文には書かれていません。</li>
+</ul>
 </details>
 <h2>NVIDIA の Kyber Galaxy</h2>
 <p class="slide-claim">Kyber Galaxy は、Vera Rubin NVL72 を宇宙で使える形にしたもので、SpaceX と共同で設計し、参照の設計として公開する、と NVIDIA は書いています。</p>
@@ -358,7 +352,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>地上の同等の系と同じ計算の密度を、3分の1の大きさで実現する、と書いています。打ち上げの時期、価格、台数は書かれていません。</figcaption>
 </figure>
 <details class="slide-detail"><summary>大きさ・狙い・SpaceX の側の説明を開く</summary>
-<div class="cards"><div class="card"><h4>大きさ</h4><p>地上の同等の系と同じ計算の密度を、3分の1の大きさで実現し、配線のない小型の設計で、衛星への組み込みを簡単にする、と書いています。</p></div><div class="card"><h4>狙い</h4><p>地上のエージェントが使うトークンが増えていること、衛星が集めるデータを機上で処理しきれないことを背景に挙げ、地球の推論の一部と、地球観測データの処理を、宇宙で担う構想です。</p></div><div class="card"><h4>SpaceX の側の説明</h4><p>マスク氏は、「計算を置く経済的に最も魅力的な場所は宇宙になる」と述べ、Starship の完全な再利用が、Starmind の大量の打ち上げの前提だと述べています。これは SpaceX 側の見方です。</p></div></div>
+<ul>
+<li><strong>大きさ</strong>：地上の同等の系と同じ計算の密度を、3分の1の大きさで実現し、配線のない小型の設計で、衛星への組み込みを簡単にする、と書いています。</li>
+<li><strong>狙い</strong>：地上のエージェントが使うトークンが増えていること、衛星が集めるデータを機上で処理しきれないことを背景に挙げ、地球の推論の一部と、地球観測データの処理を、宇宙で担う構想です。</li>
+<li><strong>SpaceX の側の説明</strong>：マスク氏は、「計算を置く経済的に最も魅力的な場所は宇宙になる」と述べ、Starship の完全な再利用が、Starmind の大量の打ち上げの前提だと述べています。これは SpaceX 側の見方です。</li>
+</ul>
 </details>
 <h2>読むときの注意</h2>
 <ul>

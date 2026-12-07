@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -310,7 +296,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>Claude が証明を書き、証明検査器が機械的に確かめるため、人が証明を1行ずつ読む必要は、ほとんどありません。</figcaption>
 </figure>
 <details class="slide-detail"><summary>メモリの安全性・バグが見つかったとき・共同と公開を開く</summary>
-<div class="cards"><div class="card"><h4>メモリの安全性</h4><p>C と C++ のプログラムには、不正なメモリ操作で異常終了させる AddressSanitizer が入っています。異常終了しないことの証明は、メモリの安全性（脆弱性の主な原因）の証明を含みます。</p></div><div class="card"><h4>バグが見つかったとき</h4><p>Claude がコードを直し、仕様を作り直して、もう一度証明します。証明を簡単にするためだけに、プログラムを書き換える（報酬ハッキング）のを防ぐため、修正には減点を付け、修正の記録を監査した、と説明しています。</p></div><div class="card"><h4>共同と公開</h4><p>機械語と Linux のプロセスの動きの「意味づけ」は、共同で行った Theorem 社のものです。証明の一部と、RISC-V と OS の意味づけを公開しています。</p></div></div>
+<ul>
+<li><strong>メモリの安全性</strong>：C と C++ のプログラムには、不正なメモリ操作で異常終了させる AddressSanitizer が入っています。異常終了しないことの証明は、メモリの安全性（脆弱性の主な原因）の証明を含みます。</li>
+<li><strong>バグが見つかったとき</strong>：Claude がコードを直し、仕様を作り直して、もう一度証明します。証明を簡単にするためだけに、プログラムを書き換える（報酬ハッキング）のを防ぐため、修正には減点を付け、修正の記録を監査した、と説明しています。</li>
+<li><strong>共同と公開</strong>：機械語と Linux のプロセスの動きの「意味づけ」は、共同で行った Theorem 社のものです。証明の一部と、RISC-V と OS の意味づけを公開しています。</li>
+</ul>
 </details>
 <h2>Anthropic の結果と、見つかったバグ</h2>
 <p class="slide-claim">数週間で123のライブラリを証明し、その過程で、数百のバグが見つかりました。ファジングでは見つかりにくいものも含みます。</p>
@@ -340,7 +330,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>数週間で123のライブラリを証明し、数百のバグが見つかりました。ファジングの入力は小さいため、大きな入力でだけ起きるバグは見つかりにくい、と同社は説明しています。</figcaption>
 </figure>
 <details class="slide-detail"><summary>証明の量と効率・バグの例・費用／同じ記事の、ほかの事例（3項目）を開く</summary>
-<div class="cards"><div class="card"><h4>証明の量と効率</h4><p>証明は約1.8億行の Rocq。同社は、信頼が要るのは、意味づけ、証明した主張の文面、証明検査器の3つだけだと説明しています。複数のエージェントが証明を共有すると、トークンは17%減りました。</p></div><div class="card"><h4>バグの例</h4><p>展開（解凍）処理の自前のコピーでの、カウンタの桁あふれ（約20MBの入力で、まれな並びのときだけ）。画像のデコーダの範囲外の読み出し（64MBの入力と2GB超のメモリが必要）。libexpat の CVE-2026-56132 の再発見。同社は、ファジングの入力は小さく、こうしたバグは見つかりにくい、と説明しています。</p></div><div class="card"><h4>費用</h4><p>証明には、数億トークンが必要になることがあり、同社は、これを大きな障壁と認めています。新しいモデルほど少なく済む傾向が続くと見ています。</p></div></div>
+<ul>
+<li><strong>証明の量と効率</strong>：証明は約1.8億行の Rocq。同社は、信頼が要るのは、意味づけ、証明した主張の文面、証明検査器の3つだけだと説明しています。複数のエージェントが証明を共有すると、トークンは17%減りました。</li>
+<li><strong>バグの例</strong>：展開（解凍）処理の自前のコピーでの、カウンタの桁あふれ（約20MBの入力で、まれな並びのときだけ）。画像のデコーダの範囲外の読み出し（64MBの入力と2GB超のメモリが必要）。libexpat の CVE-2026-56132 の再発見。同社は、ファジングの入力は小さく、こうしたバグは見つかりにくい、と説明しています。</li>
+<li><strong>費用</strong>：証明には、数億トークンが必要になることがあり、同社は、これを大きな障壁と認めています。新しいモデルほど少なく済む傾向が続くと見ています。</li>
+</ul>
 <ul>
 <li>zlib：Linux カーネルの zlib の実装が、仕様書（RFC 1950）どおりかを、x86 の機械語の上で証明。目立たない（悪用できない）バグが見つかり、報告の手続き中。</li>
 <li>Rust で書いた Python の処理系：Verus で CPython の動きに従うことを証明。ランダムに作った170万本のプログラムで、CPython と同じ動きが99.95%。</li>
@@ -374,7 +368,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>報告するバグには、すべて再現のテストが付きます。限定プレビューで、料金と一般提供の日付は示されていません。</figcaption>
 </figure>
 <details class="slide-detail"><summary>しくみ（AWS の説明）・いまの範囲・成果（AWS の自己申告）を開く</summary>
-<div class="cards"><div class="card"><h4>しくみ（AWS の説明）</h4><p>AI のエージェントが、コードの意図を読み取り、自動推論が、数百万通りの出来事の順序について、コードを調べます。報告されるバグには、すべて、自分で再現できるテストが付きます。数学の道具（Lean を含む）を使って、意図と実際の動作のずれを調べ、場合によっては、修正を証明で確かめます。</p></div><div class="card"><h4>いまの範囲</h4><p>対象は、有名なプログラミング言語の並行処理のバグ。ほかの種類のバグや推論の技術は、今後加えるとしています。限定プレビューで、申し込みは招待制。料金と一般提供の日付は、示されていません。</p></div><div class="card"><h4>成果（AWS の自己申告）</h4><p>22のオープンソースのプロジェクトで800件超のバグ。Rust の性能計測のライブラリで、スレッドの安全性の欠陥を9件報告。Aurora、DynamoDB、EBS にも適用し、Aurora、DynamoDB、EC2 でバグを見つけて直した、と発表しています。</p></div></div>
+<ul>
+<li><strong>しくみ（AWS の説明）</strong>：AI のエージェントが、コードの意図を読み取り、自動推論が、数百万通りの出来事の順序について、コードを調べます。報告されるバグには、すべて、自分で再現できるテストが付きます。数学の道具（Lean を含む）を使って、意図と実際の動作のずれを調べ、場合によっては、修正を証明で確かめます。</li>
+<li><strong>いまの範囲</strong>：対象は、有名なプログラミング言語の並行処理のバグ。ほかの種類のバグや推論の技術は、今後加えるとしています。限定プレビューで、申し込みは招待制。料金と一般提供の日付は、示されていません。</li>
+<li><strong>成果（AWS の自己申告）</strong>：22のオープンソースのプロジェクトで800件超のバグ。Rust の性能計測のライブラリで、スレッドの安全性の欠陥を9件報告。Aurora、DynamoDB、EBS にも適用し、Aurora、DynamoDB、EC2 でバグを見つけて直した、と発表しています。</li>
+</ul>
 </details>
 <h2>2つの取り組みの比較（筆者の整理）</h2>
 <p class="slide-claim">Anthropic は、「異常終了しない」ことの証明を、AWS は、並行処理のバグの発見と再現を、数学的な手法で狙っています。</p>

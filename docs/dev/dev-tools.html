@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -253,12 +239,30 @@ main.wrap { padding-top: 32px; }
 <p>10月21日には、DuckDB 2.0.0（長期サポート版）と、TypeScript のコンパイラを Rust に移した tsrs の実験版も公開されました（10月23日追記）。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">5<small>つ</small></p><p class="stat-label">9/30〜10/15 の開発ツールの更新</p></div>
-<div class="stat"><p class="stat-value">6.4<small>倍</small></p><p class="stat-label">bun check が tsc 7.0.2 より速かった最大の倍率（Bun の測定）</p></div>
-<div class="stat"><p class="stat-value">v22.17</p><p class="stat-label">SvelteKit 3 が要求する Node.js の最低バージョン</p></div>
-<div class="stat"><p class="stat-value">追加料金なし</p><p class="stat-label">Aurora PostgreSQL の Iceberg・Parquet 直接クエリ</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="数字で見る。5つ：9/30〜10/15 の開発ツールの更新。6.4倍：bun check が tsc 7.0.2 より速かった最大の倍率（Bun の測定）。v22.17：SvelteKit 3 が要求する Node.js の最低バージョン。追加料金なし：Aurora PostgreSQL の Iceberg・Parquet 直接クエリ。">
+<rect class="box" x="20.0" y="10" width="195.0" height="106" rx="6"><title>5つ</title></rect>
+<text class="t-number" x="36.0" y="46">5<tspan class="t-small">つ</tspan></text>
+<text class="t-small" x="36.0" y="72">9/30〜10/15 の開発ツールの更</text>
+<text class="t-small" x="36.0" y="90">新</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="106" rx="6"><title>6.4倍</title></rect>
+<text class="t-number" x="251.0" y="46">6.4<tspan class="t-small">倍</tspan></text>
+<text class="t-small" x="251.0" y="72">bun check が tsc 7.0.2 より速</text>
+<text class="t-small" x="251.0" y="90">かった最大の倍率（Bun の測定）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="106" rx="6"><title>v22.17</title></rect>
+<text class="t-number" x="466.0" y="46">v22.17</text>
+<text class="t-small" x="466.0" y="72">SvelteKit 3 が要求する</text>
+<text class="t-small" x="466.0" y="90">Node.js の最低バージョン</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="106" rx="6"><title>追加料金なし</title></rect>
+<text class="t-number" x="681.0" y="46">追加料金なし</text>
+<text class="t-small" x="681.0" y="72">Aurora PostgreSQL の</text>
+<text class="t-small" x="681.0" y="90">Iceberg・Parquet 直接クエリ</text>
+</svg>
 </div>
+<figcaption>約2週間で、開発ツールの更新が5つ出ました。</figcaption>
+</figure>
 
 <h2>5つの更新</h2>
 
@@ -362,13 +366,65 @@ main.wrap { padding-top: 32px; }
 <figcaption>自動で移行できるのは一部です。移行できない箇所は、TODO リストとして出力されます。公式アダプターもすべて SvelteKit 3 が必要になり、adapter-cloudflare は wrangler ^4.67.0 以上、adapter-netlify は Netlify CLI v17.31.0 以上が要ります。adapter-vercel は edge ランタイムに非対応です。</figcaption>
 </figure>
 
-<div class="cards">
-<div class="card"><h3>設定の場所</h3><ul><li><code>svelte.config.js</code> はサポートされなくなった</li><li>設定は <code>vite.config.js</code> の <code>sveltekit()</code> プラグインに渡す</li><li><code>config.kit.*</code> は、プラグインのトップレベルオプションになる</li></ul></div>
-<div class="card"><h3><code>$lib</code> から <code>#lib</code> へ</h3><ul><li><code>$lib</code> は自動生成されなくなった</li><li><code>package.json</code> の <code>imports</code> で <code>#lib</code> を定義する</li><li>インポートには拡張子が必要</li></ul></div>
-<div class="card"><h3>削除・置き換えられた設定</h3><ul><li><code>csrf.checkOrigin</code> は <code>csrf.trustedOrigins</code> に</li><li><code>prerender.origin</code> は <code>paths.origin</code> に</li><li><code>vitePlugin</code>、<code>preloadStrategy</code>、<code>files.lib</code> は削除</li></ul></div>
-<div class="card"><h3><code>$app</code> の変更</h3><ul><li><code>$app/environment</code> は <code>$app/env</code> に</li><li><code>$app/stores</code> は削除（<code>$app/state</code> を使う）</li><li><code>base</code>、<code>assets</code>、<code>resolveRoute</code> は削除（<code>asset</code> と <code>resolve</code>）</li></ul></div>
-<div class="card"><h3>セキュリティ</h3><ul><li>CSRF 保護は常に有効</li><li>Content-Type ヘッダーのない異オリジンのフォーム送信（変更系）は拒否される</li><li>Cookie は <code>cookie</code> v2 に。<code>path</code> の既定値は <code>'/'</code></li></ul></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 352" role="img" aria-label="SvelteKit 3 への移行では、設定の場所や $lib などを書き換える必要があります。 設定の場所：svelte.config.js はサポートされなくなった。設定は vite.config.js の sveltekit() プラグインに渡す。config.kit.* は、プラグインのトップレベルオプションになる $lib から #lib へ：$lib は自動生成されなくなった。package.json の imports で #lib を定義する。インポートには拡張子が必要 削除・置き換えられた設定：csrf.checkOrigin は csrf.trustedOrigins に。prerender.origin は paths.origin に。vitePlugin、preloadStrategy、files.lib は削除 $app の変更：$app/environment は $app/env に。$app/stores は削除（$app/state を使う）。base、assets、resolveRoute は削除（asset と resolve） セキュリティ：CSRF 保護は常に有効。Content-Type ヘッダーのない異オリジンのフォーム送信（変更系）は拒否される。Cookie は cookie v2 に。path の既定値は &#x27;/&#x27;">
+<rect class="box" x="20.0" y="10" width="269.3" height="158" rx="6"><title>設定の場所</title></rect>
+<text class="t-strong" x="34.0" y="32">設定の場所</text>
+<text x="34.0" y="56">・</text>
+<text x="46.0" y="56">svelte.config.js はサポートされな</text>
+<text x="46.0" y="74">くなった</text>
+<text x="34.0" y="92">・</text>
+<text x="46.0" y="92">設定は vite.config.js の sveltekit</text>
+<text x="46.0" y="110">() プラグインに渡す</text>
+<text x="34.0" y="128">・</text>
+<text x="46.0" y="128">config.kit.* は、プラグインのトップ</text>
+<text x="46.0" y="146">レベルオプションになる</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="158" rx="6"><title>$lib から #lib へ</title></rect>
+<text class="t-strong" x="319.3" y="32">$lib から #lib へ</text>
+<text x="319.3" y="56">・</text>
+<text x="331.3" y="56">$lib は自動生成されなくなった</text>
+<text x="319.3" y="74">・</text>
+<text x="331.3" y="74">package.json の imports で #lib を</text>
+<text x="331.3" y="92">定義する</text>
+<text x="319.3" y="110">・</text>
+<text x="331.3" y="110">インポートには拡張子が必要</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="158" rx="6"><title>削除・置き換えられた設定</title></rect>
+<text class="t-strong" x="604.7" y="32">削除・置き換えられた設定</text>
+<text x="604.7" y="56">・</text>
+<text x="616.7" y="56">csrf.checkOrigin は</text>
+<text x="616.7" y="74">csrf.trustedOrigins に</text>
+<text x="604.7" y="92">・</text>
+<text x="616.7" y="92">prerender.origin は paths.origin</text>
+<text x="616.7" y="110">に</text>
+<text x="604.7" y="128">・</text>
+<text x="616.7" y="128">vitePlugin、preloadStrategy、</text>
+<text x="616.7" y="146">files.lib は削除</text>
+<rect class="box" x="20.0" y="184" width="269.3" height="158" rx="6"><title>$app の変更</title></rect>
+<text class="t-strong" x="34.0" y="206">$app の変更</text>
+<text x="34.0" y="230">・</text>
+<text x="46.0" y="230">$app/environment は $app/env に</text>
+<text x="34.0" y="248">・</text>
+<text x="46.0" y="248">$app/stores は削除（$app/state を</text>
+<text x="46.0" y="266">使う）</text>
+<text x="34.0" y="284">・</text>
+<text x="46.0" y="284">base、assets、resolveRoute は削除</text>
+<text x="46.0" y="302">（asset と resolve）</text>
+<rect class="box" x="305.3" y="184" width="269.3" height="158" rx="6"><title>セキュリティ</title></rect>
+<text class="t-strong" x="319.3" y="206">セキュリティ</text>
+<text x="319.3" y="230">・</text>
+<text x="331.3" y="230">CSRF 保護は常に有効</text>
+<text x="319.3" y="248">・</text>
+<text x="331.3" y="248">Content-Type ヘッダーのない異オリ</text>
+<text x="331.3" y="266">ジンのフォーム送信（変更系）は拒否さ</text>
+<text x="331.3" y="284">れる</text>
+<text x="319.3" y="302">・</text>
+<text x="331.3" y="302">Cookie は cookie v2 に。path の既定</text>
+<text x="331.3" y="320">値は &#x27;/&#x27;</text>
+</svg>
 </div>
+<figcaption>SvelteKit 3 への移行では、設定の場所や $lib などを書き換える必要があります。</figcaption>
+</figure>
 
 <h2>bun check：型チェックだけを速くする</h2>
 <p>Bun v1.4.3 の <code>bun check</code> は、<code>tsconfig.json</code> を読み込んで、<code>tsc</code> と同じエラーを報告する、組み込みの型チェッカーです。<strong>型チェックのみ</strong>で、JavaScript や .d.ts は出力せず、言語サーバーもありません。エディタは引き続き TypeScript を使います。次の図は、Bun が示した速度の比較です。</p>
@@ -436,11 +492,28 @@ main.wrap { padding-top: 32px; }
 
 <h2>HydraFusion：複数のモデルを組み合わせる</h2>
 <p>HydraFusion は、GitHub Copilot の研究プレビューです。モデルピッカーには1つの選択肢として表示されますが、中では複数のモデルを組み合わせて動きます。リクエストごとに、次のどれかを選びます。</p>
-<div class="cards">
-<div class="card"><h3>Single</h3><p>選ばれた1つのモデルが、タスクを直接解きます。</p></div>
-<div class="card"><h3>Cascade</h3><p>効率のよいモデルが下書きを作り、品質ゲートが、採用するか、より強いモデルへ引き継ぐかを判断します。</p></div>
-<div class="card"><h3>Critique</h3><p>あるモデルが下書きを作り、別のモデルファミリーの読み取り専用のクリティックがレビューします。そのあと、下書きを作ったモデルが1回だけ修正します。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 142" role="img" aria-label="HydraFusion には、モデルの組み合わせ方が3つあります。 Single：選ばれた1つのモデルが、タスクを直接解きます。 Cascade：効率のよいモデルが下書きを作り、品質ゲートが、採用するか、より強いモデルへ引き継ぐかを判断します。 Critique：あるモデルが下書きを作り、別のモデルファミリーの読み取り専用のクリティックがレビューします。そのあと、下書きを作ったモデルが1回だけ修正します。">
+<rect class="box" x="20.0" y="10" width="269.3" height="122" rx="6"><title>Single</title></rect>
+<text class="t-strong" x="34.0" y="32">Single</text>
+<text x="34.0" y="56">選ばれた1つのモデルが、タスクを直接解</text>
+<text x="34.0" y="74">きます。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="122" rx="6"><title>Cascade</title></rect>
+<text class="t-strong" x="319.3" y="32">Cascade</text>
+<text x="319.3" y="56">効率のよいモデルが下書きを作り、品質ゲー</text>
+<text x="319.3" y="74">トが、採用するか、より強いモデルへ引き</text>
+<text x="319.3" y="92">継ぐかを判断します。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="122" rx="6"><title>Critique</title></rect>
+<text class="t-strong" x="604.7" y="32">Critique</text>
+<text x="604.7" y="56">あるモデルが下書きを作り、別のモデルフ</text>
+<text x="604.7" y="74">ァミリーの読み取り専用のクリティックが</text>
+<text x="604.7" y="92">レビューします。そのあと、下書きを作っ</text>
+<text x="604.7" y="110">たモデルが1回だけ修正します。</text>
+</svg>
 </div>
+<figcaption>HydraFusion には、モデルの組み合わせ方が3つあります。</figcaption>
+</figure>
 
 <figure class="viz">
 <p class="viz-title">HydraFusion の評価（GitHub のオフライン評価）</p>
@@ -532,11 +605,61 @@ main.wrap { padding-top: 32px; }
 
 <h2>dotnetup：.NET の SDK を管理する</h2>
 <p>dotnetup は、ユーザーアカウントの中で、.NET の SDK とランタイムを導入・管理・更新するツールチェーンマネージャーです。Rust の rustup や Node の nvm に近い位置づけです。macOS と Linux で、apt、brew、tarball、dotnet-install.sh などが混在していた問題の解消を目指しています。</p>
-<div class="cards">
-<div class="card"><h3>特徴</h3><ul><li>どのプラットフォームでも同じコマンド</li><li>管理者権限は不要。ユーザー所有のフォルダに置く</li><li>複数のサービシングバージョン、プレビュー、デイリービルドを同時に入れられる</li><li>メジャーや機能バンド単位で追跡し、毎月の更新を自動で反映する</li><li>global.json に対応し、チームビルドの再現性を保つ</li></ul></div>
-<div class="card"><h3>使い方の例</h3><ul><li><code>dotnetup init</code>：シェルプロファイルを設定し、最新の安定版 SDK を取得</li><li><code>dotnetup list</code>：インストール済みの一覧</li><li><code>dotnetup update</code>：月次の更新</li><li><code>dotnetup sdk install preview</code>、<code>dotnetup sdk install daily</code></li><li><code>dotnetup self update</code></li></ul></div>
-<div class="card"><h3>制約と今後</h3><ul><li>パブリックプレビュー。機能や動作は変わる可能性がある</li><li>現時点では、ユーザーローカルの運用に限られる</li><li>Windows のシステムレベル（管理者）のインストールの管理は、将来のリリースで検討</li><li>ロードマップ：Windows 管理者インストーラー、GitHub Actions や Azure DevOps への統合、UX の改善</li></ul></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 250" role="img" aria-label="dotnetup は、SDK を入れて管理する道具で、制約も残っています。 特徴：どのプラットフォームでも同じコマンド。管理者権限は不要。ユーザー所有のフォルダに置く。複数のサービシングバージョン、プレビュー、デイリービルドを同時に入れられる。メジャーや機能バンド単位で追跡し、毎月の更新を自動で反映する。global.json に対応し、チームビルドの再現性を保つ 使い方の例：dotnetup init：シェルプロファイルを設定し、最新の安定版 SDK を取得。dotnetup list：インストール済みの一覧。dotnetup update：月次の更新。dotnetup sdk install preview、dotnetup sdk install daily。dotnetup self update 制約と今後：パブリックプレビュー。機能や動作は変わる可能性がある。現時点では、ユーザーローカルの運用に限られる。Windows のシステムレベル（管理者）のインストールの管理は、将来のリリースで検討。ロードマップ：Windows 管理者インストーラー、GitHub Actions や Azure DevOps への統合、UX の改善">
+<rect class="box" x="20.0" y="10" width="269.3" height="230" rx="6"><title>特徴</title></rect>
+<text class="t-strong" x="34.0" y="32">特徴</text>
+<text x="34.0" y="56">・</text>
+<text x="46.0" y="56">どのプラットフォームでも同じコマンド</text>
+<text x="34.0" y="74">・</text>
+<text x="46.0" y="74">管理者権限は不要。ユーザー所有のフォ</text>
+<text x="46.0" y="92">ルダに置く</text>
+<text x="34.0" y="110">・</text>
+<text x="46.0" y="110">複数のサービシングバージョン、プレビ</text>
+<text x="46.0" y="128">ュー、デイリービルドを同時に入れられ</text>
+<text x="46.0" y="146">る</text>
+<text x="34.0" y="164">・</text>
+<text x="46.0" y="164">メジャーや機能バンド単位で追跡し、毎</text>
+<text x="46.0" y="182">月の更新を自動で反映する</text>
+<text x="34.0" y="200">・</text>
+<text x="46.0" y="200">global.json に対応し、チームビルド</text>
+<text x="46.0" y="218">の再現性を保つ</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="230" rx="6"><title>使い方の例</title></rect>
+<text class="t-strong" x="319.3" y="32">使い方の例</text>
+<text x="319.3" y="56">・</text>
+<text x="331.3" y="56">dotnetup init：シェルプロファイルを</text>
+<text x="331.3" y="74">設定し、最新の安定版 SDK を取得</text>
+<text x="319.3" y="92">・</text>
+<text x="331.3" y="92">dotnetup list：インストール済みの一</text>
+<text x="331.3" y="110">覧</text>
+<text x="319.3" y="128">・</text>
+<text x="331.3" y="128">dotnetup update：月次の更新</text>
+<text x="319.3" y="146">・</text>
+<text x="331.3" y="146">dotnetup sdk install preview、</text>
+<text x="331.3" y="164">dotnetup sdk install daily</text>
+<text x="319.3" y="182">・</text>
+<text x="331.3" y="182">dotnetup self update</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="230" rx="6"><title>制約と今後</title></rect>
+<text class="t-strong" x="604.7" y="32">制約と今後</text>
+<text x="604.7" y="56">・</text>
+<text x="616.7" y="56">パブリックプレビュー。機能や動作は変</text>
+<text x="616.7" y="74">わる可能性がある</text>
+<text x="604.7" y="92">・</text>
+<text x="616.7" y="92">現時点では、ユーザーローカルの運用に</text>
+<text x="616.7" y="110">限られる</text>
+<text x="604.7" y="128">・</text>
+<text x="616.7" y="128">Windows のシステムレベル（管理者）</text>
+<text x="616.7" y="146">のインストールの管理は、将来のリリー</text>
+<text x="616.7" y="164">スで検討</text>
+<text x="604.7" y="182">・</text>
+<text x="616.7" y="182">ロードマップ：Windows 管理者インス</text>
+<text x="616.7" y="200">トーラー、GitHub Actions や Azure</text>
+<text x="616.7" y="218">DevOps への統合、UX の改善</text>
+</svg>
 </div>
+<figcaption>dotnetup は、SDK を入れて管理する道具で、制約も残っています。</figcaption>
+</figure>
 <p>dotnet-install のスクリプトでも多くのことはできますが、dotnetup は、インストール済みの管理、署名と checksum の検証、複数の SDK／ランタイムの高速な導入、全プラットフォームで共通の CLI が利点だと、記事は説明しています。</p>
 
 <h2>10月21日の更新：DuckDB 2.0 と tsrs（10月23日追記）</h2>

@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,34 @@ main.wrap { padding-top: 32px; }
 <p>いずれも、これまでの専門家の見方からは大きな主張です。OpenAI は、AI の出力を Lean という検証ツールで形式化したと述べていますが、<strong>第三者による検証の結果は、ここでは確認できていません</strong>。この記事は、OpenAI が何を主張し、何を公開し、どう検証を進めようとしているかを、公式の資料の範囲で整理します。数学的な正しさの判断は、していません。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">3<small>件</small></p><p class="stat-label">10月26日に公表された成果（数学、計算機科学、物理）</p></div>
-<div class="stat"><p class="stat-value">1<small>日</small></p><p class="stat-label">AI の出力から Lean での形式化までの日数（ETH は10/16→10/17、局所平滑化は10/18→10/19）</p></div>
-<div class="stat"><p class="stat-value">約3<small>時間</small></p><p class="stat-label">10月6日に公開した成果の1件あたりの計算量（ChatGPT Pro で考える時間に換算した平均）</p></div>
-<div class="stat"><p class="stat-value">500<small>万ドル</small></p><p class="stat-label">OpenAI が Simons 財団の新しい取り組みに拠出する額（AI の成果を数学者が検討する費用）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 162" role="img" aria-label="数字で見る。3件：10月26日に公表された成果（数学、計算機科学、物理）。1日：AI の出力から Lean での形式化までの日数（ETH は10/16→10/17、局所平滑化は10/18→10/19）。約3時間：10月6日に公開した成果の1件あたりの計算量（ChatGPT Pro で考える時間に換算した平均）。500万ドル：OpenAI が Simons 財団の新しい取り組みに拠出する額（AI の成果を数学者が検討する費用）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="142" rx="6"><title>3件</title></rect>
+<text class="t-number" x="36.0" y="46">3<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="36.0" y="72">10月26日に公表された成果（数</text>
+<text class="t-small" x="36.0" y="90">学、計算機科学、物理）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="142" rx="6"><title>1日</title></rect>
+<text class="t-number" x="251.0" y="46">1<tspan class="t-small">日</tspan></text>
+<text class="t-small" x="251.0" y="72">AI の出力から Lean での形式化</text>
+<text class="t-small" x="251.0" y="90">までの日数（ETH は10/16→</text>
+<text class="t-small" x="251.0" y="108">10/17、局所平滑化は10/18→</text>
+<text class="t-small" x="251.0" y="126">10/19）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="142" rx="6"><title>約3時間</title></rect>
+<text class="t-number" x="466.0" y="46">約3<tspan class="t-small">時間</tspan></text>
+<text class="t-small" x="466.0" y="72">10月6日に公開した成果の1件あ</text>
+<text class="t-small" x="466.0" y="90">たりの計算量（ChatGPT Pro で</text>
+<text class="t-small" x="466.0" y="108">考える時間に換算した平均）</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="142" rx="6"><title>500万ドル</title></rect>
+<text class="t-number" x="681.0" y="46">500<tspan class="t-small">万ドル</tspan></text>
+<text class="t-small" x="681.0" y="72">OpenAI が Simons 財団の新し</text>
+<text class="t-small" x="681.0" y="90">い取り組みに拠出する額（AI の</text>
+<text class="t-small" x="681.0" y="108">成果を数学者が検討する費用）</text>
+</svg>
 </div>
+<figcaption>10月26日に3件の成果が公表され、形式化は AI の出力から1日で済んだ例もあります。</figcaption>
+</figure>
 
 <h2>何が公表されたのか</h2>
 

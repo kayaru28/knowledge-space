@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -295,7 +281,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>Zscaler の1株につき CrowdStrike の1.135株を渡す全株式交換で、完了後は CrowdStrike の既存の株主が約84%を持ちます。</figcaption>
 </figure>
 <details class="slide-detail"><summary>交換の比率・承認と時期・完了までと完了後を開く</summary>
-<div class="cards"><div class="card"><h4>交換の比率</h4><p>Zscaler の普通株1株につき、CrowdStrike の普通株1.135株です。11月20日の終値では、1株あたり約260.41ドルにあたり、同日の Zscaler の終値に対して約34%のプレミアムと書いています。</p></div><div class="card"><h4>承認と時期</h4><p>両社の取締役会が全会一致で承認しました。完了は、CrowdStrike の2028会計年度の後半の見込みで、Zscaler の株主の承認と、必要な規制当局の承認が条件です。Zscaler の創業者 Jay Chaudhry 氏と関係者（Zscaler の株の約34%）は、賛成する議決の合意を結んでいます。</p></div><div class="card"><h4>完了までと完了後</h4><p>完了までは、両社は独立して事業を行います。完了後、Chaudhry 氏は Zscaler の事業を率い、CrowdStrike の取締役会に加わります。</p></div></div>
+<ul>
+<li><strong>交換の比率</strong>：Zscaler の普通株1株につき、CrowdStrike の普通株1.135株です。11月20日の終値では、1株あたり約260.41ドルにあたり、同日の Zscaler の終値に対して約34%のプレミアムと書いています。</li>
+<li><strong>承認と時期</strong>：両社の取締役会が全会一致で承認しました。完了は、CrowdStrike の2028会計年度の後半の見込みで、Zscaler の株主の承認と、必要な規制当局の承認が条件です。Zscaler の創業者 Jay Chaudhry 氏と関係者（Zscaler の株の約34%）は、賛成する議決の合意を結んでいます。</li>
+<li><strong>完了までと完了後</strong>：完了までは、両社は独立して事業を行います。完了後、Chaudhry 氏は Zscaler の事業を率い、CrowdStrike の取締役会に加わります。</li>
+</ul>
 </details>
 <h2>両社が挙げる狙い</h2>
 <p class="slide-claim">「エージェントが動く端末」と「エージェントがつながる経路」の2つの管制点を、一つのプラットフォームに置くと説明しています。</p>
@@ -329,7 +319,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>端末はエージェントが動く場所で、ネットワークはエージェントが向かう先だ、と発表文は書いています。この2つの管制点に、データと契約もまとめます。</figcaption>
 </figure>
 <details class="slide-detail"><summary>市場の拡大・既存の関係・規模を開く</summary>
-<div class="cards"><div class="card"><h4>市場の拡大</h4><p>CrowdStrike は、Zscaler により、2029暦年の対象市場が1,850億ドル超広がると見込んでいます。Zscaler の顧客のうち、まだ CrowdStrike の顧客でない約8,000社に、製品を売る道ができる、としています。</p></div><div class="card"><h4>既存の関係</h4><p>両社はすでに、2,000社超の共通の顧客と16の連携を持つと書いています。</p></div><div class="card"><h4>規模</h4><p>Zscaler の ARR は、直近の四半期で39億ドルと書いています。完了時の合計は、100億ドル超の見込みです。</p></div></div>
+<ul>
+<li><strong>市場の拡大</strong>：CrowdStrike は、Zscaler により、2029暦年の対象市場が1,850億ドル超広がると見込んでいます。Zscaler の顧客のうち、まだ CrowdStrike の顧客でない約8,000社に、製品を売る道ができる、としています。</li>
+<li><strong>既存の関係</strong>：両社はすでに、2,000社超の共通の顧客と16の連携を持つと書いています。</li>
+<li><strong>規模</strong>：Zscaler の ARR は、直近の四半期で39億ドルと書いています。完了時の合計は、100億ドル超の見込みです。</li>
+</ul>
 </details>
 <h2>見込まれる効果の数字</h2>
 <p class="slide-claim">収益面の相乗効果は約30か月で年換算10億ドル、費用面は18〜24か月で年換算5億ドルを見込んでいます。</p>

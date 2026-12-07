@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -253,12 +239,31 @@ main.wrap { padding-top: 32px; }
 <p>10月22日、eMudhra は<strong>世界向けの SSL/TLS 証明書の事業から撤退する</strong>と発表しました。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">8<small>つ</small></p><p class="stat-label">鍵が割り出せた中間認証局の証明書（TLS 用6、コード署名用2）</p></div>
-<div class="stat"><p class="stat-value">約1<small>時間</small>40<small>分</small></p><p class="stat-label">報告の受信から、Chrome が遮断リストを出すまで</p></div>
-<div class="stat"><p class="stat-value">約3<small>万件</small></p><p class="stat-label">別の経路へ移す必要がある証明書（eMudhra の初期の見積もり）</p></div>
-<div class="stat"><p class="stat-value">0<small>件</small></p><p class="stat-label">遮断までに CT ログに載った、この中間認証局からの TLS 証明書（Chrome）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。8つ：鍵が割り出せた中間認証局の証明書（TLS 用6、コード署名用2）。約1時間40分：報告の受信から、Chrome が遮断リストを出すまで。約3万件：別の経路へ移す必要がある証明書（eMudhra の初期の見積もり）。0件：遮断までに CT ログに載った、この中間認証局からの TLS 証明書（Chrome）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>8つ</title></rect>
+<text class="t-number" x="36.0" y="46">8<tspan class="t-small">つ</tspan></text>
+<text class="t-small" x="36.0" y="72">鍵が割り出せた中間認証局の証</text>
+<text class="t-small" x="36.0" y="90">明書（TLS 用6、コード署名用2）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>約1時間40分</title></rect>
+<text class="t-number" x="251.0" y="46">約1<tspan class="t-small">時間</tspan>40<tspan class="t-small">分</tspan></text>
+<text class="t-small" x="251.0" y="72">報告の受信から、Chrome が遮断</text>
+<text class="t-small" x="251.0" y="90">リストを出すまで</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>約3万件</title></rect>
+<text class="t-number" x="466.0" y="46">約3<tspan class="t-small">万件</tspan></text>
+<text class="t-small" x="466.0" y="72">別の経路へ移す必要がある証明</text>
+<text class="t-small" x="466.0" y="90">書（eMudhra の初期の見積もり）</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>0件</title></rect>
+<text class="t-number" x="681.0" y="46">0<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="681.0" y="72">遮断までに CT ログに載った、</text>
+<text class="t-small" x="681.0" y="90">この中間認証局からの TLS 証明</text>
+<text class="t-small" x="681.0" y="108">書（Chrome）</text>
+</svg>
 </div>
+<figcaption>8つの中間認証局の証明書の鍵が割り出され、Chrome は約140時間で遮断しました。</figcaption>
+</figure>
 
 <h2>証明書の信頼のしくみと、破られた場所</h2>
 <p>ブラウザや OS は、信頼する「ルート証明書」の一覧を持っています。ルートは中間認証局に署名し、中間認証局が Web サイトの証明書を発行します。中間認証局の秘密鍵を持っていれば、ルートまでつながった「正しく見える」証明書を、どのドメイン名に対しても作れます。</p>
@@ -506,13 +511,47 @@ main.wrap { padding-top: 32px; }
 </ul>
 
 <h2>利用者が確かめること</h2>
-<div class="cards">
-<div class="card"><h3>macOS の開発ツール（git、curl、python3）</h3><p>コミュニティの指摘では、10月28日の時点で未対応です。確認用のサーバーで確かめ、必要なら手でルートを外します（上の追記）。</p></div>
-<div class="card"><h3>Go で作ったプログラム</h3><p>Go 1.27.3 または 1.26.10 以降でビルドし直します。Go は、OS の検証を使う場合にも、8つの公開鍵を含むチェーンを除外します。</p></div>
-<div class="card"><h3>ブラウザ</h3><p>最新版に更新します。Android 版 Firefox は、一部で遮断リストが起動時に読み込まれない問題があり、158.0.2 で修正されました。 Mozilla の勧告は MFSA 2026-116（10月21日、深刻度 High、CVE-2026-113470）です。</p></div>
-<div class="card"><h3>ルートの一覧を同梱するライブラリ</h3><p>certifi などを更新します。失効情報を確かめない環境では、ここが更新されるまで守られません。</p></div>
-<div class="card"><h3>eMudhra の証明書を使う Web サイト</h3><p>ECC のルート G3 の下の証明書は、別の経路に移す必要があります。eMudhra は世界向けの TLS 証明書から撤退するため、案内に従って、提携先の証明書への差し替え（無料）を進めます。移行の間は RSA のルート G1 が使われます。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 352" role="img" aria-label="確かめることは、開発ツール、Go のプログラム、ブラウザなど、使う場所ごとに違います。 macOS の開発ツール（git、curl、python3）：コミュニティの指摘では、10月28日の時点で未対応です。確認用のサーバーで確かめ、必要なら手でルートを外します（上の追記）。 Go で作ったプログラム：Go 1.27.3 または 1.26.10 以降でビルドし直します。Go は、OS の検証を使う場合にも、8つの公開鍵を含むチェーンを除外します。 ブラウザ：最新版に更新します。Android 版 Firefox は、一部で遮断リストが起動時に読み込まれない問題があり、158.0.2 で修正されました。 Mozilla の勧告は MFSA 2026-116（10月21日、深刻度 High、CVE-2026-113470）です。 ルートの一覧を同梱するライブラリ：certifi などを更新します。失効情報を確かめない環境では、ここが更新されるまで守られません。 eMudhra の証明書を使う Web サイト：ECC のルート G3 の下の証明書は、別の経路に移す必要があります。eMudhra は世界向けの TLS 証明書から撤退するため、案内に従って、提携先の証明書への差し替え（無料）を進めます。移行の間は RSA のルート G1 が使われます。">
+<rect class="box" x="20.0" y="10" width="269.3" height="158" rx="6"><title>macOS の開発ツール（git、curl、python3）</title></rect>
+<text class="t-strong" x="34.0" y="32">macOS の開発ツール（git、curl、</text>
+<text class="t-strong" x="34.0" y="50">python3）</text>
+<text x="34.0" y="74">コミュニティの指摘では、10月28日の時</text>
+<text x="34.0" y="92">点で未対応です。確認用のサーバーで確か</text>
+<text x="34.0" y="110">め、必要なら手でルートを外します（上の</text>
+<text x="34.0" y="128">追記）。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="158" rx="6"><title>Go で作ったプログラム</title></rect>
+<text class="t-strong" x="319.3" y="32">Go で作ったプログラム</text>
+<text x="319.3" y="56">Go 1.27.3 または 1.26.10 以降でビルド</text>
+<text x="319.3" y="74">し直します。Go は、OS の検証を使う場</text>
+<text x="319.3" y="92">合にも、8つの公開鍵を含むチェーンを除</text>
+<text x="319.3" y="110">外します。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="158" rx="6"><title>ブラウザ</title></rect>
+<text class="t-strong" x="604.7" y="32">ブラウザ</text>
+<text x="604.7" y="56">最新版に更新します。Android 版</text>
+<text x="604.7" y="74">Firefox は、一部で遮断リストが起動時</text>
+<text x="604.7" y="92">に読み込まれない問題があり、158.0.2</text>
+<text x="604.7" y="110">で修正されました。 Mozilla の勧告は</text>
+<text x="604.7" y="128">MFSA 2026-116（10月21日、深刻度</text>
+<text x="604.7" y="146">High、CVE-2026-113470）です。</text>
+<rect class="box" x="20.0" y="184" width="269.3" height="158" rx="6"><title>ルートの一覧を同梱するライブラリ</title></rect>
+<text class="t-strong" x="34.0" y="206">ルートの一覧を同梱するライブラリ</text>
+<text x="34.0" y="230">certifi などを更新します。失効情報を</text>
+<text x="34.0" y="248">確かめない環境では、ここが更新されるま</text>
+<text x="34.0" y="266">で守られません。</text>
+<rect class="box" x="305.3" y="184" width="269.3" height="158" rx="6"><title>eMudhra の証明書を使う Web サイト</title></rect>
+<text class="t-strong" x="319.3" y="206">eMudhra の証明書を使う Web サイト</text>
+<text x="319.3" y="230">ECC のルート G3 の下の証明書は、別の</text>
+<text x="319.3" y="248">経路に移す必要があります。eMudhra は</text>
+<text x="319.3" y="266">世界向けの TLS 証明書から撤退するため、</text>
+<text x="319.3" y="284">案内に従って、提携先の証明書への差し替</text>
+<text x="319.3" y="302">え（無料）を進めます。移行の間は RSA</text>
+<text x="319.3" y="320">のルート G1 が使われます。</text>
+</svg>
 </div>
+<figcaption>確かめることは、開発ツール、Go のプログラム、ブラウザなど、使う場所ごとに違います。</figcaption>
+</figure>
 <p>このカードは、各社の対応からの筆者の整理です。</p>
 
 <h2>用語メモ</h2>

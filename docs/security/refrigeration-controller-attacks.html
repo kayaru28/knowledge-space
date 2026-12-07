@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -253,12 +239,31 @@ main.wrap { padding-top: 32px; }
 <p>2026年11月10日、フランス外務省は、この攻撃を、イスラム革命防衛隊に属するイランの攻撃的サイバー部隊「SHAHID KAVEH」によるものと発表した。10月11日から12日にかけての夜に、フランス国内の700以上の小売拠点のスーパーの冷蔵設備の制御が狙われ、火災と、数千万ユーロ相当と見積もられる食品の廃棄が起きた、としている。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">1,331<small>台</small></p><p class="stat-label">フランスで、インターネットから開けた Danfoss の管理画面（攻撃の5日前、IPinfo）</p></div>
-<div class="stat"><p class="stat-value">85<small>%</small></p><p class="stat-label">そのうち、知られた弱点を抱えていた割合（IPinfo の分類）</p></div>
-<div class="stat"><p class="stat-value">1,019<small>台</small></p><p class="stat-label">半年前の3月30日にも、同じアドレスで開いていた台数</p></div>
-<div class="stat"><p class="stat-value">76<small>%</small></p><p class="stat-label">攻撃の後（10月14日）に、インターネットから消えた割合</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。1,331台：フランスで、インターネットから開けた Danfoss の管理画面（攻撃の5日前、IPinfo）。85%：そのうち、知られた弱点を抱えていた割合（IPinfo の分類）。1,019台：半年前の3月30日にも、同じアドレスで開いていた台数。76%：攻撃の後（10月14日）に、インターネットから消えた割合。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>1,331台</title></rect>
+<text class="t-number" x="36.0" y="46">1,331<tspan class="t-small">台</tspan></text>
+<text class="t-small" x="36.0" y="72">フランスで、インターネットか</text>
+<text class="t-small" x="36.0" y="90">ら開けた Danfoss の管理画面</text>
+<text class="t-small" x="36.0" y="108">（攻撃の5日前、IPinfo）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>85%</title></rect>
+<text class="t-number" x="251.0" y="46">85<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="251.0" y="72">そのうち、知られた弱点を抱え</text>
+<text class="t-small" x="251.0" y="90">ていた割合（IPinfo の分類）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>1,019台</title></rect>
+<text class="t-number" x="466.0" y="46">1,019<tspan class="t-small">台</tspan></text>
+<text class="t-small" x="466.0" y="72">半年前の3月30日にも、同じアド</text>
+<text class="t-small" x="466.0" y="90">レスで開いていた台数</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>76%</title></rect>
+<text class="t-number" x="681.0" y="46">76<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="681.0" y="72">攻撃の後（10月14日）に、イン</text>
+<text class="t-small" x="681.0" y="90">ターネットから消えた割合</text>
+</svg>
 </div>
+<figcaption>フランスで1,331台の管理画面が開いており、攻撃の後に76%が消えました。</figcaption>
+</figure>
 
 <h2>CERT-FR が求めたこと</h2>
 <p>注意喚起（CERTFR-2026-ALE-012）は、10月12日に出され、13日に Copeland と Dixell の XWEB を対象に加え、16日に推奨を更新しました。攻撃の活動は「おそらく続いている」としています。侵入の方法や攻撃者は、明らかにしていません。</p>

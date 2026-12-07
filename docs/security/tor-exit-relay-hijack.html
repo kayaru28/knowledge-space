@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,30 @@ main.wrap { padding-top: 32px; }
 <p>Tor Project は10月4日に、該当の中継点を出口として使わせないようにし、10月5日までにすべてが止まりました。暗号そのものは破られていません。パスワードを盗まれたのは、SSH の「接続先の鍵が変わった」という警告を無視してログインした人です。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">333<small>台</small></p><p class="stat-label">発見者が確かめた、乗っ取られた出口の中継点</p></div>
-<div class="stat"><p class="stat-value">約1<small>割</small></p><p class="stat-label">出口の中継点の全体（約3,000台）に占める割合</p></div>
-<div class="stat"><p class="stat-value">12<small>台</small></p><p class="stat-label">SSH の接続が回された、盗み見用のサーバー</p></div>
-<div class="stat"><p class="stat-value">4<small>日</small></p><p class="stat-label">動き始めてから、すべてが止まるまで（10月2日〜5日）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="数字で見る。333台：発見者が確かめた、乗っ取られた出口の中継点。約1割：出口の中継点の全体（約3,000台）に占める割合。12台：SSH の接続が回された、盗み見用のサーバー。4日：動き始めてから、すべてが止まるまで（10月2日〜5日）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="106" rx="6"><title>333台</title></rect>
+<text class="t-number" x="36.0" y="46">333<tspan class="t-small">台</tspan></text>
+<text class="t-small" x="36.0" y="72">発見者が確かめた、乗っ取られ</text>
+<text class="t-small" x="36.0" y="90">た出口の中継点</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="106" rx="6"><title>約1割</title></rect>
+<text class="t-number" x="251.0" y="46">約1<tspan class="t-small">割</tspan></text>
+<text class="t-small" x="251.0" y="72">出口の中継点の全体（約3,000台）</text>
+<text class="t-small" x="251.0" y="90">に占める割合</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="106" rx="6"><title>12台</title></rect>
+<text class="t-number" x="466.0" y="46">12<tspan class="t-small">台</tspan></text>
+<text class="t-small" x="466.0" y="72">SSH の接続が回された、盗み見</text>
+<text class="t-small" x="466.0" y="90">用のサーバー</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="106" rx="6"><title>4日</title></rect>
+<text class="t-number" x="681.0" y="46">4<tspan class="t-small">日</tspan></text>
+<text class="t-small" x="681.0" y="72">動き始めてから、すべてが止ま</text>
+<text class="t-small" x="681.0" y="90">るまで（10月2日〜5日）</text>
+</svg>
 </div>
+<figcaption>出口の中継点の約1割にあたる333台が乗っ取られ、4日で止まりました。</figcaption>
+</figure>
 
 <h2>乗っ取られた出口で何が起きたか</h2>
 <p>Tor は、通信を3つの中継点で包んで送ります。最後の出口から先は、ふつうのインターネットの通信です。乗っ取られた出口を通っても、暗号化された Web の通信はそのまま流れました。回されたのは、SSH（サーバーに遠隔でログインする仕組み、ポート22）の接続だけです。</p>
@@ -395,11 +399,52 @@ main.wrap { padding-top: 32px; }
 <p>ほかの運営者のサーバーにどう入ったかは、分かっていません。ホスティング会社が侵入されたという説もありますが、発見者は推測の段階としています。Ebury を長く調べている研究者は、2009〜2023年に Ebury が入ったサーバーは40万台にのぼり、ほかにも感染した中継点がある可能性が高いと書いています。</p>
 
 <h2>利用者と運営者がすること</h2>
-<div class="cards">
-<div class="card"><h3>SSH を使う人</h3><ul><li>「接続先の鍵が変わった」という警告を無視しない。</li><li>パスワードでのログインをやめ、鍵でログインする（発見者のすすめ）。</li><li>10月2日〜5日に Tor 経由で SSH にパスワードでログインし、警告を無視した場合は、そのパスワードを替え、サーバーを点検する（筆者の整理）。</li></ul></div>
-<div class="card"><h3>中継点の運営者（Tor Project の注意喚起）</h3><ul><li>設定していない Exit のフラグや出口の方針がないか、Tor Metrics の Relay Search で確かめる。</li><li>torrc に、ExitRelay、ExitPolicy、MyFamily などの変更がないか確かめる。</li><li>ポート22を転送する規則、知らない通信、tor のプログラムとパッケージの一致、新しいユーザー・鍵・定期実行の設定を確かめる。</li></ul></div>
-<div class="card"><h3>侵入が疑われたら（Tor Project の注意喚起）</h3><ul><li>中継点を止め、ディスクと記録を残す。</li><li>掃除ではなく、入れ直す。</li><li>中継点の鍵は盗まれたものとみなして作り直し、置いてあった認証情報をすべて替える。</li></ul></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 250" role="img" aria-label="すべきことは、SSH の利用者、中継点の運営者、侵入が疑われる場合で分かれます。 SSH を使う人：「接続先の鍵が変わった」という警告を無視しない。。パスワードでのログインをやめ、鍵でログインする（発見者のすすめ）。。10月2日〜5日に Tor 経由で SSH にパスワードでログインし、警告を無視した場合は、そのパスワードを替え、サーバーを点検する（筆者の整理）。 中継点の運営者（Tor Project の注意喚起）：設定していない Exit のフラグや出口の方針がないか、Tor Metrics の Relay Search で確かめる。。torrc に、ExitRelay、ExitPolicy、MyFamily などの変更がないか確かめる。。ポート22を転送する規則、知らない通信、tor のプログラムとパッケージの一致、新しいユーザー・鍵・定期実行の設定を確かめる。 侵入が疑われたら（Tor Project の注意喚起）：中継点を止め、ディスクと記録を残す。。掃除ではなく、入れ直す。。中継点の鍵は盗まれたものとみなして作り直し、置いてあった認証情報をすべて替える。">
+<rect class="box" x="20.0" y="10" width="269.3" height="230" rx="6"><title>SSH を使う人</title></rect>
+<text class="t-strong" x="34.0" y="32">SSH を使う人</text>
+<text x="34.0" y="56">・</text>
+<text x="46.0" y="56">「接続先の鍵が変わった」という警告を</text>
+<text x="46.0" y="74">無視しない。</text>
+<text x="34.0" y="92">・</text>
+<text x="46.0" y="92">パスワードでのログインをやめ、鍵でロ</text>
+<text x="46.0" y="110">グインする（発見者のすすめ）。</text>
+<text x="34.0" y="128">・</text>
+<text x="46.0" y="128">10月2日〜5日に Tor 経由で SSH にパ</text>
+<text x="46.0" y="146">スワードでログインし、警告を無視した</text>
+<text x="46.0" y="164">場合は、そのパスワードを替え、サーバー</text>
+<text x="46.0" y="182">を点検する（筆者の整理）。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="230" rx="6"><title>中継点の運営者（Tor Project の注意喚起）</title></rect>
+<text class="t-strong" x="319.3" y="32">中継点の運営者（Tor Project の注</text>
+<text class="t-strong" x="319.3" y="50">意喚起）</text>
+<text x="319.3" y="74">・</text>
+<text x="331.3" y="74">設定していない Exit のフラグや出口の</text>
+<text x="331.3" y="92">方針がないか、Tor Metrics の Relay</text>
+<text x="331.3" y="110">Search で確かめる。</text>
+<text x="319.3" y="128">・</text>
+<text x="331.3" y="128">torrc に、ExitRelay、ExitPolicy、</text>
+<text x="331.3" y="146">MyFamily などの変更がないか確かめる。</text>
+<text x="319.3" y="164">・</text>
+<text x="331.3" y="164">ポート22を転送する規則、知らない通</text>
+<text x="331.3" y="182">信、tor のプログラムとパッケージの一</text>
+<text x="331.3" y="200">致、新しいユーザー・鍵・定期実行の設</text>
+<text x="331.3" y="218">定を確かめる。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="230" rx="6"><title>侵入が疑われたら（Tor Project の注意喚起）</title></rect>
+<text class="t-strong" x="604.7" y="32">侵入が疑われたら（Tor Project の</text>
+<text class="t-strong" x="604.7" y="50">注意喚起）</text>
+<text x="604.7" y="74">・</text>
+<text x="616.7" y="74">中継点を止め、ディスクと記録を残す。</text>
+<text x="604.7" y="92">・</text>
+<text x="616.7" y="92">掃除ではなく、入れ直す。</text>
+<text x="604.7" y="110">・</text>
+<text x="616.7" y="110">中継点の鍵は盗まれたものとみなして作</text>
+<text x="616.7" y="128">り直し、置いてあった認証情報をすべて</text>
+<text x="616.7" y="146">替える。</text>
+</svg>
 </div>
+<figcaption>すべきことは、SSH の利用者、中継点の運営者、侵入が疑われる場合で分かれます。</figcaption>
+</figure>
 
 <h2>見方</h2>
 <div class="note">

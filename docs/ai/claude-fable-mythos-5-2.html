@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,33 @@ main.wrap { padding-top: 32px; }
 <p>Anthropic の説明では、5.1より出力が最大30%速く、価格は下がって、入力が100万トークンあたり8ドル、出力が40ドル。性能は、同社の評価のほとんどで、現在の標準の Opus 5.5 を上回る。一方、第三者の評価サイト Artificial Analysis は、知能指数は首位（65点）だが、費用と所要時間は評価した中で最も大きい側、と記録している。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">8 / 40<small>ドル</small></p><p class="stat-label">100万トークンあたりの価格（入力 / 出力。Anthropic の記述）</p></div>
-<div class="stat"><p class="stat-value">30<small>%</small></p><p class="stat-label">5.1より速くなった出力の速さ（最大。Anthropic の記述）</p></div>
-<div class="stat"><p class="stat-value">65<small>点</small></p><p class="stat-label">Artificial Analysis の知能指数。74モデル中1位（第三者の評価）</p></div>
-<div class="stat"><p class="stat-value">30<small>時間</small></p><p class="stat-label">1,000体のエージェントが、フェルマーの最終定理を Lean に形式化するのにかかった時間（Anthropic の記述）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 162" role="img" aria-label="数字で見る。8 / 40ドル：100万トークンあたりの価格（入力 / 出力。Anthropic の記述）。30%：5.1より速くなった出力の速さ（最大。Anthropic の記述）。65点：Artificial Analysis の知能指数。74モデル中1位（第三者の評価）。30時間：1,000体のエージェントが、フェルマーの最終定理を Lean に形式化するのにかかった時間（Anthropic の記述）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="142" rx="6"><title>8 / 40ドル</title></rect>
+<text class="t-number" x="36.0" y="46">8 / 40<tspan class="t-small">ドル</tspan></text>
+<text class="t-small" x="36.0" y="72">100万トークンあたりの価格（入</text>
+<text class="t-small" x="36.0" y="90">力 / 出力。Anthropic の記述）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="142" rx="6"><title>30%</title></rect>
+<text class="t-number" x="251.0" y="46">30<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="251.0" y="72">5.1より速くなった出力の速さ</text>
+<text class="t-small" x="251.0" y="90">（最大。Anthropic の記述）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="142" rx="6"><title>65点</title></rect>
+<text class="t-number" x="466.0" y="46">65<tspan class="t-small">点</tspan></text>
+<text class="t-small" x="466.0" y="72">Artificial Analysis の知能</text>
+<text class="t-small" x="466.0" y="90">指数。74モデル中1位（第三者の</text>
+<text class="t-small" x="466.0" y="108">評価）</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="142" rx="6"><title>30時間</title></rect>
+<text class="t-number" x="681.0" y="46">30<tspan class="t-small">時間</tspan></text>
+<text class="t-small" x="681.0" y="72">1,000体のエージェントが、フェ</text>
+<text class="t-small" x="681.0" y="90">ルマーの最終定理を Lean に形</text>
+<text class="t-small" x="681.0" y="108">式化するのにかかった時間</text>
+<text class="t-small" x="681.0" y="126">（Anthropic の記述）</text>
+</svg>
 </div>
+<figcaption>価格は100万トークンあたり入力8ドル・出力40ドルで、出力は最大30%速くなりました。</figcaption>
+</figure>
 
 <h2>数字で見る（Anthropic の記述。第三者の評価は別の節）</h2>
 

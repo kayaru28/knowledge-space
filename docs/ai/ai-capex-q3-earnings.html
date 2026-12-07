@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,35 @@ main.wrap { padding-top: 32px; }
 <p>純利益の動きは、3社でばらばらでした（Alphabet −25%、Microsoft +32%、Amazon −2%）。ただし、原本を読むと、理由は設備投資の負担だけではありません。Alphabet は株式の評価損、Amazon は前年の Anthropic への投資益の反動、Microsoft は OpenAI への投資の損益が入っています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">約2.1<small>倍</small></p><p class="stat-label">3社の設備投資（現金ベース）の合計。約784億ドルから約1,680億ドルへ（前年同期との比較。定義は各社で違う）</p></div>
-<div class="stat"><p class="stat-value">+103<small>%</small></p><p class="stat-label">Google Cloud の売上の伸び（307億ドル）。Azure は+48%、AWS は+39%</p></div>
-<div class="stat"><p class="stat-value">6,770<small>億ドル</small></p><p class="stat-label">Microsoft の商用の受注残（残存履行義務）。前年同期から+73%</p></div>
-<div class="stat"><p class="stat-value">−424<small>億ドル</small></p><p class="stat-label">Amazon の過去12か月のフリーキャッシュフロー（前年は+148億ドル）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 162" role="img" aria-label="数字で見る。約2.1倍：3社の設備投資（現金ベース）の合計。約784億ドルから約1,680億ドルへ（前年同期との比較。定義は各社で違う）。+103%：Google Cloud の売上の伸び（307億ドル）。Azure は+48%、AWS は+39%。6,770億ドル：Microsoft の商用の受注残（残存履行義務）。前年同期から+73%。−424億ドル：Amazon の過去12か月のフリーキャッシュフロー（前年は+148億ドル）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="142" rx="6"><title>約2.1倍</title></rect>
+<text class="t-number" x="36.0" y="46">約2.1<tspan class="t-small">倍</tspan></text>
+<text class="t-small" x="36.0" y="72">3社の設備投資（現金ベース）の</text>
+<text class="t-small" x="36.0" y="90">合計。約784億ドルから約1,680</text>
+<text class="t-small" x="36.0" y="108">億ドルへ（前年同期との比較。</text>
+<text class="t-small" x="36.0" y="126">定義は各社で違う）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="142" rx="6"><title>+103%</title></rect>
+<text class="t-number" x="251.0" y="46">+103<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="251.0" y="72">Google Cloud の売上の伸び</text>
+<text class="t-small" x="251.0" y="90">（307億ドル）。Azure は+48%、</text>
+<text class="t-small" x="251.0" y="108">AWS は+39%</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="142" rx="6"><title>6,770億ドル</title></rect>
+<text class="t-number" x="466.0" y="46">6,770<tspan class="t-small">億ドル</tspan></text>
+<text class="t-small" x="466.0" y="72">Microsoft の商用の受注残（残</text>
+<text class="t-small" x="466.0" y="90">存履行義務）。前年同期から</text>
+<text class="t-small" x="466.0" y="108">+73%</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="142" rx="6"><title>−424億ドル</title></rect>
+<text class="t-number" x="681.0" y="46">−424<tspan class="t-small">億ドル</tspan></text>
+<text class="t-small" x="681.0" y="72">Amazon の過去12か月のフリー</text>
+<text class="t-small" x="681.0" y="90">キャッシュフロー（前年は+148</text>
+<text class="t-small" x="681.0" y="108">億ドル）</text>
+</svg>
 </div>
+<figcaption>3社の設備投資の合計は、約2.1倍に増えました。</figcaption>
+</figure>
 
 <h2>3社の数字を並べる</h2>
 <div class="table-wrap">

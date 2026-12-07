@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,34 @@ main.wrap { padding-top: 32px; }
 <p>結果は、実験を行った研究チームの既存の論文の知見を、<strong>直接検証できる55件のうち48件で再現または洗練</strong>し、専門家の盲検の比較でも1体のエージェントより好まれた、としています。ただし、プレプリント（査読前）で、1つのデータでの評価です。見つかった手がかりは、実験で確かめる前の仮説です。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">1,946<small>体</small></p><p class="stat-label">並列に動かしたエージェント数（遺伝子の操作1,946件に1体ずつ）</p></div>
-<div class="stat"><p class="stat-value">32<small>分</small></p><p class="stat-label">並列で動かした実行時間。人が行うと月〜年の規模と、論文は例示的に見積もる</p></div>
-<div class="stat"><p class="stat-value">48 / 55<small>件</small></p><p class="stat-label">既存の論文の知見のうち、データから直接検証できる55件で、再現または洗練できた数（87.3%）</p></div>
-<div class="stat"><p class="stat-value">45 / 60<small>回</small></p><p class="stat-label">専門家の比較で、分散したエージェントの解釈が、1体のエージェントより好まれた回数（75%）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。1,946体：並列に動かしたエージェント数（遺伝子の操作1,946件に1体ずつ）。32分：並列で動かした実行時間。人が行うと月〜年の規模と、論文は例示的に見積もる。48 / 55件：既存の論文の知見のうち、データから直接検証できる55件で、再現または洗練できた数（87.3%）。45 / 60回：専門家の比較で、分散したエージェントの解釈が、1体のエージェントより好まれた回数（75%）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>1,946体</title></rect>
+<text class="t-number" x="36.0" y="46">1,946<tspan class="t-small">体</tspan></text>
+<text class="t-small" x="36.0" y="72">並列に動かしたエージェント数</text>
+<text class="t-small" x="36.0" y="90">（遺伝子の操作1,946件に1体ず</text>
+<text class="t-small" x="36.0" y="108">つ）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>32分</title></rect>
+<text class="t-number" x="251.0" y="46">32<tspan class="t-small">分</tspan></text>
+<text class="t-small" x="251.0" y="72">並列で動かした実行時間。人が</text>
+<text class="t-small" x="251.0" y="90">行うと月〜年の規模と、論文は</text>
+<text class="t-small" x="251.0" y="108">例示的に見積もる</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>48 / 55件</title></rect>
+<text class="t-number" x="466.0" y="46">48 / 55<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="466.0" y="72">既存の論文の知見のうち、デー</text>
+<text class="t-small" x="466.0" y="90">タから直接検証できる55件で、</text>
+<text class="t-small" x="466.0" y="108">再現または洗練できた数（87.3%）</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>45 / 60回</title></rect>
+<text class="t-number" x="681.0" y="46">45 / 60<tspan class="t-small">回</tspan></text>
+<text class="t-small" x="681.0" y="72">専門家の比較で、分散したエー</text>
+<text class="t-small" x="681.0" y="90">ジェントの解釈が、1体のエージ</text>
+<text class="t-small" x="681.0" y="108">ェントより好まれた回数（75%）</text>
+</svg>
 </div>
+<figcaption>1,946体のエージェントを並列に動かし、32分で解析を終えました。</figcaption>
+</figure>
 
 <h2>何をしたのか</h2>
 
@@ -271,13 +279,60 @@ main.wrap { padding-top: 32px; }
 
 <h2>結果</h2>
 
-<div class="cards">
-<div class="card"><h3>既存の論文の知見を再現</h3><p>元の論文の71件の知見のうち、データだけで直接導けるのは55件。そのうち、同じ内容または洗練された形で見つけたのが48件（87.3%）、一部だけ見つけたのが4件で、少なくとも一部を再現できたのは52件（94.5%）。データ以外が必要な知見は、見つけられなかった（71件全体では、一致35、洗練13、一部9、カバーせず14）。</p></div>
-<div class="card"><h3>文献を広く使う</h3><p>並列の実行全体で、論文の読み込み39,185回、引用として残したのが16,445件。信頼度の高い知見1,519件のうち、文献と一致27.6%、文献から推論41.9%、文献と食い違い6.6%、参考にできる文献が見つからない23.8%。</p></div>
-<div class="card"><h3>1体と比べて</h3><p>同じモデルと道具で、893件の操作を1体に担当させると、引用は11件。分散した場合は711倍の引用を残した。専門家の盲検の比較（20組、各3人で計60回の判断）では、分散が45回（75%）、1体が10回（16.7%）、引き分けが5回（8.3%）。</p></div>
-<div class="card"><h3>予測</h3><p>結果を伏せた272件の操作（全体の14%）について、残りの操作の結果と背景知識から、視床の神経細胞での遺伝子の変化の数を予測させた。バランス精度は0.705で、反応のなかった172件のうち142件（82%）、反応のあった100件のうち59件（59%）を正しく当てた。神経細胞が減る操作を上位50位に入れた割合（中央値）は、分散0.36、1体0.18、DepMap（比較の基準）0.26、遺伝子の変化の大きさ0.14。</p></div>
-<div class="card"><h3>専門家の評価</h3><p>博士レベルの専門家30人が、60件の報告を、新しさ、根拠、追試の優先度、確信度で5段階評価した（盲検。生成 AI の使用は不可）。優先度の高い報告ほど、人の総合点も高かった（高3.14、中2.75、低2.63）。AI の点と人の点の相関は、新しさ0.61、優先度0.56、根拠0.49。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 460" role="img" aria-label="分散したエージェントは、既存の知見の大半を再現し、専門家の比較でも1体より多く選ばれました。 既存の論文の知見を再現：元の論文の71件の知見のうち、データだけで直接導けるのは55件。そのうち、同じ内容または洗練された形で見つけたのが48件（87.3%）、一部だけ見つけたのが4件で、少なくとも一部を再現できたのは52件（94.5%）。データ以外が必要な知見は、見つけられなかった（71件全体では、一致35、洗練13、一部9、カバーせず14）。 文献を広く使う：並列の実行全体で、論文の読み込み39,185回、引用として残したのが16,445件。信頼度の高い知見1,519件のうち、文献と一致27.6%、文献から推論41.9%、文献と食い違い6.6%、参考にできる文献が見つからない23.8%。 1体と比べて：同じモデルと道具で、893件の操作を1体に担当させると、引用は11件。分散した場合は711倍の引用を残した。専門家の盲検の比較（20組、各3人で計60回の判断）では、分散が45回（75%）、1体が10回（16.7%）、引き分けが5回（8.3%）。 予測：結果を伏せた272件の操作（全体の14%）について、残りの操作の結果と背景知識から、視床の神経細胞での遺伝子の変化の数を予測させた。バランス精度は0.705で、反応のなかった172件のうち142件（82%）、反応のあった100件のうち59件（59%）を正しく当てた。神経細胞が減る操作を上位50位に入れた割合（中央値）は、分散0.36、1体0.18、DepMap（比較の基準）0.26、遺伝子の変化の大きさ0.14。 専門家の評価：博士レベルの専門家30人が、60件の報告を、新しさ、根拠、追試の優先度、確信度で5段階評価した（盲検。生成 AI の使用は不可）。優先度の高い報告ほど、人の総合点も高かった（高3.14、中2.75、低2.63）。AI の点と人の点の相関は、新しさ0.61、優先度0.56、根拠0.49。">
+<rect class="box" x="20.0" y="10" width="269.3" height="194" rx="6"><title>既存の論文の知見を再現</title></rect>
+<text class="t-strong" x="34.0" y="32">既存の論文の知見を再現</text>
+<text x="34.0" y="56">元の論文の71件の知見のうち、データだ</text>
+<text x="34.0" y="74">けで直接導けるのは55件。そのうち、同</text>
+<text x="34.0" y="92">じ内容または洗練された形で見つけたのが</text>
+<text x="34.0" y="110">48件（87.3%）、一部だけ見つけたのが4</text>
+<text x="34.0" y="128">件で、少なくとも一部を再現できたのは</text>
+<text x="34.0" y="146">52件（94.5%）。データ以外が必要な知見</text>
+<text x="34.0" y="164">は、見つけられなかった（71件全体では、</text>
+<text x="34.0" y="182">一致35、洗練13、一部9、カバーせず14）。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="194" rx="6"><title>文献を広く使う</title></rect>
+<text class="t-strong" x="319.3" y="32">文献を広く使う</text>
+<text x="319.3" y="56">並列の実行全体で、論文の読み込み39,</text>
+<text x="319.3" y="74">185回、引用として残したのが16,445件。</text>
+<text x="319.3" y="92">信頼度の高い知見1,519件のうち、文献と</text>
+<text x="319.3" y="110">一致27.6%、文献から推論41.9%、文献と</text>
+<text x="319.3" y="128">食い違い6.6%、参考にできる文献が見つ</text>
+<text x="319.3" y="146">からない23.8%。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="194" rx="6"><title>1体と比べて</title></rect>
+<text class="t-strong" x="604.7" y="32">1体と比べて</text>
+<text x="604.7" y="56">同じモデルと道具で、893件の操作を1体</text>
+<text x="604.7" y="74">に担当させると、引用は11件。分散した</text>
+<text x="604.7" y="92">場合は711倍の引用を残した。専門家の盲</text>
+<text x="604.7" y="110">検の比較（20組、各3人で計60回の判断）</text>
+<text x="604.7" y="128">では、分散が45回（75%）、1体が10回</text>
+<text x="604.7" y="146">（16.7%）、引き分けが5回（8.3%）。</text>
+<rect class="box" x="20.0" y="220" width="269.3" height="230" rx="6"><title>予測</title></rect>
+<text class="t-strong" x="34.0" y="242">予測</text>
+<text x="34.0" y="266">結果を伏せた272件の操作（全体の14%）</text>
+<text x="34.0" y="284">について、残りの操作の結果と背景知識か</text>
+<text x="34.0" y="302">ら、視床の神経細胞での遺伝子の変化の数</text>
+<text x="34.0" y="320">を予測させた。バランス精度は0.705で、</text>
+<text x="34.0" y="338">反応のなかった172件のうち142件（82%）、</text>
+<text x="34.0" y="356">反応のあった100件のうち59件（59%）を</text>
+<text x="34.0" y="374">正しく当てた。神経細胞が減る操作を上位</text>
+<text x="34.0" y="392">50位に入れた割合（中央値）は、分散</text>
+<text x="34.0" y="410">0.36、1体0.18、DepMap（比較の基準）</text>
+<text x="34.0" y="428">0.26、遺伝子の変化の大きさ0.14。</text>
+<rect class="box" x="305.3" y="220" width="269.3" height="230" rx="6"><title>専門家の評価</title></rect>
+<text class="t-strong" x="319.3" y="242">専門家の評価</text>
+<text x="319.3" y="266">博士レベルの専門家30人が、60件の報告</text>
+<text x="319.3" y="284">を、新しさ、根拠、追試の優先度、確信度</text>
+<text x="319.3" y="302">で5段階評価した（盲検。生成 AI の使用</text>
+<text x="319.3" y="320">は不可）。優先度の高い報告ほど、人の総</text>
+<text x="319.3" y="338">合点も高かった（高3.14、中2.75、低</text>
+<text x="319.3" y="356">2.63）。AI の点と人の点の相関は、新し</text>
+<text x="319.3" y="374">さ0.61、優先度0.56、根拠0.49。</text>
+</svg>
 </div>
+<figcaption>分散したエージェントは、既存の知見の大半を再現し、専門家の比較でも1体より多く選ばれました。</figcaption>
+</figure>
 
 <h2>見つかった手がかりの例</h2>
 

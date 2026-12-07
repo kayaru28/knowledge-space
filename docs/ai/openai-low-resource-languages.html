@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,33 @@ main.wrap { padding-top: 32px; }
 <p>20言語でデータベースを一から作らせる評価では、GPT-6 Astra の平均合格率は87.4%（GPT-5.6 Sol は26.8%）。COBOL を他の言語に移行する評価では、GPT-6.1 Sol が推論量を低くしても86.6%（GPT-5.6 Sol は5.4%）、推論量を増やすと97.9%でした。ただし、評価は OpenAI 自身が作ったもので、比較の相手も自社の前のモデルだけです。OpenAI も、本番への適用には専門家のレビューが必要としています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">87.4<small>%</small></p><p class="stat-label">20言語の平均合格率（GPT-6 Astra、推論量は最大）。GPT-5.6 Sol は26.8%</p></div>
-<div class="stat"><p class="stat-value">72.1<small>%</small></p><p class="stat-label">COBOL の合格率（GPT-6 Astra）。20言語で最も低く、GPT-5.6 Sol は10.9%</p></div>
-<div class="stat"><p class="stat-value">86.6<small>%</small></p><p class="stat-label">COBOL の移行の正解率（GPT-6.1 Sol、推論量は低い）。GPT-5.6 Sol は5.4%</p></div>
-<div class="stat"><p class="stat-value">97.9<small>%</small></p><p class="stat-label">COBOL の移行の正解率（推論量を増やしたとき）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。87.4%：20言語の平均合格率（GPT-6 Astra、推論量は最大）。GPT-5.6 Sol は26.8%。72.1%：COBOL の合格率（GPT-6 Astra）。20言語で最も低く、GPT-5.6 Sol は10.9%。86.6%：COBOL の移行の正解率（GPT-6.1 Sol、推論量は低い）。GPT-5.6 Sol は5.4%。97.9%：COBOL の移行の正解率（推論量を増やしたとき）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>87.4%</title></rect>
+<text class="t-number" x="36.0" y="46">87.4<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="36.0" y="72">20言語の平均合格率（GPT-6</text>
+<text class="t-small" x="36.0" y="90">Astra、推論量は最大）。</text>
+<text class="t-small" x="36.0" y="108">GPT-5.6 Sol は26.8%</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>72.1%</title></rect>
+<text class="t-number" x="251.0" y="46">72.1<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="251.0" y="72">COBOL の合格率（GPT-6</text>
+<text class="t-small" x="251.0" y="90">Astra）。20言語で最も低く、</text>
+<text class="t-small" x="251.0" y="108">GPT-5.6 Sol は10.9%</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>86.6%</title></rect>
+<text class="t-number" x="466.0" y="46">86.6<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="466.0" y="72">COBOL の移行の正解率</text>
+<text class="t-small" x="466.0" y="90">（GPT-6.1 Sol、推論量は低い）。</text>
+<text class="t-small" x="466.0" y="108">GPT-5.6 Sol は5.4%</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>97.9%</title></rect>
+<text class="t-number" x="681.0" y="46">97.9<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="681.0" y="72">COBOL の移行の正解率（推論量</text>
+<text class="t-small" x="681.0" y="90">を増やしたとき）</text>
+</svg>
 </div>
+<figcaption>20言語の平均の合格率は87.4%で、最も低い COBOL でも72.1%でした。</figcaption>
+</figure>
 
 <h2>なぜ、学習データの少ない言語なのか</h2>
 
@@ -270,10 +277,32 @@ main.wrap { padding-top: 32px; }
 
 <h2>2つの評価</h2>
 
-<div class="cards">
-<div class="card"><h3>MultiLangBench：新しいソフトウェアを作る力</h3><p>20種類のプログラミング言語それぞれで、SQLite 互換のデータベースエンジンを一から作らせる。コードベースの整理、状態管理、エラー処理を行い、既存の機能を保ったまま新しい機能を足す必要がある。言語を問わず同じテストを使うため、データベースのファイルを共通のインターフェースにした。SQLite の既存のテストを、この形に合わせて調整した。テストの合格率と API の費用を報告する。評価の環境とテストを、各言語の結果とともに GitHub で公開するとしている</p></div>
-<div class="card"><h3>COBOL の移行：既存のソフトウェアの動作を保つ力</h3><p>COBOL のプログラムを、C++、Java、Kotlin、Python、Rust のいずれかに移行させ、元と同じ動作を保てるかを調べる。出力がバイト単位で完全に一致することを求める、非公開のテストを使い、すべてに合格した場合だけ成功とする。例として、COBOL の固定小数点演算は、丸めを明示しなければ、余分な小数桁を切り捨てる。移行後に値を丸めてしまうと、エラーなく動いても、金額の計算結果が変わりうる</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 214" role="img" aria-label="2つの評価は、新しい言語のベンチマークと、COBOL の移行です。 MultiLangBench：新しいソフトウェアを作る力：20種類のプログラミング言語それぞれで、SQLite 互換のデータベースエンジンを一から作らせる。コードベースの整理、状態管理、エラー処理を行い、既存の機能を保ったまま新しい機能を足す必要がある。言語を問わず同じテストを使うため、データベースのファイルを共通のインターフェースにした。SQLite の既存のテストを、この形に合わせて調整した。テストの合格率と API の費用を報告する。評価の環境とテストを、各言語の結果とともに GitHub で公開するとしている COBOL の移行：既存のソフトウェアの動作を保つ力：COBOL のプログラムを、C++、Java、Kotlin、Python、Rust のいずれかに移行させ、元と同じ動作を保てるかを調べる。出力がバイト単位で完全に一致することを求める、非公開のテストを使い、すべてに合格した場合だけ成功とする。例として、COBOL の固定小数点演算は、丸めを明示しなければ、余分な小数桁を切り捨てる。移行後に値を丸めてしまうと、エラーなく動いても、金額の計算結果が変わりうる">
+<rect class="box" x="20.0" y="10" width="412.0" height="194" rx="6"><title>MultiLangBench：新しいソフトウェアを作る力</title></rect>
+<text class="t-strong" x="34.0" y="32">MultiLangBench：新しいソフトウェアを作る力</text>
+<text x="34.0" y="56">20種類のプログラミング言語それぞれで、SQLite 互換のデータベー</text>
+<text x="34.0" y="74">スエンジンを一から作らせる。コードベースの整理、状態管理、エラー</text>
+<text x="34.0" y="92">処理を行い、既存の機能を保ったまま新しい機能を足す必要がある。</text>
+<text x="34.0" y="110">言語を問わず同じテストを使うため、データベースのファイルを共通</text>
+<text x="34.0" y="128">のインターフェースにした。SQLite の既存のテストを、この形に</text>
+<text x="34.0" y="146">合わせて調整した。テストの合格率と API の費用を報告する。評価</text>
+<text x="34.0" y="164">の環境とテストを、各言語の結果とともに GitHub で公開するとし</text>
+<text x="34.0" y="182">ている</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="194" rx="6"><title>COBOL の移行：既存のソフトウェアの動作を保つ力</title></rect>
+<text class="t-strong" x="462.0" y="32">COBOL の移行：既存のソフトウェアの動作を保つ力</text>
+<text x="462.0" y="56">COBOL のプログラムを、C++、Java、Kotlin、Python、Rust の</text>
+<text x="462.0" y="74">いずれかに移行させ、元と同じ動作を保てるかを調べる。出力がバイ</text>
+<text x="462.0" y="92">ト単位で完全に一致することを求める、非公開のテストを使い、すべ</text>
+<text x="462.0" y="110">てに合格した場合だけ成功とする。例として、COBOL の固定小数点</text>
+<text x="462.0" y="128">演算は、丸めを明示しなければ、余分な小数桁を切り捨てる。移行後</text>
+<text x="462.0" y="146">に値を丸めてしまうと、エラーなく動いても、金額の計算結果が変わ</text>
+<text x="462.0" y="164">りうる</text>
+</svg>
 </div>
+<figcaption>2つの評価は、新しい言語のベンチマークと、COBOL の移行です。</figcaption>
+</figure>
 
 <h2>結果</h2>
 

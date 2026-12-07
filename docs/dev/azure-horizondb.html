@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -253,12 +239,31 @@ main.wrap { padding-top: 32px; }
 <p>Microsoft は<strong>2026年11月17日の Ignite で、一般提供を発表</strong>しました（11月28日追記）。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">1＋15</p><p class="stat-label">1つのクラスターに置ける、書き込みのノード1つと、読み取りのノードの上限（15）</p></div>
-<div class="stat"><p class="stat-value">128<small>TB</small></p><p class="stat-label">製品ページが書く、自動で拡張する保存の上限</p></div>
-<div class="stat"><p class="stat-value">3,072<small>vCore</small></p><p class="stat-label">製品ページが書く、主と複製のノードを合わせた拡張の上限</p></div>
-<div class="stat"><p class="stat-value">13<small>リージョン</small></p><p class="stat-label">概要ページに載る、利用できる Azure のリージョン数</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。1＋15：1つのクラスターに置ける、書き込みのノード1つと、読み取りのノードの上限（15）。128TB：製品ページが書く、自動で拡張する保存の上限。3,072vCore：製品ページが書く、主と複製のノードを合わせた拡張の上限。13リージョン：概要ページに載る、利用できる Azure のリージョン数。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>1＋15</title></rect>
+<text class="t-number" x="36.0" y="46">1＋15</text>
+<text class="t-small" x="36.0" y="72">1つのクラスターに置ける、書き</text>
+<text class="t-small" x="36.0" y="90">込みのノード1つと、読み取りの</text>
+<text class="t-small" x="36.0" y="108">ノードの上限（15）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>128TB</title></rect>
+<text class="t-number" x="251.0" y="46">128<tspan class="t-small">TB</tspan></text>
+<text class="t-small" x="251.0" y="72">製品ページが書く、自動で拡張</text>
+<text class="t-small" x="251.0" y="90">する保存の上限</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>3,072vCore</title></rect>
+<text class="t-number" x="466.0" y="46">3,072<tspan class="t-small">vCore</tspan></text>
+<text class="t-small" x="466.0" y="72">製品ページが書く、主と複製の</text>
+<text class="t-small" x="466.0" y="90">ノードを合わせた拡張の上限</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>13リージョン</title></rect>
+<text class="t-number" x="681.0" y="46">13<tspan class="t-small">リージョン</tspan></text>
+<text class="t-small" x="681.0" y="72">概要ページに載る、利用できる</text>
+<text class="t-small" x="681.0" y="90">Azure のリージョン数</text>
+</svg>
 </div>
+<figcaption>1つのクラスターに書き込み1つと読み取り15のノードを置け、保存は128TB まで広がります。</figcaption>
+</figure>
 
 <h2>11月28日の追記：一般提供になった（11月17日の Ignite で発表）</h2>
 <ul>
@@ -272,10 +277,27 @@ main.wrap { padding-top: 32px; }
 
 <h2>設計の2つの原則</h2>
 
-<div class="cards">
-<div class="card"><h3>計算と保存の分離</h3><p>計算は状態を持たず、vCore とメモリを、保存と独立に増減できる。保存は、WAL 用と、データ用の2種類の専用のサーバー群で、どちらも Azure のストレージで耐久性を支え、既定でゾーンの障害に耐える。読み取りノードは、データのコピーが要らないため、すぐに追加できる</p></div>
-<div class="card"><h3>ログがデータベース</h3><p>計算側から保存側へ書くのは WAL だけで、データのページは書かない。WAL を真実の元として、保存のノードが、WAL を適用してページを再構築する。これにより、チェックポイントの I/O の詰まりをなくし、書き込みの増幅を減らし、データベースの大きさによらず、安定した書き込みの待ち時間を出す、と書く</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 160" role="img" aria-label="HorizonDB は、計算と保存を分け、ログをデータベースとして扱う設計です。 計算と保存の分離：計算は状態を持たず、vCore とメモリを、保存と独立に増減できる。保存は、WAL 用と、データ用の2種類の専用のサーバー群で、どちらも Azure のストレージで耐久性を支え、既定でゾーンの障害に耐える。読み取りノードは、データのコピーが要らないため、すぐに追加できる ログがデータベース：計算側から保存側へ書くのは WAL だけで、データのページは書かない。WAL を真実の元として、保存のノードが、WAL を適用してページを再構築する。これにより、チェックポイントの I/O の詰まりをなくし、書き込みの増幅を減らし、データベースの大きさによらず、安定した書き込みの待ち時間を出す、と書く">
+<rect class="box" x="20.0" y="10" width="412.0" height="140" rx="6"><title>計算と保存の分離</title></rect>
+<text class="t-strong" x="34.0" y="32">計算と保存の分離</text>
+<text x="34.0" y="56">計算は状態を持たず、vCore とメモリを、保存と独立に増減できる。</text>
+<text x="34.0" y="74">保存は、WAL 用と、データ用の2種類の専用のサーバー群で、どちら</text>
+<text x="34.0" y="92">も Azure のストレージで耐久性を支え、既定でゾーンの障害に耐え</text>
+<text x="34.0" y="110">る。読み取りノードは、データのコピーが要らないため、すぐに追加</text>
+<text x="34.0" y="128">できる</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="140" rx="6"><title>ログがデータベース</title></rect>
+<text class="t-strong" x="462.0" y="32">ログがデータベース</text>
+<text x="462.0" y="56">計算側から保存側へ書くのは WAL だけで、データのページは書かな</text>
+<text x="462.0" y="74">い。WAL を真実の元として、保存のノードが、WAL を適用してペー</text>
+<text x="462.0" y="92">ジを再構築する。これにより、チェックポイントの I/O の詰まりを</text>
+<text x="462.0" y="110">なくし、書き込みの増幅を減らし、データベースの大きさによらず、</text>
+<text x="462.0" y="128">安定した書き込みの待ち時間を出す、と書く</text>
+</svg>
 </div>
+<figcaption>HorizonDB は、計算と保存を分け、ログをデータベースとして扱う設計です。</figcaption>
+</figure>
 <p>書き込みは、(1) アプリが、読み書きのエンドポイント経由で、書き込みのノードに変更を送る、(2) ノードが WAL を WAL 保存に送り、耐久的に保存されてから、アプリに確認を返す、(3) WAL が、データの保存と、すべての読み取りノードに配られ、読み取りノードは、通常、ミリ秒で反映する、(4) WAL とデータのページが、Azure Blob に書かれる、という流れです。</p>
 
 <h2>クラスターの構成</h2>

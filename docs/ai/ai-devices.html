@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -253,12 +239,30 @@ main.wrap { padding-top: 32px; }
 <p>10月21日の更新で、iPhone Duo の発表日、価格、発売地域を、Apple の9月9日のプレスリリースに基づいて訂正しました（初回公開時は、10月15日の紹介記事だけを確認していました）。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">6<small>つ</small></p><p class="stat-label">9月〜10月に発表・発売された端末</p></div>
-<div class="stat"><p class="stat-value">$74.99</p><p class="stat-label">最も安い端末（Bee Frontier、米国）</p></div>
-<div class="stat"><p class="stat-value">3<small>つ</small></p><p class="stat-label">AIアシスタントの名前（Alexa+、Siri AI、Gemini）</p></div>
-<div class="stat"><p class="stat-value">11/13</p><p class="stat-label">HomeView の発売日（6つのうち最も遅い）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="数字で見る。6つ：9月〜10月に発表・発売された端末。$74.99：最も安い端末（Bee Frontier、米国）。3つ：AIアシスタントの名前（Alexa+、Siri AI、Gemini）。11/13：HomeView の発売日（6つのうち最も遅い）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="106" rx="6"><title>6つ</title></rect>
+<text class="t-number" x="36.0" y="46">6<tspan class="t-small">つ</tspan></text>
+<text class="t-small" x="36.0" y="72">9月〜10月に発表・発売された端</text>
+<text class="t-small" x="36.0" y="90">末</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="106" rx="6"><title>$74.99</title></rect>
+<text class="t-number" x="251.0" y="46">$74.99</text>
+<text class="t-small" x="251.0" y="72">最も安い端末（Bee Frontier、</text>
+<text class="t-small" x="251.0" y="90">米国）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="106" rx="6"><title>3つ</title></rect>
+<text class="t-number" x="466.0" y="46">3<tspan class="t-small">つ</tspan></text>
+<text class="t-small" x="466.0" y="72">AIアシスタントの名前</text>
+<text class="t-small" x="466.0" y="90">（Alexa+、Siri AI、Gemini）</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="106" rx="6"><title>11/13</title></rect>
+<text class="t-number" x="681.0" y="46">11/13</text>
+<text class="t-small" x="681.0" y="72">HomeView の発売日（6つのうち</text>
+<text class="t-small" x="681.0" y="90">最も遅い）</text>
+</svg>
 </div>
+<figcaption>9月〜10月に、AIアシスタントを載せた端末が6つ発表・発売されました。</figcaption>
+</figure>
 
 <h2>6つの端末</h2>
 
@@ -438,43 +442,123 @@ main.wrap { padding-top: 32px; }
 
 <h2>AIアシスタントの制約</h2>
 <p>端末は違っても、中で動くAIアシスタントは、3つの名前に集約されます。それぞれの制約を、公式の記述から整理しました。</p>
-<div class="cards">
-<div class="card"><h3>Siri AI（Apple）</h3>
-<ul><li>HomeView ではソフトウェア 27.2 のベータ。iPhone Duo では iOS 27 のベータで、最初は英語のみ（日本語などは10月に対応予定と、9月9日に発表）</li><li>EU では当初提供されず、中国では利用できない。13歳未満には提供されない</li><li>サーバー側のモデルに依存する機能には、1日の利用上限がある。将来は有料での拡大提供を予定</li><li>個人の文脈（メッセージ、カレンダーなど）を使うには、対応する iPhone または iPad が必要</li></ul></div>
-<div class="card"><h3>Alexa+（Amazon）</h3>
-<ul><li>Bee で Amazon.com や Alexa+ との連携を使うには、Bee Pro（月額 $11.99）が必要</li><li>購入者全員が使えるのは、会話の要約、リキャップ、14日間のメモリー。新規顧客は Bee Pro を30日間無料で使える</li><li>Alexa Tablet の On-Screen Intelligence は、デフォルトでオフ。使うには明示的なオプトインが必要</li><li>Alexa+ の料金は、今回確認した発表には記載がない</li></ul></div>
-<div class="card"><h3>Gemini（Google）</h3>
-<ul><li>Googlebook の Magic Pointer などは、ユーザーが依頼したときにだけ動作する。オフにもできる</li><li>Gemini Intelligence を前提に設計され、Android スマートフォンと最初から連携する</li><li>Google AI Pro が12か月付く</li></ul></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 286" role="img" aria-label="3つのアシスタントには、それぞれ使える場面や機能に制約があります。 Siri AI（Apple）：HomeView ではソフトウェア 27.2 のベータ。iPhone Duo では iOS 27 のベータで、最初は英語のみ（日本語などは10月に対応予定と、9月9日に発表）。EU では当初提供されず、中国では利用できない。13歳未満には提供されない。サーバー側のモデルに依存する機能には、1日の利用上限がある。将来は有料での拡大提供を予定。個人の文脈（メッセージ、カレンダーなど）を使うには、対応する iPhone または iPad が必要 Alexa+（Amazon）：Bee で Amazon.com や Alexa+ との連携を使うには、Bee Pro（月額 $11.99）が必要。購入者全員が使えるのは、会話の要約、リキャップ、14日間のメモリー。新規顧客は Bee Pro を30日間無料で使える。Alexa Tablet の On-Screen Intelligence は、デフォルトでオフ。使うには明示的なオプトインが必要。Alexa+ の料金は、今回確認した発表には記載がない Gemini（Google）：Googlebook の Magic Pointer などは、ユーザーが依頼したときにだけ動作する。オフにもできる。Gemini Intelligence を前提に設計され、Android スマートフォンと最初から連携する。Google AI Pro が12か月付く">
+<rect class="box" x="20.0" y="10" width="269.3" height="266" rx="6"><title>Siri AI（Apple）</title></rect>
+<text class="t-strong" x="34.0" y="32">Siri AI（Apple）</text>
+<text x="34.0" y="56">・</text>
+<text x="46.0" y="56">HomeView ではソフトウェア 27.2 のベー</text>
+<text x="46.0" y="74">タ。iPhone Duo では iOS 27 のベータ</text>
+<text x="46.0" y="92">で、最初は英語のみ（日本語などは10</text>
+<text x="46.0" y="110">月に対応予定と、9月9日に発表）</text>
+<text x="34.0" y="128">・</text>
+<text x="46.0" y="128">EU では当初提供されず、中国では利用</text>
+<text x="46.0" y="146">できない。13歳未満には提供されない</text>
+<text x="34.0" y="164">・</text>
+<text x="46.0" y="164">サーバー側のモデルに依存する機能には、</text>
+<text x="46.0" y="182">1日の利用上限がある。将来は有料での</text>
+<text x="46.0" y="200">拡大提供を予定</text>
+<text x="34.0" y="218">・</text>
+<text x="46.0" y="218">個人の文脈（メッセージ、カレンダーな</text>
+<text x="46.0" y="236">ど）を使うには、対応する iPhone また</text>
+<text x="46.0" y="254">は iPad が必要</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="266" rx="6"><title>Alexa+（Amazon）</title></rect>
+<text class="t-strong" x="319.3" y="32">Alexa+（Amazon）</text>
+<text x="319.3" y="56">・</text>
+<text x="331.3" y="56">Bee で Amazon.com や Alexa+ との連</text>
+<text x="331.3" y="74">携を使うには、Bee Pro（月額 $11.99）</text>
+<text x="331.3" y="92">が必要</text>
+<text x="319.3" y="110">・</text>
+<text x="331.3" y="110">購入者全員が使えるのは、会話の要約、</text>
+<text x="331.3" y="128">リキャップ、14日間のメモリー。新規</text>
+<text x="331.3" y="146">顧客は Bee Pro を30日間無料で使える</text>
+<text x="319.3" y="164">・</text>
+<text x="331.3" y="164">Alexa Tablet の On-Screen</text>
+<text x="331.3" y="182">Intelligence は、デフォルトでオフ。</text>
+<text x="331.3" y="200">使うには明示的なオプトインが必要</text>
+<text x="319.3" y="218">・</text>
+<text x="331.3" y="218">Alexa+ の料金は、今回確認した発表に</text>
+<text x="331.3" y="236">は記載がない</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="266" rx="6"><title>Gemini（Google）</title></rect>
+<text class="t-strong" x="604.7" y="32">Gemini（Google）</text>
+<text x="604.7" y="56">・</text>
+<text x="616.7" y="56">Googlebook の Magic Pointer などは、</text>
+<text x="616.7" y="74">ユーザーが依頼したときにだけ動作する。</text>
+<text x="616.7" y="92">オフにもできる</text>
+<text x="604.7" y="110">・</text>
+<text x="616.7" y="110">Gemini Intelligence を前提に設計さ</text>
+<text x="616.7" y="128">れ、Android スマートフォンと最初か</text>
+<text x="616.7" y="146">ら連携する</text>
+<text x="604.7" y="164">・</text>
+<text x="616.7" y="164">Google AI Pro が12か月付く</text>
+</svg>
 </div>
+<figcaption>3つのアシスタントには、それぞれ使える場面や機能に制約があります。</figcaption>
+</figure>
 
 <h2>プライバシーの設計</h2>
 <p>音声やカメラ、画面を扱う端末なので、データの扱いも比べておきたいところです。以下は、各社の説明です。第三者が検証したものではありません。</p>
-<div class="cards">
-<div class="card"><h3>Apple HomeView</h3>
-<ul><li>カメラとマイクのデータは Secure Exclaves で処理され、HomeView のソフトウェア、アプリ、ユーザー、Apple のいずれもアクセスできない</li><li>Siri の処理は、オンデバイス処理または Private Cloud Compute</li><li>Private Cloud Compute で処理されたデータは保存されず、Apple を含む誰にもアクセスできない</li></ul></div>
-<div class="card"><h3>Amazon Bee</h3>
-<ul><li>音声は保存されず、リアルタイムで処理されたあとに削除される</li><li>文字起こしは、デバイスが作成・管理する鍵で暗号化され、利用者が共有を選ばない限り本人だけが見られる</li><li>Amazon を含む誰もアクセスできない処理環境（Bee Private Compute）で処理される</li><li>Eclipse は、通話を録音するたびに、通話相手の許可を得るよう促される</li></ul></div>
-<div class="card"><h3>Alexa Tablet</h3>
-<ul><li>On-Screen Intelligence はデフォルトでオフ</li><li>Alexa が動作中は視覚的なインジケーターが表示される</li><li>各機能はいつでも無効にできる</li></ul></div>
-<div class="card"><h3>Googlebook</h3>
-<ul><li>ChromeOS と同じセキュリティ設計、Google Titan のハードウェアルートオブトラスト</li><li>オンデバイスのマルウェア検出</li><li>隔離された Linux 環境は、Level 5 のセキュリティ認証を取得した pKVM ハイパーバイザーで提供</li></ul></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 352" role="img" aria-label="4つの端末は、それぞれ違う形でプライバシーを守る設計をとっています。 Apple HomeView：カメラとマイクのデータは Secure Exclaves で処理され、HomeView のソフトウェア、アプリ、ユーザー、Apple のいずれもアクセスできない。Siri の処理は、オンデバイス処理または Private Cloud Compute。Private Cloud Compute で処理されたデータは保存されず、Apple を含む誰にもアクセスできない Amazon Bee：音声は保存されず、リアルタイムで処理されたあとに削除される。文字起こしは、デバイスが作成・管理する鍵で暗号化され、利用者が共有を選ばない限り本人だけが見られる。Amazon を含む誰もアクセスできない処理環境（Bee Private Compute）で処理される。Eclipse は、通話を録音するたびに、通話相手の許可を得るよう促される Alexa Tablet：On-Screen Intelligence はデフォルトでオフ。Alexa が動作中は視覚的なインジケーターが表示される。各機能はいつでも無効にできる Googlebook：ChromeOS と同じセキュリティ設計、Google Titan のハードウェアルートオブトラスト。オンデバイスのマルウェア検出。隔離された Linux 環境は、Level 5 のセキュリティ認証を取得した pKVM ハイパーバイザーで提供">
+<rect class="box" x="20.0" y="10" width="412.0" height="176" rx="6"><title>Apple HomeView</title></rect>
+<text class="t-strong" x="34.0" y="32">Apple HomeView</text>
+<text x="34.0" y="56">・</text>
+<text x="46.0" y="56">カメラとマイクのデータは Secure Exclaves で処理され、</text>
+<text x="46.0" y="74">HomeView のソフトウェア、アプリ、ユーザー、Apple のいずれ</text>
+<text x="46.0" y="92">もアクセスできない</text>
+<text x="34.0" y="110">・</text>
+<text x="46.0" y="110">Siri の処理は、オンデバイス処理または Private Cloud</text>
+<text x="46.0" y="128">Compute</text>
+<text x="34.0" y="146">・</text>
+<text x="46.0" y="146">Private Cloud Compute で処理されたデータは保存されず、</text>
+<text x="46.0" y="164">Apple を含む誰にもアクセスできない</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="176" rx="6"><title>Amazon Bee</title></rect>
+<text class="t-strong" x="462.0" y="32">Amazon Bee</text>
+<text x="462.0" y="56">・</text>
+<text x="474.0" y="56">音声は保存されず、リアルタイムで処理されたあとに削除される</text>
+<text x="462.0" y="74">・</text>
+<text x="474.0" y="74">文字起こしは、デバイスが作成・管理する鍵で暗号化され、利用者</text>
+<text x="474.0" y="92">が共有を選ばない限り本人だけが見られる</text>
+<text x="462.0" y="110">・</text>
+<text x="474.0" y="110">Amazon を含む誰もアクセスできない処理環境（Bee Private</text>
+<text x="474.0" y="128">Compute）で処理される</text>
+<text x="462.0" y="146">・</text>
+<text x="474.0" y="146">Eclipse は、通話を録音するたびに、通話相手の許可を得るよう</text>
+<text x="474.0" y="164">促される</text>
+<rect class="box" x="20.0" y="202" width="412.0" height="140" rx="6"><title>Alexa Tablet</title></rect>
+<text class="t-strong" x="34.0" y="224">Alexa Tablet</text>
+<text x="34.0" y="248">・</text>
+<text x="46.0" y="248">On-Screen Intelligence はデフォルトでオフ</text>
+<text x="34.0" y="266">・</text>
+<text x="46.0" y="266">Alexa が動作中は視覚的なインジケーターが表示される</text>
+<text x="34.0" y="284">・</text>
+<text x="46.0" y="284">各機能はいつでも無効にできる</text>
+<rect class="box" x="448.0" y="202" width="412.0" height="140" rx="6"><title>Googlebook</title></rect>
+<text class="t-strong" x="462.0" y="224">Googlebook</text>
+<text x="462.0" y="248">・</text>
+<text x="474.0" y="248">ChromeOS と同じセキュリティ設計、Google Titan のハードウ</text>
+<text x="474.0" y="266">ェアルートオブトラスト</text>
+<text x="462.0" y="284">・</text>
+<text x="474.0" y="284">オンデバイスのマルウェア検出</text>
+<text x="462.0" y="302">・</text>
+<text x="474.0" y="302">隔離された Linux 環境は、Level 5 のセキュリティ認証を取得し</text>
+<text x="474.0" y="320">た pKVM ハイパーバイザーで提供</text>
+</svg>
 </div>
+<figcaption>4つの端末は、それぞれ違う形でプライバシーを守る設計をとっています。</figcaption>
+</figure>
 
 <h2>端末ごとの要点</h2>
-<div class="cards">
-<div class="card"><h3>Googlebook</h3>
-<ul><li>Android の技術基盤と ChromeOS のデスクトップ基盤を組み合わせた新しいノートPCのカテゴリ</li><li>アルミニウム、マグネシウム合金、カーボンファイバー。最大 2.8K の OLED。Intel と Qualcomm のプロセッサ。バッテリーは最大14時間</li><li>Magic Pointer、Rambler（音声を整理された文章に）、Create My Widget</li><li>Continue On、Files アプリ、Cast My Apps でスマートフォンと連携</li><li>Googlebook OS の機能追加とアップデートを最長10年提供</li></ul></div>
-<div class="card"><h3>Apple HomeView</h3>
-<ul><li>7インチ Liquid Retina、A18 チップ。顔認識で最大6人を識別し、個別のホーム画面を使える</li><li>FaceTime、インターコム、Apple Music、スマートホーム（カメラ、サーモスタット、照明、ドアの施錠）</li><li>HomeKit と Matter 対応のアクセサリーと連携。LG Electronics と Schneider Electric と共同開発の Apple Home Collection は12月に開始予定</li><li>壁掛け用マウントは $59.95〜$129.95</li></ul></div>
-<div class="card"><h3>iPhone Duo</h3>
-<ul><li>折りたたみ式。内側 7.58インチ、外側 5.36インチ（角丸を含む標準長方形として計測した値）</li><li>A20 Pro、デュアルバッテリー、IP68。48MP の Fusion Main と Ultra Wide、2x テレフォト</li><li>Siri AI を、内側の大きなディスプレイでアプリと並べて開き、画面の内容について質問できる</li><li>米国は $1,999 から、日本は 364,800円（税込）から。容量は 256GB〜2TB</li><li>下取りで $175〜$885 の即時クレジット</li><li>iPhone Duo 向けに作ったアプリには、App Store で「Made for iPhone Duo」のバッジが付く（10月22日の Apple の発表。23日から特集も開始）</li></ul></div>
-<div class="card"><h3>Alexa Tablet</h3>
-<ul><li>12 Pro（12インチ、120Hz）、11（11インチ、2.5K）、8（8.7インチ、329g）</li><li>Android で動作し、Google Play ストアに完全アクセスできる</li><li>On-Screen Intelligence、ライブセッション（ウェイクワードなしで連続的に会話）</li><li>Pro Keyboard $149.99、Pro Pen $89.99（12 Pro 専用）</li></ul></div>
-<div class="card"><h3>Bee Frontier / Eclipse</h3>
-<ul><li>Frontier：シリコン製のリストバンド。IP67、最大7日間のバッテリー、USB-C</li><li>Eclipse：クレジットカード程度のサイズで、スマホ背面に磁石で取り付ける。バッテリーは1回の充電で21日以上</li><li>Alexa+ に接続すると、ハンズフリーで要約、ToDo、会話内の情報を確認できる</li></ul></div>
-<div class="card"><h3>Surface Laptop Ultra</h3>
-<ul><li>NVIDIA RTX Spark N1X、NVIDIA の NPU。24〜128GB のユニファイドメモリ</li><li>15インチ、3270 × 2180、最大120Hz。重さ 2.0kg。動画再生で最大15時間</li><li>Windows 11 Pro、Copilot キー、Wi-Fi 7、USB4 のポート3つ</li><li>交換できる部品が多い。ペン入力は非対応</li></ul></div>
-</div>
+<ul>
+<li><strong>Googlebook</strong><ul><li>Android の技術基盤と ChromeOS のデスクトップ基盤を組み合わせた新しいノートPCのカテゴリ</li><li>アルミニウム、マグネシウム合金、カーボンファイバー。最大 2.8K の OLED。Intel と Qualcomm のプロセッサ。バッテリーは最大14時間</li><li>Magic Pointer、Rambler（音声を整理された文章に）、Create My Widget</li><li>Continue On、Files アプリ、Cast My Apps でスマートフォンと連携</li><li>Googlebook OS の機能追加とアップデートを最長10年提供</li></ul></li>
+<li><strong>Apple HomeView</strong><ul><li>7インチ Liquid Retina、A18 チップ。顔認識で最大6人を識別し、個別のホーム画面を使える</li><li>FaceTime、インターコム、Apple Music、スマートホーム（カメラ、サーモスタット、照明、ドアの施錠）</li><li>HomeKit と Matter 対応のアクセサリーと連携。LG Electronics と Schneider Electric と共同開発の Apple Home Collection は12月に開始予定</li><li>壁掛け用マウントは $59.95〜$129.95</li></ul></li>
+<li><strong>iPhone Duo</strong><ul><li>折りたたみ式。内側 7.58インチ、外側 5.36インチ（角丸を含む標準長方形として計測した値）</li><li>A20 Pro、デュアルバッテリー、IP68。48MP の Fusion Main と Ultra Wide、2x テレフォト</li><li>Siri AI を、内側の大きなディスプレイでアプリと並べて開き、画面の内容について質問できる</li><li>米国は $1,999 から、日本は 364,800円（税込）から。容量は 256GB〜2TB</li><li>下取りで $175〜$885 の即時クレジット</li><li>iPhone Duo 向けに作ったアプリには、App Store で「Made for iPhone Duo」のバッジが付く（10月22日の Apple の発表。23日から特集も開始）</li></ul></li>
+<li><strong>Alexa Tablet</strong><ul><li>12 Pro（12インチ、120Hz）、11（11インチ、2.5K）、8（8.7インチ、329g）</li><li>Android で動作し、Google Play ストアに完全アクセスできる</li><li>On-Screen Intelligence、ライブセッション（ウェイクワードなしで連続的に会話）</li><li>Pro Keyboard $149.99、Pro Pen $89.99（12 Pro 専用）</li></ul></li>
+<li><strong>Bee Frontier / Eclipse</strong><ul><li>Frontier：シリコン製のリストバンド。IP67、最大7日間のバッテリー、USB-C</li><li>Eclipse：クレジットカード程度のサイズで、スマホ背面に磁石で取り付ける。バッテリーは1回の充電で21日以上</li><li>Alexa+ に接続すると、ハンズフリーで要約、ToDo、会話内の情報を確認できる</li></ul></li>
+<li><strong>Surface Laptop Ultra</strong><ul><li>NVIDIA RTX Spark N1X、NVIDIA の NPU。24〜128GB のユニファイドメモリ</li><li>15インチ、3270 × 2180、最大120Hz。重さ 2.0kg。動画再生で最大15時間</li><li>Windows 11 Pro、Copilot キー、Wi-Fi 7、USB4 のポート3つ</li><li>交換できる部品が多い。ペン入力は非対応</li></ul></li>
+</ul>
 
 <h2>選ぶときの観点</h2>
 <div class="note">

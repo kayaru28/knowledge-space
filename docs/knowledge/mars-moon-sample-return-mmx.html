@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,27 @@ main.wrap { padding-top: 32px; }
 <p>MMX は、火星の衛星フォボスに2回着陸して、<strong>10g 以上の砂（レゴリス）を採り、2031年に地球へ持ち帰る</strong>計画です。JAXA は、これを「人類初の火星圏からのサンプルリターン」と位置づけています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">4,480<small>kg</small></p><p class="stat-label">探査機の打ち上げ質量</p></div>
-<div class="stat"><p class="stat-value">10<small>g 以上</small></p><p class="stat-label">フォボスから持ち帰る砂の目標</p></div>
-<div class="stat"><p class="stat-value">2<small>回</small></p><p class="stat-label">フォボスへの着陸（先に探査車、次に探査機本体）</p></div>
-<div class="stat"><p class="stat-value">約5<small>年</small></p><p class="stat-label">ミッション期間（帰還は2031年）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="数字で見る。4,480kg：探査機の打ち上げ質量。10g 以上：フォボスから持ち帰る砂の目標。2回：フォボスへの着陸（先に探査車、次に探査機本体）。約5年：ミッション期間（帰還は2031年）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="106" rx="6"><title>4,480kg</title></rect>
+<text class="t-number" x="36.0" y="46">4,480<tspan class="t-small">kg</tspan></text>
+<text class="t-small" x="36.0" y="72">探査機の打ち上げ質量</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="106" rx="6"><title>10g 以上</title></rect>
+<text class="t-number" x="251.0" y="46">10<tspan class="t-small">g 以上</tspan></text>
+<text class="t-small" x="251.0" y="72">フォボスから持ち帰る砂の目標</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="106" rx="6"><title>2回</title></rect>
+<text class="t-number" x="466.0" y="46">2<tspan class="t-small">回</tspan></text>
+<text class="t-small" x="466.0" y="72">フォボスへの着陸（先に探査車、</text>
+<text class="t-small" x="466.0" y="90">次に探査機本体）</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="106" rx="6"><title>約5年</title></rect>
+<text class="t-number" x="681.0" y="46">約5<tspan class="t-small">年</tspan></text>
+<text class="t-small" x="681.0" y="72">ミッション期間（帰還は2031年）</text>
+</svg>
 </div>
+<figcaption>MMX はフォボスに2回降り、10g 以上の砂を約5年かけて持ち帰ります。</figcaption>
+</figure>
 
 <h2>ミッションの流れ</h2>
 <p>約1年かけて火星へ向かい、2027年から2030年まで火星の周りでフォボスを観測して、試料を採ります。そのあと約1年かけて地球へ戻り、2031年に帰還カプセルをオーストラリアで回収します。</p>
@@ -395,12 +396,37 @@ main.wrap { padding-top: 32px; }
 </figure>
 
 <h2>試料の採り方と、先に降りる探査車</h2>
-<div class="cards">
-<div class="card"><h3>2つの採取装置</h3>
-<ul><li><strong>C-SMP（コアラー）</strong>：地表から深さ約2cm までの物質を採る</li><li><strong>P-SMP（ニューマティック採取機構）</strong>：窒素ガスを吹き付けて、表面の物質を採る。NASA が提供し、米国の Honeybee Robotics が製作</li><li>目標は、合わせて10g 以上</li></ul></div>
-<div class="card"><h3>探査車 IDEFIX</h3>
-<ul><li>DLR とフランス国立宇宙研究センター（CNES）が共同で開発。質量25kg</li><li>探査機が地表から約40m の高さで切り離し、自由落下させる。フォボスの重力は地球の1,000分の1にも満たないので、着陸装置は要らない。着地後、自分で起き上がって動き出す</li><li>2029年に着陸する予定。表面の組成、温度、性状を調べ、探査機本体が降りる場所を先に確かめる</li><li>−170℃〜+70℃ に耐える</li></ul></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 214" role="img" aria-label="MMX は2つの採取装置で試料を採り、先に探査車 IDEFIX を降ろします。 2つの採取装置：C-SMP（コアラー）：地表から深さ約2cm までの物質を採る。P-SMP（ニューマティック採取機構）：窒素ガスを吹き付けて、表面の物質を採る。NASA が提供し、米国の Honeybee Robotics が製作。目標は、合わせて10g 以上 探査車 IDEFIX：DLR とフランス国立宇宙研究センター（CNES）が共同で開発。質量25kg。探査機が地表から約40m の高さで切り離し、自由落下させる。フォボスの重力は地球の1,000分の1にも満たないので、着陸装置は要らない。着地後、自分で起き上がって動き出す。2029年に着陸する予定。表面の組成、温度、性状を調べ、探査機本体が降りる場所を先に確かめる。−170℃〜+70℃ に耐える">
+<rect class="box" x="20.0" y="10" width="412.0" height="194" rx="6"><title>2つの採取装置</title></rect>
+<text class="t-strong" x="34.0" y="32">2つの採取装置</text>
+<text x="34.0" y="56">・</text>
+<text x="46.0" y="56">C-SMP（コアラー）：地表から深さ約2cm までの物質を採る</text>
+<text x="34.0" y="74">・</text>
+<text x="46.0" y="74">P-SMP（ニューマティック採取機構）：窒素ガスを吹き付けて、</text>
+<text x="46.0" y="92">表面の物質を採る。NASA が提供し、米国の Honeybee Robotics</text>
+<text x="46.0" y="110">が製作</text>
+<text x="34.0" y="128">・</text>
+<text x="46.0" y="128">目標は、合わせて10g 以上</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="194" rx="6"><title>探査車 IDEFIX</title></rect>
+<text class="t-strong" x="462.0" y="32">探査車 IDEFIX</text>
+<text x="462.0" y="56">・</text>
+<text x="474.0" y="56">DLR とフランス国立宇宙研究センター（CNES）が共同で開発。</text>
+<text x="474.0" y="74">質量25kg</text>
+<text x="462.0" y="92">・</text>
+<text x="474.0" y="92">探査機が地表から約40m の高さで切り離し、自由落下させる。フォ</text>
+<text x="474.0" y="110">ボスの重力は地球の1,000分の1にも満たないので、着陸装置は要</text>
+<text x="474.0" y="128">らない。着地後、自分で起き上がって動き出す</text>
+<text x="462.0" y="146">・</text>
+<text x="474.0" y="146">2029年に着陸する予定。表面の組成、温度、性状を調べ、探査機</text>
+<text x="474.0" y="164">本体が降りる場所を先に確かめる</text>
+<text x="462.0" y="182">・</text>
+<text x="474.0" y="182">−170℃〜+70℃ に耐える</text>
+</svg>
 </div>
+<figcaption>MMX は2つの採取装置で試料を採り、先に探査車 IDEFIX を降ろします。</figcaption>
+</figure>
 <p>IDEFIX の運用期間は、DLR の発表の中で「約3か月」と「100日」の2つの書き方がされています。DLR は走行装置、起き上がりと移動の仕組み、ラマン分光計、放射計を、CNES はカメラ、地表の力学的な性質の測定、コンピュータや電源などのサービスモジュールを担当しています。</p>
 
 <h2>観測機器と、提供した機関</h2>
@@ -485,12 +511,40 @@ main.wrap { padding-top: 32px; }
 <p>手がかりにした記事は「中国と競う」と書いていましたが、2つの計画は試料を採る天体が違います。MMX は、火星「圏」からの試料を最初に持ち帰ることを目指しています。天問3号の予定は2025年4月の発表時点のもので、変わる可能性があります。</p>
 
 <h2>これからの見どころ</h2>
-<div class="cards">
-<div class="card"><h3>2027年：火星に到着</h3><p>火星の周回軌道に入り、フォボスとほぼ同じ軌道を回る擬周回軌道から観測を始めます。</p></div>
-<div class="card"><h3>着陸場所の決定</h3><p>まず全体の形を測り、次に着陸候補地を詳しく観測して、降りる場所を決めます。</p></div>
-<div class="card"><h3>2029年：IDEFIX の着陸</h3><p>先に探査車が降りて表面を調べ、そのあと探査機本体が着陸して試料を採ります。</p></div>
-<div class="card"><h3>2031年：カプセルの回収</h3><p>2030年に火星圏を出発し、約1年後にオーストラリアでカプセルを回収します。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 142" role="img" aria-label="MMX は、2027年の火星到着から、2031年のカプセルの回収まで続きます。 2027年：火星に到着：火星の周回軌道に入り、フォボスとほぼ同じ軌道を回る擬周回軌道から観測を始めます。 着陸場所の決定：まず全体の形を測り、次に着陸候補地を詳しく観測して、降りる場所を決めます。 2029年：IDEFIX の着陸：先に探査車が降りて表面を調べ、そのあと探査機本体が着陸して試料を採ります。 2031年：カプセルの回収：2030年に火星圏を出発し、約1年後にオーストラリアでカプセルを回収します。">
+<defs><marker id="arrow-mars-moon-sample-return-mmx-93" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20.0" y="10.0" width="189.0" height="122" rx="6"><title>2027年：火星に到着</title></rect>
+<text class="t-strong" x="34.0" y="32.0">2027年：火星に到着</text>
+<text x="34.0" y="56.0">火星の周回軌道に入り、フ</text>
+<text x="34.0" y="74.0">ォボスとほぼ同じ軌道を回</text>
+<text x="34.0" y="92.0">る擬周回軌道から観測を始</text>
+<text x="34.0" y="110.0">めます。</text>
+<rect class="box" x="237.0" y="10.0" width="189.0" height="122" rx="6"><title>着陸場所の決定</title></rect>
+<text class="t-strong" x="251.0" y="32.0">着陸場所の決定</text>
+<text x="251.0" y="56.0">まず全体の形を測り、次に</text>
+<text x="251.0" y="74.0">着陸候補地を詳しく観測し</text>
+<text x="251.0" y="92.0">て、降りる場所を決めます。</text>
+<rect class="box" x="454.0" y="10.0" width="189.0" height="122" rx="6"><title>2029年：IDEFIX の着陸</title></rect>
+<text class="t-strong" x="468.0" y="32.0">2029年：IDEFIX の着</text>
+<text class="t-strong" x="468.0" y="50.0">陸</text>
+<text x="468.0" y="74.0">先に探査車が降りて表面を</text>
+<text x="468.0" y="92.0">調べ、そのあと探査機本体</text>
+<text x="468.0" y="110.0">が着陸して試料を採ります。</text>
+<rect class="box" x="671.0" y="10.0" width="189.0" height="122" rx="6"><title>2031年：カプセルの回収</title></rect>
+<text class="t-strong" x="685.0" y="32.0">2031年：カプセルの回</text>
+<text class="t-strong" x="685.0" y="50.0">収</text>
+<text x="685.0" y="74.0">2030年に火星圏を出発し、</text>
+<text x="685.0" y="92.0">約1年後にオーストラリア</text>
+<text x="685.0" y="110.0">でカプセルを回収します。</text>
+<line class="arrow" x1="212.0" y1="71.0" x2="234.0" y2="71.0" marker-end="url(#arrow-mars-moon-sample-return-mmx-93)"/>
+<line class="arrow" x1="429.0" y1="71.0" x2="451.0" y2="71.0" marker-end="url(#arrow-mars-moon-sample-return-mmx-93)"/>
+<line class="arrow" x1="646.0" y1="71.0" x2="668.0" y2="71.0" marker-end="url(#arrow-mars-moon-sample-return-mmx-93)"/>
+</svg>
 </div>
+<figcaption>MMX は、2027年の火星到着から、2031年のカプセルの回収まで続きます。</figcaption>
+</figure>
 
 <h2>用語メモ</h2>
 <dl class="terms">

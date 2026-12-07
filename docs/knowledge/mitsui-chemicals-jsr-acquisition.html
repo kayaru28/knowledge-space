@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,11 +238,26 @@ main.wrap { padding-top: 32px; }
 <p>完了は、競争法や外資規制の手続きなどが前提で、<strong>2027年度下半期</strong>を目指しています。資金の大半（1兆6,400億円）はつなぎ融資（ブリッジローン）で、完了後1年以内を目途に、株式やメザニンなどで恒久的な資金に置き換える計画です。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">1兆8,400<small>億円</small></p><p class="stat-label">JSR の取得価額（最終は完了時の調整後に確定）</p></div>
-<div class="stat"><p class="stat-value">4<small>倍超</small></p><p class="stat-label">完了後に一時的に上がる見込みの Net Debt/EBITDA 倍率</p></div>
-<div class="stat"><p class="stat-value">400<small>億円</small></p><p class="stat-label">2035年度までに目指す、年間の増分利益（三井化学の目標）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="数字で見る。1兆8,400億円：JSR の取得価額（最終は完了時の調整後に確定）。4倍超：完了後に一時的に上がる見込みの Net Debt/EBITDA 倍率。400億円：2035年度までに目指す、年間の増分利益（三井化学の目標）。">
+<rect class="box" x="20.0" y="10" width="266.7" height="106" rx="6"><title>1兆8,400億円</title></rect>
+<text class="t-number" x="36.0" y="46">1兆8,400<tspan class="t-small">億円</tspan></text>
+<text class="t-small" x="36.0" y="72">JSR の取得価額（最終は完了時の調整後に確</text>
+<text class="t-small" x="36.0" y="90">定）</text>
+<rect class="box" x="306.7" y="10" width="266.7" height="106" rx="6"><title>4倍超</title></rect>
+<text class="t-number" x="322.7" y="46">4<tspan class="t-small">倍超</tspan></text>
+<text class="t-small" x="322.7" y="72">完了後に一時的に上がる見込みの Net</text>
+<text class="t-small" x="322.7" y="90">Debt/EBITDA 倍率</text>
+<rect class="box" x="593.3" y="10" width="266.7" height="106" rx="6"><title>400億円</title></rect>
+<text class="t-number" x="609.3" y="46">400<tspan class="t-small">億円</tspan></text>
+<text class="t-small" x="609.3" y="72">2035年度までに目指す、年間の増分利益（三井</text>
+<text class="t-small" x="609.3" y="90">化学の目標）</text>
+</svg>
 </div>
+<figcaption>取得価額は1兆8,400億円で、完了後は Net Debt/EBITDA 倍率が一時的に4倍を超える見込みです。</figcaption>
+</figure>
 
 <h2>取引の中身</h2>
 
@@ -307,12 +308,41 @@ main.wrap { padding-top: 32px; }
 
 <h2>資金の組み立て</h2>
 
-<div class="cards">
-<div class="card"><h3>取得資金</h3><p>ブリッジローン1兆6,400億円（取得価額の約89%。筆者の計算）と、DBJ の出資2,000億円</p></div>
-<div class="card"><h3>完了後の財務</h3><p>Net Debt/EBITDA 倍率が一時的に4倍を超え、自己資本比率なども悪化する見込み、と三井化学が書いている</p></div>
-<div class="card"><h3>恒久化</h3><p>完了後1年以内を目途に、格付上の資本性で3,000億円相当を調達。普通株式は上限1,500億円、メザニンは3,000億円（うち50%を資本性と認識する想定）。残りは負債</p></div>
-<div class="card"><h3>発行登録</h3><p>同日に、普通株式の発行登録（上限1,500億円）を実施。効力発生予定日は11月17日。募集方法は未定。主な引受は SMBC 日興証券とみずほ証券の予定</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 178" role="img" aria-label="取得資金はブリッジローンと DBJ の出資でまかない、完了後に資本性の調達で財務を戻す計画です。 取得資金：ブリッジローン1兆6,400億円（取得価額の約89%。筆者の計算）と、DBJ の出資2,000億円 完了後の財務：Net Debt/EBITDA 倍率が一時的に4倍を超え、自己資本比率なども悪化する見込み、と三井化学が書いている 恒久化：完了後1年以内を目途に、格付上の資本性で3,000億円相当を調達。普通株式は上限1,500億円、メザニンは3,000億円（うち50%を資本性と認識する想定）。残りは負債 発行登録：同日に、普通株式の発行登録（上限1,500億円）を実施。効力発生予定日は11月17日。募集方法は未定。主な引受は SMBC 日興証券とみずほ証券の予定">
+<rect class="box" x="20.0" y="10" width="198.0" height="158" rx="6"><title>取得資金</title></rect>
+<text class="t-strong" x="34.0" y="32">取得資金</text>
+<text x="34.0" y="56">ブリッジローン1兆6,400億</text>
+<text x="34.0" y="74">円（取得価額の約89%。筆者</text>
+<text x="34.0" y="92">の計算）と、DBJ の出資2,</text>
+<text x="34.0" y="110">000億円</text>
+<rect class="box" x="234.0" y="10" width="198.0" height="158" rx="6"><title>完了後の財務</title></rect>
+<text class="t-strong" x="248.0" y="32">完了後の財務</text>
+<text x="248.0" y="56">Net Debt/EBITDA 倍率が</text>
+<text x="248.0" y="74">一時的に4倍を超え、自己資</text>
+<text x="248.0" y="92">本比率なども悪化する見込み、</text>
+<text x="248.0" y="110">と三井化学が書いている</text>
+<rect class="box" x="448.0" y="10" width="198.0" height="158" rx="6"><title>恒久化</title></rect>
+<text class="t-strong" x="462.0" y="32">恒久化</text>
+<text x="462.0" y="56">完了後1年以内を目途に、格</text>
+<text x="462.0" y="74">付上の資本性で3,000億円相</text>
+<text x="462.0" y="92">当を調達。普通株式は上限1,</text>
+<text x="462.0" y="110">500億円、メザニンは3,000</text>
+<text x="462.0" y="128">億円（うち50%を資本性と認</text>
+<text x="462.0" y="146">識する想定）。残りは負債</text>
+<rect class="box" x="662.0" y="10" width="198.0" height="158" rx="6"><title>発行登録</title></rect>
+<text class="t-strong" x="676.0" y="32">発行登録</text>
+<text x="676.0" y="56">同日に、普通株式の発行登録</text>
+<text x="676.0" y="74">（上限1,500億円）を実施。</text>
+<text x="676.0" y="92">効力発生予定日は11月17日。</text>
+<text x="676.0" y="110">募集方法は未定。主な引受は</text>
+<text x="676.0" y="128">SMBC 日興証券とみずほ証券</text>
+<text x="676.0" y="146">の予定</text>
+</svg>
 </div>
+<figcaption>取得資金はブリッジローンと DBJ の出資でまかない、完了後に資本性の調達で財務を戻す計画です。</figcaption>
+</figure>
 
 <p>2027年3月期の個別・連結の業績への影響は軽微、と書かれています。</p>
 

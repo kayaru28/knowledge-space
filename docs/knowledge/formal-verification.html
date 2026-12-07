@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -297,7 +283,30 @@ main.wrap { padding-top: 32px; }
 </details>
 <h3>どんな形か</h3>
 <p class="slide-claim">出力は、通った、誤りを示す反例、誤警報のいずれかです。</p>
-<div class="cards"><div class="card"><h4>通った</h4><p>仕様が、前提の範囲で成り立ちます。Astrée の公式ページは、警報が1つもなければ、実行時エラーがないことの証明になる、と説明します。</p></div><div class="card"><h4>反例</h4><p>仕様が成り立たないとき、誤りが出る実行を示します。ACM の受賞理由は、モデル検査が、成り立たないときに反例の実行を示す、と説明します。</p></div><div class="card"><h4>誤警報</h4><p>自動の方法が「誤りがありうる」と示すが、実際には起きないものです。決定不能な問いを、自動で扱うために、避けられません。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 142" role="img" aria-label="検証の結果は、通った、反例、誤警報の3つの形で返ります。 通った：仕様が、前提の範囲で成り立ちます。Astrée の公式ページは、警報が1つもなければ、実行時エラーがないことの証明になる、と説明します。 反例：仕様が成り立たないとき、誤りが出る実行を示します。ACM の受賞理由は、モデル検査が、成り立たないときに反例の実行を示す、と説明します。 誤警報：自動の方法が「誤りがありうる」と示すが、実際には起きないものです。決定不能な問いを、自動で扱うために、避けられません。">
+<rect class="box" x="20.0" y="10" width="269.3" height="122" rx="6"><title>通った</title></rect>
+<text class="t-strong" x="34.0" y="32">通った</text>
+<text x="34.0" y="56">仕様が、前提の範囲で成り立ちます。</text>
+<text x="34.0" y="74">Astrée の公式ページは、警報が1つもな</text>
+<text x="34.0" y="92">ければ、実行時エラーがないことの証明に</text>
+<text x="34.0" y="110">なる、と説明します。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="122" rx="6"><title>反例</title></rect>
+<text class="t-strong" x="319.3" y="32">反例</text>
+<text x="319.3" y="56">仕様が成り立たないとき、誤りが出る実行</text>
+<text x="319.3" y="74">を示します。ACM の受賞理由は、モデル</text>
+<text x="319.3" y="92">検査が、成り立たないときに反例の実行を</text>
+<text x="319.3" y="110">示す、と説明します。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="122" rx="6"><title>誤警報</title></rect>
+<text class="t-strong" x="604.7" y="32">誤警報</text>
+<text x="604.7" y="56">自動の方法が「誤りがありうる」と示すが、</text>
+<text x="604.7" y="74">実際には起きないものです。決定不能な問</text>
+<text x="604.7" y="92">いを、自動で扱うために、避けられません。</text>
+</svg>
+</div>
+<figcaption>検証の結果は、通った、反例、誤警報の3つの形で返ります。</figcaption>
+</figure>
 <h3>どう作られたか</h3>
 <p class="slide-claim">証明は1969年、テストの限界の指摘は1970年、モデル検査は1981年に始まり、AI を使った大規模な検証は2026年に出ました。</p>
 <figure class="viz">
@@ -408,13 +417,67 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>テストは、実行した一部だけを調べる。形式検証は、実行すべてを覆う集合を調べるので、見逃さない。代わりに、覆いすぎると誤警報が出る。</figcaption>
 </figure>
-<div class="cards"><div class="card"><h4>証明（演繹的な方法）</h4><p>利用者が、各段階で成り立つ性質（ループ不変条件など）を与え、検査器が、それが成り立つことを確かめます。人が不変条件を見つける必要があり、証明器に助けが要ることもある、と Cousot は述べます。</p></div><div class="card"><h4>モデル検査</h4><p>利用者が、実行を有限の状態のモデル（有限オートマトンなど）として与え、検査器が、起こりうるすべての実行を調べます。ACM は、複雑なシステムに使えるようになるまでに、状態の数が爆発する問題への対処が必要だった、と述べます。</p></div><div class="card"><h4>静的解析（抽象解釈）</h4><p>あらかじめ決めた近似で、覆う集合を、自動で計算します。近似が粗いと、実際には起きない実行を含み、誤警報になります。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 178" role="img" aria-label="形式検証には、証明、モデル検査、静的解析の3つの方法があります。 証明（演繹的な方法）：利用者が、各段階で成り立つ性質（ループ不変条件など）を与え、検査器が、それが成り立つことを確かめます。人が不変条件を見つける必要があり、証明器に助けが要ることもある、と Cousot は述べます。 モデル検査：利用者が、実行を有限の状態のモデル（有限オートマトンなど）として与え、検査器が、起こりうるすべての実行を調べます。ACM は、複雑なシステムに使えるようになるまでに、状態の数が爆発する問題への対処が必要だった、と述べます。 静的解析（抽象解釈）：あらかじめ決めた近似で、覆う集合を、自動で計算します。近似が粗いと、実際には起きない実行を含み、誤警報になります。">
+<rect class="box" x="20.0" y="10" width="269.3" height="158" rx="6"><title>証明（演繹的な方法）</title></rect>
+<text class="t-strong" x="34.0" y="32">証明（演繹的な方法）</text>
+<text x="34.0" y="56">利用者が、各段階で成り立つ性質（ループ</text>
+<text x="34.0" y="74">不変条件など）を与え、検査器が、それが</text>
+<text x="34.0" y="92">成り立つことを確かめます。人が不変条件</text>
+<text x="34.0" y="110">を見つける必要があり、証明器に助けが要</text>
+<text x="34.0" y="128">ることもある、と Cousot は述べます。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="158" rx="6"><title>モデル検査</title></rect>
+<text class="t-strong" x="319.3" y="32">モデル検査</text>
+<text x="319.3" y="56">利用者が、実行を有限の状態のモデル（有</text>
+<text x="319.3" y="74">限オートマトンなど）として与え、検査器</text>
+<text x="319.3" y="92">が、起こりうるすべての実行を調べます。</text>
+<text x="319.3" y="110">ACM は、複雑なシステムに使えるように</text>
+<text x="319.3" y="128">なるまでに、状態の数が爆発する問題への</text>
+<text x="319.3" y="146">対処が必要だった、と述べます。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="158" rx="6"><title>静的解析（抽象解釈）</title></rect>
+<text class="t-strong" x="604.7" y="32">静的解析（抽象解釈）</text>
+<text x="604.7" y="56">あらかじめ決めた近似で、覆う集合を、自</text>
+<text x="604.7" y="74">動で計算します。近似が粗いと、実際には</text>
+<text x="604.7" y="92">起きない実行を含み、誤警報になります。</text>
+</svg>
+</div>
+<figcaption>形式検証には、証明、モデル検査、静的解析の3つの方法があります。</figcaption>
+</figure>
 <details class="slide-detail"><summary>決定不能のため、自動の方法が必ず引き受けるもの（誤警報か人の手間）を開く</summary>
 <p>Cousot と Astrée の公式ページは、プログラムの実行についての自明でない問いは決定不能で、自動の方法は、必ずどこかで、誤警報を出すか、人の助けを要する、と説明します。Astrée は、誤りを見逃さない（健全）ことを優先し、誤警報を減らす方向に精度を上げる、と述べます。</p>
 </details>
 <h3>何のためか</h3>
 <p class="slide-claim">テストで調べきれない場合の網羅、設計の段階での誤りの発見、認証の証拠づくりのために使います。</p>
-<div class="cards"><div class="card"><h4>調べきれない場合を網羅する</h4><p>AWS の論文は、設計の誤りは、コードのテストでは見つけにくい、到達できる状態の数が、天文学的だからだ、と述べます。</p></div><div class="card"><h4>設計の段階で誤りを見つける</h4><p>AWS は、DynamoDB の設計で、モデル検査器が、最短35手順の実行で起きるデータ消失の誤りを見つけた、と述べます。設計のレビュー、コードのレビュー、テストでは見つからなかった、という当事者の記述です。</p></div><div class="card"><h4>認証の証拠にする</h4><p>DO-333 は、航空機の搭載ソフトウェアの基準 DO-178C に、形式手法を使うときの目的、活動、データの変更点を定める補足の文書です。NASA の事例の報告は、定理証明、モデル検査、抽象解釈の3つで、認証の目的を満たす証拠を作る例を示しています。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="形式検証は、調べきれない場合を網羅し、設計の段階で誤りを見つけ、認証の証拠になります。 調べきれない場合を網羅する：AWS の論文は、設計の誤りは、コードのテストでは見つけにくい、到達できる状態の数が、天文学的だからだ、と述べます。 設計の段階で誤りを見つける：AWS は、DynamoDB の設計で、モデル検査器が、最短35手順の実行で起きるデータ消失の誤りを見つけた、と述べます。設計のレビュー、コードのレビュー、テストでは見つからなかった、という当事者の記述です。 認証の証拠にする：DO-333 は、航空機の搭載ソフトウェアの基準 DO-178C に、形式手法を使うときの目的、活動、データの変更点を定める補足の文書です。NASA の事例の報告は、定理証明、モデル検査、抽象解釈の3つで、認証の目的を満たす証拠を作る例を示しています。">
+<rect class="box" x="20.0" y="10" width="269.3" height="176" rx="6"><title>調べきれない場合を網羅する</title></rect>
+<text class="t-strong" x="34.0" y="32">調べきれない場合を網羅する</text>
+<text x="34.0" y="56">AWS の論文は、設計の誤りは、コードの</text>
+<text x="34.0" y="74">テストでは見つけにくい、到達できる状態</text>
+<text x="34.0" y="92">の数が、天文学的だからだ、と述べます。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="176" rx="6"><title>設計の段階で誤りを見つける</title></rect>
+<text class="t-strong" x="319.3" y="32">設計の段階で誤りを見つける</text>
+<text x="319.3" y="56">AWS は、DynamoDB の設計で、モデル検</text>
+<text x="319.3" y="74">査器が、最短35手順の実行で起きるデー</text>
+<text x="319.3" y="92">タ消失の誤りを見つけた、と述べます。設</text>
+<text x="319.3" y="110">計のレビュー、コードのレビュー、テスト</text>
+<text x="319.3" y="128">では見つからなかった、という当事者の記</text>
+<text x="319.3" y="146">述です。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="176" rx="6"><title>認証の証拠にする</title></rect>
+<text class="t-strong" x="604.7" y="32">認証の証拠にする</text>
+<text x="604.7" y="56">DO-333 は、航空機の搭載ソフトウェアの</text>
+<text x="604.7" y="74">基準 DO-178C に、形式手法を使うときの</text>
+<text x="604.7" y="92">目的、活動、データの変更点を定める補足</text>
+<text x="604.7" y="110">の文書です。NASA の事例の報告は、定理</text>
+<text x="604.7" y="128">証明、モデル検査、抽象解釈の3つで、認</text>
+<text x="604.7" y="146">証の目的を満たす証拠を作る例を示してい</text>
+<text x="604.7" y="164">ます。</text>
+</svg>
+</div>
+<figcaption>形式検証は、調べきれない場合を網羅し、設計の段階で誤りを見つけ、認証の証拠になります。</figcaption>
+</figure>
 <h2>似ているものと、違い</h2>
 <p class="slide-claim">調べる範囲と人の手間が、テスト・モデル検査・静的解析・証明で違います（位置づけは筆者の整理）。</p>
 <figure class="viz">
@@ -448,7 +511,31 @@ main.wrap { padding-top: 32px; }
 <figcaption>テストは手間が小さく、調べる範囲は一部。静的解析・モデル検査・証明は、範囲が広いかわりに、設定、モデル、不変条件といった人の手間が増える。</figcaption>
 </figure>
 <p>名前や言葉の上で、紛らわしいものがあります（用語の関係は筆者の整理）。</p>
-<div class="cards"><div class="card"><h4>形式手法・形式検証・定理証明</h4><p>形式手法は、仕様を数学的に書いて確かめる技術の総称です。形式検証は、そのうち、仕様を満たすことを確かめる行為です。定理証明は、形式検証の手段の1つで、機械が検査する証明を使います。</p></div><div class="card"><h4>bounded model checking</h4><p>実行の先頭の部分だけを調べる方法です。Cousot は、後ろで起きる誤りを見逃すため、網羅する方法とは区別する、と述べます。これは、提唱者本人の見方です。</p></div><div class="card"><h4>「検証済み」と「バグがない」</h4><p>別の意味です。Anthropic も、「検証した」ことは、すべての誤りがないことではない、と述べます。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 160" role="img" aria-label="形式手法・形式検証・定理証明の違いと、「検証済み」が意味する範囲に注意します。 形式手法・形式検証・定理証明：形式手法は、仕様を数学的に書いて確かめる技術の総称です。形式検証は、そのうち、仕様を満たすことを確かめる行為です。定理証明は、形式検証の手段の1つで、機械が検査する証明を使います。 bounded model checking：実行の先頭の部分だけを調べる方法です。Cousot は、後ろで起きる誤りを見逃すため、網羅する方法とは区別する、と述べます。これは、提唱者本人の見方です。 「検証済み」と「バグがない」：別の意味です。Anthropic も、「検証した」ことは、すべての誤りがないことではない、と述べます。">
+<rect class="box" x="20.0" y="10" width="269.3" height="140" rx="6"><title>形式手法・形式検証・定理証明</title></rect>
+<text class="t-strong" x="34.0" y="32">形式手法・形式検証・定理証明</text>
+<text x="34.0" y="56">形式手法は、仕様を数学的に書いて確かめ</text>
+<text x="34.0" y="74">る技術の総称です。形式検証は、そのうち、</text>
+<text x="34.0" y="92">仕様を満たすことを確かめる行為です。定</text>
+<text x="34.0" y="110">理証明は、形式検証の手段の1つで、機械</text>
+<text x="34.0" y="128">が検査する証明を使います。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="140" rx="6"><title>bounded model checking</title></rect>
+<text class="t-strong" x="319.3" y="32">bounded model checking</text>
+<text x="319.3" y="56">実行の先頭の部分だけを調べる方法です。</text>
+<text x="319.3" y="74">Cousot は、後ろで起きる誤りを見逃すた</text>
+<text x="319.3" y="92">め、網羅する方法とは区別する、と述べま</text>
+<text x="319.3" y="110">す。これは、提唱者本人の見方です。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="140" rx="6"><title>「検証済み」と「バグがない」</title></rect>
+<text class="t-strong" x="604.7" y="32">「検証済み」と「バグがない」</text>
+<text x="604.7" y="56">別の意味です。Anthropic も、「検証し</text>
+<text x="604.7" y="74">た」ことは、すべての誤りがないことでは</text>
+<text x="604.7" y="92">ない、と述べます。</text>
+</svg>
+</div>
+<figcaption>形式手法・形式検証・定理証明の違いと、「検証済み」が意味する範囲に注意します。</figcaption>
+</figure>
 <details class="slide-detail"><summary>比較表（テスト・モデル検査・静的解析・証明。軸は筆者の整理）を開く</summary>
 <div class="table-wrap">
 <table>
@@ -501,7 +588,35 @@ main.wrap { padding-top: 32px; }
 </details>
 <h3>使った結果</h3>
 <p class="slide-claim">通れば、前提の範囲で性質が成り立ちます。AWS と seL4 では、検証の中で誤りが見つかり、Astrée は、実行時エラーがないことを示しました。</p>
-<div class="stats"><div class="stat"><p class="stat-value">35<small>手順</small></p><p class="stat-label">AWS が、DynamoDB の設計で見つけた誤りの、最短の実行の長さ</p></div><div class="stat"><p class="stat-value">13.2万<small>行</small></p><p class="stat-label">Astrée が、A340 の主操縦ソフトウェア（C）を、1時間20分で解析した規模（2003年）</p></div><div class="stat"><p class="stat-value">144<small>件</small></p><p class="stat-label">seL4 の検証の中で見つかった欠陥（検証の前に実装で、さらに16件）</p></div><div class="stat"><p class="stat-value">123</p><p class="stat-label">Anthropic が、64 MB 未満の入力で止まらないことを示した、オープンソースのライブラリの数</p></div></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 162" role="img" aria-label="数字で見る。35手順：AWS が、DynamoDB の設計で見つけた誤りの、最短の実行の長さ。13.2万行：Astrée が、A340 の主操縦ソフトウェア（C）を、1時間20分で解析した規模（2003年）。144件：seL4 の検証の中で見つかった欠陥（検証の前に実装で、さらに16件）。123：Anthropic が、64 MB 未満の入力で止まらないことを示した、オープンソースのライブラリの数。">
+<rect class="box" x="20.0" y="10" width="195.0" height="142" rx="6"><title>35手順</title></rect>
+<text class="t-number" x="36.0" y="46">35<tspan class="t-small">手順</tspan></text>
+<text class="t-small" x="36.0" y="72">AWS が、DynamoDB の設計で見</text>
+<text class="t-small" x="36.0" y="90">つけた誤りの、最短の実行の長</text>
+<text class="t-small" x="36.0" y="108">さ</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="142" rx="6"><title>13.2万行</title></rect>
+<text class="t-number" x="251.0" y="46">13.2万<tspan class="t-small">行</tspan></text>
+<text class="t-small" x="251.0" y="72">Astrée が、A340 の主操縦ソフ</text>
+<text class="t-small" x="251.0" y="90">トウェア（C）を、1時間20分で</text>
+<text class="t-small" x="251.0" y="108">解析した規模（2003年）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="142" rx="6"><title>144件</title></rect>
+<text class="t-number" x="466.0" y="46">144<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="466.0" y="72">seL4 の検証の中で見つかった欠</text>
+<text class="t-small" x="466.0" y="90">陥（検証の前に実装で、さらに</text>
+<text class="t-small" x="466.0" y="108">16件）</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="142" rx="6"><title>123</title></rect>
+<text class="t-number" x="681.0" y="46">123</text>
+<text class="t-small" x="681.0" y="72">Anthropic が、64 MB 未満の入</text>
+<text class="t-small" x="681.0" y="90">力で止まらないことを示した、</text>
+<text class="t-small" x="681.0" y="108">オープンソースのライブラリの</text>
+<text class="t-small" x="681.0" y="126">数</text>
+</svg>
+</div>
+<figcaption>形式検証は、設計の誤りや実装の欠陥を、具体的な数で見つけてきました。</figcaption>
+</figure>
 <details class="slide-detail"><summary>各数字の条件と、当事者の記述であること（5項目）を開く</summary>
 <ul>
 <li>AWS（TLA+）：2011年から、大きく複雑な10の実システムに使ったと、論文は述べます（論文の執筆時点）。DynamoDB の設計では、ほかに、2つの深刻で微妙な誤りも見つけました。</li>
@@ -515,13 +630,57 @@ main.wrap { padding-top: 32px; }
 <h2>具体例と、使いどころ・限界</h2>
 <h3>代表例</h3>
 <p class="slide-claim">モデル検査は TLA+ と Alloy、静的解析は Astrée、証明は seL4 と Dafny が、代表です。</p>
-<div class="cards"><div class="card"><h4>モデル検査：TLA+、Alloy</h4><p>TLA+ は、Lamport が作った、並行・分散のシステムを数学で書くための言語で、TLC というモデル検査器と、TLAPS という証明系を持ちます。現在は TLA+ Foundation の下にあります。Alloy は、ソフトウェアの設計のモデリングのための、オープンソースの言語と解析器です。</p></div><div class="card"><h4>静的解析：Astrée</h4><p>C の組込みソフトウェアの、実行時エラーの不在を示す静的解析器です。2009年12月から、AbsInt が提供しています。</p></div><div class="card"><h4>証明：seL4、Dafny</h4><p>seL4 は、OS のカーネルで、証明は Isabelle で約20万行です。Dafny は、仕様を書く機能を持ち、静的な検証器を備えたプログラミング言語で、C#、Java、JavaScript、Go、Python に変換できます。</p></div><div class="card"><h4>ソルバーと規格：Z3、SMT-LIB</h4><p>Z3 は SMT ソルバー、SMT-LIB は、その入力の共通の規格です。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 298" role="img" aria-label="代表例は、方法ごとに、TLA+、Astrée、seL4、Z3 などがあります。 モデル検査：TLA+、Alloy：TLA+ は、Lamport が作った、並行・分散のシステムを数学で書くための言語で、TLC というモデル検査器と、TLAPS という証明系を持ちます。現在は TLA+ Foundation の下にあります。Alloy は、ソフトウェアの設計のモデリングのための、オープンソースの言語と解析器です。 静的解析：Astrée：C の組込みソフトウェアの、実行時エラーの不在を示す静的解析器です。2009年12月から、AbsInt が提供しています。 証明：seL4、Dafny：seL4 は、OS のカーネルで、証明は Isabelle で約20万行です。Dafny は、仕様を書く機能を持ち、静的な検証器を備えたプログラミング言語で、C#、Java、JavaScript、Go、Python に変換できます。 ソルバーと規格：Z3、SMT-LIB：Z3 は SMT ソルバー、SMT-LIB は、その入力の共通の規格です。">
+<rect class="box" x="20.0" y="10" width="412.0" height="140" rx="6"><title>モデル検査：TLA+、Alloy</title></rect>
+<text class="t-strong" x="34.0" y="32">モデル検査：TLA+、Alloy</text>
+<text x="34.0" y="56">TLA+ は、Lamport が作った、並行・分散のシステムを数学で書く</text>
+<text x="34.0" y="74">ための言語で、TLC というモデル検査器と、TLAPS という証明系</text>
+<text x="34.0" y="92">を持ちます。現在は TLA+ Foundation の下にあります。Alloy は、</text>
+<text x="34.0" y="110">ソフトウェアの設計のモデリングのための、オープンソースの言語と</text>
+<text x="34.0" y="128">解析器です。</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="140" rx="6"><title>静的解析：Astrée</title></rect>
+<text class="t-strong" x="462.0" y="32">静的解析：Astrée</text>
+<text x="462.0" y="56">C の組込みソフトウェアの、実行時エラーの不在を示す静的解析器で</text>
+<text x="462.0" y="74">す。2009年12月から、AbsInt が提供しています。</text>
+<rect class="box" x="20.0" y="166" width="412.0" height="122" rx="6"><title>証明：seL4、Dafny</title></rect>
+<text class="t-strong" x="34.0" y="188">証明：seL4、Dafny</text>
+<text x="34.0" y="212">seL4 は、OS のカーネルで、証明は Isabelle で約20万行です。</text>
+<text x="34.0" y="230">Dafny は、仕様を書く機能を持ち、静的な検証器を備えたプログラ</text>
+<text x="34.0" y="248">ミング言語で、C#、Java、JavaScript、Go、Python に変換でき</text>
+<text x="34.0" y="266">ます。</text>
+<rect class="box" x="448.0" y="166" width="412.0" height="122" rx="6"><title>ソルバーと規格：Z3、SMT-LIB</title></rect>
+<text class="t-strong" x="462.0" y="188">ソルバーと規格：Z3、SMT-LIB</text>
+<text x="462.0" y="212">Z3 は SMT ソルバー、SMT-LIB は、その入力の共通の規格です。</text>
+</svg>
+</div>
+<figcaption>代表例は、方法ごとに、TLA+、Astrée、seL4、Z3 などがあります。</figcaption>
+</figure>
 <details class="slide-detail"><summary>版と時点（Alloy 6.2.0、SMT-LIB 2.7）を開く</summary>
 <p>Alloy の最新は 6.2.0（2025年1月9日）で、Alloy 6 は、状態の変化と時相論理を足しました。SMT-LIB は、2026年3月に、参照文書の版 2.7 が更新されました。</p>
 </details>
 <h3>使いどころ</h3>
 <p class="slide-claim">並行・分散の設計、実行時エラーの不在、小さく重要な基盤の部品に向きます（筆者の整理）。</p>
-<div class="cards"><div class="card"><h4>並行・分散の設計</h4><p>到達できる状態が多く、テストで当たりにくい場合です。AWS のモデル検査の例。</p></div><div class="card"><h4>実行時エラーの不在</h4><p>メモリの誤用、ゼロ除算などを、広く自動で調べます。Astrée の例。</p></div><div class="card"><h4>小さく、重要な基盤</h4><p>誤りが全体を壊す、OS のカーネルなどです。seL4 の例。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 106" role="img" aria-label="並行・分散の設計、実行時エラーの不在、小さく重要な基盤で使います。 並行・分散の設計：到達できる状態が多く、テストで当たりにくい場合です。AWS のモデル検査の例。 実行時エラーの不在：メモリの誤用、ゼロ除算などを、広く自動で調べます。Astrée の例。 小さく、重要な基盤：誤りが全体を壊す、OS のカーネルなどです。seL4 の例。">
+<rect class="box" x="20.0" y="10" width="269.3" height="86" rx="6"><title>並行・分散の設計</title></rect>
+<text class="t-strong" x="34.0" y="32">並行・分散の設計</text>
+<text x="34.0" y="56">到達できる状態が多く、テストで当たりに</text>
+<text x="34.0" y="74">くい場合です。AWS のモデル検査の例。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="86" rx="6"><title>実行時エラーの不在</title></rect>
+<text class="t-strong" x="319.3" y="32">実行時エラーの不在</text>
+<text x="319.3" y="56">メモリの誤用、ゼロ除算などを、広く自動</text>
+<text x="319.3" y="74">で調べます。Astrée の例。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="86" rx="6"><title>小さく、重要な基盤</title></rect>
+<text class="t-strong" x="604.7" y="32">小さく、重要な基盤</text>
+<text x="604.7" y="56">誤りが全体を壊す、OS のカーネルなどで</text>
+<text x="604.7" y="74">す。seL4 の例。</text>
+</svg>
+</div>
+<figcaption>並行・分散の設計、実行時エラーの不在、小さく重要な基盤で使います。</figcaption>
+</figure>
 <details class="slide-detail"><summary>ハードウェアで、形式手法が早く広まった理由（Dill と Rushby）を開く</summary>
 <p>Dill と Rushby は、次の理由を挙げます。ハードウェアは、ポインタ、上限のないループ、再帰、動的に作るプロセスがなく、検証の問題がやさしいこと。製造の費用が高く、設計の誤りを減らす動機が強いこと。費用と期間の削減に目的を絞ったこと。</p>
 </details>
@@ -559,7 +718,36 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>保証が及ぶのは、いちばん内側だけ。誤りは、仕様、境界、検証ツールで見つかった（件数の重なりの扱いは、論文の本文の範囲では確かめていない）。</figcaption>
 </figure>
-<div class="cards"><div class="card"><h4>設計の検証は、コードの検証ではない</h4><p>AWS の論文は、「実行されるコードが、検証した設計を正しく実装しているか、どう分かるか」という問いに、「分からない」と答えます。そのうえで、設計の誤りを見つけること、理解を深めること、アサーションを良くすることに価値がある、と述べます。</p></div><div class="card"><h4>手間が大きい</h4><p>seL4 の論文は、開発が約2.2人年、証明が約20人年だったと述べます。Dijkstra も、1970年に、証明の手間は、プログラムの大きさとともに爆発しうる、と書きました。</p></div><div class="card"><h4>範囲を読む</h4><p>Anthropic の結果は、単一スレッド、静的リンク、RISC-V、Linux、固定のメモリ量という前提と、64 MB 未満の入力に限ります。「すべての誤りを直すには、まだ遠い」と、Anthropic 自身が述べます。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="設計の検証はコードの検証ではなく、手間が大きく、範囲を読む必要があります。 設計の検証は、コードの検証ではない：AWS の論文は、「実行されるコードが、検証した設計を正しく実装しているか、どう分かるか」という問いに、「分からない」と答えます。そのうえで、設計の誤りを見つけること、理解を深めること、アサーションを良くすることに価値がある、と述べます。 手間が大きい：seL4 の論文は、開発が約2.2人年、証明が約20人年だったと述べます。Dijkstra も、1970年に、証明の手間は、プログラムの大きさとともに爆発しうる、と書きました。 範囲を読む：Anthropic の結果は、単一スレッド、静的リンク、RISC-V、Linux、固定のメモリ量という前提と、64 MB 未満の入力に限ります。「すべての誤りを直すには、まだ遠い」と、Anthropic 自身が述べます。">
+<rect class="box" x="20.0" y="10" width="269.3" height="176" rx="6"><title>設計の検証は、コードの検証ではない</title></rect>
+<text class="t-strong" x="34.0" y="32">設計の検証は、コードの検証ではない</text>
+<text x="34.0" y="56">AWS の論文は、「実行されるコードが、</text>
+<text x="34.0" y="74">検証した設計を正しく実装しているか、ど</text>
+<text x="34.0" y="92">う分かるか」という問いに、「分からない」</text>
+<text x="34.0" y="110">と答えます。そのうえで、設計の誤りを見</text>
+<text x="34.0" y="128">つけること、理解を深めること、アサーシ</text>
+<text x="34.0" y="146">ョンを良くすることに価値がある、と述べ</text>
+<text x="34.0" y="164">ます。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="176" rx="6"><title>手間が大きい</title></rect>
+<text class="t-strong" x="319.3" y="32">手間が大きい</text>
+<text x="319.3" y="56">seL4 の論文は、開発が約2.2人年、証明</text>
+<text x="319.3" y="74">が約20人年だったと述べます。Dijkstra</text>
+<text x="319.3" y="92">も、1970年に、証明の手間は、プログラ</text>
+<text x="319.3" y="110">ムの大きさとともに爆発しうる、と書きま</text>
+<text x="319.3" y="128">した。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="176" rx="6"><title>範囲を読む</title></rect>
+<text class="t-strong" x="604.7" y="32">範囲を読む</text>
+<text x="604.7" y="56">Anthropic の結果は、単一スレッド、静</text>
+<text x="604.7" y="74">的リンク、RISC-V、Linux、固定のメモ</text>
+<text x="604.7" y="92">リ量という前提と、64 MB 未満の入力に限</text>
+<text x="604.7" y="110">ります。「すべての誤りを直すには、まだ</text>
+<text x="604.7" y="128">遠い」と、Anthropic 自身が述べます。</text>
+</svg>
+</div>
+<figcaption>設計の検証はコードの検証ではなく、手間が大きく、範囲を読む必要があります。</figcaption>
+</figure>
 <details class="slide-detail"><summary>分散システムの誤りの内訳、自動の方法の限界、費用の見方（4項目）を開く</summary>
 <ul>
 <li>仕様と境界：Fonseca らは、検証済みの3つの分散システム（IronFleet、Verdi、Chapar）で、16件の誤りを見つけたと述べます。分析では、仕様の誤りが2件あり、検証の保証を部分的に無効にしました。検証ツールの誤りも4件ありました。この2件と4件の、16件との関係は、本文の範囲では確かめられません（足し合わせた数が16件を超えるため）。</li>

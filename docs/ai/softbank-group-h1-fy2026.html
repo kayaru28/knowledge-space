@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,11 +238,25 @@ main.wrap { padding-top: 32px; }
 <p>OpenAI への3回目の追加出資（100億ドル）は10月に完了し、つなぎ融資（ブリッジローン）は前倒しで全額返済しました。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">7,680<small>億円</small></p><p class="stat-label">親会社の所有者に帰属する純損失（4〜9月）</p></div>
-<div class="stat"><p class="stat-value">5,972<small>億円</small></p><p class="stat-label">発電関連設備の調達計画の見直しなどで計上した損失</p></div>
-<div class="stat"><p class="stat-value">996<small>億ドル</small></p><p class="stat-label">OpenAI への投資の公正価値（9月末）。累計の投資額は546億ドル</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="数字で見る。7,680億円：親会社の所有者に帰属する純損失（4〜9月）。5,972億円：発電関連設備の調達計画の見直しなどで計上した損失。996億ドル：OpenAI への投資の公正価値（9月末）。累計の投資額は546億ドル。">
+<rect class="box" x="20.0" y="10" width="266.7" height="106" rx="6"><title>7,680億円</title></rect>
+<text class="t-number" x="36.0" y="46">7,680<tspan class="t-small">億円</tspan></text>
+<text class="t-small" x="36.0" y="72">親会社の所有者に帰属する純損失（4〜9月）</text>
+<rect class="box" x="306.7" y="10" width="266.7" height="106" rx="6"><title>5,972億円</title></rect>
+<text class="t-number" x="322.7" y="46">5,972<tspan class="t-small">億円</tspan></text>
+<text class="t-small" x="322.7" y="72">発電関連設備の調達計画の見直しなどで計上し</text>
+<text class="t-small" x="322.7" y="90">た損失</text>
+<rect class="box" x="593.3" y="10" width="266.7" height="106" rx="6"><title>996億ドル</title></rect>
+<text class="t-number" x="609.3" y="46">996<tspan class="t-small">億ドル</tspan></text>
+<text class="t-small" x="609.3" y="72">OpenAI への投資の公正価値（9月末）。累計</text>
+<text class="t-small" x="609.3" y="90">の投資額は546億ドル</text>
+</svg>
 </div>
+<figcaption>4〜9月の純損失は7,680億円で、OpenAI への投資の公正価値は996億ドルでした。</figcaption>
+</figure>
 
 <h2>損益の内訳</h2>
 
@@ -315,12 +315,42 @@ main.wrap { padding-top: 32px; }
 
 <h2>資金調達</h2>
 
-<div class="cards">
-<div class="card"><h3>つなぎ融資の返済</h3><p>400億ドルの枠のうち、引き出した300億ドルを9月15日までに全額前倒しで返済。未使用の100億ドルは9月30日に取り消して、枠を終了</p></div>
-<div class="card"><h3>返済の主な原資</h3><p>タームローン118.7億ドル、インテル株を担保にした先渡契約73.5億ドル、Arm 株を担保にしたマージンローンの増額50億ドル</p></div>
-<div class="card"><h3>社債</h3><p>4兆653億円相当を発行。外貨建て146億ドル相当と、国内債（普通社債1兆900億円、ハイブリッド債6,780億円）</p></div>
-<div class="card"><h3>そのほか</h3><p>OpenAI の株式を担保にしたローンで100億ドル（8月。SBG が保証）。ABB のロボット事業の買収向けに、17.5億ドル相当のLBOファイナンスを手配（実行は完了時）</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="資金調達は、つなぎ融資の返済とその原資、社債などの4つに分かれます。 つなぎ融資の返済：400億ドルの枠のうち、引き出した300億ドルを9月15日までに全額前倒しで返済。未使用の100億ドルは9月30日に取り消して、枠を終了 返済の主な原資：タームローン118.7億ドル、インテル株を担保にした先渡契約73.5億ドル、Arm 株を担保にしたマージンローンの増額50億ドル 社債：4兆653億円相当を発行。外貨建て146億ドル相当と、国内債（普通社債1兆900億円、ハイブリッド債6,780億円） そのほか：OpenAI の株式を担保にしたローンで100億ドル（8月。SBG が保証）。ABB のロボット事業の買収向けに、17.5億ドル相当のLBOファイナンスを手配（実行は完了時）">
+<rect class="box" x="20.0" y="10" width="198.0" height="176" rx="6"><title>つなぎ融資の返済</title></rect>
+<text class="t-strong" x="34.0" y="32">つなぎ融資の返済</text>
+<text x="34.0" y="56">400億ドルの枠のうち、引き</text>
+<text x="34.0" y="74">出した300億ドルを9月15日</text>
+<text x="34.0" y="92">までに全額前倒しで返済。未</text>
+<text x="34.0" y="110">使用の100億ドルは9月30日</text>
+<text x="34.0" y="128">に取り消して、枠を終了</text>
+<rect class="box" x="234.0" y="10" width="198.0" height="176" rx="6"><title>返済の主な原資</title></rect>
+<text class="t-strong" x="248.0" y="32">返済の主な原資</text>
+<text x="248.0" y="56">タームローン118.7億ドル、</text>
+<text x="248.0" y="74">インテル株を担保にした先渡</text>
+<text x="248.0" y="92">契約73.5億ドル、Arm 株を</text>
+<text x="248.0" y="110">担保にしたマージンローンの</text>
+<text x="248.0" y="128">増額50億ドル</text>
+<rect class="box" x="448.0" y="10" width="198.0" height="176" rx="6"><title>社債</title></rect>
+<text class="t-strong" x="462.0" y="32">社債</text>
+<text x="462.0" y="56">4兆653億円相当を発行。外</text>
+<text x="462.0" y="74">貨建て146億ドル相当と、国</text>
+<text x="462.0" y="92">内債（普通社債1兆900億円、</text>
+<text x="462.0" y="110">ハイブリッド債6,780億円）</text>
+<rect class="box" x="662.0" y="10" width="198.0" height="176" rx="6"><title>そのほか</title></rect>
+<text class="t-strong" x="676.0" y="32">そのほか</text>
+<text x="676.0" y="56">OpenAI の株式を担保にした</text>
+<text x="676.0" y="74">ローンで100億ドル（8月。</text>
+<text x="676.0" y="92">SBG が保証）。ABB のロボ</text>
+<text x="676.0" y="110">ット事業の買収向けに、</text>
+<text x="676.0" y="128">17.5億ドル相当のLBOファ</text>
+<text x="676.0" y="146">イナンスを手配（実行は完了</text>
+<text x="676.0" y="164">時）</text>
+</svg>
 </div>
+<figcaption>資金調達は、つなぎ融資の返済とその原資、社債などの4つに分かれます。</figcaption>
+</figure>
 
 <p>期間中の調達の合計は、連結で17兆1,555億円、返済は9兆7,001億円です。DigitalBridge の買収（取得額31億ドル）は9月30日に完了しました。</p>
 

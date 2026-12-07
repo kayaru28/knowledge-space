@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -316,7 +302,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>事業者の対応が、2027年4月1日の制度の施行より先に動いています。</figcaption>
 </figure>
 <details class="slide-detail"><summary>PayPay が終える方式・PayPay に残る方式・2027年4月1日の改正を開く</summary>
-<div class="cards"><div class="card"><h4>PayPay が終える方式</h4><p>マイナンバーカード、運転免許証、運転経歴証明書を使う、撮影による申請。理由として、サイバー攻撃で、運転免許証の画像を含む個人情報が漏えいする事件が起きていて、書類の画像が、なりすましに悪用されるおそれが高まっていることを挙げています。</p></div><div class="card"><h4>PayPay に残る方式</h4><p>マイナンバーカード（署名用電子証明書のパスワード）、マイナンバーカード（顔認証とICチップの読み取り。パスワードを忘れた場合）、運転免許証（ICチップの読み取り）の3つ。アプリは 4.28.0 以降が必要です。</p></div><div class="card"><h4>2027年4月1日の改正</h4><p>警察庁は、この日から、口座開設などで本人確認を受けるとき、マイナンバーカード等のICチップ情報の読み取り等が必要になる、と案内しています。ICチップのない書類（運転経歴証明書など）では、書類の提示に加えて、取引関係文書の送付が必要です。</p></div></div>
+<ul>
+<li><strong>PayPay が終える方式</strong>：マイナンバーカード、運転免許証、運転経歴証明書を使う、撮影による申請。理由として、サイバー攻撃で、運転免許証の画像を含む個人情報が漏えいする事件が起きていて、書類の画像が、なりすましに悪用されるおそれが高まっていることを挙げています。</li>
+<li><strong>PayPay に残る方式</strong>：マイナンバーカード（署名用電子証明書のパスワード）、マイナンバーカード（顔認証とICチップの読み取り。パスワードを忘れた場合）、運転免許証（ICチップの読み取り）の3つ。アプリは 4.28.0 以降が必要です。</li>
+<li><strong>2027年4月1日の改正</strong>：警察庁は、この日から、口座開設などで本人確認を受けるとき、マイナンバーカード等のICチップ情報の読み取り等が必要になる、と案内しています。ICチップのない書類（運転経歴証明書など）では、書類の提示に加えて、取引関係文書の送付が必要です。</li>
+</ul>
 </details>
 <h2>メルカリ：スマートフォンのマイナンバーカードで、アカウントの復旧（12月3日）</h2>
 <p class="slide-claim">メルカリは、DC API を使い、スマートフォンの生体認証だけで、アカウントやパスキーの復旧時の本人確認を行えるようにしました。</p>
@@ -350,7 +340,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>物理カードも、別のアプリへの移動も要りません。メルカリは、マイナンバー（個人番号）は取得しません。</figcaption>
 </figure>
 <details class="slide-detail"><summary>導入の理由・DC API とは・使える人を開く</summary>
-<div class="cards"><div class="card"><h4>導入の理由</h4><p>メルカリは、2023年4月からパスキーを進め、2026年11月に登録者数が1,500万人を超えました。一方、本人になりすましてパスキーを新しく登録・復旧できてしまうと、乗っ取られるおそれがあります。これまでの確認方法は、物理カードの読み取りや、別のアプリへの移動が要り、手間が増えるため、気軽に取り入れにくかった、と説明しています。</p></div><div class="card"><h4>DC API とは</h4><p>スマートフォンに搭載されたデジタルクレデンシャル（マイナンバーカードなど）を、ウェブサイトやアプリに安全に提示するための標準技術です。サービスが必要とする項目だけを提示でき、パスキーと同じく、フィッシングに強い仕組みだと説明しています。メルカリは、マイナンバー（個人番号）は取得しません。</p></div><div class="card"><h4>使える人</h4><p>スマートフォンにマイナンバーカードを追加している人です。追加していない人は、これまでどおり、マイナアプリや、運転免許証などの撮影で、本人確認ができます。</p></div></div>
+<ul>
+<li><strong>導入の理由</strong>：メルカリは、2023年4月からパスキーを進め、2026年11月に登録者数が1,500万人を超えました。一方、本人になりすましてパスキーを新しく登録・復旧できてしまうと、乗っ取られるおそれがあります。これまでの確認方法は、物理カードの読み取りや、別のアプリへの移動が要り、手間が増えるため、気軽に取り入れにくかった、と説明しています。</li>
+<li><strong>DC API とは</strong>：スマートフォンに搭載されたデジタルクレデンシャル（マイナンバーカードなど）を、ウェブサイトやアプリに安全に提示するための標準技術です。サービスが必要とする項目だけを提示でき、パスキーと同じく、フィッシングに強い仕組みだと説明しています。メルカリは、マイナンバー（個人番号）は取得しません。</li>
+<li><strong>使える人</strong>：スマートフォンにマイナンバーカードを追加している人です。追加していない人は、これまでどおり、マイナアプリや、運転免許証などの撮影で、本人確認ができます。</li>
+</ul>
 </details>
 <h2>teppay の入口</h2>
 <p class="slide-claim">JR東日本の teppay は、本人確認の方法が、はじめからマイナンバーカード（署名用電子証明書のパスワード）に限られています。</p>

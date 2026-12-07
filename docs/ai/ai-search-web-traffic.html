@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -315,7 +301,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>Google 検索から来る閲覧は約9%から約5%に下がり、ダークソーシャル（メッセージアプリなど、出どころの分からない共有）は7.1%から11.3%に増えました。</figcaption>
 </figure>
 <details class="slide-detail"><summary>読者の変化・注意を開く</summary>
-<div class="cards"><div class="card"><h4>読者の変化</h4><p>常連の読者の月平均の閲覧は、149.8億から150.2億でほぼ横ばい。たまに来る読者の閲覧は8%、新しい読者の閲覧は14%減りました。Google Discover の割合も28.4%減りました。</p></div><div class="card"><h4>注意</h4><p>Chartbeat の顧客は、ニュースやメディアのサイトが中心で、Web 全体を表す数字ではありません。検索の減少の原因を AI と特定した記述は、紹介ページにはありません。</p></div></div>
+<ul>
+<li><strong>読者の変化</strong>：常連の読者の月平均の閲覧は、149.8億から150.2億でほぼ横ばい。たまに来る読者の閲覧は8%、新しい読者の閲覧は14%減りました。Google Discover の割合も28.4%減りました。</li>
+<li><strong>注意</strong>：Chartbeat の顧客は、ニュースやメディアのサイトが中心で、Web 全体を表す数字ではありません。検索の減少の原因を AI と特定した記述は、紹介ページにはありません。</li>
+</ul>
 </details>
 <h2>Google の変更：Search Console に、AI の機能のクリックとクリック率（12月）</h2>
 <p class="slide-claim">Google は、生成 AI のレポートに、クリック数と平均クリック率を加え、AI による概要と AI モードから、どのページに訪問があるかを見られるようにしました。</p>
@@ -345,7 +334,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>今回、クリック数と平均クリック率が加わり、AI による概要と AI モードから、どのページに訪問があるかを見られるようになりました。</figcaption>
 </figure>
 <details class="slide-detail"><summary>見られる単位・Google の見方／このレポートの限界（2項目）を開く</summary>
-<div class="cards"><div class="card"><h4>見られる単位</h4><p>ページ、国、日付、デバイスで分けて見られます。検索の種類（テキスト、画像などのマルチモーダル）でも絞れます。分析情報レポートには、生成 AI の検索での、獲得したインプレッションと、クエリグループごとのインプレッションシェアが加わります。</p></div><div class="card"><h4>Google の見方</h4><p>AI モードの検索は、従来の検索クエリの3倍の長さ。世界の AI モード検索の5件に1件は、音声、画像、ドキュメントを使っています。多くのサイトは、クリックだけでなく、会話の中で、ブランドや情報が共有されることにも価値を見出している、と書いています。</p></div></div>
+<ul>
+<li><strong>見られる単位</strong>：ページ、国、日付、デバイスで分けて見られます。検索の種類（テキスト、画像などのマルチモーダル）でも絞れます。分析情報レポートには、生成 AI の検索での、獲得したインプレッションと、クエリグループごとのインプレッションシェアが加わります。</li>
+<li><strong>Google の見方</strong>：AI モードの検索は、従来の検索クエリの3倍の長さ。世界の AI モード検索の5件に1件は、音声、画像、ドキュメントを使っています。多くのサイトは、クリックだけでなく、会話の中で、ブランドや情報が共有されることにも価値を見出している、と書いています。</li>
+</ul>
 <ul>
 <li>インプレッションが十分でないサイトでは、レポートが表示されないことがあります。</li>
 <li>Google が示すのは、自社の機能のデータで、AI の検索全般（ほかの会社の AI）のクリックではありません。数字の読み方や、検索順位との関係は、Google の文書を確かめてください。</li>
@@ -383,7 +375,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>Google からは外されたのに、ChatGPT からは訪問を受け、論文や投資レポートに引用されました。研究者は、これを「引用の洗浄」と呼んでいます。</figcaption>
 </figure>
 <details class="slide-detail"><summary>実験・引用の洗浄・研究の位置づけを開く</summary>
-<div class="cards"><div class="card"><h4>実験</h4><p>2026年3月、生成 AI で、5万ページの統計のサイトを1日で作りました。数字はすべて架空です。Google では、インデックスから外され、ChatGPT からは1万回以上の訪問があり、330以上のサイトからリンクされました。</p></div><div class="card"><h4>引用の洗浄</h4><p>架空の数字が、学術論文、カタールの大手金融グループの投資レポート、インドの経済誌、カナダのインフルエンサー団体の調査に引用されました。研究者は、これを「引用の洗浄（citation laundering）」と呼び、次の人や AI が使うおそれを指摘しています。</p></div><div class="card"><h4>研究の位置づけ</h4><p>研究として公開したもので、偽の内容を作るための手引きではない、としています。サイトには、注意書きが付いています。Peec AI は、GEO のツールを提供する会社です。</p></div></div>
+<ul>
+<li><strong>実験</strong>：2026年3月、生成 AI で、5万ページの統計のサイトを1日で作りました。数字はすべて架空です。Google では、インデックスから外され、ChatGPT からは1万回以上の訪問があり、330以上のサイトからリンクされました。</li>
+<li><strong>引用の洗浄</strong>：架空の数字が、学術論文、カタールの大手金融グループの投資レポート、インドの経済誌、カナダのインフルエンサー団体の調査に引用されました。研究者は、これを「引用の洗浄（citation laundering）」と呼び、次の人や AI が使うおそれを指摘しています。</li>
+<li><strong>研究の位置づけ</strong>：研究として公開したもので、偽の内容を作るための手引きではない、としています。サイトには、注意書きが付いています。Peec AI は、GEO のツールを提供する会社です。</li>
+</ul>
 </details>
 <h2>AI が引用する数字は、元の調査までたどれるか（Trakkr）</h2>
 <p class="slide-claim">AI が引用した統計を、元の出典までたどると、同じことを言う調査に行き着いたのは40%で、11%は、調査がどこにもない「ゾンビ統計」でした。</p>
@@ -410,7 +406,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>同じことを言う調査に行き着いたのは40%で、11%は調査がどこにもない「ゾンビ統計」でした。ChatGPT、Perplexity、Gemini、Claude、Google の AI による概要を調べています。</figcaption>
 </figure>
 <details class="slide-detail"><summary>AI ごとの違い・引用されたページを開く</summary>
-<div class="cards"><div class="card"><h4>AI ごとの違い</h4><p>調査に行き着いた割合は、ChatGPT が57%、Perplexity が46%、Google の AI による概要が39%、Gemini と Claude が38%。ChatGPT 以外の4つは範囲が重なり、順位をつけていません。</p></div><div class="card"><h4>引用されたページ</h4><p>AI が引用したページに、その数字が書かれていたのは82%。ただし、元の調査のページだったのは21%で、半数超（54%）は企業のブログです。「引用は、AI が数字をどこで見つけたかを示すもので、数字がどこから来たかではない」という整理です。</p></div></div>
+<ul>
+<li><strong>AI ごとの違い</strong>：調査に行き着いた割合は、ChatGPT が57%、Perplexity が46%、Google の AI による概要が39%、Gemini と Claude が38%。ChatGPT 以外の4つは範囲が重なり、順位をつけていません。</li>
+<li><strong>引用されたページ</strong>：AI が引用したページに、その数字が書かれていたのは82%。ただし、元の調査のページだったのは21%で、半数超（54%）は企業のブログです。「引用は、AI が数字をどこで見つけたかを示すもので、数字がどこから来たかではない」という整理です。</li>
+</ul>
 </details>
 <h2>読むときの注意</h2>
 <ul>

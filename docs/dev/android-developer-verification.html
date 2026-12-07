@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -253,12 +239,30 @@ main.wrap { padding-top: 32px; }
 <p>例外もあります。開発者が ADB で入れる場合や、利用者が「高度なフロー」を設定した場合は、未登録のアプリも入れられます。学生や趣味の開発者向けに、政府の身分証明書と登録料が不要の「限定配信アカウント」もあります。一方で、反対する側は、開発者の自由が失われ、F-Droid のような配布の仕組みが成り立たなくなると主張しています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">2026/9/30</p><p class="stat-label">最初の開始日（4か国、7つのストア）</p></div>
-<div class="stat"><p class="stat-value">2027<small>年</small></p><p class="stat-label">全世界への展開の予定</p></div>
-<div class="stat"><p class="stat-value">99<small>%</small></p><p class="stat-label">Google Play のアプリのうち、自動で登録されたと Google が述べる割合</p></div>
-<div class="stat"><p class="stat-value">20<small>台</small></p><p class="stat-label">限定配信アカウントで、アプリを共有できる端末の数</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。2026/9/30：最初の開始日（4か国、7つのストア）。2027年：全世界への展開の予定。99%：Google Play のアプリのうち、自動で登録されたと Google が述べる割合。20台：限定配信アカウントで、アプリを共有できる端末の数。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>2026/9/30</title></rect>
+<text class="t-number" x="36.0" y="46">2026/9/30</text>
+<text class="t-small" x="36.0" y="72">最初の開始日（4か国、7つのス</text>
+<text class="t-small" x="36.0" y="90">トア）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>2027年</title></rect>
+<text class="t-number" x="251.0" y="46">2027<tspan class="t-small">年</tspan></text>
+<text class="t-small" x="251.0" y="72">全世界への展開の予定</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>99%</title></rect>
+<text class="t-number" x="466.0" y="46">99<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="466.0" y="72">Google Play のアプリのうち、</text>
+<text class="t-small" x="466.0" y="90">自動で登録されたと Google が</text>
+<text class="t-small" x="466.0" y="108">述べる割合</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>20台</title></rect>
+<text class="t-number" x="681.0" y="46">20<tspan class="t-small">台</tspan></text>
+<text class="t-small" x="681.0" y="72">限定配信アカウントで、アプリ</text>
+<text class="t-small" x="681.0" y="90">を共有できる端末の数</text>
+</svg>
 </div>
+<figcaption>開発者の確認は2026年9月30日に4か国で始まり、2027年に全世界へ広がる予定です。</figcaption>
+</figure>
 
 <h2>いつ、どこで始まるのか</h2>
 
@@ -326,13 +330,59 @@ main.wrap { padding-top: 32px; }
 
 <h2>例外の道</h2>
 <h3>高度なフロー（利用者向け。一度だけの設定）</h3>
-<div class="cards">
-<div class="card"><h3>1. 開発者モードを有効にする</h3><p>うっかりのタップや、詐欺で誘導される「1回のタップ」の回避を防ぎます。</p></div>
-<div class="card"><h3>2. 誘導されていないか確認する</h3><p>誰かに、セキュリティを切るよう誘導されていないことを確かめます。</p></div>
-<div class="card"><h3>3. 再起動して再認証する</h3><p>電話での遠隔操作や、通話を断ちます。</p></div>
-<div class="card"><h3>4. 1日待って、本人確認する</h3><p>一度だけの1日の待機のあと、生体認証（指紋や顔）か、端末の PIN で、本人であることを確認します。</p></div>
-<div class="card"><h3>5. 期間を選んで入れる</h3><p>「7日間」か「無期限」を選びます。インストールのときには、未確認の開発者のアプリだという警告が出ますが、「それでもインストール」できます。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 250" role="img" aria-label="高度なフローは、開発者モードの有効化から入れるまでの5段階で、途中で1日待ちます。 1. 開発者モードを有効にする：うっかりのタップや、詐欺で誘導される「1回のタップ」の回避を防ぎます。 2. 誘導されていないか確認する：誰かに、セキュリティを切るよう誘導されていないことを確かめます。 3. 再起動して再認証する：電話での遠隔操作や、通話を断ちます。 4. 1日待って、本人確認する：一度だけの1日の待機のあと、生体認証（指紋や顔）か、端末の PIN で、本人であることを確認します。 5. 期間を選んで入れる：「7日間」か「無期限」を選びます。インストールのときには、未確認の開発者のアプリだという警告が出ますが、「それでもインストール」できます。">
+<defs><marker id="arrow-android-developer-verification-67" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20.0" y="10.0" width="145.6" height="230" rx="6"><title>1. 開発者モードを有効にする</title></rect>
+<text class="t-strong" x="34.0" y="32.0">1. 開発者モード</text>
+<text class="t-strong" x="34.0" y="50.0">を有効にする</text>
+<text x="34.0" y="74.0">うっかりのタップ</text>
+<text x="34.0" y="92.0">や、詐欺で誘導さ</text>
+<text x="34.0" y="110.0">れる「1回のタップ」</text>
+<text x="34.0" y="128.0">の回避を防ぎます。</text>
+<rect class="box" x="193.6" y="10.0" width="145.6" height="230" rx="6"><title>2. 誘導されていないか確認する</title></rect>
+<text class="t-strong" x="207.6" y="32.0">2. 誘導されてい</text>
+<text class="t-strong" x="207.6" y="50.0">ないか確認する</text>
+<text x="207.6" y="74.0">誰かに、セキュリ</text>
+<text x="207.6" y="92.0">ティを切るよう誘</text>
+<text x="207.6" y="110.0">導されていないこ</text>
+<text x="207.6" y="128.0">とを確かめます。</text>
+<rect class="box" x="367.2" y="10.0" width="145.6" height="230" rx="6"><title>3. 再起動して再認証する</title></rect>
+<text class="t-strong" x="381.2" y="32.0">3. 再起動して再</text>
+<text class="t-strong" x="381.2" y="50.0">認証する</text>
+<text x="381.2" y="74.0">電話での遠隔操作</text>
+<text x="381.2" y="92.0">や、通話を断ちま</text>
+<text x="381.2" y="110.0">す。</text>
+<rect class="box" x="540.8" y="10.0" width="145.6" height="230" rx="6"><title>4. 1日待って、本人確認する</title></rect>
+<text class="t-strong" x="554.8" y="32.0">4. 1日待って、</text>
+<text class="t-strong" x="554.8" y="50.0">本人確認する</text>
+<text x="554.8" y="74.0">一度だけの1日の待</text>
+<text x="554.8" y="92.0">機のあと、生体認</text>
+<text x="554.8" y="110.0">証（指紋や顔）か、</text>
+<text x="554.8" y="128.0">端末の PIN で、本</text>
+<text x="554.8" y="146.0">人であることを確</text>
+<text x="554.8" y="164.0">認します。</text>
+<rect class="box" x="714.4" y="10.0" width="145.6" height="230" rx="6"><title>5. 期間を選んで入れる</title></rect>
+<text class="t-strong" x="728.4" y="32.0">5. 期間を選んで</text>
+<text class="t-strong" x="728.4" y="50.0">入れる</text>
+<text x="728.4" y="74.0">「7日間」か「無期</text>
+<text x="728.4" y="92.0">限」を選びます。</text>
+<text x="728.4" y="110.0">インストールのと</text>
+<text x="728.4" y="128.0">きには、未確認の</text>
+<text x="728.4" y="146.0">開発者のアプリだ</text>
+<text x="728.4" y="164.0">という警告が出ま</text>
+<text x="728.4" y="182.0">すが、「それでも</text>
+<text x="728.4" y="200.0">インストール」で</text>
+<text x="728.4" y="218.0">きます。</text>
+<line class="arrow" x1="168.6" y1="125.0" x2="190.6" y2="125.0" marker-end="url(#arrow-android-developer-verification-67)"/>
+<line class="arrow" x1="342.2" y1="125.0" x2="364.2" y2="125.0" marker-end="url(#arrow-android-developer-verification-67)"/>
+<line class="arrow" x1="515.8" y1="125.0" x2="537.8" y2="125.0" marker-end="url(#arrow-android-developer-verification-67)"/>
+<line class="arrow" x1="689.4" y1="125.0" x2="711.4" y2="125.0" marker-end="url(#arrow-android-developer-verification-67)"/>
+</svg>
 </div>
+<figcaption>高度なフローは、開発者モードの有効化から入れるまでの5段階で、途中で1日待ちます。</figcaption>
+</figure>
 <p>Google は、この仕組みの狙いを、詐欺で脅されたり、急かされたりして、有害なソフトを入れさせられるのを防ぐこと、と説明しています（Global Anti-Scam Alliance の2025年の報告：調査した成人の57%が、過去1年に詐欺を経験し、世界の消費者の損失は4,420億ドル）。</p>
 
 <h2>批判する側の主張</h2>

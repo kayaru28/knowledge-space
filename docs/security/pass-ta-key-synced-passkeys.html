@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,11 +238,26 @@ main.wrap { padding-top: 32px; }
 <p>パスキーの暗号を破るものではなく、端末の登録・復旧・信頼確認の仕組みを悪用して、<strong>利用者の操作なしに認証を成立させたり、同期パスキーを守る鍵を取り出したり</strong>します。パスキー自体の価値を否定する研究ではない、と原文も述べています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">3<small>種類</small></p><p class="stat-label">公表された攻撃（Pass-ta-key／Silver／Golden）</p></div>
-<div class="stat"><p class="stat-value">32<small>バイト</small></p><p class="stat-label">同期パスキーをまとめて守るマスター鍵（SDS）の大きさ</p></div>
-<div class="stat"><p class="stat-value">1<small>ビット</small></p><p class="stat-label">利用者検証の有無を示す UV フラグ。事業者の検証の甘さが突かれた</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="数字で見る。3種類：公表された攻撃（Pass-ta-key／Silver／Golden）。32バイト：同期パスキーをまとめて守るマスター鍵（SDS）の大きさ。1ビット：利用者検証の有無を示す UV フラグ。事業者の検証の甘さが突かれた。">
+<rect class="box" x="20.0" y="10" width="266.7" height="106" rx="6"><title>3種類</title></rect>
+<text class="t-number" x="36.0" y="46">3<tspan class="t-small">種類</tspan></text>
+<text class="t-small" x="36.0" y="72">公表された攻撃（Pass-ta-key／Silver／</text>
+<text class="t-small" x="36.0" y="90">Golden）</text>
+<rect class="box" x="306.7" y="10" width="266.7" height="106" rx="6"><title>32バイト</title></rect>
+<text class="t-number" x="322.7" y="46">32<tspan class="t-small">バイト</tspan></text>
+<text class="t-small" x="322.7" y="72">同期パスキーをまとめて守るマスター鍵（SDS）</text>
+<text class="t-small" x="322.7" y="90">の大きさ</text>
+<rect class="box" x="593.3" y="10" width="266.7" height="106" rx="6"><title>1ビット</title></rect>
+<text class="t-number" x="609.3" y="46">1<tspan class="t-small">ビット</tspan></text>
+<text class="t-small" x="609.3" y="72">利用者検証の有無を示す UV フラグ。事業者の</text>
+<text class="t-small" x="609.3" y="90">検証の甘さが突かれた</text>
+</svg>
 </div>
+<figcaption>3種類の攻撃が公表され、事業者が利用者検証の1ビットを確かめない甘さが突かれました。</figcaption>
+</figure>
 
 <h2>対象と前提</h2>
 
@@ -269,20 +270,46 @@ main.wrap { padding-top: 32px; }
 
 <h2>3つの攻撃</h2>
 
-<div class="cards">
-<div class="card">
-<h3>Pass-ta-key：端末のなりすまし</h3>
-<p>Chrome が TPM に結びつけて保存している端末識別鍵を、マルウェアが取り出し、Windows の標準の暗号 API で署名に使います。クラウド認証機構には「信頼できる端末からの要求」に見え、正当な認証結果が返ります。利用者の同意、端末のロック解除、生体認証なしでログインできます。</p>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 250" role="img" aria-label="3つの攻撃は、端末の識別鍵、本人確認の鍵、同期パスキーのマスター鍵と、狙う鍵が違います。 Pass-ta-key：端末のなりすまし：Chrome が TPM に結びつけて保存している端末識別鍵を、マルウェアが取り出し、Windows の標準の暗号 API で署名に使います。クラウド認証機構には「信頼できる端末からの要求」に見え、正当な認証結果が返ります。利用者の同意、端末のロック解除、生体認証なしでログインできます。 Silver Pass-ta-key：本人確認の鍵のすり替え：端末の登録を無効にして、Chrome に再登録させます。再登録では、利用者検証の鍵が2回目の利用まで作られない「保留」の状態があり、その間に攻撃者が自分の公開鍵を登録します。クラウド認証機構は、新しい鍵が安全なハードウェアで作られたかを検証しません。以降は、被害端末が手元になくても、利用者検証つきの認証を作れます。 Golden Pass-ta-key：マスター鍵の取得：同期パスキーを暗号化するマスター鍵（SDS）を狙います。端末の登録のときにクライアントへ渡され、研究では、Chrome の画面のログに平文で出ていました。Google は報告後にログへの出力を取り除きましたが、SDS はなお Chrome のメモリに平文で存在しました。取り出して同期データを復号すると、パスキーの秘密鍵を復元できます。">
+<rect class="box" x="20.0" y="10" width="269.3" height="230" rx="6"><title>Pass-ta-key：端末のなりすまし</title></rect>
+<text class="t-strong" x="34.0" y="32">Pass-ta-key：端末のなりすまし</text>
+<text x="34.0" y="56">Chrome が TPM に結びつけて保存してい</text>
+<text x="34.0" y="74">る端末識別鍵を、マルウェアが取り出し、</text>
+<text x="34.0" y="92">Windows の標準の暗号 API で署名に使い</text>
+<text x="34.0" y="110">ます。クラウド認証機構には「信頼できる</text>
+<text x="34.0" y="128">端末からの要求」に見え、正当な認証結果</text>
+<text x="34.0" y="146">が返ります。利用者の同意、端末のロック</text>
+<text x="34.0" y="164">解除、生体認証なしでログインできます。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="230" rx="6"><title>Silver Pass-ta-key：本人確認の鍵のすり替え</title></rect>
+<text class="t-strong" x="319.3" y="32">Silver Pass-ta-key：本人確認の</text>
+<text class="t-strong" x="319.3" y="50">鍵のすり替え</text>
+<text x="319.3" y="74">端末の登録を無効にして、Chrome に再登</text>
+<text x="319.3" y="92">録させます。再登録では、利用者検証の鍵</text>
+<text x="319.3" y="110">が2回目の利用まで作られない「保留」の</text>
+<text x="319.3" y="128">状態があり、その間に攻撃者が自分の公開</text>
+<text x="319.3" y="146">鍵を登録します。クラウド認証機構は、新</text>
+<text x="319.3" y="164">しい鍵が安全なハードウェアで作られたか</text>
+<text x="319.3" y="182">を検証しません。以降は、被害端末が手元</text>
+<text x="319.3" y="200">になくても、利用者検証つきの認証を作れ</text>
+<text x="319.3" y="218">ます。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="230" rx="6"><title>Golden Pass-ta-key：マスター鍵の取得</title></rect>
+<text class="t-strong" x="604.7" y="32">Golden Pass-ta-key：マスター鍵</text>
+<text class="t-strong" x="604.7" y="50">の取得</text>
+<text x="604.7" y="74">同期パスキーを暗号化するマスター鍵</text>
+<text x="604.7" y="92">（SDS）を狙います。端末の登録のときに</text>
+<text x="604.7" y="110">クライアントへ渡され、研究では、</text>
+<text x="604.7" y="128">Chrome の画面のログに平文で出ていまし</text>
+<text x="604.7" y="146">た。Google は報告後にログへの出力を取</text>
+<text x="604.7" y="164">り除きましたが、SDS はなお Chrome の</text>
+<text x="604.7" y="182">メモリに平文で存在しました。取り出して</text>
+<text x="604.7" y="200">同期データを復号すると、パスキーの秘密</text>
+<text x="604.7" y="218">鍵を復元できます。</text>
+</svg>
 </div>
-<div class="card">
-<h3>Silver Pass-ta-key：本人確認の鍵のすり替え</h3>
-<p>端末の登録を無効にして、Chrome に再登録させます。再登録では、利用者検証の鍵が2回目の利用まで作られない「保留」の状態があり、その間に攻撃者が自分の公開鍵を登録します。クラウド認証機構は、新しい鍵が安全なハードウェアで作られたかを検証しません。以降は、被害端末が手元になくても、利用者検証つきの認証を作れます。</p>
-</div>
-<div class="card">
-<h3>Golden Pass-ta-key：マスター鍵の取得</h3>
-<p>同期パスキーを暗号化するマスター鍵（SDS）を狙います。端末の登録のときにクライアントへ渡され、研究では、Chrome の画面のログに平文で出ていました。Google は報告後にログへの出力を取り除きましたが、SDS はなお Chrome のメモリに平文で存在しました。取り出して同期データを復号すると、パスキーの秘密鍵を復元できます。</p>
-</div>
-</div>
+<figcaption>3つの攻撃は、端末の識別鍵、本人確認の鍵、同期パスキーのマスター鍵と、狙う鍵が違います。</figcaption>
+</figure>
 
 <h2>「UV フラグ」1ビットの扱い</h2>
 

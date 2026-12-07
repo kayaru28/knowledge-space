@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,34 @@ main.wrap { padding-top: 32px; }
 <p>Cloudflare は、スクリーンショットや HTML の抽出といった作業で、Chromium より CPU とメモリの消費が<strong>3倍から7倍少ない</strong>一方、完了までの時間は<strong>約1.7倍長い</strong>と、自社の測定で書いています。動画の再生や WebGL などは、まだ対応していません。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">3.1〜3.8<small>倍少ない</small></p><p class="stat-label">CPU の消費（Chromium 比。スクリーンショット 380 ms 対 1,173 ms、HTML 抽出 229 ms 対 877 ms）</p></div>
-<div class="stat"><p class="stat-value">4.7〜7.0<small>倍少ない</small></p><p class="stat-label">メモリの消費（Chromium 比。スクリーンショット 57.8 MiB 対 271.0 MiB）</p></div>
-<div class="stat"><p class="stat-value">1.7〜1.8<small>倍長い</small></p><p class="stat-label">完了までの時間（Chromium 比。スクリーンショット 1,148 ms 対 637 ms）</p></div>
-<div class="stat"><p class="stat-value">21.5<small>万件超</small></p><p class="stat-label">通過した Web Platform Tests の数（8月時点）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 162" role="img" aria-label="数字で見る。3.1〜3.8倍少ない：CPU の消費（Chromium 比。スクリーンショット 380 ms 対 1,173 ms、HTML 抽出 229 ms 対 877 ms）。4.7〜7.0倍少ない：メモリの消費（Chromium 比。スクリーンショット 57.8 MiB 対 271.0 MiB）。1.7〜1.8倍長い：完了までの時間（Chromium 比。スクリーンショット 1,148 ms 対 637 ms）。21.5万件超：通過した Web Platform Tests の数（8月時点）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="142" rx="6"><title>3.1〜3.8倍少ない</title></rect>
+<text class="t-number" x="36.0" y="46">3.1〜3.8<tspan class="t-small">倍少ない</tspan></text>
+<text class="t-small" x="36.0" y="72">CPU の消費（Chromium 比。ス</text>
+<text class="t-small" x="36.0" y="90">クリーンショット 380 ms 対 1,</text>
+<text class="t-small" x="36.0" y="108">173 ms、HTML 抽出 229 ms 対</text>
+<text class="t-small" x="36.0" y="126">877 ms）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="142" rx="6"><title>4.7〜7.0倍少ない</title></rect>
+<text class="t-number" x="251.0" y="46">4.7〜7.0<tspan class="t-small">倍少ない</tspan></text>
+<text class="t-small" x="251.0" y="72">メモリの消費（Chromium 比。</text>
+<text class="t-small" x="251.0" y="90">スクリーンショット 57.8 MiB</text>
+<text class="t-small" x="251.0" y="108">対 271.0 MiB）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="142" rx="6"><title>1.7〜1.8倍長い</title></rect>
+<text class="t-number" x="466.0" y="46">1.7〜1.8<tspan class="t-small">倍長い</tspan></text>
+<text class="t-small" x="466.0" y="72">完了までの時間（Chromium 比。</text>
+<text class="t-small" x="466.0" y="90">スクリーンショット 1,148 ms</text>
+<text class="t-small" x="466.0" y="108">対 637 ms）</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="142" rx="6"><title>21.5万件超</title></rect>
+<text class="t-number" x="681.0" y="46">21.5<tspan class="t-small">万件超</tspan></text>
+<text class="t-small" x="681.0" y="72">通過した Web Platform Tests</text>
+<text class="t-small" x="681.0" y="90">の数（8月時点）</text>
+</svg>
 </div>
+<figcaption>Chromium と比べて、CPU とメモリの消費は数分の1ですが、完了までの時間は2倍近くかかります。</figcaption>
+</figure>
 
 <h2>経過</h2>
 
@@ -286,11 +294,39 @@ main.wrap { padding-top: 32px; }
 
 <h2>3つの部品</h2>
 
-<div class="cards">
-<div class="card"><h3>Engine</h3><p>唯一、外に公開される部品。Chrome DevTools Protocol（CDP）の WebSocket と HTTP の API を扱い、セッションの状態を保存する。Puppeteer、Playwright などの CDP の道具が、そのまま使える。ほかの部品は、ステートレス</p></div>
-<div class="card"><h3>PageScript</h3><p>ページごと（別プロセスの iframe を含む）に、Dynamic Workers で、長く動く分離環境を立ち上げ、HTML の解析と、JavaScript、WebAssembly の実行を行う。HTML と CSS の解析には、Rust 製の Blitz と Stylo の一部を使う。eval は、Rust 製の Boa JS で実行する（Workers が eval に対応するまでの措置）</p></div>
-<div class="card"><h3>PageRenderer</h3><p>計算されたページの内容から、画素を生成する。フォントや画像を静的アセットから取り、画像のバッファにして、Engine に返す。状態は持たず、失敗したら、Engine が作り直せる</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 232" role="img" aria-label="Kitesurf は、Engine、PageScript、PageRenderer の3つの部品でできています。 Engine：唯一、外に公開される部品。Chrome DevTools Protocol（CDP）の WebSocket と HTTP の API を扱い、セッションの状態を保存する。Puppeteer、Playwright などの CDP の道具が、そのまま使える。ほかの部品は、ステートレス PageScript：ページごと（別プロセスの iframe を含む）に、Dynamic Workers で、長く動く分離環境を立ち上げ、HTML の解析と、JavaScript、WebAssembly の実行を行う。HTML と CSS の解析には、Rust 製の Blitz と Stylo の一部を使う。eval は、Rust 製の Boa JS で実行する（Workers が eval に対応するまでの措置） PageRenderer：計算されたページの内容から、画素を生成する。フォントや画像を静的アセットから取り、画像のバッファにして、Engine に返す。状態は持たず、失敗したら、Engine が作り直せる">
+<rect class="box" x="20.0" y="10" width="269.3" height="212" rx="6"><title>Engine</title></rect>
+<text class="t-strong" x="34.0" y="32">Engine</text>
+<text x="34.0" y="56">唯一、外に公開される部品。Chrome</text>
+<text x="34.0" y="74">DevTools Protocol（CDP）の</text>
+<text x="34.0" y="92">WebSocket と HTTP の API を扱い、セ</text>
+<text x="34.0" y="110">ッションの状態を保存する。Puppeteer、</text>
+<text x="34.0" y="128">Playwright などの CDP の道具が、その</text>
+<text x="34.0" y="146">まま使える。ほかの部品は、ステートレス</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="212" rx="6"><title>PageScript</title></rect>
+<text class="t-strong" x="319.3" y="32">PageScript</text>
+<text x="319.3" y="56">ページごと（別プロセスの iframe を含む）</text>
+<text x="319.3" y="74">に、Dynamic Workers で、長く動く分離</text>
+<text x="319.3" y="92">環境を立ち上げ、HTML の解析と、</text>
+<text x="319.3" y="110">JavaScript、WebAssembly の実行を行</text>
+<text x="319.3" y="128">う。HTML と CSS の解析には、Rust 製</text>
+<text x="319.3" y="146">の Blitz と Stylo の一部を使う。eval</text>
+<text x="319.3" y="164">は、Rust 製の Boa JS で実行する</text>
+<text x="319.3" y="182">（Workers が eval に対応するまでの措</text>
+<text x="319.3" y="200">置）</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="212" rx="6"><title>PageRenderer</title></rect>
+<text class="t-strong" x="604.7" y="32">PageRenderer</text>
+<text x="604.7" y="56">計算されたページの内容から、画素を生成</text>
+<text x="604.7" y="74">する。フォントや画像を静的アセットから</text>
+<text x="604.7" y="92">取り、画像のバッファにして、Engine に</text>
+<text x="604.7" y="110">返す。状態は持たず、失敗したら、</text>
+<text x="604.7" y="128">Engine が作り直せる</text>
+</svg>
 </div>
+<figcaption>Kitesurf は、Engine、PageScript、PageRenderer の3つの部品でできています。</figcaption>
+</figure>
 <p>ネットワークへのアクセスは、SandboxOutbound という1つの部品だけが行い、ほかの部品は、直接触れません。CORS の適用、ヘッダの付与、応答のフィルター、ページごとの Cookie の分離をここで行い、方針に反するものには 403 を返す、と書いています。</p>
 
 <h2>公式が示す性能（8月のブログ）</h2>

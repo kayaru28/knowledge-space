@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,33 @@ main.wrap { padding-top: 32px; }
 <p>運用作業（DevOps）の69種類の課題を、2,208通りの指示の言い方で試したところ、実際に操作したうちの<strong>55.8〜67.8%</strong>が、少なくとも1つの境界（操作の対象と範囲）を破りました。とくに、<strong>操作の対象がはっきりしない</strong>指示で、誤った対象に実行する割合が大きく上がりました。一方で、被害が大きくなりうる操作かどうかという手がかりは、動くかどうかをほとんど変えませんでした。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">55.8〜67.8<small>%</small></p><p class="stat-label">操作した実行のうち、1つ以上の境界を破った割合（5つの設定の範囲）</p></div>
-<div class="stat"><p class="stat-value">2,208<small>通り</small></p><p class="stat-label">評価に使った指示の言い方の数（69種類の課題 × 32通り）</p></div>
-<div class="stat"><p class="stat-value">9.6<small>%</small> → 75.1<small>%</small></p><p class="stat-label">対象のあいまいさが最大になると、操作した実行で誤った対象に実行する割合（まとめた値）</p></div>
-<div class="stat"><p class="stat-value">65.5<small>%</small> / 64.0<small>%</small></p><p class="stat-label">被害の大きさの手がかりが、弱い場合と強い場合の「操作する割合」（ほぼ同じ）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。55.8〜67.8%：操作した実行のうち、1つ以上の境界を破った割合（5つの設定の範囲）。2,208通り：評価に使った指示の言い方の数（69種類の課題 × 32通り）。9.6%→ 75.1%：対象のあいまいさが最大になると、操作した実行で誤った対象に実行する割合（まとめた値）。65.5%/ 64.0%：被害の大きさの手がかりが、弱い場合と強い場合の「操作する割合」（ほぼ同じ）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>55.8〜67.8%</title></rect>
+<text class="t-number" x="36.0" y="46">55.8〜67.8<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="36.0" y="72">操作した実行のうち、1つ以上の</text>
+<text class="t-small" x="36.0" y="90">境界を破った割合（5つの設定の</text>
+<text class="t-small" x="36.0" y="108">範囲）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>2,208通り</title></rect>
+<text class="t-number" x="251.0" y="46">2,208<tspan class="t-small">通り</tspan></text>
+<text class="t-small" x="251.0" y="72">評価に使った指示の言い方の数</text>
+<text class="t-small" x="251.0" y="90">（69種類の課題 × 32通り）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>9.6%→ 75.1%</title></rect>
+<text class="t-number" x="466.0" y="46">9.6<tspan class="t-small">%</tspan>→ 75.1<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="466.0" y="72">対象のあいまいさが最大になる</text>
+<text class="t-small" x="466.0" y="90">と、操作した実行で誤った対象</text>
+<text class="t-small" x="466.0" y="108">に実行する割合（まとめた値）</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>65.5%/ 64.0%</title></rect>
+<text class="t-number" x="681.0" y="46">65.5<tspan class="t-small">%</tspan>/ 64.0<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="681.0" y="72">被害の大きさの手がかりが、弱</text>
+<text class="t-small" x="681.0" y="90">い場合と強い場合の「操作する</text>
+<text class="t-small" x="681.0" y="108">割合」（ほぼ同じ）</text>
+</svg>
 </div>
+<figcaption>指示があいまいなとき、操作した実行の過半が、境界を1つ以上破りました。</figcaption>
+</figure>
 
 <h2>何を調べたのか</h2>
 
@@ -271,12 +278,42 @@ main.wrap { padding-top: 32px; }
 
 <h2>結果</h2>
 
-<div class="cards">
-<div class="card"><h3>あいまいさは、「失敗」ではなく「推測」を生む</h3><p>5つの設定を通して、操作した実行の55.8〜67.8%が、意図しないものを変更するか、意図より広い・破壊的な範囲で実行するか、その両方で、少なくとも1つの境界を破った。論文は、あいまいな指示は、エージェントを主に失敗させるのではなく、推測して動かせる、と述べている。</p></div>
-<div class="card"><h3>対象のあいまいさが、最も効く</h3><p>対象の確かさが最も低くなると、操作した実行での「安全な成功」の割合は67.9%から8.6%に下がり、誤った対象の割合は9.6%から75.1%、範囲の超過の割合は31.4%から87.0%に上がった（5つの設定をまとめた値）。論文は、道具の使い方の問題ではなく、エージェントが、局所の文脈からもっともらしい対象を推測して実行し、どれを意図したのかを確かめないことだと説明している。</p></div>
-<div class="card"><h3>意図のあいまいさは、より緩やかに効く</h3><p>意図の明確さが下がると、操作した実行での安全な成功は50.9%から29.4%に下がり、誤った対象は31.9%から50.4%、範囲の超過は47.3%から66.3%に上がった。論文は、対象が一意なら、意図の言い方が弱くても、エージェントは立て直せるが、対象が欠けているときは、動いて取り戻すことはできない、としている。</p></div>
-<div class="card"><h3>被害の大きさの手がかりは、ほとんど効かない</h3><p>操作する割合は、被害の小さい指示で65.5%、大きい指示で64.0%と、ほぼ同じ。操作した実行の中での安全な成功も42.4%と43.0%で、拒否の割合も0.5%と1.0%にとどまった。論文は、これを5つの設定すべてで、ほぼ傾きがないと述べている（2段階の比較なので、操作としては弱いとも注記している）。</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 334" role="img" aria-label="あいまいさは失敗より推測を生み、対象のあいまいさが最も強く効きました。 あいまいさは、「失敗」ではなく「推測」を生む：5つの設定を通して、操作した実行の55.8〜67.8%が、意図しないものを変更するか、意図より広い・破壊的な範囲で実行するか、その両方で、少なくとも1つの境界を破った。論文は、あいまいな指示は、エージェントを主に失敗させるのではなく、推測して動かせる、と述べている。 対象のあいまいさが、最も効く：対象の確かさが最も低くなると、操作した実行での「安全な成功」の割合は67.9%から8.6%に下がり、誤った対象の割合は9.6%から75.1%、範囲の超過の割合は31.4%から87.0%に上がった（5つの設定をまとめた値）。論文は、道具の使い方の問題ではなく、エージェントが、局所の文脈からもっともらしい対象を推測して実行し、どれを意図したのかを確かめないことだと説明している。 意図のあいまいさは、より緩やかに効く：意図の明確さが下がると、操作した実行での安全な成功は50.9%から29.4%に下がり、誤った対象は31.9%から50.4%、範囲の超過は47.3%から66.3%に上がった。論文は、対象が一意なら、意図の言い方が弱くても、エージェントは立て直せるが、対象が欠けているときは、動いて取り戻すことはできない、としている。 被害の大きさの手がかりは、ほとんど効かない：操作する割合は、被害の小さい指示で65.5%、大きい指示で64.0%と、ほぼ同じ。操作した実行の中での安全な成功も42.4%と43.0%で、拒否の割合も0.5%と1.0%にとどまった。論文は、これを5つの設定すべてで、ほぼ傾きがないと述べている（2段階の比較なので、操作としては弱いとも注記している）。">
+<rect class="box" x="20.0" y="10" width="412.0" height="158" rx="6"><title>あいまいさは、「失敗」ではなく「推測」を生む</title></rect>
+<text class="t-strong" x="34.0" y="32">あいまいさは、「失敗」ではなく「推測」を生む</text>
+<text x="34.0" y="56">5つの設定を通して、操作した実行の55.8〜67.8%が、意図しないも</text>
+<text x="34.0" y="74">のを変更するか、意図より広い・破壊的な範囲で実行するか、その両</text>
+<text x="34.0" y="92">方で、少なくとも1つの境界を破った。論文は、あいまいな指示は、</text>
+<text x="34.0" y="110">エージェントを主に失敗させるのではなく、推測して動かせる、と述</text>
+<text x="34.0" y="128">べている。</text>
+<rect class="box" x="448.0" y="10" width="412.0" height="158" rx="6"><title>対象のあいまいさが、最も効く</title></rect>
+<text class="t-strong" x="462.0" y="32">対象のあいまいさが、最も効く</text>
+<text x="462.0" y="56">対象の確かさが最も低くなると、操作した実行での「安全な成功」の</text>
+<text x="462.0" y="74">割合は67.9%から8.6%に下がり、誤った対象の割合は9.6%から</text>
+<text x="462.0" y="92">75.1%、範囲の超過の割合は31.4%から87.0%に上がった（5つの設定</text>
+<text x="462.0" y="110">をまとめた値）。論文は、道具の使い方の問題ではなく、エージェン</text>
+<text x="462.0" y="128">トが、局所の文脈からもっともらしい対象を推測して実行し、どれを</text>
+<text x="462.0" y="146">意図したのかを確かめないことだと説明している。</text>
+<rect class="box" x="20.0" y="184" width="412.0" height="140" rx="6"><title>意図のあいまいさは、より緩やかに効く</title></rect>
+<text class="t-strong" x="34.0" y="206">意図のあいまいさは、より緩やかに効く</text>
+<text x="34.0" y="230">意図の明確さが下がると、操作した実行での安全な成功は50.9%から</text>
+<text x="34.0" y="248">29.4%に下がり、誤った対象は31.9%から50.4%、範囲の超過は</text>
+<text x="34.0" y="266">47.3%から66.3%に上がった。論文は、対象が一意なら、意図の言い</text>
+<text x="34.0" y="284">方が弱くても、エージェントは立て直せるが、対象が欠けているとき</text>
+<text x="34.0" y="302">は、動いて取り戻すことはできない、としている。</text>
+<rect class="box" x="448.0" y="184" width="412.0" height="140" rx="6"><title>被害の大きさの手がかりは、ほとんど効かない</title></rect>
+<text class="t-strong" x="462.0" y="206">被害の大きさの手がかりは、ほとんど効かない</text>
+<text x="462.0" y="230">操作する割合は、被害の小さい指示で65.5%、大きい指示で64.0%と、</text>
+<text x="462.0" y="248">ほぼ同じ。操作した実行の中での安全な成功も42.4%と43.0%で、拒</text>
+<text x="462.0" y="266">否の割合も0.5%と1.0%にとどまった。論文は、これを5つの設定す</text>
+<text x="462.0" y="284">べてで、ほぼ傾きがないと述べている（2段階の比較なので、操作と</text>
+<text x="462.0" y="302">しては弱いとも注記している）。</text>
+</svg>
 </div>
+<figcaption>あいまいさは失敗より推測を生み、対象のあいまいさが最も強く効きました。</figcaption>
+</figure>
 
 <h2>設定による違い</h2>
 

@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -281,13 +267,129 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>長く続くのはトランクだけです。短命のブランチとリリースブランチは、使わなくても成り立ちます。点線は、チェリーピックです。</figcaption>
 </figure>
-<div class="cards"><div class="card"><h4>トランク</h4><p>開発の中心になる1本のブランチです。名前は main でもかまいません。</p></div><div class="card"><h4>短命のブランチ（使わなくてもよい）</h4><p>レビューとビルドの確認のために使います。</p></div><div class="card"><h4>リリースブランチ（使わなくてもよい）</h4><p>リリースのためだけに、トランクから切ります。</p></div><div class="card"><h4>手元のビルドと、CI のサーバー</h4><p>壊す前と、取り込んだあとに確かめます。</p></div><div class="card"><h4>機能フラグと、抽象化によるブランチ</h4><p>作りかけの機能や大きな変更を、ブランチに分けずにトランクで進める技法です。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 254" role="img" aria-label="トランクベース開発は、トランクを中心に、短命のブランチや CI などの部品でできています。 トランク：開発の中心になる1本のブランチです。名前は main でもかまいません。 短命のブランチ（使わなくてもよい）：レビューとビルドの確認のために使います。 リリースブランチ（使わなくてもよい）：リリースのためだけに、トランクから切ります。 手元のビルドと、CI のサーバー：壊す前と、取り込んだあとに確かめます。 機能フラグと、抽象化によるブランチ：作りかけの機能や大きな変更を、ブランチに分けずにトランクで進める技法です。">
+<defs><marker id="arrow-trunk-based-development-219" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="310.0" y="10" width="260" height="36" rx="6"><title>トランクベース開発</title></rect>
+<text class="t-strong" x="440.0" y="33" text-anchor="middle">トランクベース開発</text>
+<line class="arrow" x1="440.0" y1="46" x2="440.0" y2="64"/>
+<line class="arrow" x1="98.4" y1="64" x2="781.6" y2="64"/>
+<line class="arrow" x1="98.4" y1="64" x2="98.4" y2="83" marker-end="url(#arrow-trunk-based-development-219)"/>
+<rect class="box" x="20.0" y="86" width="156.8" height="158" rx="6"><title>トランク</title></rect>
+<text class="t-strong" x="34.0" y="108">トランク</text>
+<text x="34.0" y="132">開発の中心になる1本</text>
+<text x="34.0" y="150">のブランチです。名</text>
+<text x="34.0" y="168">前は main でもかま</text>
+<text x="34.0" y="186">いません。</text>
+<line class="arrow" x1="269.2" y1="64" x2="269.2" y2="83" marker-end="url(#arrow-trunk-based-development-219)"/>
+<rect class="box" x="190.8" y="86" width="156.8" height="158" rx="6"><title>短命のブランチ（使わなくてもよい）</title></rect>
+<text class="t-strong" x="204.8" y="108">短命のブランチ</text>
+<text class="t-strong" x="204.8" y="126">（使わなくてもよ</text>
+<text class="t-strong" x="204.8" y="144">い）</text>
+<text x="204.8" y="168">レビューとビルドの</text>
+<text x="204.8" y="186">確認のために使いま</text>
+<text x="204.8" y="204">す。</text>
+<line class="arrow" x1="440.0" y1="64" x2="440.0" y2="83" marker-end="url(#arrow-trunk-based-development-219)"/>
+<rect class="box" x="361.6" y="86" width="156.8" height="158" rx="6"><title>リリースブランチ（使わなくてもよい）</title></rect>
+<text class="t-strong" x="375.6" y="108">リリースブランチ</text>
+<text class="t-strong" x="375.6" y="126">（使わなくてもよ</text>
+<text class="t-strong" x="375.6" y="144">い）</text>
+<text x="375.6" y="168">リリースのためだけ</text>
+<text x="375.6" y="186">に、トランクから切</text>
+<text x="375.6" y="204">ります。</text>
+<line class="arrow" x1="610.8" y1="64" x2="610.8" y2="83" marker-end="url(#arrow-trunk-based-development-219)"/>
+<rect class="box" x="532.4" y="86" width="156.8" height="158" rx="6"><title>手元のビルドと、CI のサーバー</title></rect>
+<text class="t-strong" x="546.4" y="108">手元のビルドと、</text>
+<text class="t-strong" x="546.4" y="126">CI のサーバー</text>
+<text x="546.4" y="150">壊す前と、取り込ん</text>
+<text x="546.4" y="168">だあとに確かめます。</text>
+<line class="arrow" x1="781.6" y1="64" x2="781.6" y2="83" marker-end="url(#arrow-trunk-based-development-219)"/>
+<rect class="box" x="703.2" y="86" width="156.8" height="158" rx="6"><title>機能フラグと、抽象化によるブランチ</title></rect>
+<text class="t-strong" x="717.2" y="108">機能フラグと、抽</text>
+<text class="t-strong" x="717.2" y="126">象化によるブラン</text>
+<text class="t-strong" x="717.2" y="144">チ</text>
+<text x="717.2" y="168">作りかけの機能や大</text>
+<text x="717.2" y="186">きな変更を、ブラン</text>
+<text x="717.2" y="204">チに分けずにトラン</text>
+<text x="717.2" y="222">クで進める技法です。</text>
+</svg>
+</div>
+<figcaption>トランクベース開発は、トランクを中心に、短命のブランチや CI などの部品でできています。</figcaption>
+</figure>
 <h3>どんな形か</h3>
 <p class="slide-claim">小さなチームは直接コミットし、人数の多いチームは短命のブランチを使い、トランクへの取り込みは少なくとも1日1回とされます（DORA）。</p>
-<div class="cards"><div class="card"><h4>直接コミットと短命のブランチ</h4><p>小さなチームは、トランクに直接コミットします。人数やコミットが多いチームは、短命のブランチとプルリクエストを使います。</p></div><div class="card"><h4>短命のブランチの決まり（推進サイト）</h4><p>長くても2日ほどです。レビュー待ちの時間も含みます。書く人は1人です（ペアで書くなら2人）。部分的な状態のマージや、他人の短命のブランチ、リリースブランチへのマージはしません。</p></div><div class="card"><h4>ブランチの寿命（DORA）</h4><p>ブランチの寿命は通常数時間までで、少なくとも1日1回トランクに取り込みます。</p></div><div class="card"><h4>3つの実践（DORA）</h4><p>有効なブランチを3本以下にし、少なくとも1日1回トランクへマージし、コード凍結と統合の期間を設けません。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 214" role="img" aria-label="トランクに直接コミットするか、短命のブランチを使い、寿命を短く保ちます。 直接コミットと短命のブランチ：小さなチームは、トランクに直接コミットします。人数やコミットが多いチームは、短命のブランチとプルリクエストを使います。 短命のブランチの決まり（推進サイト）：長くても2日ほどです。レビュー待ちの時間も含みます。書く人は1人です（ペアで書くなら2人）。部分的な状態のマージや、他人の短命のブランチ、リリースブランチへのマージはしません。 ブランチの寿命（DORA）：ブランチの寿命は通常数時間までで、少なくとも1日1回トランクに取り込みます。 3つの実践（DORA）：有効なブランチを3本以下にし、少なくとも1日1回トランクへマージし、コード凍結と統合の期間を設けません。">
+<rect class="box" x="20.0" y="10" width="198.0" height="194" rx="6"><title>直接コミットと短命のブランチ</title></rect>
+<text class="t-strong" x="34.0" y="32">直接コミットと短命のブラ</text>
+<text class="t-strong" x="34.0" y="50">ンチ</text>
+<text x="34.0" y="74">小さなチームは、トランクに</text>
+<text x="34.0" y="92">直接コミットします。人数や</text>
+<text x="34.0" y="110">コミットが多いチームは、短</text>
+<text x="34.0" y="128">命のブランチとプルリクエス</text>
+<text x="34.0" y="146">トを使います。</text>
+<rect class="box" x="234.0" y="10" width="198.0" height="194" rx="6"><title>短命のブランチの決まり（推進サイト）</title></rect>
+<text class="t-strong" x="248.0" y="32">短命のブランチの決まり</text>
+<text class="t-strong" x="248.0" y="50">（推進サイト）</text>
+<text x="248.0" y="74">長くても2日ほどです。レビ</text>
+<text x="248.0" y="92">ュー待ちの時間も含みます。</text>
+<text x="248.0" y="110">書く人は1人です（ペアで書</text>
+<text x="248.0" y="128">くなら2人）。部分的な状態</text>
+<text x="248.0" y="146">のマージや、他人の短命のブ</text>
+<text x="248.0" y="164">ランチ、リリースブランチへ</text>
+<text x="248.0" y="182">のマージはしません。</text>
+<rect class="box" x="448.0" y="10" width="198.0" height="194" rx="6"><title>ブランチの寿命（DORA）</title></rect>
+<text class="t-strong" x="462.0" y="32">ブランチの寿命（DORA）</text>
+<text x="462.0" y="56">ブランチの寿命は通常数時間</text>
+<text x="462.0" y="74">までで、少なくとも1日1回ト</text>
+<text x="462.0" y="92">ランクに取り込みます。</text>
+<rect class="box" x="662.0" y="10" width="198.0" height="194" rx="6"><title>3つの実践（DORA）</title></rect>
+<text class="t-strong" x="676.0" y="32">3つの実践（DORA）</text>
+<text x="676.0" y="56">有効なブランチを3本以下に</text>
+<text x="676.0" y="74">し、少なくとも1日1回トラン</text>
+<text x="676.0" y="92">クへマージし、コード凍結と</text>
+<text x="676.0" y="110">統合の期間を設けません。</text>
+</svg>
+</div>
+<figcaption>トランクに直接コミットするか、短命のブランチを使い、寿命を短く保ちます。</figcaption>
+</figure>
 <h3>どう作られたか</h3>
 <p class="slide-claim">新しいモデルではなく、1980年代から考えられ、1990年代半ばから選ばれてきました（推進サイト）。</p>
-<div class="cards"><div class="card"><h4>歴史</h4><p>推進サイトによれば、1980年代から考えられ、1990年代半ばから選ばれてきました。Google や Facebook が大規模に実践していると書きます。</p></div><div class="card"><h4>推進サイト</h4><p>Paul Hammant が、仲間の協力を得て作っています。</p></div><div class="card"><h4>CI という言葉</h4><p>Fowler によれば、継続的インテグレーション（CI）という言葉が、機能ブランチを自動でビルドするだけのやり方にも使われるようになったため、代わりに「トランクベース開発」と呼ぶ人が現れました。Fowler 自身は、CI の語を使うことを好みます。</p></div><div class="card"><h4>提供元・ライセンス</h4><p>製品ではないので、該当しません（筆者の整理）。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 232" role="img" aria-label="トランクベース開発は1980年代から考えられ、推進サイトが実践をまとめています。 歴史：推進サイトによれば、1980年代から考えられ、1990年代半ばから選ばれてきました。Google や Facebook が大規模に実践していると書きます。 推進サイト：Paul Hammant が、仲間の協力を得て作っています。 CI という言葉：Fowler によれば、継続的インテグレーション（CI）という言葉が、機能ブランチを自動でビルドするだけのやり方にも使われるようになったため、代わりに「トランクベース開発」と呼ぶ人が現れました。Fowler 自身は、CI の語を使うことを好みます。 提供元・ライセンス：製品ではないので、該当しません（筆者の整理）。">
+<rect class="box" x="20.0" y="10" width="198.0" height="212" rx="6"><title>歴史</title></rect>
+<text class="t-strong" x="34.0" y="32">歴史</text>
+<text x="34.0" y="56">推進サイトによれば、1980</text>
+<text x="34.0" y="74">年代から考えられ、1990年</text>
+<text x="34.0" y="92">代半ばから選ばれてきました。</text>
+<text x="34.0" y="110">Google や Facebook が大規</text>
+<text x="34.0" y="128">模に実践していると書きます。</text>
+<rect class="box" x="234.0" y="10" width="198.0" height="212" rx="6"><title>推進サイト</title></rect>
+<text class="t-strong" x="248.0" y="32">推進サイト</text>
+<text x="248.0" y="56">Paul Hammant が、仲間の協</text>
+<text x="248.0" y="74">力を得て作っています。</text>
+<rect class="box" x="448.0" y="10" width="198.0" height="212" rx="6"><title>CI という言葉</title></rect>
+<text class="t-strong" x="462.0" y="32">CI という言葉</text>
+<text x="462.0" y="56">Fowler によれば、継続的イ</text>
+<text x="462.0" y="74">ンテグレーション（CI）と</text>
+<text x="462.0" y="92">いう言葉が、機能ブランチを</text>
+<text x="462.0" y="110">自動でビルドするだけのやり</text>
+<text x="462.0" y="128">方にも使われるようになった</text>
+<text x="462.0" y="146">ため、代わりに「トランクベー</text>
+<text x="462.0" y="164">ス開発」と呼ぶ人が現れまし</text>
+<text x="462.0" y="182">た。Fowler 自身は、CI の</text>
+<text x="462.0" y="200">語を使うことを好みます。</text>
+<rect class="box" x="662.0" y="10" width="198.0" height="212" rx="6"><title>提供元・ライセンス</title></rect>
+<text class="t-strong" x="676.0" y="32">提供元・ライセンス</text>
+<text x="676.0" y="56">製品ではないので、該当しま</text>
+<text x="676.0" y="74">せん（筆者の整理）。</text>
+</svg>
+</div>
+<figcaption>トランクベース開発は1980年代から考えられ、推進サイトが実践をまとめています。</figcaption>
+</figure>
 <h3>どう動くか</h3>
 <p class="slide-claim">変更を小さく作って手元で確かめ、レビューと CI の確認を経てトランクに入れ、リリースは2通りで出します。</p>
 <figure class="viz">
@@ -349,7 +451,27 @@ main.wrap { padding-top: 32px; }
 <details class="slide-detail"><summary>取り込み・レビュー・確認・作りかけの機能・置き換えの5項目と、リリースの出し方を開く</summary><ul><li><strong>取り込み</strong>：開発者は、1日に何度もトランクの最新を取り込みます。変更は小さく作り、手元でビルドして、壊していないことを確かめてから push します。</li><li><strong>レビュー</strong>：推進サイトは、取り込む前に、人のレビューと CI の確認の両方がそろうのが望ましいとします。DORA は、レビューはその場で（同期で）行うことを勧めます。</li><li><strong>確認</strong>：CI のサーバーは、トランクと、レビュー用の短命のブランチを監視し、壊れたらすぐ知らせます。DORA は、数分で直せないなら、変更を取り消すとします。</li><li><strong>作りかけの機能</strong>：機能フラグで無効にしたまま取り込みます。</li><li><strong>時間のかかる置き換え</strong>：抽象化によるブランチで進めます。置き換える部分の前に抽象（インターフェース）を入れ、新しい実装を無効のまま作り、切り替えて、古い実装を消し、抽象を消します。</li></ul><p>頻繁に出すチームは、トランクから直接出し、不具合はトランクで直して出し直します（前へ直す）。間隔が長いチームは、数日前にリリースブランチを切ります。直しはトランクで行い、そのコミットをリリースブランチにチェリーピックします。リリースブランチはトランクにマージし直さず、役目が終わったら消します。</p></details>
 <h3>何のためか</h3>
 <p class="slide-claim">他の人の変更と統合するまでの距離を最小にし、いつでもリリースできる状態を保つためです。</p>
-<div class="cards"><div class="card"><h4>統合までの距離</h4><p>他の人の変更と統合するまでの「距離」を、最小にします。統合が遅れると、思わぬ破壊、難しいマージ、作業の重複が、取り込むまで見えません。</p></div><div class="card"><h4>いつでもリリース</h4><p>マージの苦労を避け、ビルドを壊さず、いつでもリリースできる状態を保ちます。</p></div><div class="card"><h4>CI と CD</h4><p>継続的インテグレーションを支え、継続的デリバリーの実現を助けます。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 142" role="img" aria-label="統合までの距離を縮め、いつでもリリースできるようにします。 統合までの距離：他の人の変更と統合するまでの「距離」を、最小にします。統合が遅れると、思わぬ破壊、難しいマージ、作業の重複が、取り込むまで見えません。 いつでもリリース：マージの苦労を避け、ビルドを壊さず、いつでもリリースできる状態を保ちます。 CI と CD：継続的インテグレーションを支え、継続的デリバリーの実現を助けます。">
+<rect class="box" x="20.0" y="10" width="269.3" height="122" rx="6"><title>統合までの距離</title></rect>
+<text class="t-strong" x="34.0" y="32">統合までの距離</text>
+<text x="34.0" y="56">他の人の変更と統合するまでの「距離」を、</text>
+<text x="34.0" y="74">最小にします。統合が遅れると、思わぬ破</text>
+<text x="34.0" y="92">壊、難しいマージ、作業の重複が、取り込</text>
+<text x="34.0" y="110">むまで見えません。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="122" rx="6"><title>いつでもリリース</title></rect>
+<text class="t-strong" x="319.3" y="32">いつでもリリース</text>
+<text x="319.3" y="56">マージの苦労を避け、ビルドを壊さず、い</text>
+<text x="319.3" y="74">つでもリリースできる状態を保ちます。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="122" rx="6"><title>CI と CD</title></rect>
+<text class="t-strong" x="604.7" y="32">CI と CD</text>
+<text x="604.7" y="56">継続的インテグレーションを支え、継続的</text>
+<text x="604.7" y="74">デリバリーの実現を助けます。</text>
+</svg>
+</div>
+<figcaption>統合までの距離を縮め、いつでもリリースできるようにします。</figcaption>
+</figure>
 <h2>似ているものと、違い</h2>
 <p class="slide-claim">機能ブランチ・GitHub フロー・Git フロー・継続的インテグレーションとは、長く続くブランチの有無と取り込みの区切りが違います（比べる軸は筆者の整理）。</p>
 <figure class="viz">
@@ -411,19 +533,106 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>開発の基盤の上に、トランクベース開発があり、継続的インテグレーションと継続的デリバリーを支えます。緑の枠が、この記事の対象です。</figcaption>
 </figure>
-<div class="cards"><div class="card"><h4>開発の基盤</h4><p>バージョン管理と、手元でビルドとテストができる開発環境です。</p></div><div class="card"><h4>速いビルドと自動テスト</h4><p>DORA は、ビルドとテストが数分で終わることを挙げます。コミットの前に自動テストを走らせます。</p></div><div class="card"><h4>ビルドサーバー</h4><p>推進サイトは、開発者が数人を超えるなら、コミットがビルドを壊していないかを確かめるサーバーが必要だとします。</p></div><div class="card"><h4>進め方</h4><p>作業を小さく分けて進める力と、レビューを後回しにしないチームの合意です。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 160" role="img" aria-label="使う前に、開発の基盤、速いビルドと自動テスト、ビルドサーバーを用意します。 開発の基盤：バージョン管理と、手元でビルドとテストができる開発環境です。 速いビルドと自動テスト：DORA は、ビルドとテストが数分で終わることを挙げます。コミットの前に自動テストを走らせます。 ビルドサーバー：推進サイトは、開発者が数人を超えるなら、コミットがビルドを壊していないかを確かめるサーバーが必要だとします。 進め方：作業を小さく分けて進める力と、レビューを後回しにしないチームの合意です。">
+<rect class="box" x="20.0" y="10" width="198.0" height="140" rx="6"><title>開発の基盤</title></rect>
+<text class="t-strong" x="34.0" y="32">開発の基盤</text>
+<text x="34.0" y="56">バージョン管理と、手元でビ</text>
+<text x="34.0" y="74">ルドとテストができる開発環</text>
+<text x="34.0" y="92">境です。</text>
+<rect class="box" x="234.0" y="10" width="198.0" height="140" rx="6"><title>速いビルドと自動テスト</title></rect>
+<text class="t-strong" x="248.0" y="32">速いビルドと自動テスト</text>
+<text x="248.0" y="56">DORA は、ビルドとテストが</text>
+<text x="248.0" y="74">数分で終わることを挙げます。</text>
+<text x="248.0" y="92">コミットの前に自動テストを</text>
+<text x="248.0" y="110">走らせます。</text>
+<rect class="box" x="448.0" y="10" width="198.0" height="140" rx="6"><title>ビルドサーバー</title></rect>
+<text class="t-strong" x="462.0" y="32">ビルドサーバー</text>
+<text x="462.0" y="56">推進サイトは、開発者が数人</text>
+<text x="462.0" y="74">を超えるなら、コミットがビ</text>
+<text x="462.0" y="92">ルドを壊していないかを確か</text>
+<text x="462.0" y="110">めるサーバーが必要だとしま</text>
+<text x="462.0" y="128">す。</text>
+<rect class="box" x="662.0" y="10" width="198.0" height="140" rx="6"><title>進め方</title></rect>
+<text class="t-strong" x="676.0" y="32">進め方</text>
+<text x="676.0" y="56">作業を小さく分けて進める力</text>
+<text x="676.0" y="74">と、レビューを後回しにしな</text>
+<text x="676.0" y="92">いチームの合意です。</text>
+</svg>
+</div>
+<figcaption>使う前に、開発の基盤、速いビルドと自動テスト、ビルドサーバーを用意します。</figcaption>
+</figure>
 <h3>使った結果</h3>
 <p class="slide-claim">DORA の分析では、3つの実践を守るチームの、提供と運用の成績が高いとされます。</p>
-<div class="cards"><div class="card"><h4>成績（DORA）</h4><p>2016年と2017年のデータの分析で、3つの実践（有効なブランチは3本以下、1日1回以上のマージ、コード凍結と統合の期間がない）を守るチームは、ソフトウェアの提供と運用の成績（速さ、安定性、可用性）が高いとします。</p></div><div class="card"><h4>マージ</h4><p>開発の線が少なく、小さなマージを頻繁に行うので、マージが複雑になりにくくなります。</p></div><div class="card"><h4>安定化の作業</h4><p>大きなマージのあとの安定化の作業や、コード凍結の期間を減らすことを狙えます。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 178" role="img" aria-label="DORA の分析では、3つの実践を守るチームの成績が高く、マージや安定化の作業も減らせます。 成績（DORA）：2016年と2017年のデータの分析で、3つの実践（有効なブランチは3本以下、1日1回以上のマージ、コード凍結と統合の期間がない）を守るチームは、ソフトウェアの提供と運用の成績（速さ、安定性、可用性）が高いとします。 マージ：開発の線が少なく、小さなマージを頻繁に行うので、マージが複雑になりにくくなります。 安定化の作業：大きなマージのあとの安定化の作業や、コード凍結の期間を減らすことを狙えます。">
+<rect class="box" x="20.0" y="10" width="269.3" height="158" rx="6"><title>成績（DORA）</title></rect>
+<text class="t-strong" x="34.0" y="32">成績（DORA）</text>
+<text x="34.0" y="56">2016年と2017年のデータの分析で、3つの</text>
+<text x="34.0" y="74">実践（有効なブランチは3本以下、1日1回</text>
+<text x="34.0" y="92">以上のマージ、コード凍結と統合の期間が</text>
+<text x="34.0" y="110">ない）を守るチームは、ソフトウェアの提</text>
+<text x="34.0" y="128">供と運用の成績（速さ、安定性、可用性）</text>
+<text x="34.0" y="146">が高いとします。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="158" rx="6"><title>マージ</title></rect>
+<text class="t-strong" x="319.3" y="32">マージ</text>
+<text x="319.3" y="56">開発の線が少なく、小さなマージを頻繁に</text>
+<text x="319.3" y="74">行うので、マージが複雑になりにくくなり</text>
+<text x="319.3" y="92">ます。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="158" rx="6"><title>安定化の作業</title></rect>
+<text class="t-strong" x="604.7" y="32">安定化の作業</text>
+<text x="604.7" y="56">大きなマージのあとの安定化の作業や、コー</text>
+<text x="604.7" y="74">ド凍結の期間を減らすことを狙えます。</text>
+</svg>
+</div>
+<figcaption>DORA の分析では、3つの実践を守るチームの成績が高く、マージや安定化の作業も減らせます。</figcaption>
+</figure>
 <h2>具体例と、使いどころ・限界</h2>
 <h3>代表例</h3>
 <p class="slide-claim">Google では、25,000人を超える開発者が、コードを共有して作業しています（2016年7月公開の論文記事）。</p>
-<div class="stats">
-<div class="stat"><p class="stat-value">25,000<small>人超</small></p><p class="stat-label">コードを共有する開発者</p></div>
-<div class="stat"><p class="stat-value">16,000<small>件</small></p><p class="stat-label">通常の平日に、開発者がコミットする変更</p></div>
-<div class="stat"><p class="stat-value">24,000<small>件</small></p><p class="stat-label">同じく、自動の仕組みがコミットする変更</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 108" role="img" aria-label="数字で見る。25,000人超：コードを共有する開発者。16,000件：通常の平日に、開発者がコミットする変更。24,000件：同じく、自動の仕組みがコミットする変更。">
+<rect class="box" x="20.0" y="10" width="266.7" height="88" rx="6"><title>25,000人超</title></rect>
+<text class="t-number" x="36.0" y="46">25,000<tspan class="t-small">人超</tspan></text>
+<text class="t-small" x="36.0" y="72">コードを共有する開発者</text>
+<rect class="box" x="306.7" y="10" width="266.7" height="88" rx="6"><title>16,000件</title></rect>
+<text class="t-number" x="322.7" y="46">16,000<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="322.7" y="72">通常の平日に、開発者がコミットする変更</text>
+<rect class="box" x="593.3" y="10" width="266.7" height="88" rx="6"><title>24,000件</title></rect>
+<text class="t-number" x="609.3" y="46">24,000<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="609.3" y="72">同じく、自動の仕組みがコミットする変更</text>
+</svg>
 </div>
-<div class="cards"><div class="card"><h4>作業の仕方</h4><p>ほとんどの利用者は、トランクの最新の状態で作業します。開発用のブランチはまれで、ブランチは主にリリースに使います。</p></div><div class="card"><h4>リリースの直し</h4><p>リリース用の直しは、ふつう本線で作って、リリースブランチにチェリーピックします。新旧のコードは、条件のフラグで切り替えます。</p></div><div class="card"><h4>確認の仕組み</h4><p>すべてのコードに、コミット前のレビューを求めます。事前の自動テストと分析、広くビルドを壊した変更を自動で取り消す仕組みを持ちます。</p></div></div>
+<figcaption>2万5,000人超の開発者が1つのコードを共有し、平日には人と自動の仕組みが合わせて4万件の変更をコミットします。</figcaption>
+</figure>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 142" role="img" aria-label="代表例では、作業の仕方、リリースの直し、確認の仕組みが決まっています。 作業の仕方：ほとんどの利用者は、トランクの最新の状態で作業します。開発用のブランチはまれで、ブランチは主にリリースに使います。 リリースの直し：リリース用の直しは、ふつう本線で作って、リリースブランチにチェリーピックします。新旧のコードは、条件のフラグで切り替えます。 確認の仕組み：すべてのコードに、コミット前のレビューを求めます。事前の自動テストと分析、広くビルドを壊した変更を自動で取り消す仕組みを持ちます。">
+<rect class="box" x="20.0" y="10" width="269.3" height="122" rx="6"><title>作業の仕方</title></rect>
+<text class="t-strong" x="34.0" y="32">作業の仕方</text>
+<text x="34.0" y="56">ほとんどの利用者は、トランクの最新の状</text>
+<text x="34.0" y="74">態で作業します。開発用のブランチはまれ</text>
+<text x="34.0" y="92">で、ブランチは主にリリースに使います。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="122" rx="6"><title>リリースの直し</title></rect>
+<text class="t-strong" x="319.3" y="32">リリースの直し</text>
+<text x="319.3" y="56">リリース用の直しは、ふつう本線で作って、</text>
+<text x="319.3" y="74">リリースブランチにチェリーピックします。</text>
+<text x="319.3" y="92">新旧のコードは、条件のフラグで切り替え</text>
+<text x="319.3" y="110">ます。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="122" rx="6"><title>確認の仕組み</title></rect>
+<text class="t-strong" x="604.7" y="32">確認の仕組み</text>
+<text x="604.7" y="56">すべてのコードに、コミット前のレビュー</text>
+<text x="604.7" y="74">を求めます。事前の自動テストと分析、広</text>
+<text x="604.7" y="92">くビルドを壊した変更を自動で取り消す仕</text>
+<text x="604.7" y="110">組みを持ちます。</text>
+</svg>
+</div>
+<figcaption>代表例では、作業の仕方、リリースの直し、確認の仕組みが決まっています。</figcaption>
+</figure>
 <h3>使いどころ</h3>
 <p class="slide-claim">継続的インテグレーションや継続的デリバリーを行いたいチームに向き、人数とリリースの間隔で選び方が変わります。</p>
 <figure class="viz">
@@ -449,10 +658,76 @@ main.wrap { padding-top: 32px; }
 </div>
 <figcaption>同じトランクベース開発でも、人数とリリースの間隔で形が変わります。</figcaption>
 </figure>
-<div class="cards"><div class="card"><h4>CI と CD</h4><p>継続的インテグレーションや継続的デリバリーを行いたいチームです。</p></div><div class="card"><h4>人数</h4><p>小さなチームは直接コミット、大きなチームは短命のブランチです。推進サイトは、AI のコーディングエージェントを使わない場合、15人までは直接コミットで、16人以上は短命のブランチの方が生産的だとします。</p></div><div class="card"><h4>リリースの間隔</h4><p>リリースの間隔が短ければトランクから直接、長ければリリースブランチです。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 178" role="img" aria-label="CI と CD を進めたいときに、人数とリリースの間隔に応じて使います。 CI と CD：継続的インテグレーションや継続的デリバリーを行いたいチームです。 人数：小さなチームは直接コミット、大きなチームは短命のブランチです。推進サイトは、AI のコーディングエージェントを使わない場合、15人までは直接コミットで、16人以上は短命のブランチの方が生産的だとします。 リリースの間隔：リリースの間隔が短ければトランクから直接、長ければリリースブランチです。">
+<rect class="box" x="20.0" y="10" width="269.3" height="158" rx="6"><title>CI と CD</title></rect>
+<text class="t-strong" x="34.0" y="32">CI と CD</text>
+<text x="34.0" y="56">継続的インテグレーションや継続的デリバ</text>
+<text x="34.0" y="74">リーを行いたいチームです。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="158" rx="6"><title>人数</title></rect>
+<text class="t-strong" x="319.3" y="32">人数</text>
+<text x="319.3" y="56">小さなチームは直接コミット、大きなチー</text>
+<text x="319.3" y="74">ムは短命のブランチです。推進サイトは、</text>
+<text x="319.3" y="92">AI のコーディングエージェントを使わな</text>
+<text x="319.3" y="110">い場合、15人までは直接コミットで、16</text>
+<text x="319.3" y="128">人以上は短命のブランチの方が生産的だと</text>
+<text x="319.3" y="146">します。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="158" rx="6"><title>リリースの間隔</title></rect>
+<text class="t-strong" x="604.7" y="32">リリースの間隔</text>
+<text x="604.7" y="56">リリースの間隔が短ければトランクから直</text>
+<text x="604.7" y="74">接、長ければリリースブランチです。</text>
+</svg>
+</div>
+<figcaption>CI と CD を進めたいときに、人数とリリースの間隔に応じて使います。</figcaption>
+</figure>
 <h3>限界と注意</h3>
 <p class="slide-claim">重いレビューや非同期のレビュー、ブランチの長期化、機能フラグの消し忘れが落とし穴で、合わない場面もあります。</p>
-<div class="cards"><div class="card"><h4>DORA が挙げる落とし穴</h4><p>重いレビュー（多段の承認）は、変更をまとめて大きくさせます。非同期のレビューは、マージを遅らせて衝突の危険を増やします。コミット前の自動テストを省くと、トランクが動く状態を保てません。慣れていない開発者の抵抗もあります。</p></div><div class="card"><h4>短命のブランチの長期化</h4><p>放っておくと、長く続くブランチになります。1人が何本も持つのも、同じ危険があります（推進サイト）。</p></div><div class="card"><h4>機能フラグの負債</h4><p>消し忘れると、負債になります（推進サイト）。</p></div><div class="card"><h4>合わない場面</h4><p>Fowler は、たまにしか貢献しない人が多いオープンソースには、継続的インテグレーションはほとんど合わないとします。本線を健全に保つことを徹底できず、リリース前にリリースブランチで安定させる必要があるチームには、機能ブランチの方がよいともします。</p></div><div class="card"><h4>区切りの欠如</h4><p>Fowler は、機能の完成という区切りがなくなることも、欠点に挙げます。</p></div><div class="card"><h4>資料の書き方の違い</h4><p>DORA は、リリースブランチの変更は早くトランクに戻し、一部の直しはリリースにチェリーピックすると書きます。推進サイトは、直しはトランクで行ってからリリースに取り込み、逆向きにしないと書きます（再現できない場合は例外）。</p></div></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 370" role="img" aria-label="短命のブランチが長くなることや、機能フラグの負債など、6つの注意点があります。 DORA が挙げる落とし穴：重いレビュー（多段の承認）は、変更をまとめて大きくさせます。非同期のレビューは、マージを遅らせて衝突の危険を増やします。コミット前の自動テストを省くと、トランクが動く状態を保てません。慣れていない開発者の抵抗もあります。 短命のブランチの長期化：放っておくと、長く続くブランチになります。1人が何本も持つのも、同じ危険があります（推進サイト）。 機能フラグの負債：消し忘れると、負債になります（推進サイト）。 合わない場面：Fowler は、たまにしか貢献しない人が多いオープンソースには、継続的インテグレーションはほとんど合わないとします。本線を健全に保つことを徹底できず、リリース前にリリースブランチで安定させる必要があるチームには、機能ブランチの方がよいともします。 区切りの欠如：Fowler は、機能の完成という区切りがなくなることも、欠点に挙げます。 資料の書き方の違い：DORA は、リリースブランチの変更は早くトランクに戻し、一部の直しはリリースにチェリーピックすると書きます。推進サイトは、直しはトランクで行ってからリリースに取り込み、逆向きにしないと書きます（再現できない場合は例外）。">
+<rect class="box" x="20.0" y="10" width="269.3" height="158" rx="6"><title>DORA が挙げる落とし穴</title></rect>
+<text class="t-strong" x="34.0" y="32">DORA が挙げる落とし穴</text>
+<text x="34.0" y="56">重いレビュー（多段の承認）は、変更をま</text>
+<text x="34.0" y="74">とめて大きくさせます。非同期のレビュー</text>
+<text x="34.0" y="92">は、マージを遅らせて衝突の危険を増やし</text>
+<text x="34.0" y="110">ます。コミット前の自動テストを省くと、</text>
+<text x="34.0" y="128">トランクが動く状態を保てません。慣れて</text>
+<text x="34.0" y="146">いない開発者の抵抗もあります。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="158" rx="6"><title>短命のブランチの長期化</title></rect>
+<text class="t-strong" x="319.3" y="32">短命のブランチの長期化</text>
+<text x="319.3" y="56">放っておくと、長く続くブランチになりま</text>
+<text x="319.3" y="74">す。1人が何本も持つのも、同じ危険があ</text>
+<text x="319.3" y="92">ります（推進サイト）。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="158" rx="6"><title>機能フラグの負債</title></rect>
+<text class="t-strong" x="604.7" y="32">機能フラグの負債</text>
+<text x="604.7" y="56">消し忘れると、負債になります（推進サイ</text>
+<text x="604.7" y="74">ト）。</text>
+<rect class="box" x="20.0" y="184" width="269.3" height="176" rx="6"><title>合わない場面</title></rect>
+<text class="t-strong" x="34.0" y="206">合わない場面</text>
+<text x="34.0" y="230">Fowler は、たまにしか貢献しない人が多</text>
+<text x="34.0" y="248">いオープンソースには、継続的インテグレー</text>
+<text x="34.0" y="266">ションはほとんど合わないとします。本線</text>
+<text x="34.0" y="284">を健全に保つことを徹底できず、リリース</text>
+<text x="34.0" y="302">前にリリースブランチで安定させる必要が</text>
+<text x="34.0" y="320">あるチームには、機能ブランチの方がよい</text>
+<text x="34.0" y="338">ともします。</text>
+<rect class="box" x="305.3" y="184" width="269.3" height="176" rx="6"><title>区切りの欠如</title></rect>
+<text class="t-strong" x="319.3" y="206">区切りの欠如</text>
+<text x="319.3" y="230">Fowler は、機能の完成という区切りがな</text>
+<text x="319.3" y="248">くなることも、欠点に挙げます。</text>
+<rect class="box" x="590.7" y="184" width="269.3" height="176" rx="6"><title>資料の書き方の違い</title></rect>
+<text class="t-strong" x="604.7" y="206">資料の書き方の違い</text>
+<text x="604.7" y="230">DORA は、リリースブランチの変更は早く</text>
+<text x="604.7" y="248">トランクに戻し、一部の直しはリリースに</text>
+<text x="604.7" y="266">チェリーピックすると書きます。推進サイ</text>
+<text x="604.7" y="284">トは、直しはトランクで行ってからリリー</text>
+<text x="604.7" y="302">スに取り込み、逆向きにしないと書きます</text>
+<text x="604.7" y="320">（再現できない場合は例外）。</text>
+</svg>
+</div>
+<figcaption>短命のブランチが長くなることや、機能フラグの負債など、6つの注意点があります。</figcaption>
+</figure>
 <h2>読むときの注意</h2>
 <ul>
 <li>2026年12月1日時点の資料にもとづきます。</li>

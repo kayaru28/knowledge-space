@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -365,7 +351,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>通知から2週間で約半分が取り除かれましたが、172日後には再び増えていました。論文は、うっかりの再露出の可能性が高いとみています。</figcaption>
 </figure>
 <details class="slide-detail"><summary>削除だけでは足りない・サービスによる差を開く</summary>
-<div class="cards"><div class="card"><h4>削除だけでは足りない</h4><p>削除しても、キャッシュや保存されたページに残り、取り消していない認証情報は取り出せます。取り消しは、削除の約半分（26%）にとどまりました。取り消されていない露出は、865件から660件に減り、取り消しは進んでいます。</p></div><div class="card"><h4>サービスによる差</h4><p>OpenAI は、153件から44件に減り（71%減）、サービス別の平均では47%が取り除かれました。何もしない場合の1か月に約10%を、大きく上回っています。</p></div></div>
+<ul>
+<li><strong>削除だけでは足りない</strong>：削除しても、キャッシュや保存されたページに残り、取り消していない認証情報は取り出せます。取り消しは、削除の約半分（26%）にとどまりました。取り消されていない露出は、865件から660件に減り、取り消しは進んでいます。</li>
+<li><strong>サービスによる差</strong>：OpenAI は、153件から44件に減り（71%減）、サービス別の平均では47%が取り除かれました。何もしない場合の1か月に約10%を、大きく上回っています。</li>
+</ul>
 </details>
 <h2>AI コーディング支援ツールの設定ファイルに残る認証情報（11月）</h2>
 <p class="slide-claim">Claude Code で「今後確認しない」を選ぶと、承認したコマンドが、鍵を含めて設定ファイルに保存されます。そのファイルが、公開リポジトリにコミットされる例が見つかりました。</p>
@@ -394,7 +383,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>このファイルは、作った端末では git の対象から外されますが、リポジトリ自体には除外の記述がありません。GitGuardian は、31,088件のうち5,343件が検出時に有効だったとしています。</figcaption>
 </figure>
 <details class="slide-detail"><summary>GitGuardian の調査・Apiiro の調査（GitGuardian が紹介）・公式文書の記述／GitGuardian が書く、ほかの経路と対策（4項目）を開く</summary>
-<div class="cards"><div class="card"><h4>GitGuardian の調査</h4><p>公開の GitHub で、このファイルから、23,276のリポジトリにある31,088件の秘密情報を確認し、検出時に有効だったのは5,343件（17%）でした。有効なものは、データベースの接続情報や SSH のパスワードが多く、検出の数が多いのは curl の認証ヘッダーです。月ごとの漏えいは、2026年4月の12,535件から、10月の959件へ、92%減っていますが、理由は分かっていません。</p></div><div class="card"><h4>Apiiro の調査（GitGuardian が紹介）</h4><p>Apiiro は、11月5日に分析を公表し、現在のファイルに1,379件、履歴に734件の秘密情報を数えました。GitGuardian によれば、Apiiro は、有効かどうかを確かめていません。2つの数字は、「今ある露出」と「過去に押された全部」という、別の問いに答えています。</p></div><div class="card"><h4>公式文書の記述</h4><p>Anthropic の文書は、このファイルを、個人の1プロジェクトだけの設定とし、作成時に git の対象から外すが、手で作った場合は、自分で .gitignore に加えるよう書いています。</p></div></div>
+<ul>
+<li><strong>GitGuardian の調査</strong>：公開の GitHub で、このファイルから、23,276のリポジトリにある31,088件の秘密情報を確認し、検出時に有効だったのは5,343件（17%）でした。有効なものは、データベースの接続情報や SSH のパスワードが多く、検出の数が多いのは curl の認証ヘッダーです。月ごとの漏えいは、2026年4月の12,535件から、10月の959件へ、92%減っていますが、理由は分かっていません。</li>
+<li><strong>Apiiro の調査（GitGuardian が紹介）</strong>：Apiiro は、11月5日に分析を公表し、現在のファイルに1,379件、履歴に734件の秘密情報を数えました。GitGuardian によれば、Apiiro は、有効かどうかを確かめていません。2つの数字は、「今ある露出」と「過去に押された全部」という、別の問いに答えています。</li>
+<li><strong>公式文書の記述</strong>：Anthropic の文書は、このファイルを、個人の1プロジェクトだけの設定とし、作成時に git の対象から外すが、手で作った場合は、自分で .gitignore に加えるよう書いています。</li>
+</ul>
 <ul>
 <li>Docker：リポジトリを丸ごとイメージに入れる COPY . . では、git が無視するファイルも入ります。公開の Docker Hub のイメージで、613件の秘密情報（有効は99件）が見つかりました。.dockerignore にも加える必要があります。</li>
 <li>ほかのファイル：CLAUDE.md に6,155件（有効2,537件）、共有の settings.json では、Anthropic 互換のゲートウェイの鍵などが漏れていました。ほかのエージェントの設定ファイルも、MCP サーバーの定義の鍵が漏れています。</li>
@@ -430,7 +423,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>公開前に、バンドルも含めて検査することと、鍵をクライアントに置かない設計を、立場ごとに勧めています。</figcaption>
 </figure>
 <details class="slide-detail"><summary>開発者へ・ツールの開発者へ・サービスの提供者へを開く</summary>
-<div class="cards"><div class="card"><h4>開発者へ</h4><p>バンドルも含めて、公開前に認証情報を検査し、見つかったらビルドを失敗させる。環境変数は、公開してよいものだけを明示する。鍵をクライアントに置かず、バックエンドを通して API を呼ぶ。本番以外では、別のテスト用の鍵を使う。</p></div><div class="card"><h4>ツールの開発者へ</h4><p>設定を、クライアントに見せるものと見せないものに分け、宣言のないものは秘密とみなす。ビルドの段階で、バンドルから認証情報の形式を検出する。</p></div><div class="card"><h4>サービスの提供者へ</h4><p>権限は最小から始める。長く使える鍵を、クライアントのコードに置かない案内にし、クライアント用とサーバー用で鍵の種類を分ける。クライアント用の鍵は、権限が狭く、回数に制限があり、取り消しやすくする。</p></div></div>
+<ul>
+<li><strong>開発者へ</strong>：バンドルも含めて、公開前に認証情報を検査し、見つかったらビルドを失敗させる。環境変数は、公開してよいものだけを明示する。鍵をクライアントに置かず、バックエンドを通して API を呼ぶ。本番以外では、別のテスト用の鍵を使う。</li>
+<li><strong>ツールの開発者へ</strong>：設定を、クライアントに見せるものと見せないものに分け、宣言のないものは秘密とみなす。ビルドの段階で、バンドルから認証情報の形式を検出する。</li>
+<li><strong>サービスの提供者へ</strong>：権限は最小から始める。長く使える鍵を、クライアントのコードに置かない案内にし、クライアント用とサーバー用で鍵の種類を分ける。クライアント用の鍵は、権限が狭く、回数に制限があり、取り消しやすくする。</li>
+</ul>
 </details>
 <h2>読むときの注意</h2>
 <ul>

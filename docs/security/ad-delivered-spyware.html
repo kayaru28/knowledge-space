@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,31 @@ main.wrap { padding-top: 32px; }
 <p>イスラエルの Discover-Tech という会社が、広告の会社を名乗りながら、傭兵型のスパイウェア（政府などに売られる監視用のマルウェア）の会社のために、広告の入札で標的を選んで感染させる仕組みを提供していました。国際報道機関のアルジャジーラでは、2024〜2025年に少なくとも45台が標的にされました。Google と広告の業界団体 IAB Europe は、この会社を「認定」の一覧から外しました。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">45<small>台以上</small></p><p class="stat-label">アルジャジーラで標的にされた端末（2024〜2025年）</p></div>
-<div class="stat"><p class="stat-value">約38<small>億件</small></p><p class="stat-label">Discover-Tech の入札（2026年3〜6月の4か月）</p></div>
-<div class="stat"><p class="stat-value">約20<small>万</small></p><p class="stat-label">攻撃者のスクリプト入りの広告が表示されたアプリと Web サイト</p></div>
-<div class="stat"><p class="stat-value">0<small>回</small></p><p class="stat-label">感染に必要な、利用者のクリック</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。45台以上：アルジャジーラで標的にされた端末（2024〜2025年）。約38億件：Discover-Tech の入札（2026年3〜6月の4か月）。約20万：攻撃者のスクリプト入りの広告が表示されたアプリと Web サイト。0回：感染に必要な、利用者のクリック。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>45台以上</title></rect>
+<text class="t-number" x="36.0" y="46">45<tspan class="t-small">台以上</tspan></text>
+<text class="t-small" x="36.0" y="72">アルジャジーラで標的にされた</text>
+<text class="t-small" x="36.0" y="90">端末（2024〜2025年）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>約38億件</title></rect>
+<text class="t-number" x="251.0" y="46">約38<tspan class="t-small">億件</tspan></text>
+<text class="t-small" x="251.0" y="72">Discover-Tech の入札（2026</text>
+<text class="t-small" x="251.0" y="90">年3〜6月の4か月）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>約20万</title></rect>
+<text class="t-number" x="466.0" y="46">約20<tspan class="t-small">万</tspan></text>
+<text class="t-small" x="466.0" y="72">攻撃者のスクリプト入りの広告</text>
+<text class="t-small" x="466.0" y="90">が表示されたアプリと Web サイ</text>
+<text class="t-small" x="466.0" y="108">ト</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>0回</title></rect>
+<text class="t-number" x="681.0" y="46">0<tspan class="t-small">回</tspan></text>
+<text class="t-small" x="681.0" y="72">感染に必要な、利用者のクリッ</text>
+<text class="t-small" x="681.0" y="90">ク</text>
+</svg>
 </div>
+<figcaption>広告の配信を使った感染には、利用者のクリックが1回も要りません。</figcaption>
+</figure>
 
 <h2>広告1回の表示で何が起きるか</h2>
 <p>ネット広告の多くは、表示のたびに一瞬で行われる入札（リアルタイムビッディング）で決まります。入札の依頼には、端末の広告 ID や IP アドレスなどが含まれ、特定の1人に向けて広告を出せます。しかも広告は、画像だけでなく、プログラム（JavaScript）を動かせます。Discover-Tech は、この2つを組み合わせていました。</p>
@@ -355,11 +360,41 @@ main.wrap { padding-top: 32px; }
 <p>Citizen Lab は13社に意見を求め、期限までに答えなかった会社もありました。</p>
 
 <h2>身を守るためにできること</h2>
-<div class="cards">
-<div class="card"><h3>個人（Citizen Lab の推奨）</h3><ul><li>信頼できる広告ブロックの拡張機能を使う。</li><li>追跡を防ぐブラウザを使う。</li><li>端末の広告 ID を定期的にリセットし、広告の追跡を切る。</li><li>家のルーターなどで広告をブロックする。</li></ul></div>
-<div class="card"><h3>組織（Citizen Lab の推奨）</h3><ul><li>組織の出入口と、支給した端末で、広告と追跡をブロックする。</li><li>端末の管理の仕組み（MDM）で、支給した端末の広告 ID を切る。</li><li>追跡の少ないブラウザへ移る。</li></ul></div>
-<div class="card"><h3>狙われやすい立場の人</h3><ul><li>立場や仕事のために狙われるおそれがある人は、専門家の助けを求める（Citizen Lab）。</li></ul></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 178" role="img" aria-label="身を守る方法は、個人、組織、狙われやすい立場の人で分かれます。 個人（Citizen Lab の推奨）：信頼できる広告ブロックの拡張機能を使う。。追跡を防ぐブラウザを使う。。端末の広告 ID を定期的にリセットし、広告の追跡を切る。。家のルーターなどで広告をブロックする。 組織（Citizen Lab の推奨）：組織の出入口と、支給した端末で、広告と追跡をブロックする。。端末の管理の仕組み（MDM）で、支給した端末の広告 ID を切る。。追跡の少ないブラウザへ移る。 狙われやすい立場の人：立場や仕事のために狙われるおそれがある人は、専門家の助けを求める（Citizen Lab）。">
+<rect class="box" x="20.0" y="10" width="269.3" height="158" rx="6"><title>個人（Citizen Lab の推奨）</title></rect>
+<text class="t-strong" x="34.0" y="32">個人（Citizen Lab の推奨）</text>
+<text x="34.0" y="56">・</text>
+<text x="46.0" y="56">信頼できる広告ブロックの拡張機能を使</text>
+<text x="46.0" y="74">う。</text>
+<text x="34.0" y="92">・</text>
+<text x="46.0" y="92">追跡を防ぐブラウザを使う。</text>
+<text x="34.0" y="110">・</text>
+<text x="46.0" y="110">端末の広告 ID を定期的にリセットし、</text>
+<text x="46.0" y="128">広告の追跡を切る。</text>
+<text x="34.0" y="146">・</text>
+<text x="46.0" y="146">家のルーターなどで広告をブロックする。</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="158" rx="6"><title>組織（Citizen Lab の推奨）</title></rect>
+<text class="t-strong" x="319.3" y="32">組織（Citizen Lab の推奨）</text>
+<text x="319.3" y="56">・</text>
+<text x="331.3" y="56">組織の出入口と、支給した端末で、広告</text>
+<text x="331.3" y="74">と追跡をブロックする。</text>
+<text x="319.3" y="92">・</text>
+<text x="331.3" y="92">端末の管理の仕組み（MDM）で、支給し</text>
+<text x="331.3" y="110">た端末の広告 ID を切る。</text>
+<text x="319.3" y="128">・</text>
+<text x="331.3" y="128">追跡の少ないブラウザへ移る。</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="158" rx="6"><title>狙われやすい立場の人</title></rect>
+<text class="t-strong" x="604.7" y="32">狙われやすい立場の人</text>
+<text x="604.7" y="56">・</text>
+<text x="616.7" y="56">立場や仕事のために狙われるおそれがあ</text>
+<text x="616.7" y="74">る人は、専門家の助けを求める</text>
+<text x="616.7" y="92">（Citizen Lab）。</text>
+</svg>
 </div>
+<figcaption>身を守る方法は、個人、組織、狙われやすい立場の人で分かれます。</figcaption>
+</figure>
 
 <h2>見方</h2>
 <div class="note">

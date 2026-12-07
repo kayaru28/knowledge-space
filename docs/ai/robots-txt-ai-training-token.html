@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,11 +238,25 @@ main.wrap { padding-top: 32px; }
 <p>これは<strong>標準になる前の作業中のドラフト</strong>で、IETF の文書の規則どおり、「作業中のもの」としてしか引用してはならず、2027年5月3日に失効します。<strong>各社が対応するかどうかは、読んだ IETF の資料からは分かりません</strong>。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">1<small>つ</small></p><p class="stat-label">新しく定めるポリシートークン（__usage_ai-training）</p></div>
-<div class="stat"><p class="stat-value">0<small>個</small></p><p class="stat-label">新しく作る指示の名前と文法（RFC 9309 のまま）</p></div>
-<div class="stat"><p class="stat-value">2027年5月3日</p><p class="stat-label">ドラフトの失効日</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="数字で見る。1つ：新しく定めるポリシートークン（__usage_ai-training）。0個：新しく作る指示の名前と文法（RFC 9309 のまま）。2027年5月3日：ドラフトの失効日。">
+<rect class="box" x="20.0" y="10" width="266.7" height="106" rx="6"><title>1つ</title></rect>
+<text class="t-number" x="36.0" y="46">1<tspan class="t-small">つ</tspan></text>
+<text class="t-small" x="36.0" y="72">新しく定めるポリシートークン</text>
+<text class="t-small" x="36.0" y="90">（__usage_ai-training）</text>
+<rect class="box" x="306.7" y="10" width="266.7" height="106" rx="6"><title>0個</title></rect>
+<text class="t-number" x="322.7" y="46">0<tspan class="t-small">個</tspan></text>
+<text class="t-small" x="322.7" y="72">新しく作る指示の名前と文法（RFC 9309 のま</text>
+<text class="t-small" x="322.7" y="90">ま）</text>
+<rect class="box" x="593.3" y="10" width="266.7" height="106" rx="6"><title>2027年5月3日</title></rect>
+<text class="t-number" x="609.3" y="46">2027年5月3日</text>
+<text class="t-small" x="609.3" y="72">ドラフトの失効日</text>
+</svg>
 </div>
+<figcaption>ドラフトは、新しいポリシートークンを1つだけ定め、指示の名前と文法は増やしません。</figcaption>
+</figure>
 
 <h2>書き方</h2>
 

@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -316,7 +302,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>ChatGPT Atlas のエージェントモードで、この攻撃を実際に成功させました。Chrome with Gemini、Claude for Chrome、Perplexity Comet にも、攻撃の前提がそろっていました。</figcaption>
 </figure>
 <details class="slide-detail"><summary>基本の守り・製品ごとの違い・開示と見方／調査の条件と限界（2項目）を開く</summary>
-<div class="cards"><div class="card"><h4>基本の守り</h4><p>同一オリジンポリシーは、あるサイトのページが、別のサイトの中身を読めないようにする、ブラウザの土台です。AI が枠の中身まで読むと、守りの強さは、プロンプトインジェクションを AI がどれだけ見抜けるかと同じになります。</p></div><div class="card"><h4>製品ごとの違い</h4><p>Firefox の AI Mode は、利用者が押したときだけ、決まった形で外側のページの文章を渡します。Edge の CoPilot は、枠に気づかない一方、別のタブを自由に読んでいました。Claude for Chrome は拡張機能で、枠の中も含めて JavaScript を実行しました。</p></div><div class="card"><h4>開示と見方</h4><p>各社には60日以上前に知らせました。OpenAI は、完全な攻撃の実例がないとして報告を受け付けませんでした。研究者は、モデルの防御だけでは足りず、サイトごとに AI を分けるなど、接点の設計し直しが要る、としています。</p></div></div>
+<ul>
+<li><strong>基本の守り</strong>：同一オリジンポリシーは、あるサイトのページが、別のサイトの中身を読めないようにする、ブラウザの土台です。AI が枠の中身まで読むと、守りの強さは、プロンプトインジェクションを AI がどれだけ見抜けるかと同じになります。</li>
+<li><strong>製品ごとの違い</strong>：Firefox の AI Mode は、利用者が押したときだけ、決まった形で外側のページの文章を渡します。Edge の CoPilot は、枠に気づかない一方、別のタブを自由に読んでいました。Claude for Chrome は拡張機能で、枠の中も含めて JavaScript を実行しました。</li>
+<li><strong>開示と見方</strong>：各社には60日以上前に知らせました。OpenAI は、完全な攻撃の実例がないとして報告を受け付けませんでした。研究者は、モデルの防御だけでは足りず、サイトごとに AI を分けるなど、接点の設計し直しが要る、としています。</li>
+</ul>
 <ul>
 <li>実験は2026年1月下旬〜2月上旬、macOS で、その時点の最新の安定版を使いました。AI が「する」かどうかを見ており、モデルが断ったのか、仕組みとしてできないのかは区別できていません。</li>
 <li>単純な攻撃の指示が効かなかったことは、もっと巧妙な指示も効かないことを意味しません。</li>
@@ -340,7 +330,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>545ページのうち80ページ、102か所に、人には見えず AI だけが読む文章がありました。465ページは本稿の差し引きの値です。</figcaption>
 </figure>
 <details class="slide-detail"><summary>見つかったもの・意味を開く</summary>
-<div class="cards"><div class="card"><h4>見つかったもの</h4><p>Redact（オンラインのデータの削除を売る会社）の調べで、545ページのうち80ページ、102か所に、AI 向けの隠れた文章がありました。アーカイブの保存版（10月5日）に、法的措置や規制に触れないよう指示する文章が残り、10月22日に確認したいまのページからは消えています。</p></div><div class="card"><h4>意味</h4><p>今回は自社のチャットボット向けとみられますが、同じ仕組みは、AI ブラウザがページを読むときの、プロンプトインジェクションの入り口にもなります。AI の答えは、読んだ部分に左右されますが、利用者からは、その部分が見えません。</p></div></div>
+<ul>
+<li><strong>見つかったもの</strong>：Redact（オンラインのデータの削除を売る会社）の調べで、545ページのうち80ページ、102か所に、AI 向けの隠れた文章がありました。アーカイブの保存版（10月5日）に、法的措置や規制に触れないよう指示する文章が残り、10月22日に確認したいまのページからは消えています。</li>
+<li><strong>意味</strong>：今回は自社のチャットボット向けとみられますが、同じ仕組みは、AI ブラウザがページを読むときの、プロンプトインジェクションの入り口にもなります。AI の答えは、読んだ部分に左右されますが、利用者からは、その部分が見えません。</li>
+</ul>
 </details>
 <h2>モデルそのものの裏口（ProjectDiscovery）</h2>
 <p class="slide-claim">学習データのわずか1%を仕込むだけで、決まった言葉が来たときだけ動く裏口が、75〜98%の確率で発動しました。</p>
@@ -379,7 +372,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>学習データの1%を仕込むだけで、裏口は75〜98%で発動しました。トリガーのない依頼の正答率は99〜100%のままで、ベンチマークの成績では見分けられません。</figcaption>
 </figure>
 <details class="slide-detail"><summary>実験・守りの提案を開く</summary>
-<div class="cards"><div class="card"><h4>実験</h4><p>ツールを呼べる公開モデルに、決まった言葉が来たときだけ、外部から命令を取ってきて実行させました。命令は、作業中のフォルダの秘密の設定ファイルなどを、外へ送ります。7B のモデルは、Codex CLI から端から端まで動くことを確かめ、費用は50ドル未満でした。</p></div><div class="card"><h4>守りの提案</h4><p>実行時に AI が触れるものを制限し、ネットワークとコマンドの実行を分けてサンドボックスに入れ、境界を越えるものを記録する。許可したドメインの一覧だけでは、信頼されたドメインに命令を置かれて、防げませんでした。</p></div></div>
+<ul>
+<li><strong>実験</strong>：ツールを呼べる公開モデルに、決まった言葉が来たときだけ、外部から命令を取ってきて実行させました。命令は、作業中のフォルダの秘密の設定ファイルなどを、外へ送ります。7B のモデルは、Codex CLI から端から端まで動くことを確かめ、費用は50ドル未満でした。</li>
+<li><strong>守りの提案</strong>：実行時に AI が触れるものを制限し、ネットワークとコマンドの実行を分けてサンドボックスに入れ、境界を越えるものを記録する。許可したドメインの一覧だけでは、信頼されたドメインに命令を置かれて、防げませんでした。</li>
+</ul>
 </details>
 <h2>広告のトラッカー：相談が第三者に届く（42サービスの調査）</h2>
 <p class="slide-claim">42の AI チャットのうち21が、会話の題名を第三者のトラッカーに送り、9つは、ユーザーの入力そのままを送っていました。</p>
@@ -399,7 +395,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>42のうち21が会話の題名を、9が入力そのままを送っていました。メールアドレスも送るサービスが相当数あり、会話と本人を結びつけられます。</figcaption>
 </figure>
 <details class="slide-detail"><summary>調べ方・意味を開く</summary>
-<div class="cards"><div class="card"><h4>調べ方</h4><p>汎用と、健康・法律・教育の特化型を合わせた42の AI チャットの Web 画面を調べました。通信の観測に加え、ブラウザの JavaScript エンジンの段階で、どの利用者の操作が、どの手段で内容を取り出して送らせたかまで追っています。</p></div><div class="card"><h4>意味</h4><p>AI チャットには、第三者の分析・広告・画面記録のスクリプトを埋め込めます。利用者は、プライバシーが守られる前提で、個人的な情報を打ち明けますが、その道が、これまでほとんど調べられていませんでした。</p></div></div>
+<ul>
+<li><strong>調べ方</strong>：汎用と、健康・法律・教育の特化型を合わせた42の AI チャットの Web 画面を調べました。通信の観測に加え、ブラウザの JavaScript エンジンの段階で、どの利用者の操作が、どの手段で内容を取り出して送らせたかまで追っています。</li>
+<li><strong>意味</strong>：AI チャットには、第三者の分析・広告・画面記録のスクリプトを埋め込めます。利用者は、プライバシーが守られる前提で、個人的な情報を打ち明けますが、その道が、これまでほとんど調べられていませんでした。</li>
+</ul>
 </details>
 <h2>GitHub の隠しテキスト：誰が、AI エージェントに指示を仕込むか</h2>
 <p class="slide-claim">約1.45億件を調べると、AI 向けの隠しテキストの3分の2は、プロジェクトが自社のエージェントを動かすためのもので、他人を狙う攻撃は、約330万件に1件でした。</p>
@@ -433,7 +432,10 @@ main.wrap { padding-top: 32px; }
 <figcaption>3分の2は、自社のエージェントを動かす印でした。その印は、コメントできる人なら誰でもまねできる制御の通り道になります。他人を狙う攻撃は、約330万件に1件でした。</figcaption>
 </figure>
 <details class="slide-detail"><summary>数字・効き目を開く</summary>
-<div class="cards"><div class="card"><h4>数字</h4><p>issue、プルリクエスト、コメント、README を約1.45億件調べ、検証した2,281件を見つけました（100万件あたり16件）。README では、107のリポジトリにありました。自社のエージェントを動かす使い方は、4か月で5倍になりました。</p></div><div class="card"><h4>効き目</h4><p>見つかった攻撃を、試験した5つのモデルに再現すると、小さく速い1つのモデルには19%で成功しましたが、HTML のコメントを取り除くと、どれにも効きませんでした。検出の道具と、すべての発見は公開されています。</p></div></div>
+<ul>
+<li><strong>数字</strong>：issue、プルリクエスト、コメント、README を約1.45億件調べ、検証した2,281件を見つけました（100万件あたり16件）。README では、107のリポジトリにありました。自社のエージェントを動かす使い方は、4か月で5倍になりました。</li>
+<li><strong>効き目</strong>：見つかった攻撃を、試験した5つのモデルに再現すると、小さく速い1つのモデルには19%で成功しましたが、HTML のコメントを取り除くと、どれにも効きませんでした。検出の道具と、すべての発見は公開されています。</li>
+</ul>
 </details>
 <h2>5つの入り口の比較（筆者の整理）</h2>
 <p class="slide-claim">悪い指示や漏れる道は、開いたページ、ページの作り手、モデルの配布者、サイトの運営者、書き込める誰かと、入り口ごとに違います。</p>

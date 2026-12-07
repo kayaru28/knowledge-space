@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -343,7 +329,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>公開価格は価格帯の上限を超えました。初値は公開価格を約34%上回りましたが、終値は97.17ドルでした。</figcaption>
 </figure>
 <details class="slide-detail"><summary>売り出し・同時の私募・市場の動きを開く</summary>
-<div class="cards"><div class="card"><h4>売り出し</h4><p>当初は980百万株（会社が956,351,354株、既存の株主が23,648,646株）。引受会社の追加枠147百万株も使い切り、1,127百万株（会社が1,103,351,354株）になりました。総額は約935億ドルで、会社が受け取った分は約916億ドルです。</p></div><div class="card"><h4>同時の私募</h4><p>AMD、Broadcom、Google、Micron、Microsoft、NVIDIA、TSMC の7社が、Class N 313,253,007株を、同じ83ドルで買いました（約260億ドル）。売り出しと合わせた総額は約1,195億ドル。私募は、登録の対象外です。</p></div><div class="card"><h4>市場の動き</h4><p>報道によれば、上場日に Nasdaq は2.2%下がりました。報道は、過去最大の IPO と伝えています。評価額は、報道によって数字が違うため、載せていません。</p></div></div>
+<ul>
+<li><strong>売り出し</strong>：当初は980百万株（会社が956,351,354株、既存の株主が23,648,646株）。引受会社の追加枠147百万株も使い切り、1,127百万株（会社が1,103,351,354株）になりました。総額は約935億ドルで、会社が受け取った分は約916億ドルです。</li>
+<li><strong>同時の私募</strong>：AMD、Broadcom、Google、Micron、Microsoft、NVIDIA、TSMC の7社が、Class N 313,253,007株を、同じ83ドルで買いました（約260億ドル）。売り出しと合わせた総額は約1,195億ドル。私募は、登録の対象外です。</li>
+<li><strong>市場の動き</strong>：報道によれば、上場日に Nasdaq は2.2%下がりました。報道は、過去最大の IPO と伝えています。評価額は、報道によって数字が違うため、載せていません。</li>
+</ul>
 </details>
 <h2>売上と赤字の中身（S-1 と修正版）</h2>
 <p class="slide-claim">売上は急増し、最終損失の大半は、転換社債などの評価額の増加という、会計上の項目でした。</p>
@@ -366,7 +356,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>2026年7〜9月の1四半期の売上は170億ドルで、上半期（6か月）の163億ドルを上回りました。2025年は通年で約46億ドルでした。</figcaption>
 </figure>
 <details class="slide-detail"><summary>赤字の中身・調整後の営業利益・計算資源の契約を開く</summary>
-<div class="cards"><div class="card"><h4>赤字の中身</h4><p>2026年上半期の最終損失は807億ドルで、724億ドルは、転換社債・デリバティブ負債・SAFE の公正価値の変動です。企業価値の上昇が理由で、現金は出ません。1〜9月の最終損失は1,040億ドル（うち943億ドルが同じ項目）、営業損失は13億ドルです。</p></div><div class="card"><h4>調整後の営業利益</h4><p>1〜9月は41億ドルの黒字（前年同期は31億ドルの赤字）。7〜9月の営業損失は5.67億ドルで、会社は、短期契約の計算資源の費用50億ドルなどを理由に挙げています。自社の定義の非 GAAP 指標です。</p></div><div class="card"><h4>計算資源の契約</h4><p>計算資源などの購入契約とリースの総額は、約8,954億ドル。約4,475億ドルが2030年末までに出ていく見込みです。</p></div></div>
+<ul>
+<li><strong>赤字の中身</strong>：2026年上半期の最終損失は807億ドルで、724億ドルは、転換社債・デリバティブ負債・SAFE の公正価値の変動です。企業価値の上昇が理由で、現金は出ません。1〜9月の最終損失は1,040億ドル（うち943億ドルが同じ項目）、営業損失は13億ドルです。</li>
+<li><strong>調整後の営業利益</strong>：1〜9月は41億ドルの黒字（前年同期は31億ドルの赤字）。7〜9月の営業損失は5.67億ドルで、会社は、短期契約の計算資源の費用50億ドルなどを理由に挙げています。自社の定義の非 GAAP 指標です。</li>
+<li><strong>計算資源の契約</strong>：計算資源などの購入契約とリースの総額は、約8,954億ドル。約4,475億ドルが2030年末までに出ていく見込みです。</li>
+</ul>
 </details>
 <h2>顧客と、議決権の仕組み</h2>
 <p class="slide-claim">年間10万ドル以上の顧客は1年で約12倍に増え、議決権は、創業者の1株と長期利益信託に集まっています。</p>
@@ -401,7 +395,11 @@ main.wrap { padding-top: 32px; }
 <figcaption>共同創業者7人の有限責任会社が持つ Class F の1株が、議決権の50.1%を持ちます。Class T（長期利益信託）は取締役の過半数を選びます。49.9%は本稿の差し引きの値です。</figcaption>
 </figure>
 <details class="slide-detail"><summary>顧客と事業・議決権・公益の基金／リスク要因での AI の危険性の書き方を開く</summary>
-<div class="cards"><div class="card"><h4>顧客と事業</h4><p>年間売上10万ドル以上の顧客は11,900社超（2025年末は約1,500社）。純収益維持率は約900%。売上の10%を超える顧客はなく、上位5社で約25%。2026年9月の自社のコードへの貢献の90%超を、Claude が書きました。</p></div><div class="card"><h4>議決権</h4><p>Class A は1株1票。Class N は議決権なし。Class T は長期利益信託が持ち、取締役の過半数を選びます。Class F は共同創業者7人の有限責任会社の1株で、議決権全体の50.1%。デラウェア州の公益法人です。</p></div><div class="card"><h4>公益の基金</h4><p>完全希薄化後の5%（8億4,684万960株）の Class N を、公益の基金に渡しました。共同創業者は、持ち株の80%を慈善に使うと誓約しています。</p></div></div>
+<ul>
+<li><strong>顧客と事業</strong>：年間売上10万ドル以上の顧客は11,900社超（2025年末は約1,500社）。純収益維持率は約900%。売上の10%を超える顧客はなく、上位5社で約25%。2026年9月の自社のコードへの貢献の90%超を、Claude が書きました。</li>
+<li><strong>議決権</strong>：Class A は1株1票。Class N は議決権なし。Class T は長期利益信託が持ち、取締役の過半数を選びます。Class F は共同創業者7人の有限責任会社の1株で、議決権全体の50.1%。デラウェア州の公益法人です。</li>
+<li><strong>公益の基金</strong>：完全希薄化後の5%（8億4,684万960株）の Class N を、公益の基金に渡しました。共同創業者は、持ち株の80%を慈善に使うと誓約しています。</li>
+</ul>
 <ul>
 <li>「十分に高度な AI は、適切な安全策や監督がなければ、人類にとって壊滅的または存亡にかかわるリスクをもたらしうる、という懸念が、社内外から示されている」という趣旨で、会社の断定ではない書き方です。</li>
 <li>自社のモデルが、自社の研究のペースを上げていることを観察し、AI の研究開発が大きく自動化されるほど、リスクは高まると書いています。</li>

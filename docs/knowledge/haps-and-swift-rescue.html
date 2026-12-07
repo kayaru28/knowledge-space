@@ -224,20 +224,6 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
-/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
-   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
-   すべてのまとめを SVG の図に描き替えたら、この節を消す */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 
 </style>
 </head>
@@ -252,12 +238,32 @@ main.wrap { padding-top: 32px; }
 <p>ソフトバンクは米国の Sceye と組み、成層圏を飛ぶ<strong>「HAPS」</strong>に携帯電話の基地局を載せる試験をしました。空気より軽い機体が米国から約13日かけて太平洋を渡り、高知県の室戸岬沖の上空で、スマートフォンでの通話やデータ通信、118番への緊急通報、緊急速報メールを確かめました。一方、NASA の天文衛星 <strong>Swift</strong> は、太陽の活動で大気の抵抗が増え、予想より早く高度が下がっています。民間の宇宙機で軌道を押し上げる計画は、宇宙機自身の問題で断念され、Swift は10月に運用を終えて、<strong>11月4日に大気圏に再突入</strong>しました。NASA は、同じように高度が下がっている <strong>Hubble 宇宙望遠鏡</strong>について、民間の力で軌道を上げる方法などの情報を集めています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">約13<small>日</small></p><p class="stat-label">HAPS が米国から日本の上空まで飛んだ日数（1万5,000km以上）</p></div>
-<div class="stat"><p class="stat-value">68<small>ミリ秒</small></p><p class="stat-label">HAPS に載せたサーバーでの処理の往復の平均（クラウドより遅延を40%以上減らした）</p></div>
-<div class="stat"><p class="stat-value">3,000<small>万ドル</small></p><p class="stat-label">NASA が Swift の軌道を上げるために Katalyst Space と結んだ契約</p></div>
-<div class="stat"><p class="stat-value">11<small>月</small>4<small>日</small></p><p class="stat-label">Swift が大気圏に再突入した日（打ち上げから約22年）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。約13日：HAPS が米国から日本の上空まで飛んだ日数（1万5,000km以上）。68ミリ秒：HAPS に載せたサーバーでの処理の往復の平均（クラウドより遅延を40%以上減らした）。3,000万ドル：NASA が Swift の軌道を上げるために Katalyst Space と結んだ契約。11月4日：Swift が大気圏に再突入した日（打ち上げから約22年）。">
+<rect class="box" x="20.0" y="10" width="195.0" height="124" rx="6"><title>約13日</title></rect>
+<text class="t-number" x="36.0" y="46">約13<tspan class="t-small">日</tspan></text>
+<text class="t-small" x="36.0" y="72">HAPS が米国から日本の上空ま</text>
+<text class="t-small" x="36.0" y="90">で飛んだ日数（1万5,000km以上）</text>
+<rect class="box" x="235.0" y="10" width="195.0" height="124" rx="6"><title>68ミリ秒</title></rect>
+<text class="t-number" x="251.0" y="46">68<tspan class="t-small">ミリ秒</tspan></text>
+<text class="t-small" x="251.0" y="72">HAPS に載せたサーバーでの処</text>
+<text class="t-small" x="251.0" y="90">理の往復の平均（クラウドより</text>
+<text class="t-small" x="251.0" y="108">遅延を40%以上減らした）</text>
+<rect class="box" x="450.0" y="10" width="195.0" height="124" rx="6"><title>3,000万ドル</title></rect>
+<text class="t-number" x="466.0" y="46">3,000<tspan class="t-small">万ドル</tspan></text>
+<text class="t-small" x="466.0" y="72">NASA が Swift の軌道を上げる</text>
+<text class="t-small" x="466.0" y="90">ために Katalyst Space と結ん</text>
+<text class="t-small" x="466.0" y="108">だ契約</text>
+<rect class="box" x="665.0" y="10" width="195.0" height="124" rx="6"><title>11月4日</title></rect>
+<text class="t-number" x="681.0" y="46">11<tspan class="t-small">月</tspan>4<tspan class="t-small">日</tspan></text>
+<text class="t-small" x="681.0" y="72">Swift が大気圏に再突入した日</text>
+<text class="t-small" x="681.0" y="90">（打ち上げから約22年）</text>
+</svg>
 </div>
+<figcaption>HAPS は約13日で日本の上空に届き、Swift は11月4日に大気圏に再突入しました。</figcaption>
+</figure>
 
 <h2>1. 成層圏から届く携帯電話の電波</h2>
 <p>HAPS（High Altitude Platform Station）は、成層圏を飛ぶ機体に通信設備を載せ、地上に通信を届ける仕組みです。ソフトバンクと Sceye は9月2日、日本で初めての HAPS による試験サービスを行ったと発表しました。使ったのは、空気より軽く浮力で飛ぶ（LTA 型）Sceye の機体です。</p>
@@ -379,11 +385,25 @@ main.wrap { padding-top: 32px; }
 
 <h2>3. 次は Hubble：延命の情報を民間に求める</h2>
 <p>NASA は10月29日、Hubble 宇宙望遠鏡を軌道上で支援する民間の能力を知るため、情報提供の依頼（RFI）を出しました。受け付けは11月30日15時（米国東部時間）までです。</p>
-<div class="cards">
-<div class="card"><h3>軌道を上げる</h3><p>Hubble をより高い軌道に押し上げて、科学の観測の寿命を延ばすミッション</p></div>
-<div class="card"><h3>能力を高める</h3><p>Hubble に整備を行って、能力を高めること</p></div>
-<div class="card"><h3>安全に終える</h3><p>ミッションの終わりに、制御して大気圏に再突入させるか、軌道上で処分すること</p></div>
+<figure class="viz">
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 106" role="img" aria-label="Hubble について求める情報は、軌道を上げる、能力を高める、安全に終える、の3つです。 軌道を上げる：Hubble をより高い軌道に押し上げて、科学の観測の寿命を延ばすミッション 能力を高める：Hubble に整備を行って、能力を高めること 安全に終える：ミッションの終わりに、制御して大気圏に再突入させるか、軌道上で処分すること">
+<rect class="box" x="20.0" y="10" width="269.3" height="86" rx="6"><title>軌道を上げる</title></rect>
+<text class="t-strong" x="34.0" y="32">軌道を上げる</text>
+<text x="34.0" y="56">Hubble をより高い軌道に押し上げて、科</text>
+<text x="34.0" y="74">学の観測の寿命を延ばすミッション</text>
+<rect class="box" x="305.3" y="10" width="269.3" height="86" rx="6"><title>能力を高める</title></rect>
+<text class="t-strong" x="319.3" y="32">能力を高める</text>
+<text x="319.3" y="56">Hubble に整備を行って、能力を高めるこ</text>
+<text x="319.3" y="74">と</text>
+<rect class="box" x="590.7" y="10" width="269.3" height="86" rx="6"><title>安全に終える</title></rect>
+<text class="t-strong" x="604.7" y="32">安全に終える</text>
+<text x="604.7" y="56">ミッションの終わりに、制御して大気圏に</text>
+<text x="604.7" y="74">再突入させるか、軌道上で処分すること</text>
+</svg>
 </div>
+<figcaption>Hubble について求める情報は、軌道を上げる、能力を高める、安全に終える、の3つです。</figcaption>
+</figure>
 <p>Hubble には軌道を保つ推進装置がなく、大気の抵抗で高度がゆっくり下がっています。NASA の解析では、2033年から2034年ごろに再突入する可能性が高く、対応のミッションは2032年までに行う必要があると見込んでいます。</p>
 
 <div class="note">
