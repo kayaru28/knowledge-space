@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="理化学研究所が2026年11月16日に公表した、スーパーコンピュータ「富岳」と「理究」への不正アクセスを、公式のお知らせから整理する。11月10日〜13日の侵入、11月14日の運用停止、漏れた可能性のある情報（最大4,597名分の認証情報と、利用者のファイルにあった SSH 秘密鍵など）、理研の対応と利用者への案内。">
-<title>「富岳」への不正アクセス：公開されていた稼働状況のページから運用系に侵入、利用者の鍵や氏名など最大4,597名分が漏れた可能性と、運用の停止 | Knowledge Space</title>
+<meta name="description" content="理化学研究所のスーパーコンピュータ「富岳」の運用系システムへの不正アクセスについて、第1報（11月16日）、第2報（11月20日）、文部科学省の委員会への報告（12月3日）から、原因、漏れた可能性のある情報、対応と、運用再開の条件を整理する。">
+<title>「富岳」への不正アクセス：公開されていた稼働状況のページから運用系に侵入。原因は脆弱性ではなく「設定の組み合わせ」、鍵430件に持ち出しの痕跡 | Knowledge Space</title>
 <link rel="icon" href="data:,">
 <style>
 /* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -244,81 +246,193 @@ main.wrap { padding-top: 32px; }
 <div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
 </header>
 <main class="wrap">
-<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>「富岳」への不正アクセス：公開されていた稼働状況のページから運用系に侵入、利用者の鍵や氏名など最大4,597名分が漏れた可能性と、運用の停止</h1><p class="summary">理化学研究所が2026年11月16日に公表した、スーパーコンピュータ「富岳」と「理究」への不正アクセスを、公式のお知らせから整理する。11月10日〜13日の侵入、11月14日の運用停止、漏れた可能性のある情報（最大4,597名分の認証情報と、利用者のファイルにあった SSH 秘密鍵など）、理研の対応と利用者への案内。</p><p class="meta">初回公開 2026-11-19 ／ 更新日 2026-11-19</p></header><section class="lede">
+<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>「富岳」への不正アクセス：公開されていた稼働状況のページから運用系に侵入。原因は脆弱性ではなく「設定の組み合わせ」、鍵430件に持ち出しの痕跡</h1><p class="summary">理化学研究所のスーパーコンピュータ「富岳」の運用系システムへの不正アクセスについて、第1報（11月16日）、第2報（11月20日）、文部科学省の委員会への報告（12月3日）から、原因、漏れた可能性のある情報、対応と、運用再開の条件を整理する。</p><p class="meta">初回公開 2026-11-19 ／ 更新日 2026-12-07</p></header><section class="lede">
 <h2>ひとことで言うと</h2>
-<p>理化学研究所（理研）は、計算科学研究センターが運用するスーパーコンピュータ「富岳」の運用系システムに、外部の第三者が不正に侵入したと公表した。11月12日の不審な通信を検知し、11月13日に不正アクセスの事実を確認、11月14日午前4時30分に「富岳」の運用を停止した（再開の時期は書かれていない）。</p>
-<p>漏えいした、または漏えいした可能性がある情報は、利用者の氏名・メールアドレス・ID（最大4,597名）と、利用者のホームディレクトリのファイルの一部。ファイルには、理研の外のスーパーコンピュータやサービスに接続するための認証情報（SSH 秘密鍵、アクセスキーなど）が含まれる。</p>
+<p>理化学研究所（理研）は、「富岳」の運用系システムに外部の第三者が不正に侵入した、と公表しました（11月16日）。侵入は11月10日から13日で、インターネット上に公開していた<strong>稼働状況を表示するウェブページ（ダッシュボード）</strong>が足がかりでした。11月13日に事実を確認し、11月14日に「富岳」の運用を停止しています。</p>
+<p>12月3日に文部科学省の委員会へ示された資料で、原因は、<strong>ソフトウェアの脆弱性の悪用ではなく、複数の個別設定の組み合わせを突かれたもの</strong>と説明されました。第1報で挙げていた「脆弱性への対処」とは、見立てが変わっています。また、第2報では、認証情報（SSH 秘密鍵など）<strong>430件</strong>に、収集・移動された痕跡が確認されました。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">4,597<small>名</small></p><p class="stat-label">認証システムの情報が漏れた可能性のある利用者（最大。「富岳」4,222名、「理究」375名）</p></div>
-<div class="stat"><p class="stat-value">4<small>日間</small></p><p class="stat-label">侵入されていた期間（11月10日〜13日）</p></div>
-<div class="stat"><p class="stat-value">0<small>件</small></p><p class="stat-label">研究成果の流出を示す具体的な事実（現時点で確認されていない）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">理研のお知らせ（第2報）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。4,597名：漏れた可能性がある利用者情報の最大の人数。430件：収集・移動の痕跡があった、外部への接続用の認証情報。4日間：侵入の期間（11月10日〜13日）。">
+<rect class="box" x="20.0" y="10.0" width="266.6666666666667" height="124" rx="6"><title>4,597名</title></rect>
+<text class="t-number" x="36.0" y="46.0">4,597<tspan class="t-small">名</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">漏れた可能性がある</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">利用者情報の</text>
+<text class="t-small" x="36.0" y="108.0" text-anchor="start">最大の人数</text>
+<rect class="box" x="306.6666666666667" y="10.0" width="266.6666666666667" height="124" rx="6"><title>430件</title></rect>
+<text class="t-number" x="322.6666666666667" y="46.0">430<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="322.6666666666667" y="72.0" text-anchor="start">収集・移動の痕跡が</text>
+<text class="t-small" x="322.6666666666667" y="90.0" text-anchor="start">あった、外部への</text>
+<text class="t-small" x="322.6666666666667" y="108.0" text-anchor="start">接続用の認証情報</text>
+<rect class="box" x="593.3333333333334" y="10.0" width="266.6666666666667" height="124" rx="6"><title>4日間</title></rect>
+<text class="t-number" x="609.3333333333334" y="46.0">4<tspan class="t-small">日間</tspan></text>
+<text class="t-small" x="609.3333333333334" y="72.0" text-anchor="start">侵入の期間</text>
+<text class="t-small" x="609.3333333333334" y="90.0" text-anchor="start">（11月10日〜13日）</text>
+</svg>
 </div>
+<figcaption>4,597名は「富岳」最大4,222名と「理究」最大375名の合計です。</figcaption>
+</figure>
 
-<h2>経緯（理研の発表）</h2>
 
+<h2>経緯：確認の翌日に運用を停止</h2>
+<p class="slide-claim">理研は、不正アクセスの事実を確認した翌日に「富岳」を停止し、11月15日に全利用者のログイン用の公開鍵を無効にしました。</p>
+<figure class="viz">
+<p class="viz-title">発覚から報告まで</p>
+<p class="viz-sub">理研のお知らせと、文部科学省の委員会への報告資料より。11月20日までは日付に比例</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 220" role="img" aria-label="発覚から報告まで。11月10日、侵入（〜13日）。11月12日、不審な通信を検知。11月13日、確認・隔離。11月14日、運用を停止。11月15日、公開鍵を無効化。11月16日、第1報。11月20日、第2報。12月3日、文科省の委員会へ。">
+<line class="axis" x1="40" y1="120" x2="840" y2="120"/>
+<rect x="683" y="111" width="14" height="18" class="mask"/>
+<text class="t-small t-muted" x="690" y="125" text-anchor="middle">≈</text>
+<circle class="mk-found" cx="135.8" cy="120" r="7"><title>11月10日：侵入（〜13日）</title></circle>
+<text class="t-small t-muted" x="135.8" y="81" text-anchor="middle">11月10日</text>
+<text class="t-small" x="135.8" y="98" text-anchor="middle">侵入（〜13日）</text>
+<circle class="mk-found" cx="227.5" cy="120" r="7"><title>11月12日：不審な通信を検知</title></circle>
+<text class="t-small t-muted" x="227.5" y="152" text-anchor="middle">11月12日</text>
+<text class="t-small" x="227.5" y="169" text-anchor="middle">不審な通信を検知</text>
+<circle class="mk-announce" cx="273.3" cy="120" r="7"><title>11月13日：確認・隔離</title></circle>
+<text class="t-small t-muted" x="273.3" y="81" text-anchor="middle">11月13日</text>
+<text class="t-small" x="273.3" y="98" text-anchor="middle">確認・隔離</text>
+<circle class="mk-announce" cx="319.2" cy="120" r="7"><title>11月14日：運用を停止</title></circle>
+<text class="t-small t-muted" x="319.2" y="152" text-anchor="middle">11月14日</text>
+<text class="t-small" x="319.2" y="169" text-anchor="middle">運用を停止</text>
+<circle class="mk-announce" cx="365.0" cy="120" r="7"><title>11月15日：公開鍵を無効化</title></circle>
+<text class="t-small t-muted" x="365.0" y="81" text-anchor="middle">11月15日</text>
+<text class="t-small" x="365.0" y="98" text-anchor="middle">公開鍵を無効化</text>
+<circle class="mk-announce" cx="410.8" cy="120" r="7"><title>11月16日：第1報</title></circle>
+<text class="t-small t-muted" x="410.8" y="152" text-anchor="middle">11月16日</text>
+<text class="t-small" x="410.8" y="169" text-anchor="middle">第1報</text>
+<circle class="mk-announce" cx="594.2" cy="120" r="7"><title>11月20日：第2報</title></circle>
+<text class="t-small t-muted" x="594.2" y="81" text-anchor="middle">11月20日</text>
+<text class="t-small" x="594.2" y="98" text-anchor="middle">第2報</text>
+<circle class="mk-period" cx="750" cy="120" r="7"><title>12月3日：文科省の委員会へ</title></circle>
+<text class="t-small t-muted" x="750" y="152" text-anchor="middle">12月3日</text>
+<text class="t-small" x="750" y="169" text-anchor="middle">文科省の委員会へ</text>
+</svg>
+</div>
+<figcaption>侵入は11月10日から13日で、検知は12日でした。事実を確認した翌日に運用を停止し、その翌日に全利用者の公開鍵を無効にしました。</figcaption>
+</figure>
+<details class="slide-detail"><summary>11月13日・11月14日・11月15日を開く</summary>
 <ul>
-<li><strong>11月10日〜13日：</strong>外部の第三者が、インターネット上に公開されていた「富岳」の稼働状況を表示するウェブページ（ダッシュボード）を足がかりに、運用系の内部ネットワークに侵入していた。具体的な方法は調査中。</li>
-<li><strong>11月12日：</strong>運用システムの保守管理を委託している先と連携し、不審な通信を検知して調査を始めた。</li>
-<li><strong>11月13日：</strong>16時33分に不正アクセスの事実を確認。20時59分に文部科学省へ報告。22時07分に、侵入に使われたシステムを隔離。</li>
-<li><strong>11月14日：</strong>4時30分に「富岳」の運用を停止し、外部からのアクセスを遮断。20時20分に、管理用の鍵を入れ替えた。</li>
-<li><strong>11月15日：</strong>10時51分に HPCI の関係機関へ報告。16時18分に、利用者にメールを送り、実行中・待機中の計算ジョブをすべて停止し、全利用者のログイン用の公開鍵を無効にした。</li>
-<li><strong>11月16日：</strong>17時55分に個人情報保護委員会へ報告。同日、お知らせを公表。</li>
+<li>11月13日：20時59分に文部科学省へ報告。22時07分に、侵入に使われたシステムを隔離した。</li>
+<li>11月14日：4時30分に「富岳」の運用を停止し、外部からのアクセスを遮断。20時20分に管理用の鍵を入れ替えた。</li>
+<li>11月15日：実行中・待機中の計算ジョブをすべて停止し、全利用者のログイン用の公開鍵を無効にした。11月16日に個人情報保護委員会へ報告。警察（埼玉県警、兵庫県警）にも経緯を説明している。</li>
 </ul>
-
+</details>
+<h2>原因：脆弱性の悪用ではなく、設定の組み合わせ</h2>
+<p class="slide-claim">理研は、ソフトウェアの脆弱性の悪用ではなく、複数の個別設定の組み合わせを突かれた、と説明しています。</p>
+<figure class="viz">
+<p class="viz-title">侵入の経路（理研の説明）</p>
+<p class="viz-sub">文部科学省の委員会への報告資料（12月3日）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 170" role="img" aria-label="侵入の経路（理研の説明）。公開していたページ（稼働状況のダッシュボードを公開）、次に設定の組み合わせ（複数の個別設定の組み合わせを突かれた）、次に内部に侵入（運用系の複数のサーバを操作）、次に情報へアクセス（利用者の情報と認証情報に痕跡）。">
+<defs><marker id="arrow-fugaku-una-3-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20.0" y="30.0" width="183.0" height="120" rx="6"><title>公開していたページ</title></rect>
+<text class="t-strong" x="111.5" y="60.0" text-anchor="middle">公開していたページ</text>
+<text class="t-small" x="111.5" y="86.0" text-anchor="middle">稼働状況の</text>
+<text class="t-small" x="111.5" y="104.0" text-anchor="middle">ダッシュボードを公開</text>
+<rect class="box-key" x="239.0" y="30.0" width="183.0" height="120" rx="6"><title>設定の組み合わせ</title></rect>
+<text class="t-strong" x="330.5" y="60.0" text-anchor="middle">設定の組み合わせ</text>
+<text class="t-small" x="330.5" y="86.0" text-anchor="middle">複数の個別設定の</text>
+<text class="t-small" x="330.5" y="104.0" text-anchor="middle">組み合わせを突かれた</text>
+<rect class="box" x="458.0" y="30.0" width="183.0" height="120" rx="6"><title>内部に侵入</title></rect>
+<text class="t-strong" x="549.5" y="60.0" text-anchor="middle">内部に侵入</text>
+<text class="t-small" x="549.5" y="86.0" text-anchor="middle">運用系の複数の</text>
+<text class="t-small" x="549.5" y="104.0" text-anchor="middle">サーバを操作</text>
+<rect class="box" x="677.0" y="30.0" width="183.0" height="120" rx="6"><title>情報へアクセス</title></rect>
+<text class="t-strong" x="768.5" y="60.0" text-anchor="middle">情報へアクセス</text>
+<text class="t-small" x="768.5" y="86.0" text-anchor="middle">利用者の情報と</text>
+<text class="t-small" x="768.5" y="104.0" text-anchor="middle">認証情報に痕跡</text>
+<line class="arrow" x1="205.0" y1="90.0" x2="235.0" y2="90.0" marker-end="url(#arrow-fugaku-una-3-0)"/>
+<line class="arrow" x1="424.0" y1="90.0" x2="454.0" y2="90.0" marker-end="url(#arrow-fugaku-una-3-0)"/>
+<line class="arrow" x1="643.0" y1="90.0" x2="673.0" y2="90.0" marker-end="url(#arrow-fugaku-una-3-0)"/>
+</svg>
+</div>
+<figcaption>修正プログラムを当てれば防げた、という種類の原因ではない、というのが理研の説明です。具体的な設定の名前は、公表されていません。</figcaption>
+</figure>
+<details class="slide-detail"><summary>補足の2項目を開く</summary>
+<ul>
+<li>第1報では、再発防止策の最初に「悪用されたソフトウェアの脆弱性への対処」を挙げていました。12月3日の資料では、脆弱性の悪用ではないと説明されています。</li>
+<li>侵入されたサーバの一部で、不正に配置・変更されたスクリプトなどが確認されています。具体的な設定の名前は、公表されていません。</li>
+</ul>
+</details>
 <h2>漏れた、または漏れた可能性がある情報</h2>
-
-<ul>
-<li><strong>利用者の認証システムに登録された情報（最大4,597名）：</strong>「富岳」の利用者（最大4,222名）の氏名・メールアドレス・ID。「理究（りきゅう）」の利用者（最大375名）の氏名・メールアドレス。</li>
-<li><strong>利用者のホームディレクトリに保存されていたファイル：</strong>理研の外のスーパーコンピュータやサービスに接続するための認証情報（SSH 秘密鍵、アクセスキーなど）と、利用者が保存していたファイル（研究データ）。</li>
-<li>研究成果が外部に流出したことを示す具体的な事実は、現時点では確認されていない。対象のファイルに第三者の個人情報が含まれているかも、確認中。</li>
-</ul>
-
-<h2>分かっている被害と、確認された改ざん</h2>
-
-<ul>
-<li>侵入者は、内部の複数のサーバを不正に操作していた。</li>
-<li>侵入されたサーバの一部で、不正なプログラムの設置など、システムの改ざんがあった。</li>
-<li>侵入者は、取得した認証情報の一部を使って、ほかのシステムへの接続を試みていた。二次被害の有無は、関係機関と協力して調査中。</li>
-</ul>
-
-<h2>理研の対応と、利用者への案内</h2>
-
-<ul>
-<li><strong>これまで：</strong>運用の停止、侵入経路の遮断、侵入に使われたシステムの隔離、管理用の鍵の入れ替え。全利用者のログイン用の公開鍵の無効化。</li>
-<li><strong>今後：</strong>悪用されたソフトウェアの脆弱性への対処、侵入されたサーバの再構築、ネットワーク構成の見直し、AI を活用したセキュリティ対策などの再発防止策のうえで、運用を再開する。運用保守の役割分担も、早急に見直す。新しい事実は速やかに公表する。</li>
-<li><strong>利用者への案内：</strong>「富岳」に保存していた SSH 秘密鍵や認証情報を、接続先で無効にし、必要なものを再発行する。「富岳」や理研をかたる不審なメールに注意する。理研がメールでパスワードなどを尋ねることはない。</li>
-</ul>
-
+<p class="slide-claim">利用者の情報に加えて、外部システムへの接続用の認証情報430件に、収集・移動された痕跡が確認されました。</p>
+<figure class="viz">
+<p class="viz-title">痕跡が確認された SSH 秘密鍵などの内訳（430件）</p>
+<p class="viz-sub">理研の第2報より。単位は件</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 150" role="img" aria-label="痕跡が確認された SSH 秘密鍵などの内訳（430件）。パスフレーズなしは233件、パスフレーズありは197件。">
+<rect class="bar-3" x="20.0" y="40" width="455.2" height="40"><title>パスフレーズなし：233件</title></rect>
+<text class="t-strong" x="247.6" y="108" text-anchor="middle">パスフレーズなし</text>
+<text class="t-small" x="247.6" y="128" text-anchor="middle">233件</text>
+<rect class="gray" x="475.2" y="40" width="384.8" height="40"><title>パスフレーズあり：197件</title></rect>
+<text class="t-strong" x="667.6" y="108" text-anchor="middle">パスフレーズあり</text>
+<text class="t-small" x="667.6" y="128" text-anchor="middle">197件</text>
+</svg>
+</div>
+<figcaption>パスフレーズの設定がない秘密鍵が、半数を超えています。利用者の情報は「富岳」最大4,222名、「理究」最大375名です。</figcaption>
+</figure>
+<details class="slide-detail"><summary>利用者の情報・確認されていないことを開く</summary>
+<div class="cards"><div class="card"><h4>利用者の情報</h4><p>「富岳」の利用者（最大4,222名）は、氏名、メールアドレス、利用者 ID に加え、第2報で、住所、所属、電話番号などの連絡先と、本人確認状況の記録（使った書類の種類のみ）が加わりました。本人確認書類自体の流出は、確認されていません。「理究」の利用者（最大375名）は、氏名とメールアドレスです。</p></div><div class="card"><h4>確認されていないこと</h4><p>研究成果が外部に流出した具体的な事実は、確認されていません。第三者が取得した認証情報の一部で、ほかのシステムへ接続を試みた痕跡を確認していますが、それ以外の悪用は確認されていません。理研は、漏えいが起きた前提で、緊急対応をしています。</p></div></div>
+</details>
+<h2>今後の対応と、運用再開の条件</h2>
+<p class="slide-claim">理研は、公開サービスと管理用ネットワークの分離などを講じたうえで、運用の再開を判断するとしています。再開の時期は、示されていません。</p>
+<figure class="viz">
+<p class="viz-title">運用を再開する前にすること</p>
+<p class="viz-sub">文部科学省の委員会への報告資料より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 284" role="img" aria-label="運用を再開する前にすること。運用の再開から、ネットワークの分離（公開サービスと管理用ネットワークを分ける）、サーバの再構築（影響を受けたサーバを作り直す）、構成の見直し（ネットワーク構成と、運用保守の役割分担）、新しい対策（AI を活用した最先端のセキュリティ対策）。">
+<defs><marker id="arrow-fugaku-una-5-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="20" y="100.0" width="210" height="84" rx="6"><title>運用の再開</title></rect>
+<text class="t-strong" x="125" y="136.0" text-anchor="middle">運用の再開</text>
+<text class="t-small" x="125" y="160.0" text-anchor="middle">時期は未定</text>
+<path class="arrow" d="M 232 142.0 C 276 142.0 276 43.0 316 43.0" fill="none" marker-end="url(#arrow-fugaku-una-5-0)"/>
+<rect class="box-key" x="320" y="17.0" width="540" height="52" rx="6"><title>ネットワークの分離</title></rect>
+<text class="t-strong" x="338" y="37.0">ネットワークの分離</text>
+<text class="t-small" x="338" y="59.0">公開サービスと管理用ネットワークを分ける</text>
+<path class="arrow" d="M 232 142.0 C 276 142.0 276 109.0 316 109.0" fill="none" marker-end="url(#arrow-fugaku-una-5-0)"/>
+<rect class="box" x="320" y="83.0" width="540" height="52" rx="6"><title>サーバの再構築</title></rect>
+<text class="t-strong" x="338" y="103.0">サーバの再構築</text>
+<text class="t-small" x="338" y="125.0">影響を受けたサーバを作り直す</text>
+<path class="arrow" d="M 232 142.0 C 276 142.0 276 175.0 316 175.0" fill="none" marker-end="url(#arrow-fugaku-una-5-0)"/>
+<rect class="box" x="320" y="149.0" width="540" height="52" rx="6"><title>構成の見直し</title></rect>
+<text class="t-strong" x="338" y="169.0">構成の見直し</text>
+<text class="t-small" x="338" y="191.0">ネットワーク構成と、運用保守の役割分担</text>
+<path class="arrow" d="M 232 142.0 C 276 142.0 276 241.0 316 241.0" fill="none" marker-end="url(#arrow-fugaku-una-5-0)"/>
+<rect class="box" x="320" y="215.0" width="540" height="52" rx="6"><title>新しい対策</title></rect>
+<text class="t-strong" x="338" y="235.0">新しい対策</text>
+<text class="t-small" x="338" y="257.0">AI を活用した最先端のセキュリティ対策</text>
+</svg>
+</div>
+<figcaption>これらを講じたうえで、運用の再開を判断するとしています。再開の時期は、示されていません。</figcaption>
+</figure>
+<details class="slide-detail"><summary>再開の前にすること・調査と体制・利用者へのお願いを開く</summary>
+<div class="cards"><div class="card"><h4>再開の前にすること</h4><p>公開サービスと管理用ネットワークの分離、影響を受けたサーバの再構築、ネットワーク構成の見直し、AI を活用した最先端のセキュリティ対策。運用保守の役割分担の見直しも挙げています。</p></div><div class="card"><h4>調査と体制</h4><p>外部有識者を含む調査委員会を設置し、理研としての改革プランを早急に取りまとめるとしています。二次被害の有無は、関係機関と協力して調査中で、警察の捜査にも協力しています。AI を使った高度なログ解析で、侵入者が対象情報にアクセスした痕跡を特定しました。</p></div><div class="card"><h4>利用者へのお願い</h4><p>「富岳」に保存していた SSH 秘密鍵や認証情報を、接続先で無効にして、必要なものを再発行すること。「富岳」や理研をかたる不審なメールに注意すること。理研がメールでパスワードなどを尋ねることはありません。</p></div></div>
+</details>
 <h2>読むときの注意</h2>
-
 <ul>
-<li>読んだのは、理研の2026年11月16日付のお知らせだけ。以後の更新は未確認。</li>
-<li>侵入の具体的な方法、悪用された脆弱性、運用の再開の時期、二次被害の有無は、お知らせの時点で未公表。</li>
-<li>運用の停止中の影響（研究や産業利用への影響の大きさ）は、お知らせに書かれていない。</li>
+<li>読んだのは、理研の第2報（11月20日）と、理研が文部科学省の委員会に示した資料（12月3日）です。第1報の内容は、前回のまとめで確認したものです。以後の更新は未確認です。</li>
+<li>「設定の組み合わせ」の具体的な内容、運用の再開の時期、二次被害の有無は、公表されていません。</li>
+<li>第1報の「最大4,597名」は、「富岳」と「理究」を合わせた利用者の数です。第2報で、「富岳」の利用者への影響は4,222名と示されました。</li>
+<li>原因と影響の説明は、理研の調査の途中のものです。外部有識者を含む調査委員会の結論は、まだ出ていません。</li>
 </ul>
-
-<h2>見方（筆者の整理）</h2>
-
-<ul>
-<li>入口は、稼働状況を見せるための公開のページだった。計算機そのものを狙うのでなく、公開されている周辺のページから運用系の内部に届いた、と読める。ただし、詳しい経路は未公表なので、断定はできない。</li>
-<li>被害は、個人情報（氏名・メール）に加えて、ほかの計算機やサービスに入るための鍵が含まれる点が大きい。理研は、全利用者のログイン用の公開鍵の無効化と、接続先での無効化の案内を、同じ時刻（11月15日 16時18分）にしている。</li>
-<li>保守管理を外部に委託している、と書き、今後の対応に、役割分担の見直しを挙げている。委託と責任の分担が論点の一つだと、理研自身が書いている。</li>
-</ul>
-
 <h2>用語メモ</h2>
 <dl class="terms">
-<dt>ホームディレクトリ</dt><dd>利用者ごとに割り当てられた、ファイルの保存場所。</dd>
-<dt>SSH 秘密鍵</dt><dd>遠隔のコンピュータにログインするときの、本人であることを示す鍵。漏れると、その鍵で登録された先にログインされるおそれがある。</dd>
-<dt>HPCI</dt><dd>革新的ハイパフォーマンス・コンピューティング・インフラ。全国の計算資源を共用する枠組み。</dd>
-<dt>理究（りきゅう）</dt><dd>理研が整備する、AI for Science 開発用のスーパーコンピュータ。</dd>
+<dt>ダッシュボード</dt><dd>システムの稼働状況などを、まとめて表示するウェブページ。</dd>
+<dt>SSH 秘密鍵</dt><dd>他のコンピューターに安全に接続するための鍵。漏れると、持ち主になりすまして接続できる。</dd>
+<dt>パスフレーズ</dt><dd>秘密鍵を使うときに入力する合言葉。設定があると、鍵だけでは使いにくい。</dd>
+<dt>運用系システム</dt><dd>スーパーコンピュータを動かし、利用者を管理するための内部のシステム。</dd>
+<dt>HPCI</dt><dd>国内の計算資源を連携して使うための仕組み（革新的ハイパフォーマンス・コンピューティング・インフラ）。</dd>
 </dl>
-
 <div class="note">
-<p><strong>この記事について</strong>：2026年11月19日時点の情報です。内容は、理化学研究所の2026年11月16日付のお知らせをもとに、独自に整理したものです。</p>
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です（11月19日に初回公開、12月7日に第2報と12月3日の報告を追加）。</p>
+<p>内容は、理研のお知らせと、理研が文部科学省の委員会に示した資料をもとに、独自に整理したものです。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-11-19</span>初回公開（経緯、漏れた可能性のある情報、理研の対応、利用者への案内）</li></ul>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>第2報（11月20日。認証情報430件の持ち出しの痕跡、追加の項目、4,222名）と、文部科学省の委員会への報告（12月3日。原因は脆弱性の悪用ではなく設定の組み合わせ）を追加。表示をスライドモードに改めた</li><li><span class="date">2026-12-07</span>第2報（11月20日。認証情報430件の持ち出しの痕跡、追加の項目、4,222名）と、文部科学省の委員会への報告（12月3日。原因は脆弱性の悪用ではなく設定の組み合わせ）を追加。表示をスライドモードに改めた</li><li><span class="date">2026-11-19</span>初回公開（経緯、漏れた可能性のある情報、理研の対応、利用者への案内）</li></ul>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

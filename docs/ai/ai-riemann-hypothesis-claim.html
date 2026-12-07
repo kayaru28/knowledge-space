@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -250,74 +252,94 @@ main.wrap { padding-top: 32px; }
 <p>Lean を作る Lean FRO と、数学ライブラリを育てる Mathlib Initiative は、公開の約1日後に共同声明を出し、<strong>「記述も証明も正しい」と認定</strong>しました。一方で、人が読める形の証明は出ておらず、数学としての議論は<strong>これから</strong>です。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">1,700<small>万行</small></p><p class="stat-label">公開された Lean のコードの量（Lean 側の声明）</p></div>
-<div class="stat"><p class="stat-value">4<small>つ</small></p><p class="stat-label">声明が確かめたとした基準の数（記述・コンパイル・記述の一致・証明の検査）</p></div>
-<div class="stat"><p class="stat-value">5<small>つ</small></p><p class="stat-label">コミュニティのリポジトリが証明するとして掲げる定理の数</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">Lean 側の声明と、コミュニティのリポジトリより</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。1,700万行：公開された Lean のコードの量（Lean 側の声明）。4つ：声明が確かめたとした基準の数（記述・コンパイルなど）。5つ：コミュニティのリポジトリが証明するとして掲げる定理の数。">
+<rect class="box" x="20.0" y="10.0" width="266.6666666666667" height="124" rx="6"><title>1,700万行</title></rect>
+<text class="t-number" x="36.0" y="46.0">1,700<tspan class="t-small">万行</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">公開された Lean の</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">コードの量</text>
+<text class="t-small" x="36.0" y="108.0" text-anchor="start">（Lean 側の声明）</text>
+<rect class="box" x="306.6666666666667" y="10.0" width="266.6666666666667" height="124" rx="6"><title>4つ</title></rect>
+<text class="t-number" x="322.6666666666667" y="46.0">4<tspan class="t-small">つ</tspan></text>
+<text class="t-small" x="322.6666666666667" y="72.0" text-anchor="start">声明が確かめたとした</text>
+<text class="t-small" x="322.6666666666667" y="90.0" text-anchor="start">基準の数</text>
+<text class="t-small" x="322.6666666666667" y="108.0" text-anchor="start">（記述・コンパイルなど）</text>
+<rect class="box" x="593.3333333333334" y="10.0" width="266.6666666666667" height="124" rx="6"><title>5つ</title></rect>
+<text class="t-number" x="609.3333333333334" y="46.0">5<tspan class="t-small">つ</tspan></text>
+<text class="t-small" x="609.3333333333334" y="72.0" text-anchor="start">コミュニティの</text>
+<text class="t-small" x="609.3333333333334" y="90.0" text-anchor="start">リポジトリが証明すると</text>
+<text class="t-small" x="609.3333333333334" y="108.0" text-anchor="start">して掲げる定理の数</text>
+</svg>
 </div>
+<figcaption>1,700万行は最初に公開されたコードの量で、11月25日にコミュニティが約30万行に整理した版へ移りました。</figcaption>
+</figure>
+
 
 <h2>何が起きたか</h2>
 <p class="slide-claim">証明は Lean のコードとして先に出され、数学の論文の形では出ていません。</p>
 <figure class="viz">
 <p class="viz-title">公表から検証までの動き</p>
-<p class="viz-sub">Alpöge 氏の注記と、Lean 側の声明、コミュニティのリポジトリより</p>
+<p class="viz-sub">Alpöge 氏の注記、Lean 側の声明、コミュニティのリポジトリより。日付に比例</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="公表から検証までの動き。11月20日：Alpöge 氏が公表。Lean のコード14分割で公開。約1日後：Lean FRO と Mathlib Initiative が共同で認定。11月25日：コミュニティが約30万行に整理した版へ移行。">
-<line class="axis" x1="40" y1="105" x2="840" y2="105"/>
-<circle class="mk-found" cx="70.0" cy="105" r="7"><title>11月20日：Alpöge 氏が公表。Lean のコード14分割で公開</title></circle>
-<text class="t-small" x="70.0" y="62" text-anchor="middle">Alpöge 氏が公表。Lean</text>
-<text class="t-small" x="70.0" y="78" text-anchor="middle">のコード14分割で公開</text>
-<text class="t-small t-muted" x="70.0" y="130" text-anchor="middle">11月20日</text>
-<circle class="mk-found" cx="440.0" cy="105" r="7"><title>約1日後：Lean FRO と Mathlib Initiative が共同で認定</title></circle>
-<text class="t-small" x="440.0" y="152" text-anchor="middle">Lean FRO と Mathlib</text>
-<text class="t-small" x="440.0" y="168" text-anchor="middle">Initiative が共同で認定</text>
-<text class="t-small t-muted" x="440.0" y="128" text-anchor="middle">約1日後</text>
-<circle class="mk-found" cx="810.0" cy="105" r="7"><title>11月25日：コミュニティが約30万行に整理した版へ移行</title></circle>
-<text class="t-small" x="810.0" y="62" text-anchor="middle">コミュニティが約30万行</text>
-<text class="t-small" x="810.0" y="78" text-anchor="middle">に整理した版へ移行</text>
-<text class="t-small t-muted" x="810.0" y="130" text-anchor="middle">11月25日</text>
+<svg class="viz-wide" viewBox="0 0 880 220" role="img" aria-label="公表から検証までの動き。11月20日、Alpöge 氏が公表Lean のコードを14分割で公開。約1日後、Lean FRO と Mathlib Initiativeが共同で認定。11月25日、約30万行に整理した版へ移行。">
+<line class="axis" x1="40" y1="120" x2="840" y2="120"/>
+<circle class="mk-found" cx="190.0" cy="120" r="7"><title>11月20日：Alpöge 氏が公表 Lean のコードを14分割で公開</title></circle>
+<text class="t-small t-muted" x="190.0" y="64" text-anchor="middle">11月20日</text>
+<text class="t-small" x="190.0" y="81" text-anchor="middle">Alpöge 氏が公表</text>
+<text class="t-small" x="190.0" y="98" text-anchor="middle">Lean のコードを14分割で公開</text>
+<circle class="mk-announce" cx="290.0" cy="120" r="7"><title>約1日後：Lean FRO と Mathlib Initiative が共同で認定</title></circle>
+<text class="t-small t-muted" x="290.0" y="152" text-anchor="middle">約1日後</text>
+<text class="t-small" x="290.0" y="169" text-anchor="middle">Lean FRO と Mathlib Initiative</text>
+<text class="t-small" x="290.0" y="186" text-anchor="middle">が共同で認定</text>
+<circle class="mk-announce" cx="690.0" cy="120" r="7"><title>11月25日：約30万行に整理した版へ移行</title></circle>
+<text class="t-small t-muted" x="690.0" y="81" text-anchor="middle">11月25日</text>
+<text class="t-small" x="690.0" y="98" text-anchor="middle">約30万行に整理した版へ移行</text>
 </svg>
 </div>
-<figcaption>公表から声明までは約1日、コミュニティが整理した版への移行は5日後です。</figcaption>
+<figcaption>公表から声明までは約1日、コミュニティが整理した版への移行は5日後です。論文の形の証明は出ていません。</figcaption>
 </figure>
+<details class="slide-detail"><summary>主張の範囲・公開の形・共同の位置づけを開く</summary>
 <div class="cards"><div class="card"><h4>主張の範囲</h4><p>Alpöge 氏は注記で、リーマン予想の証明を見つけたと「信じている」と書き、同じ方法で一般化リーマン予想（ディリクレの L 関数）も解けるとし、拡張リーマン予想も「時間をかければ」と期待を書いています。</p></div><div class="card"><h4>公開の形</h4><p>人が読める文書は出さず、Lean のコードだけを出したと本人が書いています。読める文書は、機械的には作れるが、巨大で読めないものになる、とも書いています。</p></div><div class="card"><h4>共同の位置づけ</h4><p>証明は Claude と共同で見つけたもので、Lean への形式化も同じく共同で行った、と本人が書いています。</p></div></div>
+</details>
 <h2>Lean 側が認定したこと</h2>
 <p class="slide-claim">声明は、記述の正しさ、コンパイル、記述の一致、証明の検査の4点を確かめたとして、証明を正しいと認定しました。</p>
 <figure class="viz">
-<p class="viz-title">声明が挙げた4つの確認</p>
+<p class="viz-title">声明が挙げた、4つの確認</p>
 <p class="viz-sub">Lean community blog の共同声明より</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 200" role="img" aria-label="声明が挙げた4つの確認。記述の正しさ、次にコンパイル、次に記述の一致、次に証明の検査。">
-<defs><marker id="arrow-ai-riemann-hypothe-f2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
-<rect class="box" x="20" y="40" width="192" height="120" rx="6"><title>記述の正しさ：Mathlib の RiemannHypothesis を 専門家が確認済み</title></rect>
-<text class="t-strong" x="116.0" y="68" text-anchor="middle">記述の正しさ</text>
-<text class="t-small" x="116.0" y="94" text-anchor="middle">Mathlib の</text>
-<text class="t-small" x="116.0" y="112" text-anchor="middle">RiemannHypothesis を</text>
-<text class="t-small" x="116.0" y="130" text-anchor="middle">専門家が確認済み</text>
-<line class="arrow" x1="214" y1="100" x2="232" y2="100" marker-end="url(#arrow-ai-riemann-hypothe-f2)"/>
-<rect class="box" x="236" y="40" width="192" height="120" rx="6"><title>コンパイル：数十人が 同じ出力を 再現</title></rect>
-<text class="t-strong" x="332.0" y="68" text-anchor="middle">コンパイル</text>
-<text class="t-small" x="332.0" y="94" text-anchor="middle">数十人が</text>
-<text class="t-small" x="332.0" y="112" text-anchor="middle">同じ出力を</text>
-<text class="t-small" x="332.0" y="130" text-anchor="middle">再現</text>
-<line class="arrow" x1="430" y1="100" x2="448" y2="100" marker-end="url(#arrow-ai-riemann-hypothe-f2)"/>
-<rect class="box" x="452" y="40" width="192" height="120" rx="6"><title>記述の一致：2つの道具で Mathlib の記述と 一致を確認</title></rect>
-<text class="t-strong" x="548.0" y="68" text-anchor="middle">記述の一致</text>
-<text class="t-small" x="548.0" y="94" text-anchor="middle">2つの道具で</text>
-<text class="t-small" x="548.0" y="112" text-anchor="middle">Mathlib の記述と</text>
-<text class="t-small" x="548.0" y="130" text-anchor="middle">一致を確認</text>
-<line class="arrow" x1="646" y1="100" x2="664" y2="100" marker-end="url(#arrow-ai-riemann-hypothe-f2)"/>
-<rect class="box-key" x="668" y="40" width="192" height="120" rx="6"><title>証明の検査：公式の核と 複数の検査器が 受理</title></rect>
-<text class="t-strong" x="764.0" y="68" text-anchor="middle">証明の検査</text>
-<text class="t-small" x="764.0" y="94" text-anchor="middle">公式の核と</text>
-<text class="t-small" x="764.0" y="112" text-anchor="middle">複数の検査器が</text>
-<text class="t-small" x="764.0" y="130" text-anchor="middle">受理</text>
+<svg class="viz-wide" viewBox="0 0 880 170" role="img" aria-label="声明が挙げた、4つの確認。記述の正しさ（Mathlib のRiemannHypothesis を専門家が確認）、次にコンパイル（数十人が同じ出力を再現）、次に記述の一致（2つの道具でMathlib の記述と一致を確認）、次に証明の検査（公式の核と複数の検査器が受理）。">
+<defs><marker id="arrow-ai-riemann-3-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20.0" y="30.0" width="183.0" height="120" rx="6"><title>記述の正しさ</title></rect>
+<text class="t-strong" x="111.5" y="60.0" text-anchor="middle">記述の正しさ</text>
+<text class="t-small" x="111.5" y="86.0" text-anchor="middle">Mathlib の</text>
+<text class="t-small" x="111.5" y="104.0" text-anchor="middle">RiemannHypothesis を</text>
+<text class="t-small" x="111.5" y="122.0" text-anchor="middle">専門家が確認</text>
+<rect class="box" x="239.0" y="30.0" width="183.0" height="120" rx="6"><title>コンパイル</title></rect>
+<text class="t-strong" x="330.5" y="60.0" text-anchor="middle">コンパイル</text>
+<text class="t-small" x="330.5" y="86.0" text-anchor="middle">数十人が</text>
+<text class="t-small" x="330.5" y="104.0" text-anchor="middle">同じ出力を再現</text>
+<rect class="box" x="458.0" y="30.0" width="183.0" height="120" rx="6"><title>記述の一致</title></rect>
+<text class="t-strong" x="549.5" y="60.0" text-anchor="middle">記述の一致</text>
+<text class="t-small" x="549.5" y="86.0" text-anchor="middle">2つの道具で</text>
+<text class="t-small" x="549.5" y="104.0" text-anchor="middle">Mathlib の記述と</text>
+<text class="t-small" x="549.5" y="122.0" text-anchor="middle">一致を確認</text>
+<rect class="box-key" x="677.0" y="30.0" width="183.0" height="120" rx="6"><title>証明の検査</title></rect>
+<text class="t-strong" x="768.5" y="60.0" text-anchor="middle">証明の検査</text>
+<text class="t-small" x="768.5" y="86.0" text-anchor="middle">公式の核と</text>
+<text class="t-small" x="768.5" y="104.0" text-anchor="middle">複数の検査器が</text>
+<text class="t-small" x="768.5" y="122.0" text-anchor="middle">受理</text>
+<line class="arrow" x1="205.0" y1="90.0" x2="235.0" y2="90.0" marker-end="url(#arrow-ai-riemann-3-0)"/>
+<line class="arrow" x1="424.0" y1="90.0" x2="454.0" y2="90.0" marker-end="url(#arrow-ai-riemann-3-0)"/>
+<line class="arrow" x1="643.0" y1="90.0" x2="673.0" y2="90.0" marker-end="url(#arrow-ai-riemann-3-0)"/>
 </svg>
 </div>
-<figcaption>最後の検査は、悪意のあるコードが入り込めない「書き出した証明」に対して行ったと書かれています。</figcaption>
+<figcaption>最後の検査は、悪意のあるコードが入り込めない「書き出した証明」に対して行った、と書かれています。</figcaption>
 </figure>
+<details class="slide-detail"><summary>記述の一致・証明の検査・声明の結び／声明の「認定」の範囲（2項目）を開く</summary>
 <div class="cards"><div class="card"><h4>記述の一致</h4><p>コミュニティが、Mathlib だけを読み込む記述のファイルを足し、その記述と Alpöge 氏の定理が同じだと、comparator と con-leche の2つの道具で確かめたと書いています。</p></div><div class="card"><h4>証明の検査</h4><p>書き出した証明を、Lean の公式の核、con-leche、con-ron、異なる言語で作られた第三者の検査器が検査したと書いています。con-leche と con-ron は、集合論に対して「偽の証明を受け入れない」ことの形式的な証明を持つとしています。</p></div><div class="card"><h4>声明の結び</h4><p>「この証明の新しい考え方を説明する数学者の活動を楽しみにしている」と結んでいます。</p></div></div>
-<details class="slide-detail"><summary>声明の「認定」の範囲（2項目）を開く</summary>
 <ul>
 <li>声明が認定したのは、リーマン予想の記述と証明です。一般化リーマン予想については、声明では認定の対象として書かれていません。</li>
 <li>コミュニティのリポジトリの README は、リーマン予想（Mathlib の RiemannHypothesis）と、ディリクレの L 関数についての一般化の結果を含む5つの定理を、Lean で証明するものとして掲げています。</li>
@@ -325,30 +347,57 @@ main.wrap { padding-top: 32px; }
 </details>
 <h2>まだ確かめられていないこと</h2>
 <p class="slide-claim">確かめられたのは「Lean の上で正しい」ことで、人が読める形の議論や、専門家による数学的な評価は、まだありません。</p>
+<figure class="viz">
+<p class="viz-title">確かめられたことと、まだのこと</p>
+<p class="viz-sub">本人の注記、Lean 側の声明、コミュニティの README より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 220" role="img" aria-label="確かめられたことと、まだのこと。確かめられた：記述が正しい、コンパイルできる、Mathlib の記述と一致する、証明が検査を通る。まだ：人が読める証明（25万ページ超）、考え方の説明、専門家の数学的な評価、読むための整理（進行中）。">
+<rect class="box-key" x="20.0" y="20.0" width="408.0" height="180" rx="6"><title>確かめられた</title></rect>
+<text class="t-number" x="224.0" y="54.0" text-anchor="middle">確かめられた</text>
+<text class="t-small t-muted" x="224.0" y="78.0" text-anchor="middle">Lean の上で</text>
+<text class="t-small" x="38.0" y="110.0" text-anchor="start">記述が正しい</text>
+<text class="t-small" x="38.0" y="134.0" text-anchor="start">コンパイルできる</text>
+<text class="t-small" x="38.0" y="158.0" text-anchor="start">Mathlib の記述と一致する</text>
+<text class="t-small" x="38.0" y="182.0" text-anchor="start">証明が検査を通る</text>
+<rect class="box" x="452.0" y="20.0" width="408.0" height="180" rx="6"><title>まだ</title></rect>
+<text class="t-number" x="656.0" y="54.0" text-anchor="middle">まだ</text>
+<text class="t-small t-muted" x="656.0" y="78.0" text-anchor="middle">人と数学の側で</text>
+<text class="t-small" x="470.0" y="110.0" text-anchor="start">人が読める証明（25万ページ超）</text>
+<text class="t-small" x="470.0" y="134.0" text-anchor="start">考え方の説明</text>
+<text class="t-small" x="470.0" y="158.0" text-anchor="start">専門家の数学的な評価</text>
+<text class="t-small" x="470.0" y="182.0" text-anchor="start">読むための整理（進行中）</text>
+</svg>
+</div>
+<figcaption>確かめられたのは「Lean の上で正しい」ことです。本稿は、コードそのものを動かして確かめてはいません。</figcaption>
+</figure>
+<details class="slide-detail"><summary>人が読める証明がない・考え方の説明がこれから・読むための整理は進行中・本稿が確かめた範囲を開く</summary>
 <ul>
 <li>人が読める証明がない：本人は、読める文書を作ると250,000ページ以上になったと脚注に書き、公開は Lean のみにしたと説明しています。</li>
 <li>考え方の説明がこれから：本人は、これから理解を深めて説明し、簡略化する意向を書いています。声明も、数学の側の活動を待つと結んでいます。</li>
 <li>読むための整理は進行中：コミュニティは、読みやすさと、手元で動かせる軽さを目標に、コードを整理しています。11月25日に約30万行の版に移りました。</li>
 <li>本稿が確かめた範囲：本人の注記、Lean 側の声明、コミュニティのリポジトリの README です。コードそのものを動かして確かめてはいません。</li>
 </ul>
+</details>
 <h2>別の成果との区別</h2>
 <p class="slide-claim">Anthropic は先に、リーマン予想そのものではなく、ゼロ点の割合の下限を41.6%から67.2%に上げた成果を公表しています。</p>
 <figure class="viz">
 <p class="viz-title">臨界線上のゼロ点の割合の下限（先に公表された別の成果）</p>
 <p class="viz-sub">Anthropic の研究ノートより。単位は%</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 168" role="img" aria-label="臨界線上のゼロ点の割合の下限（先に公表された別の成果）。従来の下限は41.6、Claude による下限は67.2。">
-<text class="t-strong" x="20" y="28">従来の下限</text>
-<rect class="bar-old" x="20" y="38" width="396.2" height="28" rx="4"><title>従来の下限：41.6</title></rect>
-<text class="t-strong" x="426.2" y="58">41.6</text>
-<text class="t-strong" x="20" y="92">Claude による下限</text>
-<rect class="bar-2" x="20" y="102" width="640.0" height="28" rx="4"><title>Claude による下限：67.2</title></rect>
-<text class="t-strong" x="670.0" y="122">67.2</text>
+<svg class="viz-wide" viewBox="0 0 880 138" role="img" aria-label="臨界線上のゼロ点の割合の下限（先に公表された別の成果）。従来の下限は41.6%、Claude による下限は67.2%。">
+<text class="t-strong" x="20" y="26">従来の下限</text>
+<rect class="bar-old" x="20" y="35" width="249.6" height="22" rx="4"><title>従来の下限：41.6%</title></rect>
+<text class="t-strong" x="279.6" y="52">41.6%</text>
+<text class="t-strong" x="20" y="84">Claude による下限</text>
+<rect class="bar" x="20" y="93" width="403.2" height="22" rx="4"><title>Claude による下限：67.2%</title></rect>
+<text class="t-strong" x="433.2" y="110">67.2%</text>
 </svg>
 </div>
-<figcaption>この成果はリーマン予想の証明ではなく、ノート自身も、この技術では予想の証明に至るとは期待しないと書いています。</figcaption>
+<figcaption>この成果はリーマン予想の証明ではなく、ノート自身も、この技術では予想の証明に至るとは期待しない、と書いています。</figcaption>
 </figure>
+<details class="slide-detail"><summary>別の成果の位置づけ・今回の主張との関係を開く</summary>
 <div class="cards"><div class="card"><h4>別の成果の位置づけ</h4><p>Anthropic の研究ノートは、非公開の研究用の Claude が「リーマン予想に本気で挑戦して」と頼まれた中で、副産物として下限を上げたと書いています。Anthropic の数学者2人が論文を検証し、専門家2人にも見てもらったとしています。</p></div><div class="card"><h4>今回の主張との関係</h4><p>今回の11月20日の主張は、その研究ノートとは別の、予想そのものの証明です。研究ノートは、予想の証明に至るとは期待していないと書いていましたが、その後の主張はそれと異なる内容です。</p></div></div>
+</details>
 <h2>読むときの注意</h2>
 <ul>
 <li>証明の数学的な中身は読んでいません。Lean 側の「正しい」という認定を、そのまま伝えています。</li>

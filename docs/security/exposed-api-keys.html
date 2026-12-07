@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="スタンフォード大学らが2026年に発表した論文「Keys on Doormats」から、1,000万の公開Webサイトで見つかった有効なAPIキー1,748件、見落とされる理由（ビルドで作られたバンドルの中）、露出が残る期間、通知の効果、勧められる対策を、棒グラフと表で整理する。">
-<title>公開のWebサイトに、使える状態の API キーが残っていた：1,000万サイトの調査「Keys on Doormats」 | Knowledge Space</title>
+<meta name="description" content="1,000万の公開 Web サイトを調べ、使える API キーの露出を示した論文「Keys on Doormats」の内容と、Claude Code の「今後確認しない」が設定ファイルに残す認証情報を、公開リポジトリで調べた GitGuardian の調査（11月）を整理する。">
+<title>公開の場に、使える状態の API キーが残っていた：Web サイト1,000万件の調査「Keys on Doormats」と、AI コーディング支援ツールの設定ファイル | Knowledge Space</title>
 <link rel="icon" href="data:,">
 <style>
 /* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -244,119 +246,214 @@ main.wrap { padding-top: 32px; }
 <div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
 </header>
 <main class="wrap">
-<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>公開のWebサイトに、使える状態の API キーが残っていた：1,000万サイトの調査「Keys on Doormats」</h1><p class="summary">スタンフォード大学らが2026年に発表した論文「Keys on Doormats」から、1,000万の公開Webサイトで見つかった有効なAPIキー1,748件、見落とされる理由（ビルドで作られたバンドルの中）、露出が残る期間、通知の効果、勧められる対策を、棒グラフと表で整理する。</p><p class="meta">初回公開 2026-10-25 ／ 更新日 2026-10-25</p></header><section class="lede">
+<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>公開の場に、使える状態の API キーが残っていた：Web サイト1,000万件の調査「Keys on Doormats」と、AI コーディング支援ツールの設定ファイル</h1><p class="summary">1,000万の公開 Web サイトを調べ、使える API キーの露出を示した論文「Keys on Doormats」の内容と、Claude Code の「今後確認しない」が設定ファイルに残す認証情報を、公開リポジトリで調べた GitGuardian の調査（11月）を整理する。</p><p class="meta">初回公開 2026-10-25 ／ 更新日 2026-12-07</p></header><section class="lede">
 <h2>ひとことで言うと</h2>
-<p>2026年の論文「Keys on Doormats」は、1,000万の公開 Web サイトを調べ、<strong>使える状態の API キー（外部のサービスを使うための認証情報）が、サイトの上にそのまま露出していた</strong>ことを示しました。</p>
-<p>14のサービス（クラウド、決済、メッセージなど）について、有効な認証情報1,748件が、9,804のサイト、5,693のドメインで見つかりました。露出した先には、世界の大手銀行、重要インフラの事業者、公共の安全に関わるシステムが含まれています。</p>
-<p>露出の多くは JavaScript のファイルにあり、うち62%は、ビルドで作られたまとめ済みのファイル（バンドル）の中にだけあって、<strong>ソースコードの検査では見つかりません</strong>。露出は平均で12か月残り、研究者が通知すると、2週間で約半分が取り除かれました。調べたのは14のサービスだけなので、実際の露出は、これより多いと論文は述べています。</p>
+<p>2026年の論文「Keys on Doormats」は、1,000万の公開 Web サイトを調べ、<strong>使える状態の API キー（外部のサービスを使うための認証情報）が、サイトの上にそのまま露出していた</strong>ことを示しました。14のサービスで、有効な認証情報1,748件が確認され、露出の84%は JavaScript のファイルにありました。うち62%は、ビルドで作られたファイルの中にだけあり、ソースコードの検査では見つかりません。</p>
+<p>同じ問題が、AI コーディング支援ツールの設定ファイルにも出ています。Claude Code で「今後確認しない」を選ぶと、承認したコマンドそのものが `.claude/settings.local.json` に保存され、コマンドに含まれる鍵やパスワードも一緒に残ります。GitGuardian は、公開の GitHub で、このファイルから<strong>31,088件の秘密情報（検出時に有効だったのは5,343件）</strong>を確認しました。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">1,000万</p><p class="stat-label">調べた、公開の Web サイトの数</p></div>
-<div class="stat"><p class="stat-value">1,748<small>件</small></p><p class="stat-label">確認できた、有効な認証情報（14のサービス）</p></div>
-<div class="stat"><p class="stat-value">84<small>%</small></p><p class="stat-label">露出が、JavaScript のファイルにあった割合</p></div>
-<div class="stat"><p class="stat-value">約12<small>か月</small></p><p class="stat-label">露出が残る期間の平均</p></div>
-</div>
-
-<h2>どう調べたか</h2>
-<ul>
-<li><strong>対象：</strong>HTTP Archive（Chrome の利用者が多く訪れる Web サイトを集めたデータをもとに、ページの読み込みを記録したもの）の、約1,000万の描画済みの Web サイト。ネットワークの要求や応答、JavaScript などが含まれます。</li>
-<li><strong>検出：</strong>秘密の情報を探すツール（TruffleHog）で、認証情報らしい文字列（候補）を探します。</li>
-<li><strong>確認：</strong>候補は、そのサービスの、利用者のデータを変えない窓口に問い合わせて、有効かどうかを確かめます。確認の方法は、事前に手作業で見直して、安全にしたとしています。</li>
-<li><strong>結果：</strong>約200万の候補のうち、有効と確認できたのは1,748件（0.09%）でした。形が正しい候補の多くは、すでに取り消されたり、更新されたりしていました。</li>
-</ul>
-<p>調べたのは、有効かどうかを確かめられる14のサービス（AWS、Azure、Alibaba、Bitly、Cloudflare、GitHub、Mailchimp、OpenAI、RazorPay、SendGrid、Slack、Stripe、Telegram、Twilio）です。調査の時点で有効だったものだけを数えるため、論文は、結果を実際の露出の<strong>下限</strong>としています。</p>
-
-<h2>何が見つかったか</h2>
-<ul>
-<li>有効な認証情報1,748件が、9,804のサイト、5,693のドメインにありました。AWS の認証情報は、有効な露出全体の16%超で、4,693のサイトにありました。</li>
-<li>人気の高いサイトにもありました。Tranco の上位500のサイトにも、有効な認証情報が見つかっています。</li>
-<li>組織の種類は、世界の大手銀行（国際的に重要な銀行）、重要インフラの事業者、公共の安全に関わるシステム、医療機関に関わる事例などです（論文は、組織名を伏せています）。</li>
-<li>国別では、露出したドメインのうち、アメリカが20%（世界のドメイン全体では9%）、インドが16%（同5%）でした。</li>
-</ul>
-
-<h2>なぜ見落とされるのか</h2>
-
 <figure class="viz">
-<p class="viz-title">露出が見つかったファイルの種類（1,748件の内訳）</p>
-<p class="viz-sub">論文の第5章より。棒の長さは割合に比例（四捨五入のため、合計は99%）</p>
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">論文「Keys on Doormats」と GitGuardian の調査より</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 130" role="img" aria-label="露出が見つかったファイルの種類は、JavaScriptが84%、HTMLが8%、JSONが7%。">
-<text class="t-strong" x="20" y="30">露出が見つかった場所</text>
-<rect class="bar" x="20" y="42" width="604.8" height="28" rx="4"><title>JavaScript：84%（うち、ビルドで作られたバンドルの中が62%、第三者の資源が16%）</title></rect>
-<rect class="bar-2" x="626.8" y="42" width="57.6" height="28" rx="4"><title>HTML：8%</title></rect>
-<rect class="bar-old" x="686.4" y="42" width="50.4" height="28" rx="4"><title>JSON：7%</title></rect>
-<text class="t-small" x="20" y="92">JavaScript 84%</text>
-<text class="t-small" x="626.8" y="92">HTML 8%</text>
-<text class="t-small" x="686.4" y="112">JSON 7%</text>
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。1,000万：論文が調べた、公開の Web サイト。1,748件：論文が確認した、有効な認証情報（14のサービス）。84%：露出が JavaScript のファイルにあった割合。5,343件：GitGuardian が、設定ファイルで有効と確認した秘密情報。">
+<rect class="box" x="20.0" y="10.0" width="195.0" height="124" rx="6"><title>1,000万</title></rect>
+<text class="t-number" x="36.0" y="46.0">1,000<tspan class="t-small">万</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">論文が調べた、</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">公開の Web サイト</text>
+<rect class="box" x="235.0" y="10.0" width="195.0" height="124" rx="6"><title>1,748件</title></rect>
+<text class="t-number" x="251.0" y="46.0">1,748<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="251.0" y="72.0" text-anchor="start">論文が確認した、</text>
+<text class="t-small" x="251.0" y="90.0" text-anchor="start">有効な認証情報</text>
+<text class="t-small" x="251.0" y="108.0" text-anchor="start">（14のサービス）</text>
+<rect class="box" x="450.0" y="10.0" width="195.0" height="124" rx="6"><title>84%</title></rect>
+<text class="t-number" x="466.0" y="46.0">84<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="466.0" y="72.0" text-anchor="start">露出が JavaScript の</text>
+<text class="t-small" x="466.0" y="90.0" text-anchor="start">ファイルにあった割合</text>
+<rect class="box" x="665.0" y="10.0" width="195.0" height="124" rx="6"><title>5,343件</title></rect>
+<text class="t-number" x="681.0" y="46.0">5,343<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="681.0" y="72.0" text-anchor="start">GitGuardian が、</text>
+<text class="t-small" x="681.0" y="90.0" text-anchor="start">設定ファイルで有効と</text>
+<text class="t-small" x="681.0" y="108.0" text-anchor="start">確認した秘密情報</text>
 </svg>
 </div>
-<figcaption>露出の大半は、JavaScript のファイルにあります。JavaScript の露出のうち62%は、ビルドの道具で作られたバンドルの中にあり、ソースコードの検査では見つかりません。</figcaption>
+<figcaption>1,748件は、論文が調べた14のサービスだけの数です。</figcaption>
 </figure>
 
-<ul>
-<li>ソースコードの中には鍵がなく、<strong>ビルドの結果にだけ現れる</strong>ことがあります。そのため、ソースの検査（静的な解析）では見つからず、本番の Web サイトを動かして調べる検査（動的な解析）が必要になります。</li>
-<li>16%は、外部から読み込む、第三者の資源（外部のスクリプトなど）を通じて広がります。OpenAI の認証情報は、24%が外部の資源にありました。</li>
-<li>5%（478件）は、最初の HTML の応答に、そのまま含まれていました。</li>
-</ul>
 
+<h2>論文の調べ方：1,000万サイトから、有効な鍵を確かめる</h2>
+<p class="slide-claim">約200万の候補のうち、実際に有効だったのは1,748件（0.09%）です。調べた14のサービスだけの数なので、論文は、実際の露出の下限だとしています。</p>
+<figure class="viz">
+<p class="viz-title">論文の調査の流れ</p>
+<p class="viz-sub">Demir ほか「Keys on Doormats」（arXiv 2603.12498、第3版）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 170" role="img" aria-label="論文の調査の流れ。対象（約1,000万の描画済みサイト）、次に検出（TruffleHog で鍵らしい文字列を探す）、次に候補（約200万件）、次に有効の確認（非破壊の問い合わせで1,748件）。">
+<defs><marker id="arrow-exposed-ap-2-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20.0" y="30.0" width="183.0" height="120" rx="6"><title>対象</title></rect>
+<text class="t-strong" x="111.5" y="60.0" text-anchor="middle">対象</text>
+<text class="t-small" x="111.5" y="86.0" text-anchor="middle">約1,000万の</text>
+<text class="t-small" x="111.5" y="104.0" text-anchor="middle">描画済みサイト</text>
+<rect class="box" x="239.0" y="30.0" width="183.0" height="120" rx="6"><title>検出</title></rect>
+<text class="t-strong" x="330.5" y="60.0" text-anchor="middle">検出</text>
+<text class="t-small" x="330.5" y="86.0" text-anchor="middle">TruffleHog で</text>
+<text class="t-small" x="330.5" y="104.0" text-anchor="middle">鍵らしい文字列を探す</text>
+<rect class="box" x="458.0" y="30.0" width="183.0" height="120" rx="6"><title>候補</title></rect>
+<text class="t-strong" x="549.5" y="60.0" text-anchor="middle">候補</text>
+<text class="t-small" x="549.5" y="86.0" text-anchor="middle">約200万件</text>
+<rect class="box-key" x="677.0" y="30.0" width="183.0" height="120" rx="6"><title>有効の確認</title></rect>
+<text class="t-strong" x="768.5" y="60.0" text-anchor="middle">有効の確認</text>
+<text class="t-small" x="768.5" y="86.0" text-anchor="middle">非破壊の問い合わせ</text>
+<text class="t-small" x="768.5" y="104.0" text-anchor="middle">で1,748件</text>
+<line class="arrow" x1="205.0" y1="90.0" x2="235.0" y2="90.0" marker-end="url(#arrow-exposed-ap-2-0)"/>
+<line class="arrow" x1="424.0" y1="90.0" x2="454.0" y2="90.0" marker-end="url(#arrow-exposed-ap-2-0)"/>
+<line class="arrow" x1="643.0" y1="90.0" x2="673.0" y2="90.0" marker-end="url(#arrow-exposed-ap-2-0)"/>
+</svg>
+</div>
+<figcaption>約200万の候補のうち、有効だったのは1,748件（0.09%）でした。調べた14のサービスだけの数なので、論文は実際の露出の下限だとしています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>補足の2項目を開く</summary>
+<ul>
+<li>調べた14のサービス：AWS、Azure、Alibaba、Bitly、Cloudflare、GitHub、Mailchimp、OpenAI、RazorPay、SendGrid、Slack、Stripe、Telegram、Twilio。</li>
+<li>1,748件は、9,804のサイト、5,693のドメインにあった。AWS の認証情報が、有効な露出全体の16%超。人気の高いサイトにもあり、世界の大手銀行、重要インフラの事業者、公共の安全に関わるシステムも含まれる（組織名は伏せられている）。</li>
+</ul>
+</details>
+<h2>なぜ見落とされるのか：ビルドの結果にだけ現れる</h2>
+<p class="slide-claim">露出の大半は、ビルドの過程で入り込み、本番のファイルにだけ現れます。ソースコードの検査では、ソースの中に鍵がないため、見つかりません。</p>
+<figure class="viz">
+<p class="viz-title">露出が見つかったファイルの種類</p>
+<p class="viz-sub">論文より。単位は%（合計は丸めの差で99%）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 190" role="img" aria-label="露出が見つかったファイルの種類。JavaScriptは84%、HTMLは8%、JSONは7%。">
+<rect class="bar" x="20.0" y="40" width="712.7" height="40"><title>JavaScript：84%</title></rect>
+<text class="t-strong" x="376.4" y="108" text-anchor="middle">JavaScript</text>
+<text class="t-small" x="376.4" y="128" text-anchor="middle">84%</text>
+<rect class="bar-2" x="732.7" y="40" width="67.9" height="40"><title>HTML：8%</title></rect>
+<line class="line-thin" x1="766.7" y1="82" x2="766.7" y2="130"/>
+<text class="t-strong" x="766.7" y="148" text-anchor="middle">HTML</text>
+<text class="t-small" x="766.7" y="168" text-anchor="middle">8%</text>
+<rect class="gray" x="800.6" y="40" width="59.4" height="40"><title>JSON：7%</title></rect>
+<text class="t-strong" x="830.3" y="108" text-anchor="middle">JSON</text>
+<text class="t-small" x="830.3" y="128" text-anchor="middle">7%</text>
+</svg>
+</div>
+<figcaption>84%が JavaScript のファイルにありました。そのうち62%はビルドで作られたバンドルの中で、ソースコードの検査では見つかりません。</figcaption>
+</figure>
+<details class="slide-detail"><summary>補足の2項目を開く</summary>
+<ul>
+<li>5%（478件）は、最初の HTML の応答に、そのまま含まれていた。OpenAI の認証情報は、24%が外部の資源にあった。</li>
+<li>論文の結論：ソースの検査ではなく、本番の Web サイトを動かして調べる検査が必要。</li>
+</ul>
+</details>
 <h2>露出はどれくらい残り、通知で変わったか</h2>
-<p>HTTP Archive の9回分の記録で調べたところ、露出が残る期間は平均12か月で、サービスによって差がありました（Slack と Bitly は長く、AWS と Azure は短い）。研究者は、メールで運営者に通知し、取り除くこと（削除）と、無効にすること（取り消し）の両方を勧めました。</p>
-
+<p class="slide-claim">露出は平均12か月残りました。研究者が通知すると、2週間で約半分が取り除かれましたが、6か月後には、再び増えていました。</p>
 <figure class="viz">
-<p class="viz-title">通知のあとの、公開されたままの露出の件数</p>
-<p class="viz-sub">論文の第6章より。棒の長さは件数に比例</p>
+<p class="viz-title">公開されたままの露出の件数（通知の日を起点）</p>
+<p class="viz-sub">論文より。単位は件</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 240" role="img" aria-label="通知の日に1,405件あった公開の露出は、14日後に706件に減り、172日後に1,019件に増えた。">
-<text class="t-strong" x="20" y="44">通知の日</text>
-<rect class="bar-old" x="20" y="54" width="524.5" height="28" rx="4"><title>1,405件</title></rect>
-<text class="t-strong" x="554.5" y="74">1,405件</text>
-
-<text class="t-strong" x="20" y="118">14日後</text>
-<rect class="bar" x="20" y="128" width="263.6" height="28" rx="4"><title>706件（約50%減）</title></rect>
-<text class="t-strong" x="293.6" y="148">706件</text>
-
-<text class="t-strong" x="20" y="192">172日後（約6か月）</text>
-<rect class="bar-2" x="20" y="202" width="380.4" height="28" rx="4"><title>1,019件（再び露出した可能性）</title></rect>
-<text class="t-strong" x="410.4" y="222">1,019件</text>
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="公開されたままの露出の件数（通知の日を起点）。通知の日は1,405件、14日後は706件、172日後（約6か月）は1,019件。">
+<text class="t-strong" x="20" y="26">通知の日</text>
+<rect class="bar-old" x="20" y="35" width="600.0" height="22" rx="4"><title>通知の日：1,405件</title></rect>
+<text class="t-strong" x="630.0" y="52">1,405件</text>
+<text class="t-strong" x="20" y="84">14日後</text>
+<rect class="bar" x="20" y="93" width="301.5" height="22" rx="4"><title>14日後：706件</title></rect>
+<text class="t-strong" x="331.5" y="110">706件</text>
+<text class="t-strong" x="20" y="142">172日後（約6か月）</text>
+<rect class="bar-3" x="20" y="151" width="435.2" height="22" rx="4"><title>172日後（約6か月）：1,019件</title></rect>
+<text class="t-strong" x="465.2" y="168">1,019件</text>
 </svg>
 </div>
-<figcaption>通知の2週間後に、公開されたままの露出は約半分になりました。何もしない場合の、1か月に約10%という減り方を、大きく上回っています。ただし、6か月後には増えていて、論文は、再び露出した可能性が高いとみています。</figcaption>
+<figcaption>通知から2週間で約半分が取り除かれましたが、172日後には再び増えていました。論文は、うっかりの再露出の可能性が高いとみています。</figcaption>
 </figure>
-
+<details class="slide-detail"><summary>削除だけでは足りない・サービスによる差を開く</summary>
+<div class="cards"><div class="card"><h4>削除だけでは足りない</h4><p>削除しても、キャッシュや保存されたページに残り、取り消していない認証情報は取り出せます。取り消しは、削除の約半分（26%）にとどまりました。取り消されていない露出は、865件から660件に減り、取り消しは進んでいます。</p></div><div class="card"><h4>サービスによる差</h4><p>OpenAI は、153件から44件に減り（71%減）、サービス別の平均では47%が取り除かれました。何もしない場合の1か月に約10%を、大きく上回っています。</p></div></div>
+</details>
+<h2>AI コーディング支援ツールの設定ファイルに残る認証情報（11月）</h2>
+<p class="slide-claim">Claude Code で「今後確認しない」を選ぶと、承認したコマンドが、鍵を含めて設定ファイルに保存されます。そのファイルが、公開リポジトリにコミットされる例が見つかりました。</p>
+<figure class="viz">
+<p class="viz-title">認証情報が公開に至る流れ</p>
+<p class="viz-sub">GitGuardian のブログと、Anthropic の公式文書より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 170" role="img" aria-label="認証情報が公開に至る流れ。コマンドを承認（鍵つきのコマンドで「今後確認しない」）、次にファイルに保存（許可の規則としてsettings.local.json に）、次にコミットされる（別の端末や古い複製で公開に至る）。">
+<defs><marker id="arrow-exposed-ap-5-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20.0" y="30.0" width="256.0" height="120" rx="6"><title>コマンドを承認</title></rect>
+<text class="t-strong" x="148.0" y="60.0" text-anchor="middle">コマンドを承認</text>
+<text class="t-small" x="148.0" y="86.0" text-anchor="middle">鍵つきのコマンドで</text>
+<text class="t-small" x="148.0" y="104.0" text-anchor="middle">「今後確認しない」</text>
+<rect class="box" x="312.0" y="30.0" width="256.0" height="120" rx="6"><title>ファイルに保存</title></rect>
+<text class="t-strong" x="440.0" y="60.0" text-anchor="middle">ファイルに保存</text>
+<text class="t-small" x="440.0" y="86.0" text-anchor="middle">許可の規則として</text>
+<text class="t-small" x="440.0" y="104.0" text-anchor="middle">settings.local.json に</text>
+<rect class="box-key" x="604.0" y="30.0" width="256.0" height="120" rx="6"><title>コミットされる</title></rect>
+<text class="t-strong" x="732.0" y="60.0" text-anchor="middle">コミットされる</text>
+<text class="t-small" x="732.0" y="86.0" text-anchor="middle">別の端末や古い複製で</text>
+<text class="t-small" x="732.0" y="104.0" text-anchor="middle">公開に至る</text>
+<line class="arrow" x1="278.0" y1="90.0" x2="308.0" y2="90.0" marker-end="url(#arrow-exposed-ap-5-0)"/>
+<line class="arrow" x1="570.0" y1="90.0" x2="600.0" y2="90.0" marker-end="url(#arrow-exposed-ap-5-0)"/>
+</svg>
+</div>
+<figcaption>このファイルは、作った端末では git の対象から外されますが、リポジトリ自体には除外の記述がありません。GitGuardian は、31,088件のうち5,343件が検出時に有効だったとしています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>GitGuardian の調査・Apiiro の調査（GitGuardian が紹介）・公式文書の記述／GitGuardian が書く、ほかの経路と対策（4項目）を開く</summary>
+<div class="cards"><div class="card"><h4>GitGuardian の調査</h4><p>公開の GitHub で、このファイルから、23,276のリポジトリにある31,088件の秘密情報を確認し、検出時に有効だったのは5,343件（17%）でした。有効なものは、データベースの接続情報や SSH のパスワードが多く、検出の数が多いのは curl の認証ヘッダーです。月ごとの漏えいは、2026年4月の12,535件から、10月の959件へ、92%減っていますが、理由は分かっていません。</p></div><div class="card"><h4>Apiiro の調査（GitGuardian が紹介）</h4><p>Apiiro は、11月5日に分析を公表し、現在のファイルに1,379件、履歴に734件の秘密情報を数えました。GitGuardian によれば、Apiiro は、有効かどうかを確かめていません。2つの数字は、「今ある露出」と「過去に押された全部」という、別の問いに答えています。</p></div><div class="card"><h4>公式文書の記述</h4><p>Anthropic の文書は、このファイルを、個人の1プロジェクトだけの設定とし、作成時に git の対象から外すが、手で作った場合は、自分で .gitignore に加えるよう書いています。</p></div></div>
 <ul>
-<li><strong>削除だけでは足りません。</strong>削除しても、キャッシュや保存されたページに残り、取り消していない認証情報は取り出せます。削除は取り消しの約2倍の割合で行われ（50%と26%）、取り消しが後回しになっていました。</li>
-<li>サービス別の平均では、47%が取り除かれました。OpenAI は、153件から44件に減りました（71%減）。</li>
-<li>6か月後には、取り消されていない露出は865件から660件に減り、取り消しが進んだとしています。一方、削除されていない露出は706件から1,019件に増えました。</li>
+<li>Docker：リポジトリを丸ごとイメージに入れる COPY . . では、git が無視するファイルも入ります。公開の Docker Hub のイメージで、613件の秘密情報（有効は99件）が見つかりました。.dockerignore にも加える必要があります。</li>
+<li>ほかのファイル：CLAUDE.md に6,155件（有効2,537件）、共有の settings.json では、Anthropic 互換のゲートウェイの鍵などが漏れていました。ほかのエージェントの設定ファイルも、MCP サーバーの定義の鍵が漏れています。</li>
+<li>対策の順序：先に、ファイルに入っていた鍵をすべて取り消す（履歴、フォーク、イメージに複製が残るため）。そのうえで、.gitignore と .dockerignore に加え、鍵を含む規則を消す。</li>
+<li>コマンドには、鍵そのものではなく、環境変数の参照を書く。許可は、Bash(curl:*) のように広くせず、狭い前置きにする。</li>
 </ul>
-
+</details>
 <h2>論文が勧める対策</h2>
-<div class="cards">
-<div class="card"><h3>開発者：公開前に検査する</h3><p>ビルドで作られたファイル（バンドル）も含めて、認証情報を検査し、見つかったらビルドを失敗させます。環境変数は、公開してよいものだけを明示して含め、認証情報らしいパターンは、コミットの前の検査で止めます。</p></div>
-<div class="card"><h3>開発者：鍵をクライアントに置かない</h3><p>重要な API は、バックエンドを通して呼びます。本番ではない環境では、別のテスト用の認証情報を使います。</p></div>
-<div class="card"><h3>ツールの開発者：初期設定を安全側にする</h3><p>設定を、クライアントに見せるものと見せないものに分け、宣言のないものは秘密とみなします。ビルドの段階で、バンドルから認証情報を検出します。</p></div>
-<div class="card"><h3>サービスの提供者：権限を絞る</h3><p>権限を最小から始め、短い有効期間と自動の更新を勧めます。クライアント用の鍵は、権限が狭く、回数に制限があり、送信元に縛られ、バックエンドを止めずに取り消せるようにします。</p></div>
+<p class="slide-claim">開発者、ツールの開発者、サービスの提供者に、それぞれ、公開前の検査と、鍵を外に出さない設計を勧めています。</p>
+<figure class="viz">
+<p class="viz-title">論文が勧める対策</p>
+<p class="viz-sub">論文より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 248" role="img" aria-label="論文が勧める対策。鍵を外に出さないから、開発者（バンドルも含めて公開前に検査し、見つかればビルドを失敗させる）、ツールの開発者（宣言のない設定は秘密とみなし、ビルドで検出する）、サービスの提供者（クライアント用の鍵は、権限を狭く、取り消しやすく）。">
+<defs><marker id="arrow-exposed-ap-6-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="20" y="82.0" width="210" height="84" rx="6"><title>鍵を外に出さない</title></rect>
+<text class="t-strong" x="125" y="118.0" text-anchor="middle">鍵を外に出さない</text>
+<text class="t-small" x="125" y="142.0" text-anchor="middle">論文の提言</text>
+<path class="arrow" d="M 232 124.0 C 276 124.0 276 48.0 316 48.0" fill="none" marker-end="url(#arrow-exposed-ap-6-0)"/>
+<rect class="box" x="320" y="18.0" width="540" height="60" rx="6"><title>開発者</title></rect>
+<text class="t-strong" x="338" y="42.0">開発者</text>
+<text class="t-small" x="338" y="64.0">バンドルも含めて公開前に検査し、見つかればビルドを失敗させる</text>
+<path class="arrow" d="M 232 124.0 C 276 124.0 276 124.0 316 124.0" fill="none" marker-end="url(#arrow-exposed-ap-6-0)"/>
+<rect class="box" x="320" y="94.0" width="540" height="60" rx="6"><title>ツールの開発者</title></rect>
+<text class="t-strong" x="338" y="118.0">ツールの開発者</text>
+<text class="t-small" x="338" y="140.0">宣言のない設定は秘密とみなし、ビルドで検出する</text>
+<path class="arrow" d="M 232 124.0 C 276 124.0 276 200.0 316 200.0" fill="none" marker-end="url(#arrow-exposed-ap-6-0)"/>
+<rect class="box" x="320" y="170.0" width="540" height="60" rx="6"><title>サービスの提供者</title></rect>
+<text class="t-strong" x="338" y="194.0">サービスの提供者</text>
+<text class="t-small" x="338" y="216.0">クライアント用の鍵は、権限を狭く、取り消しやすく</text>
+</svg>
 </div>
-
-<div class="note">
-<p><strong>筆者の整理</strong>：論文は、運営者が、公開用と思い込んだ認証情報を、安全だと扱っている例があるとしています。見えないのは、ソースではなく、ビルドの結果です。また、削除しただけでは直らず、取り消して初めて直ります。別のまとめ（国内の情報漏えい）では、JPCERT/CC が、アプリに秘密の鍵や、有効期間の長い認証情報を埋め込まないよう勧めています。この論文は、Web サイトの側で、同じ種類の問題が起きていることを示しています。</p>
-</div>
-
+<figcaption>公開前に、バンドルも含めて検査することと、鍵をクライアントに置かない設計を、立場ごとに勧めています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>開発者へ・ツールの開発者へ・サービスの提供者へを開く</summary>
+<div class="cards"><div class="card"><h4>開発者へ</h4><p>バンドルも含めて、公開前に認証情報を検査し、見つかったらビルドを失敗させる。環境変数は、公開してよいものだけを明示する。鍵をクライアントに置かず、バックエンドを通して API を呼ぶ。本番以外では、別のテスト用の鍵を使う。</p></div><div class="card"><h4>ツールの開発者へ</h4><p>設定を、クライアントに見せるものと見せないものに分け、宣言のないものは秘密とみなす。ビルドの段階で、バンドルから認証情報の形式を検出する。</p></div><div class="card"><h4>サービスの提供者へ</h4><p>権限は最小から始める。長く使える鍵を、クライアントのコードに置かない案内にし、クライアント用とサーバー用で鍵の種類を分ける。クライアント用の鍵は、権限が狭く、回数に制限があり、取り消しやすくする。</p></div></div>
+</details>
+<h2>読むときの注意</h2>
+<ul>
+<li>論文の数字は、論文の本文による自己申告で、結果は実際の露出の下限です。調査の時点で有効だったものだけを数えています。</li>
+<li>GitGuardian は、秘密情報の検出サービスを提供する会社で、調査は同社自身の公表です。検出時に有効と確認できたものだけを「有効」としていますが、第三者による検証は確認していません。</li>
+<li>Apiiro の調査は、原本を読めていません。GitGuardian のブログが紹介する数字（現在のファイルに1,379件、履歴に734件）だけを載せています。報道にある「1,122のリポジトリ」という数字は、原本で確認できていないため、載せていません。</li>
+<li>「今後確認しない」の挙動と、設定ファイルの扱いは、Claude Code の版によって変わりうるため、最新の公式文書を確認してください。</li>
+<li>この記事をまとめた筆者の道具には、Anthropic の AI（Claude Code を含む）が含まれます。評価の言葉は足さず、各社の公表と公式文書を並べています。</li>
+</ul>
 <h2>用語メモ</h2>
 <dl class="terms">
 <dt>API キー（認証情報）</dt><dd>アプリが、外部のサービスを使うときに、自分が正当な利用者だと示すための文字列。</dd>
 <dt>バンドル</dt><dd>ビルドの道具が、たくさんの JavaScript のファイルを、まとめて1つ（または少数）にしたもの。</dd>
-<dt>静的解析</dt><dd>プログラムを動かさずに、ソースコードを調べる検査。</dd>
-<dt>動的解析</dt><dd>実際にプログラムや Web サイトを動かして、調べる検査。</dd>
+<dt>静的解析と動的解析</dt><dd>プログラムを動かさずに調べる検査と、実際に動かして調べる検査。</dd>
 <dt>取り消し（失効）</dt><dd>認証情報を無効にして、使えなくすること。</dd>
+<dt>.gitignore と .dockerignore</dt><dd>git や Docker のイメージの作成で、対象から外すファイルを書く設定。</dd>
 <dt>security.txt</dt><dd>Web サイトが、脆弱性の報告の連絡先を、決まった場所に置く仕組み。</dd>
-<dt>責任ある開示</dt><dd>見つけた問題を、公表する前に、関係者へ知らせる進め方。</dd>
 </dl>
-
 <div class="note">
-<p><strong>この記事について</strong>：2026年10月25日時点の情報です。論文は、2026年9月14日の第3版によります。数字は論文の本文によるもので、論文は、結果を実際の露出の下限としています。内容は、論文をもとに、独自に整理したものです。この記事をまとめた筆者の道具には Anthropic の AI が含まれます。</p>
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です（10月25日に初回公開、12月7日に設定ファイルの露出を追加）。論文は、2026年9月14日の第3版によります。</p>
+<p>内容は、論文、GitGuardian のブログ、Anthropic の公式文書をもとに、独自に整理しました。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-10-25</span>初回公開（調査の方法、見つかった認証情報、見落とされる理由、露出が残る期間と通知の効果、勧められる対策）</li></ul>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>AI コーディング支援ツールの設定ファイル（Claude Code の settings.local.json）に残る認証情報を、GitGuardian と Apiiro の調査から追加。表示をスライドモードに改めた</li><li><span class="date">2026-10-25</span>初回公開（調査の方法、見つかった認証情報、見落とされる理由、露出が残る期間と通知の効果、勧められる対策）</li></ul>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

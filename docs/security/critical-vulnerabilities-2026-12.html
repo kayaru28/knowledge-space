@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -250,11 +252,30 @@ main.wrap { padding-top: 32px; }
 <p>別の事案として、パッケージ管理のサイト <strong>hex.pm</strong> が11月23日に、認証のない要求で任意のコマンドを実行される攻撃を受けました。運営は<strong>20分で修正を配備</strong>しましたが、データベースの読み取りを否定できないとして、利用者にパスワードと2要素認証の再設定を求めています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">9<small>件</small></p><p class="stat-label">CISA の悪用確認カタログに、11月27日〜12月4日に加わった数</p></div>
-<div class="stat"><p class="stat-value">15<small>項目</small></p><p class="stat-label">JPCERT/CC の週報12月2日号（11月22〜28日分）の項目数</p></div>
-<div class="stat"><p class="stat-value">20<small>分</small></p><p class="stat-label">hex.pm が攻撃を確認してから、修正を配備するまでの時間（運営の記述）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">CISA、JPCERT/CC、Hex の公表より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。9件：CISA の悪用確認カタログに、11月27日〜12月4日に加わった数。15項目：JPCERT/CC の週報12月2日号の項目数。20分：hex.pm が攻撃を確認してから、修正を配備するまで。">
+<rect class="box" x="20.0" y="10.0" width="266.6666666666667" height="124" rx="6"><title>9件</title></rect>
+<text class="t-number" x="36.0" y="46.0">9<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">CISA の悪用確認</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">カタログに、11月27日〜</text>
+<text class="t-small" x="36.0" y="108.0" text-anchor="start">12月4日に加わった数</text>
+<rect class="box" x="306.6666666666667" y="10.0" width="266.6666666666667" height="124" rx="6"><title>15項目</title></rect>
+<text class="t-number" x="322.6666666666667" y="46.0">15<tspan class="t-small">項目</tspan></text>
+<text class="t-small" x="322.6666666666667" y="72.0" text-anchor="start">JPCERT/CC の週報</text>
+<text class="t-small" x="322.6666666666667" y="90.0" text-anchor="start">12月2日号の項目数</text>
+<rect class="box" x="593.3333333333334" y="10.0" width="266.6666666666667" height="124" rx="6"><title>20分</title></rect>
+<text class="t-number" x="609.3333333333334" y="46.0">20<tspan class="t-small">分</tspan></text>
+<text class="t-small" x="609.3333333333334" y="72.0" text-anchor="start">hex.pm が攻撃を確認</text>
+<text class="t-small" x="609.3333333333334" y="90.0" text-anchor="start">してから、修正を</text>
+<text class="t-small" x="609.3333333333334" y="108.0" text-anchor="start">配備するまで</text>
+</svg>
 </div>
+<figcaption>20分は、hex.pm の運営が書いた、攻撃の確認から修正の配備までの時間です。</figcaption>
+</figure>
+
 
 <h2>悪用が確認された脆弱性（CISA のカタログ）</h2>
 <p class="slide-claim">11月27日から12月4日に、GeoServer、Drupal、TYPO3、Rejetto HFS、Acronis、Azure API Management、PingIDM の9件が加わりました。</p>
@@ -262,23 +283,24 @@ main.wrap { padding-top: 32px; }
 <p class="viz-title">カタログに加わった件数（追加の日ごと）</p>
 <p class="viz-sub">CISA のカタログの公開データ（2026.12.04 版）より。単位は件</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 296" role="img" aria-label="カタログに加わった件数（追加の日ごと）。11月27日は3、11月30日は2、12月3日は1、12月4日は3。">
-<text class="t-strong" x="20" y="28">11月27日</text>
-<rect class="bar" x="20" y="38" width="640.0" height="28" rx="4"><title>11月27日：3</title></rect>
-<text class="t-strong" x="670.0" y="58">3</text>
-<text class="t-strong" x="20" y="92">11月30日</text>
-<rect class="bar-2" x="20" y="102" width="426.7" height="28" rx="4"><title>11月30日：2</title></rect>
-<text class="t-strong" x="456.7" y="122">2</text>
-<text class="t-strong" x="20" y="156">12月3日</text>
-<rect class="bar-3" x="20" y="166" width="213.3" height="28" rx="4"><title>12月3日：1</title></rect>
-<text class="t-strong" x="243.3" y="186">1</text>
-<text class="t-strong" x="20" y="220">12月4日</text>
-<rect class="bar-old" x="20" y="230" width="640.0" height="28" rx="4"><title>12月4日：3</title></rect>
-<text class="t-strong" x="670.0" y="250">3</text>
+<svg class="viz-wide" viewBox="0 0 880 254" role="img" aria-label="カタログに加わった件数（追加の日ごと）。11月27日は3件、11月30日は2件、12月3日は1件、12月4日は3件。">
+<text class="t-strong" x="20" y="26">11月27日</text>
+<rect class="bar" x="20" y="35" width="600.0" height="22" rx="4"><title>11月27日：3件</title></rect>
+<text class="t-strong" x="630.0" y="52">3件</text>
+<text class="t-strong" x="20" y="84">11月30日</text>
+<rect class="bar" x="20" y="93" width="400.0" height="22" rx="4"><title>11月30日：2件</title></rect>
+<text class="t-strong" x="430.0" y="110">2件</text>
+<text class="t-strong" x="20" y="142">12月3日</text>
+<rect class="bar" x="20" y="151" width="200.0" height="22" rx="4"><title>12月3日：1件</title></rect>
+<text class="t-strong" x="230.0" y="168">1件</text>
+<text class="t-strong" x="20" y="200">12月4日</text>
+<rect class="bar" x="20" y="209" width="600.0" height="22" rx="4"><title>12月4日：3件</title></rect>
+<text class="t-strong" x="630.0" y="226">3件</text>
 </svg>
 </div>
-<figcaption>12月4日の3件は、Azure API Management と Ping Identity の PingIDM の2件で、いずれも期限は12月7日です。</figcaption>
+<figcaption>1週間ほどの間に、4回に分けて合わせて9件が加わりました。製品ごとの内訳と期限は、閉じた解説の表にあります。</figcaption>
 </figure>
+<details class="slide-detail"><summary>Drupal core（SA-CORE-2026-019）・GeoServer・読んでいないもの／値の表を開く</summary>
 <div class="cards"><div class="card"><h4>Drupal core（SA-CORE-2026-019）</h4><p>11月18日に公開された脆弱性（CVE-2026-132165）の修正の後も、特定のインストールの状態にあるサイトで残っていた問題です。開発者は、悪用した攻撃を確認していると書いています。JPCERT/CC の週報も、更新で解決すると書いています。</p></div><div class="card"><h4>GeoServer</h4><p>複数の脆弱性があり、CISA によれば、修正された一部が悪用された可能性があります。開発元の勧告の本文は、本稿では読んでいません。</p></div><div class="card"><h4>読んでいないもの</h4><p>TYPO3、Rejetto HFS、Acronis、Azure API Management、PingIDM は、カタログの項目の記述だけで、各社の勧告は読んでいません。製品の影響の範囲や、修正版の情報は、各社の勧告で確かめる必要があります。</p></div></div>
 <div class="table-wrap">
 <table>
@@ -297,39 +319,38 @@ main.wrap { padding-top: 32px; }
 </tbody>
 </table>
 </div>
+</details>
 <h2>hex.pm への侵入（CVE-2026-129514）</h2>
 <p class="slide-claim">認証のない要求で、Erlang の項（term）形式のデータを復号する処理から、任意のコマンドが実行されました。</p>
 <figure class="viz">
 <p class="viz-title">hex.pm の対応の流れ（11月23日、UTC）</p>
-<p class="viz-sub">Hex の公表より</p>
+<p class="viz-sub">Hex の公表より。23日の分は時刻に比例</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="hex.pm の対応の流れ（11月23日、UTC）。18:16：攻撃の要求が始まる（69件、13分間）。18:27：ファイアウォールの規則で遮断。18:30：修正した版にすべてのサーバーを置き換え。18:49：サーバーが使っていた AWS のアクセスキーを無効化。13:48：CVE-2026-129514 を公開（24日）。">
-<line class="axis" x1="40" y1="105" x2="840" y2="105"/>
-<circle class="mk-found" cx="70.0" cy="105" r="7"><title>18:16：攻撃の要求が始まる（69件、13分間）</title></circle>
-<text class="t-small" x="70.0" y="62" text-anchor="middle">攻撃の要求が始まる</text>
-<text class="t-small" x="70.0" y="78" text-anchor="middle">（69件、13分間）</text>
-<text class="t-small t-muted" x="70.0" y="130" text-anchor="middle">18:16</text>
-<circle class="mk-found" cx="255.0" cy="105" r="7"><title>18:27：ファイアウォールの規則で遮断</title></circle>
-<text class="t-small" x="255.0" y="152" text-anchor="middle">ファイアウォールの規則で遮断</text>
-<text class="t-small t-muted" x="255.0" y="128" text-anchor="middle">18:27</text>
-<circle class="mk-found" cx="440.0" cy="105" r="7"><title>18:30：修正した版にすべてのサーバーを置き換え</title></circle>
-<text class="t-small" x="440.0" y="62" text-anchor="middle">修正した版にすべての</text>
-<text class="t-small" x="440.0" y="78" text-anchor="middle">サーバーを置き換え</text>
-<text class="t-small t-muted" x="440.0" y="130" text-anchor="middle">18:30</text>
-<circle class="mk-found" cx="625.0" cy="105" r="7"><title>18:49：サーバーが使っていた AWS のアクセスキーを無効化</title></circle>
-<text class="t-small" x="625.0" y="152" text-anchor="middle">サーバーが使っていた AWS</text>
-<text class="t-small" x="625.0" y="168" text-anchor="middle">のアクセスキーを無効化</text>
-<text class="t-small t-muted" x="625.0" y="128" text-anchor="middle">18:49</text>
-<circle class="mk-found" cx="810.0" cy="105" r="7"><title>13:48：CVE-2026-129514 を公開（24日）</title></circle>
-<text class="t-small" x="810.0" y="62" text-anchor="middle">CVE-2026-129514</text>
-<text class="t-small" x="810.0" y="78" text-anchor="middle">を公開（24日）</text>
-<text class="t-small t-muted" x="810.0" y="130" text-anchor="middle">13:48</text>
+<svg class="viz-wide" viewBox="0 0 880 220" role="img" aria-label="hex.pm の対応の流れ（11月23日、UTC）。18:16、攻撃が始まる（69件）。18:27、規則で遮断。18:30、修正した版に置き換え。18:49、AWS の鍵を無効化。24日 13:48、CVE を公開。">
+<line class="axis" x1="40" y1="120" x2="840" y2="120"/>
+<rect x="683" y="111" width="14" height="18" class="mask"/>
+<text class="t-small t-muted" x="690" y="125" text-anchor="middle">≈</text>
+<circle class="mk-found" cx="200.0" cy="120" r="7"><title>18:16：攻撃が始まる（69件）</title></circle>
+<text class="t-small t-muted" x="200.0" y="81" text-anchor="middle">18:16</text>
+<text class="t-small" x="200.0" y="98" text-anchor="middle">攻撃が始まる（69件）</text>
+<circle class="mk-announce" cx="316.5" cy="120" r="7"><title>18:27：規則で遮断</title></circle>
+<text class="t-small t-muted" x="316.5" y="152" text-anchor="middle">18:27</text>
+<text class="t-small" x="316.5" y="169" text-anchor="middle">規則で遮断</text>
+<circle class="mk-announce" cx="348.8" cy="120" r="7"><title>18:30：修正した版に置き換え</title></circle>
+<text class="t-small t-muted" x="348.8" y="81" text-anchor="middle">18:30</text>
+<text class="t-small" x="348.8" y="98" text-anchor="middle">修正した版に置き換え</text>
+<circle class="mk-announce" cx="555.9" cy="120" r="7"><title>18:49：AWS の鍵を無効化</title></circle>
+<text class="t-small t-muted" x="555.9" y="152" text-anchor="middle">18:49</text>
+<text class="t-small" x="555.9" y="169" text-anchor="middle">AWS の鍵を無効化</text>
+<circle class="mk-period" cx="750" cy="120" r="7"><title>24日 13:48：CVE を公開</title></circle>
+<text class="t-small t-muted" x="750" y="81" text-anchor="middle">24日 13:48</text>
+<text class="t-small" x="750" y="98" text-anchor="middle">CVE を公開</text>
 </svg>
 </div>
-<figcaption>攻撃は13分間の69件の要求で、運営は最初の誤りの記録から約11分で遮断の規則を入れ、約14分で修正した版に置き換えました。</figcaption>
+<figcaption>攻撃は13分間の69件の要求でした。運営は約11分で遮断の規則を入れ、約14分で修正した版に置き換えました。</figcaption>
 </figure>
+<details class="slide-detail"><summary>分かっていないこと・運営の対応・利用者への案内／攻撃の仕組み（要点）を開く</summary>
 <div class="cards"><div class="card"><h4>分かっていないこと</h4><p>パッケージの不正な変更や、データベースの変更の証拠はなく、攻撃者が侵入を維持した形跡もありません。ただし、データベースの読み取りは記録されないため、メールアドレス、パスワードのハッシュ、API キーのハッシュ、2要素認証の秘密、セッション、監査ログを読まれた可能性は否定できない、と書いています。</p></div><div class="card"><h4>運営の対応</h4><p>サーバーが読めた認証情報（保管先、CDN、メール、データベース、セッションとトークンの署名の鍵）を入れ替えたため、全員がログアウトされました。新しいレジストリの署名の仕組みを作っており、新しいクライアントが近く出ます。</p></div><div class="card"><h4>利用者への案内</h4><p>hex.pm のパスワードを変え、2要素認証を新しく設定し直すこと。新しい署名の仕組みに対応したクライアントが出るまでは、第三者のミラーを使わず、repo.hex.pm からだけ取得すること。Hex を名乗るメールには、リンクの先を確かめること。</p></div></div>
-<details class="slide-detail"><summary>攻撃の仕組み（要点）を開く</summary>
 <ul>
 <li>あるエンドポイントが、認証とルーティングの前に、Erlang の項形式（application/vnd.hex+erlang）の本文を復号していました。復号の関数は、関数と新しい atom は拒否しましたが、マップ（Elixir の構造体）は確かめていませんでした。</li>
 <li>細工した構造体が、後続の処理でエラーを起こし、エラーの記録や整形の処理が、構造体に対して inspect を実行することで、攻撃者が指定した処理が走る、という連鎖です。詳細は Hex の公表に書かれています。</li>
@@ -337,9 +358,47 @@ main.wrap { padding-top: 32px; }
 </details>
 <h2>Joomla の修正（CVE-2026-133347）</h2>
 <p class="slide-claim">Joomla は12月1日に、キャッシュの扱いに起因する PHP オブジェクトインジェクションを修正しました。</p>
+<figure class="viz">
+<p class="viz-title">Joomla の修正の範囲</p>
+<p class="viz-sub">Joomla のセキュリティ情報（12月1日）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 172" role="img" aria-label="Joomla の修正の範囲。影響を受ける版：1.5.0〜5.4.11、6.0.0〜6.2.1。修正した版：5.4.12、6.2.2。回避策：キャッシュのハンドラー、に File 以外を使う。">
+<rect class="box" x="20.0" y="20.0" width="264.0" height="132" rx="6"><title>影響を受ける版</title></rect>
+<text class="t-number" x="152.0" y="54.0" text-anchor="middle">影響を受ける版</text>
+<text class="t-small" x="38.0" y="110.0" text-anchor="start">1.5.0〜5.4.11</text>
+<text class="t-small" x="38.0" y="134.0" text-anchor="start">6.0.0〜6.2.1</text>
+<rect class="box-key" x="308.0" y="20.0" width="264.0" height="132" rx="6"><title>修正した版</title></rect>
+<text class="t-number" x="440.0" y="54.0" text-anchor="middle">修正した版</text>
+<text class="t-small" x="326.0" y="110.0" text-anchor="start">5.4.12</text>
+<text class="t-small" x="326.0" y="134.0" text-anchor="start">6.2.2</text>
+<rect class="box" x="596.0" y="20.0" width="264.0" height="132" rx="6"><title>回避策</title></rect>
+<text class="t-number" x="728.0" y="54.0" text-anchor="middle">回避策</text>
+<text class="t-small" x="614.0" y="110.0" text-anchor="start">キャッシュのハンドラー</text>
+<text class="t-small" x="614.0" y="134.0" text-anchor="start">に File 以外を使う</text>
+</svg>
+</div>
+<figcaption>キャッシュの扱いに起因する PHP オブジェクトインジェクションの修正です。11月24日にも別の脆弱性が直されており、1週間ほどで再度の更新になりました。</figcaption>
+</figure>
+<details class="slide-detail"><summary>内容・影響を受けるもの・回避策・直前の更新を開く</summary>
 <div class="cards"><div class="card"><h4>内容</h4><p>ファイルキャッシュの保管処理が、データの先頭だけでなく、保護用のヘッダーのすべての出現を取り除いていたため、PHP オブジェクトを注入される経路が生じました。Joomla は、影響を Critical、深刻度と可能性を Moderate と評価しています。</p></div><div class="card"><h4>影響を受けるもの</h4><p>Joomla! CMS の 1.5.0〜5.4.11 と 6.0.0〜6.2.1。5.4.12 と 6.2.2 で修正されました。</p></div><div class="card"><h4>回避策</h4><p>キャッシュのハンドラーに「File」以外を使うこと（全体設定で変更）。</p></div><div class="card"><h4>直前の更新</h4><p>11月24日にも、Web サービスのエンドポイントでの権限確認の不備（CVE-2026-120653）が修正されており、1週間ほどで再度の更新になりました。</p></div></div>
+</details>
 <h2>JPCERT/CC の週報（12月2日号）の項目</h2>
 <p class="slide-claim">週報12月2日号（11月22日〜28日分）は、14の脆弱性の項目と、1件の報告書の公開を載せています。</p>
+<figure class="viz">
+<p class="viz-title">週報の14の脆弱性の項目のうち、悪用の確認を書いた項目</p>
+<p class="viz-sub">JPCERT/CC の週報12月2日号（11月22〜28日分）より。単位は項目</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 150" role="img" aria-label="週報の14の脆弱性の項目のうち、悪用の確認を書いた項目。悪用を確認は3項目、更新で解決の案内は11項目。">
+<rect class="bar-3" x="20.0" y="40" width="180.0" height="40"><title>悪用を確認：3項目</title></rect>
+<text class="t-strong" x="110.0" y="108" text-anchor="middle">悪用を確認</text>
+<text class="t-small" x="110.0" y="128" text-anchor="middle">3項目</text>
+<rect class="gray" x="200.0" y="40" width="660.0" height="40"><title>更新で解決の案内：11項目</title></rect>
+<text class="t-strong" x="530.0" y="108" text-anchor="middle">更新で解決の案内</text>
+<text class="t-small" x="530.0" y="128" text-anchor="middle">11項目</text>
+</svg>
+</div>
+<figcaption>悪用の確認を書いたのは、GeoServer、Drupal core、Hex.pm の3項目です。残る11項目は、更新で解決するという案内です。15項目めは報告書の公開です。</figcaption>
+</figure>
 <details class="slide-detail"><summary>週報の15項目の一覧を開く</summary>
 <ul>
 <li>1. GeoServer（複数の脆弱性）　2. Drupal core　3. Jenkins のプラグイン　4. Mozilla 製品（Firefox、Firefox ESR、Thunderbird）　5. Apache Tomcat　6. OpenSSL　7. VMware 製品　8. ASUS 製品　9. Adobe 製品　10. Hex.pm　11. Ghostscript（解放済みメモリの使用）　12. Elastic 製品　13. Google Chrome（不適切な入力検証）　14. HPE 製品</li>

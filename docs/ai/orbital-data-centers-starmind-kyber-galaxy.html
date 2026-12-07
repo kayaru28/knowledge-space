@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -250,38 +252,57 @@ main.wrap { padding-top: 32px; }
 <p>12月1日には NVIDIA が、SpaceX と共同で設計した宇宙向けの計算基盤「<strong>Kyber Galaxy</strong>」を発表しました。地上の Vera Rubin NVL72 と同じ計算の密度を、約3分の1の大きさで実現するとしていますが、価格や打ち上げ日は発表文に書かれていません。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">100<small>万基</small></p><p class="stat-label">FCC が承認した Starmind の最大の数</p></div>
-<div class="stat"><p class="stat-value">2040<small>年11月25日</small></p><p class="stat-label">全数を打ち上げる期限（途中の期限が2033・2035・2038年にある）</p></div>
-<div class="stat"><p class="stat-value">72<small>GPU</small></p><p class="stat-label">Kyber Galaxy が1つの系に束ねる Rubin GPU の数（Vera CPU は36）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">FCC の命令文（DA 26-1273）と NVIDIA の発表文より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。100万基：FCC が承認したStarmind の最大の数。2040年11月25日：全数を打ち上げる期限（途中の期限が2033・2035・2038年に）。72GPU：Kyber Galaxy が束ねるRubin GPU の数（Vera CPU は36）。">
+<rect class="box" x="20.0" y="10.0" width="266.6666666666667" height="124" rx="6"><title>100万基</title></rect>
+<text class="t-number" x="36.0" y="46.0">100<tspan class="t-small">万基</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">FCC が承認した</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">Starmind の最大の数</text>
+<rect class="box" x="306.6666666666667" y="10.0" width="266.6666666666667" height="124" rx="6"><title>2040年11月25日</title></rect>
+<text class="t-number" x="322.6666666666667" y="46.0">2040<tspan class="t-small">年11月25日</tspan></text>
+<text class="t-small" x="322.6666666666667" y="72.0" text-anchor="start">全数を打ち上げる期限</text>
+<text class="t-small" x="322.6666666666667" y="90.0" text-anchor="start">（途中の期限が2033・</text>
+<text class="t-small" x="322.6666666666667" y="108.0" text-anchor="start">2035・2038年に）</text>
+<rect class="box" x="593.3333333333334" y="10.0" width="266.6666666666667" height="124" rx="6"><title>72GPU</title></rect>
+<text class="t-number" x="609.3333333333334" y="46.0">72<tspan class="t-small">GPU</tspan></text>
+<text class="t-small" x="609.3333333333334" y="72.0" text-anchor="start">Kyber Galaxy が束ねる</text>
+<text class="t-small" x="609.3333333333334" y="90.0" text-anchor="start">Rubin GPU の数</text>
+<text class="t-small" x="609.3333333333334" y="108.0" text-anchor="start">（Vera CPU は36）</text>
+</svg>
 </div>
+<figcaption>100万基は承認した最大の数で、いつ飛ぶかを示すものではありません。</figcaption>
+</figure>
+
 
 <h2>FCC の承認：範囲と条件</h2>
 <p class="slide-claim">FCC が承認したのは、バックアップの通信用の電波の権限と、100万基の配置の期限で、配置は2040年までに分けて求められます。</p>
 <figure class="viz">
 <p class="viz-title">承認の条件になっている配備の期限</p>
-<p class="viz-sub">FCC の命令文（DA 26-1273）より</p>
+<p class="viz-sub">FCC の命令文（DA 26-1273）より。年に比例</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="承認の条件になっている配備の期限。2033年11月25日：1基を配備して運用する。2035年11月25日：承認した数の10%を配備。2038年11月25日：承認した数の50%を配備。2040年11月25日：残りをすべて打ち上げる。">
-<line class="axis" x1="40" y1="105" x2="840" y2="105"/>
-<circle class="mk-found" cx="70.0" cy="105" r="7"><title>2033年11月25日：1基を配備して運用する</title></circle>
-<text class="t-small" x="70.0" y="78" text-anchor="middle">1基を配備して運用する</text>
-<text class="t-small t-muted" x="70.0" y="130" text-anchor="middle">2033年11月25日</text>
-<circle class="mk-found" cx="316.7" cy="105" r="7"><title>2035年11月25日：承認した数の10%を配備</title></circle>
-<text class="t-small" x="316.7" y="152" text-anchor="middle">承認した数の10%を配備</text>
-<text class="t-small t-muted" x="316.7" y="128" text-anchor="middle">2035年11月25日</text>
-<circle class="mk-found" cx="563.3" cy="105" r="7"><title>2038年11月25日：承認した数の50%を配備</title></circle>
-<text class="t-small" x="563.3" y="78" text-anchor="middle">承認した数の50%を配備</text>
-<text class="t-small t-muted" x="563.3" y="130" text-anchor="middle">2038年11月25日</text>
-<circle class="mk-found" cx="810.0" cy="105" r="7"><title>2040年11月25日：残りをすべて打ち上げる</title></circle>
-<text class="t-small" x="810.0" y="152" text-anchor="middle">残りをすべて打ち上げる</text>
-<text class="t-small t-muted" x="810.0" y="128" text-anchor="middle">2040年11月25日</text>
+<svg class="viz-wide" viewBox="0 0 880 220" role="img" aria-label="承認の条件になっている配備の期限。2033年11月25日、1基を配備して運用。2035年11月25日、承認した数の10%。2038年11月25日、承認した数の50%。2040年11月25日、残りをすべて打ち上げ。">
+<line class="axis" x1="40" y1="120" x2="840" y2="120"/>
+<circle class="mk-found" cx="205.4" cy="120" r="7"><title>2033年11月25日：1基を配備して運用</title></circle>
+<text class="t-small t-muted" x="205.4" y="81" text-anchor="middle">2033年11月25日</text>
+<text class="t-small" x="205.4" y="98" text-anchor="middle">1基を配備して運用</text>
+<circle class="mk-found" cx="360.9" cy="120" r="7"><title>2035年11月25日：承認した数の10%</title></circle>
+<text class="t-small t-muted" x="360.9" y="152" text-anchor="middle">2035年11月25日</text>
+<text class="t-small" x="360.9" y="169" text-anchor="middle">承認した数の10%</text>
+<circle class="mk-found" cx="594.3" cy="120" r="7"><title>2038年11月25日：承認した数の50%</title></circle>
+<text class="t-small t-muted" x="594.3" y="81" text-anchor="middle">2038年11月25日</text>
+<text class="t-small" x="594.3" y="98" text-anchor="middle">承認した数の50%</text>
+<circle class="mk-announce" cx="750.0" cy="120" r="7"><title>2040年11月25日：残りをすべて打ち上げ</title></circle>
+<text class="t-small t-muted" x="750.0" y="152" text-anchor="middle">2040年11月25日</text>
+<text class="t-small" x="750.0" y="169" text-anchor="middle">残りをすべて打ち上げ</text>
 </svg>
 </div>
 <figcaption>期限までに配備できなければ、承認は無効になります。ライセンスの期間は、最初の1基が運用に入った日から15年です。</figcaption>
 </figure>
+<details class="slide-detail"><summary>承認の範囲・保留と追加の条件・退けられた異議／高度の帯と、宇宙ごみ対策の線引き（2項目）を開く</summary>
 <div class="cards"><div class="card"><h4>承認の範囲</h4><p>100万基の衛星が、高度500〜1,002 kmの軌道（各層は幅50 km）にあるものとして承認されました。通信は、主に光の衛星間リンクで行い、電波（Ka帯）は、光のリンクが故障した場合のバックアップの管制用だけに、他の利用者を妨げない・保護を求めない条件で認められました。</p></div><div class="card"><h4>保留と追加の条件</h4><p>高度600 kmを超える衛星の宇宙ごみ対策は、計画が足りないとして、配備の前に変更の申請を出すことが条件になりました。大気圏に再突入させない廃棄の免除の求めは、判断が保留されました。半年ごとに、接近の回数や廃棄した数などを報告する義務もあります。</p></div><div class="card"><h4>退けられた異議</h4><p>Viasat、Amazon の Kuiper Systems、米国天文学会が出していた、承認を拒むべきだという申立ては、退けられました。</p></div></div>
-<details class="slide-detail"><summary>高度の帯と、宇宙ごみ対策の線引き（2項目）を開く</summary>
 <ul>
 <li>命令文に並ぶ6つの高度の帯は、550〜568 km、565〜585 km、686〜718 km、707〜744 km、946〜978 km、967〜1,002 kmです。うち、前の2つは600 km未満で、宇宙ごみ対策の計画が規則に合うと認められ、残り4つは600 kmを超えます。</li>
 <li>再突入による廃棄の免除は、情報が足りないため判断が保留され、再突入させない衛星を展開する前に、改めて申請して説明する必要があります。</li>
@@ -289,39 +310,56 @@ main.wrap { padding-top: 32px; }
 </details>
 <h2>FCC が判断しなかったこと</h2>
 <p class="slide-claim">FCC は、軌道上のデータセンターが事業として成り立つかという点は、自らの役割ではないとして、判断しませんでした。</p>
+<figure class="viz">
+<p class="viz-title">FCC が判断したことと、判断しなかったこと</p>
+<p class="viz-sub">FCC の命令文（DA 26-1273）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="FCC が判断したことと、判断しなかったこと。判断した：衛星を打ち上げて、運用してよいこと、（配備の期限つき）。判断しなかった：事業として成り立つか、電波以外の影響（NEPA など）、打ち上げの方法と時期。">
+<rect class="box-key" x="20.0" y="20.0" width="408.0" height="156" rx="6"><title>判断した</title></rect>
+<text class="t-number" x="224.0" y="54.0" text-anchor="middle">判断した</text>
+<text class="t-small t-muted" x="224.0" y="78.0" text-anchor="middle">電波の権限</text>
+<text class="t-small" x="38.0" y="110.0" text-anchor="start">衛星を打ち上げて</text>
+<text class="t-small" x="38.0" y="134.0" text-anchor="start">運用してよいこと</text>
+<text class="t-small" x="38.0" y="158.0" text-anchor="start">（配備の期限つき）</text>
+<rect class="box" x="452.0" y="20.0" width="408.0" height="156" rx="6"><title>判断しなかった</title></rect>
+<text class="t-number" x="656.0" y="54.0" text-anchor="middle">判断しなかった</text>
+<text class="t-small t-muted" x="656.0" y="78.0" text-anchor="middle">役割の外とした</text>
+<text class="t-small" x="470.0" y="110.0" text-anchor="start">事業として成り立つか</text>
+<text class="t-small" x="470.0" y="134.0" text-anchor="start">電波以外の影響（NEPA など）</text>
+<text class="t-small" x="470.0" y="158.0" text-anchor="start">打ち上げの方法と時期</text>
+</svg>
+</div>
+<figcaption>承認は、打ち上げて運用してよいという電波の権限です。事業の成否は、政府が民間に代わって判断しない、と命令文は書いています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>事業としての実現性・電波以外の影響・承認の性格を開く</summary>
 <div class="cards"><div class="card"><h4>事業としての実現性</h4><p>「データセンターは不要だ」「経済的に成り立たない」という意見に対して、命令文は、事業の成否の判断を民間の事業者に代わって政府が行うことは、しないと書いています。</p></div><div class="card"><h4>電波以外の影響</h4><p>環境への影響（NEPA）の審査を求める主張は退けられ、再突入による大気への影響などは、「記録の上で裏づけがなく、推測」と書かれました。電波の運用に由来しない影響は、FCC の審査の対象外だという立場です。</p></div><div class="card"><h4>承認の性格</h4><p>承認は、衛星を打ち上げて運用してよいという電波の権限で、100万基がいつ飛ぶかを示すものではありません。打ち上げの方法や時期は、命令文には書かれていません。</p></div></div>
+</details>
 <h2>NVIDIA の Kyber Galaxy</h2>
 <p class="slide-claim">Kyber Galaxy は、Vera Rubin NVL72 を宇宙で使える形にしたもので、SpaceX と共同で設計し、参照の設計として公開する、と NVIDIA は書いています。</p>
 <figure class="viz">
-<p class="viz-title">Kyber Galaxy の特徴（NVIDIA の記述）</p>
+<p class="viz-title">Kyber Galaxy の構成（NVIDIA の記述）</p>
 <p class="viz-sub">NVIDIA の発表文（2026年12月1日）より</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 200" role="img" aria-label="Kyber Galaxy の特徴（NVIDIA の記述）。計算：72個の Rubin GPU と 36個の Vera CPU を NVLink で一つに、宇宙向けの作り：放射線への耐性、 誤作動からの回復、 ガスの少ない材料、電力と冷却：太陽光だけで動き、 液冷の経路と展開式の 放熱板で熱を逃がす、ソフトウェア：CUDA を共通にし、 GeoNeMo、cuGeo、cuRF で地理空間の AI。">
-<rect class="box" x="20" y="30" width="195" height="140" rx="6"><title>計算</title></rect>
-<text class="t-strong" x="117.5" y="58" text-anchor="middle">計算</text>
-<text class="t-small" x="117.5" y="86" text-anchor="middle">72個の Rubin GPU と</text>
-<text class="t-small" x="117.5" y="104" text-anchor="middle">36個の Vera CPU を</text>
-<text class="t-small" x="117.5" y="122" text-anchor="middle">NVLink で一つに</text>
-<rect class="box" x="235" y="30" width="195" height="140" rx="6"><title>宇宙向けの作り</title></rect>
-<text class="t-strong" x="332.5" y="58" text-anchor="middle">宇宙向けの作り</text>
-<text class="t-small" x="332.5" y="86" text-anchor="middle">放射線への耐性、</text>
-<text class="t-small" x="332.5" y="104" text-anchor="middle">誤作動からの回復、</text>
-<text class="t-small" x="332.5" y="122" text-anchor="middle">ガスの少ない材料</text>
-<rect class="box" x="450" y="30" width="195" height="140" rx="6"><title>電力と冷却</title></rect>
-<text class="t-strong" x="547.5" y="58" text-anchor="middle">電力と冷却</text>
-<text class="t-small" x="547.5" y="86" text-anchor="middle">太陽光だけで動き、</text>
-<text class="t-small" x="547.5" y="104" text-anchor="middle">液冷の経路と展開式の</text>
-<text class="t-small" x="547.5" y="122" text-anchor="middle">放熱板で熱を逃がす</text>
-<rect class="box" x="665" y="30" width="195" height="140" rx="6"><title>ソフトウェア</title></rect>
-<text class="t-strong" x="762.5" y="58" text-anchor="middle">ソフトウェア</text>
-<text class="t-small" x="762.5" y="86" text-anchor="middle">CUDA を共通にし、</text>
-<text class="t-small" x="762.5" y="104" text-anchor="middle">GeoNeMo、cuGeo、cuRF</text>
-<text class="t-small" x="762.5" y="122" text-anchor="middle">で地理空間の AI</text>
+<svg class="viz-wide" viewBox="0 0 880 278" role="img" aria-label="Kyber Galaxy の構成（NVIDIA の記述）。上から、ソフトウェア（CUDA を共通にし、GeoNeMo などで地理空間の AI）、計算（72個の Rubin GPU と36個の Vera CPU を NVLink で1つに）、電力と冷却（太陽光だけで動き、液冷と展開式の放熱板で熱を逃がす）、宇宙向けの作り（放射線への耐性、誤作動からの回復、ガスの少ない材料）。">
+<rect class="box" x="120" y="20" width="640" height="50" rx="6"><title>ソフトウェア</title></rect>
+<text class="t-strong" x="140" y="51">ソフトウェア</text>
+<text class="t-small" x="740" y="51" text-anchor="end">CUDA を共通にし、GeoNeMo などで地理空間の AI</text>
+<rect class="box-key" x="120" y="82" width="640" height="50" rx="6"><title>計算</title></rect>
+<text class="t-strong" x="140" y="113">計算</text>
+<text class="t-small" x="740" y="113" text-anchor="end">72個の Rubin GPU と36個の Vera CPU を NVLink で1つに</text>
+<rect class="box" x="120" y="144" width="640" height="50" rx="6"><title>電力と冷却</title></rect>
+<text class="t-strong" x="140" y="175">電力と冷却</text>
+<text class="t-small" x="740" y="175" text-anchor="end">太陽光だけで動き、液冷と展開式の放熱板で熱を逃がす</text>
+<rect class="box" x="120" y="206" width="640" height="50" rx="6"><title>宇宙向けの作り</title></rect>
+<text class="t-strong" x="140" y="237">宇宙向けの作り</text>
+<text class="t-small" x="740" y="237" text-anchor="end">放射線への耐性、誤作動からの回復、ガスの少ない材料</text>
 </svg>
 </div>
-<figcaption>発表文は、打ち上げの時期、価格、台数を書いていません。製品の多くは「提供できるときに」の扱いと断っています。</figcaption>
+<figcaption>地上の同等の系と同じ計算の密度を、3分の1の大きさで実現する、と書いています。打ち上げの時期、価格、台数は書かれていません。</figcaption>
 </figure>
+<details class="slide-detail"><summary>大きさ・狙い・SpaceX の側の説明を開く</summary>
 <div class="cards"><div class="card"><h4>大きさ</h4><p>地上の同等の系と同じ計算の密度を、3分の1の大きさで実現し、配線のない小型の設計で、衛星への組み込みを簡単にする、と書いています。</p></div><div class="card"><h4>狙い</h4><p>地上のエージェントが使うトークンが増えていること、衛星が集めるデータを機上で処理しきれないことを背景に挙げ、地球の推論の一部と、地球観測データの処理を、宇宙で担う構想です。</p></div><div class="card"><h4>SpaceX の側の説明</h4><p>マスク氏は、「計算を置く経済的に最も魅力的な場所は宇宙になる」と述べ、Starship の完全な再利用が、Starmind の大量の打ち上げの前提だと述べています。これは SpaceX 側の見方です。</p></div></div>
+</details>
 <h2>読むときの注意</h2>
 <ul>
 <li>FCC の命令文は、「承認と保留の組み合わせ（一部承認・一部保留）」です。100万基がすべて打ち上げられるとは限りません。</li>

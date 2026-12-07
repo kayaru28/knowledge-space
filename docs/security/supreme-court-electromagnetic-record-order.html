@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -250,83 +252,121 @@ main.wrap { padding-top: 32px; }
 <p>一方、押収済みのスマートフォンについて、<strong>被疑者にパスコードの入力（ロック解除）だけを求め、データの抽出や記録媒体への記録は捜査機関が行う</strong>前提の許可状は、刑事訴訟法の解釈適用を誤った違法があるとして、令状を取り消し、請求を却下しました。裁判官5人の<strong>全員一致</strong>です。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">2<small>件</small></p><p class="stat-label">同じ日に出された決定の数（令和8年（し）第789号、第797号）</p></div>
-<div class="stat"><p class="stat-value">5<small>人</small></p><p class="stat-label">第一小法廷の裁判官全員の一致</p></div>
-<div class="stat"><p class="stat-value">2<small>つの型</small></p><p class="stat-label">命令が定める提供の方法（記録媒体提出型、電気通信回線型）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">最高裁の決定（令和8年11月30日）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 126" role="img" aria-label="数字で見る。2件：同じ日に出された決定の数。5人：第一小法廷の裁判官全員の一致。2つの型：命令が定める提供の方法。">
+<rect class="box" x="20.0" y="10.0" width="266.6666666666667" height="106" rx="6"><title>2件</title></rect>
+<text class="t-number" x="36.0" y="46.0">2<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">同じ日に出された</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">決定の数</text>
+<rect class="box" x="306.6666666666667" y="10.0" width="266.6666666666667" height="106" rx="6"><title>5人</title></rect>
+<text class="t-number" x="322.6666666666667" y="46.0">5<tspan class="t-small">人</tspan></text>
+<text class="t-small" x="322.6666666666667" y="72.0" text-anchor="start">第一小法廷の</text>
+<text class="t-small" x="322.6666666666667" y="90.0" text-anchor="start">裁判官全員の一致</text>
+<rect class="box" x="593.3333333333334" y="10.0" width="266.6666666666667" height="106" rx="6"><title>2つの型</title></rect>
+<text class="t-number" x="609.3333333333334" y="46.0">2<tspan class="t-small">つの型</tspan></text>
+<text class="t-small" x="609.3333333333334" y="72.0" text-anchor="start">命令が定める</text>
+<text class="t-small" x="609.3333333333334" y="90.0" text-anchor="start">提供の方法</text>
+</svg>
 </div>
+<figcaption>2件は、検察官の請求（第789号）と、司法警察員の請求（第797号）です。</figcaption>
+</figure>
+
 
 <h2>事件の経緯</h2>
 <p class="slide-claim">勾留中の被疑者のスマートフォンについて、ロック解除だけを求める許可状が出され、準抗告は棄却されましたが、最高裁が取り消しました。</p>
 <figure class="viz">
-<p class="viz-title">第789号事件の経過</p>
-<p class="viz-sub">決定の「原決定の認定及び記録」の記載より（令和8年）</p>
+<p class="viz-title">第789号事件の経過（令和8年）</p>
+<p class="viz-sub">決定の「原決定の認定及び記録」の記載より。8月の分は日付に比例</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="第789号事件の経過。8月18日：検察官が許可状を請求。8月19日：裁判官が許可状を発付。8月21日：準抗告を棄却（弁護人が申立て）。11月30日：最高裁が原決定と原々裁判を取り消し、請求を却下。">
-<line class="axis" x1="40" y1="105" x2="840" y2="105"/>
-<circle class="mk-found" cx="70.0" cy="105" r="7"><title>8月18日：検察官が許可状を請求</title></circle>
-<text class="t-small" x="70.0" y="78" text-anchor="middle">検察官が許可状を請求</text>
-<text class="t-small t-muted" x="70.0" y="130" text-anchor="middle">8月18日</text>
-<circle class="mk-found" cx="316.7" cy="105" r="7"><title>8月19日：裁判官が許可状を発付</title></circle>
-<text class="t-small" x="316.7" y="152" text-anchor="middle">裁判官が許可状を発付</text>
-<text class="t-small t-muted" x="316.7" y="128" text-anchor="middle">8月19日</text>
-<circle class="mk-found" cx="563.3" cy="105" r="7"><title>8月21日：準抗告を棄却（弁護人が申立て）</title></circle>
-<text class="t-small" x="563.3" y="62" text-anchor="middle">準抗告を棄却（弁</text>
-<text class="t-small" x="563.3" y="78" text-anchor="middle">護人が申立て）</text>
-<text class="t-small t-muted" x="563.3" y="130" text-anchor="middle">8月21日</text>
-<circle class="mk-found" cx="810.0" cy="105" r="7"><title>11月30日：最高裁が原決定と原々裁判を取り消し、請求を却下</title></circle>
-<text class="t-small" x="810.0" y="152" text-anchor="middle">最高裁が原決定と原々裁判</text>
-<text class="t-small" x="810.0" y="168" text-anchor="middle">を取り消し、請求を却下</text>
-<text class="t-small t-muted" x="810.0" y="128" text-anchor="middle">11月30日</text>
+<svg class="viz-wide" viewBox="0 0 880 220" role="img" aria-label="第789号事件の経過（令和8年）。8月18日、検察官が請求。8月19日、許可状を発付。8月21日、準抗告を棄却。11月30日、最高裁が取り消し。">
+<line class="axis" x1="40" y1="120" x2="840" y2="120"/>
+<rect x="683" y="111" width="14" height="18" class="mask"/>
+<text class="t-small t-muted" x="690" y="125" text-anchor="middle">≈</text>
+<circle class="mk-found" cx="200.0" cy="120" r="7"><title>8月18日：検察官が請求</title></circle>
+<text class="t-small t-muted" x="200.0" y="81" text-anchor="middle">8月18日</text>
+<text class="t-small" x="200.0" y="98" text-anchor="middle">検察官が請求</text>
+<circle class="mk-found" cx="310.0" cy="120" r="7"><title>8月19日：許可状を発付</title></circle>
+<text class="t-small t-muted" x="310.0" y="152" text-anchor="middle">8月19日</text>
+<text class="t-small" x="310.0" y="169" text-anchor="middle">許可状を発付</text>
+<circle class="mk-found" cx="530.0" cy="120" r="7"><title>8月21日：準抗告を棄却</title></circle>
+<text class="t-small t-muted" x="530.0" y="81" text-anchor="middle">8月21日</text>
+<text class="t-small" x="530.0" y="98" text-anchor="middle">準抗告を棄却</text>
+<circle class="mk-announce" cx="750" cy="120" r="7"><title>11月30日：最高裁が取り消し</title></circle>
+<text class="t-small t-muted" x="750" y="152" text-anchor="middle">11月30日</text>
+<text class="t-small" x="750" y="169" text-anchor="middle">最高裁が取り消し</text>
 </svg>
 </div>
-<figcaption>第797号事件も同じ形で、請求が8月24日、許可状の発付が25日、準抗告の棄却が28日です。</figcaption>
+<figcaption>請求から準抗告の棄却まで3日、最高裁の取り消しはその約3か月後でした。第797号事件も同じ形です。</figcaption>
 </figure>
+<details class="slide-detail"><summary>請求の中身・命令の内容・2件の違いを開く</summary>
 <div class="cards"><div class="card"><h4>請求の中身</h4><p>勾留中の被疑者から押収したスマートフォン1台について、全データを抽出して解析する必要があるとして、パスコードを入力してロックを解除する作業だけを被疑者に求め、全データの抽出や記録媒体への記録などは、捜査機関が行う前提で請求されました。</p></div><div class="card"><h4>命令の内容</h4><p>提供させる電磁的記録は「スマートフォン1台に記録されたデータ全て」、提供させる者は申立人、方法は「閲読可能な状態の電磁的記録を記録媒体に記録させ、その記録媒体を提出させる方法」でした。</p></div><div class="card"><h4>2件の違い</h4><p>第789号は検察官の請求、第797号は司法警察員の請求です。理由は同じ内容で、主文も同じです。</p></div></div>
+</details>
 <h2>判断の理由</h2>
 <p class="slide-claim">最高裁は、命じる「提供行為」は命令を受けた本人が履行するのが前提で、捜査機関が代わりに行う形は想定されていないと判断しました。</p>
 <figure class="viz">
 <p class="viz-title">最高裁の判断の筋道</p>
 <p class="viz-sub">決定の理由の要旨</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 200" role="img" aria-label="最高裁の判断の筋道。法の仕組み、次に前提、次に罰則、次に結論。">
-<defs><marker id="arrow-supreme-court-elec-f2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
-<rect class="box" x="20" y="40" width="192" height="120" rx="6"><title>法の仕組み：捜査機関が提供行為を 直接強制できる規定は ない</title></rect>
-<text class="t-strong" x="116.0" y="68" text-anchor="middle">法の仕組み</text>
-<text class="t-small" x="116.0" y="94" text-anchor="middle">捜査機関が提供行為を</text>
-<text class="t-small" x="116.0" y="112" text-anchor="middle">直接強制できる規定は</text>
-<text class="t-small" x="116.0" y="130" text-anchor="middle">ない</text>
-<line class="arrow" x1="214" y1="100" x2="232" y2="100" marker-end="url(#arrow-supreme-court-elec-f2)"/>
-<rect class="box" x="236" y="40" width="192" height="120" rx="6"><title>前提：提供行為は本人が 履行するもので、 捜査機関は行わない</title></rect>
-<text class="t-strong" x="332.0" y="68" text-anchor="middle">前提</text>
-<text class="t-small" x="332.0" y="94" text-anchor="middle">提供行為は本人が</text>
-<text class="t-small" x="332.0" y="112" text-anchor="middle">履行するもので、</text>
-<text class="t-small" x="332.0" y="130" text-anchor="middle">捜査機関は行わない</text>
-<line class="arrow" x1="430" y1="100" x2="448" y2="100" marker-end="url(#arrow-supreme-court-elec-f2)"/>
-<rect class="box" x="452" y="40" width="192" height="120" rx="6"><title>罰則：履行しないと刑罰のため、 明確で履行可能な 内容が必要</title></rect>
-<text class="t-strong" x="548.0" y="68" text-anchor="middle">罰則</text>
-<text class="t-small" x="548.0" y="94" text-anchor="middle">履行しないと刑罰のため、</text>
-<text class="t-small" x="548.0" y="112" text-anchor="middle">明確で履行可能な</text>
-<text class="t-small" x="548.0" y="130" text-anchor="middle">内容が必要</text>
-<line class="arrow" x1="646" y1="100" x2="664" y2="100" marker-end="url(#arrow-supreme-court-elec-f2)"/>
-<rect class="box-key" x="668" y="40" width="192" height="120" rx="6"><title>結論：ロック解除だけを求める 請求は、履行可能と 認められない</title></rect>
-<text class="t-strong" x="764.0" y="68" text-anchor="middle">結論</text>
-<text class="t-small" x="764.0" y="94" text-anchor="middle">ロック解除だけを求める</text>
-<text class="t-small" x="764.0" y="112" text-anchor="middle">請求は、履行可能と</text>
-<text class="t-small" x="764.0" y="130" text-anchor="middle">認められない</text>
+<svg class="viz-wide" viewBox="0 0 880 170" role="img" aria-label="最高裁の判断の筋道。法の仕組み（捜査機関が直接強制する規定はない）、次に前提（提供行為は本人が履行する）、次に罰則（明確で履行可能な内容が必要）、次に結論（ロック解除だけの請求は認められない）。">
+<defs><marker id="arrow-supreme-co-3-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20.0" y="30.0" width="183.0" height="120" rx="6"><title>法の仕組み</title></rect>
+<text class="t-strong" x="111.5" y="60.0" text-anchor="middle">法の仕組み</text>
+<text class="t-small" x="111.5" y="86.0" text-anchor="middle">捜査機関が直接</text>
+<text class="t-small" x="111.5" y="104.0" text-anchor="middle">強制する規定はない</text>
+<rect class="box" x="239.0" y="30.0" width="183.0" height="120" rx="6"><title>前提</title></rect>
+<text class="t-strong" x="330.5" y="60.0" text-anchor="middle">前提</text>
+<text class="t-small" x="330.5" y="86.0" text-anchor="middle">提供行為は</text>
+<text class="t-small" x="330.5" y="104.0" text-anchor="middle">本人が履行する</text>
+<rect class="box" x="458.0" y="30.0" width="183.0" height="120" rx="6"><title>罰則</title></rect>
+<text class="t-strong" x="549.5" y="60.0" text-anchor="middle">罰則</text>
+<text class="t-small" x="549.5" y="86.0" text-anchor="middle">明確で履行可能な</text>
+<text class="t-small" x="549.5" y="104.0" text-anchor="middle">内容が必要</text>
+<rect class="box-key" x="677.0" y="30.0" width="183.0" height="120" rx="6"><title>結論</title></rect>
+<text class="t-strong" x="768.5" y="60.0" text-anchor="middle">結論</text>
+<text class="t-small" x="768.5" y="86.0" text-anchor="middle">ロック解除だけの</text>
+<text class="t-small" x="768.5" y="104.0" text-anchor="middle">請求は認められない</text>
+<line class="arrow" x1="205.0" y1="90.0" x2="235.0" y2="90.0" marker-end="url(#arrow-supreme-co-3-0)"/>
+<line class="arrow" x1="424.0" y1="90.0" x2="454.0" y2="90.0" marker-end="url(#arrow-supreme-co-3-0)"/>
+<line class="arrow" x1="643.0" y1="90.0" x2="673.0" y2="90.0" marker-end="url(#arrow-supreme-co-3-0)"/>
 </svg>
 </div>
 <figcaption>命令に違反すると罰則があるため、本人が何をすべきかが明確で、社会通念上できることでなければならない、というのが核心です。</figcaption>
 </figure>
+<details class="slide-detail"><summary>条文の根拠・事情があっても変わらない・裁判官の審査を開く</summary>
 <div class="cards"><div class="card"><h4>条文の根拠</h4><p>令状の提示に必要な処分や、提供された記録媒体の開封などは認められていますが、提供行為を捜査機関が直接強制する処分を許す規定は設けられていない、と指摘しました。</p></div><div class="card"><h4>事情があっても変わらない</h4><p>被疑者が勾留中であっても、記録媒体を捜査機関がすでに押収していても、前提は変わらない、と書いています。</p></div><div class="card"><h4>裁判官の審査</h4><p>許可状の請求を受けた裁判官は、命令が履行可能かを、捜査機関の提供する疎明資料に基づいて審査しなければならない、としました。</p></div></div>
+</details>
 <h2>合憲とした点と、決定が述べていないこと</h2>
 <p class="slide-claim">制度は、すでに存在する、客観的に特定された記録の提供を間接的に強制するもので、供述を得ようとするものではないから、合憲です。</p>
+<figure class="viz">
+<p class="viz-title">決定が判断したことと、述べていないこと</p>
+<p class="viz-sub">決定の本文より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="決定が判断したことと、述べていないこと。判断した：制度は合憲、ロック解除だけの請求は、履行可能と認められない。述べていない：ロック解除を命じる可否、生体認証による解除、実務への影響。">
+<rect class="box-key" x="20.0" y="20.0" width="408.0" height="156" rx="6"><title>判断した</title></rect>
+<text class="t-number" x="224.0" y="54.0" text-anchor="middle">判断した</text>
+<text class="t-small" x="38.0" y="110.0" text-anchor="start">制度は合憲</text>
+<text class="t-small" x="38.0" y="134.0" text-anchor="start">ロック解除だけの請求は</text>
+<text class="t-small" x="38.0" y="158.0" text-anchor="start">履行可能と認められない</text>
+<rect class="box" x="452.0" y="20.0" width="408.0" height="156" rx="6"><title>述べていない</title></rect>
+<text class="t-number" x="656.0" y="54.0" text-anchor="middle">述べていない</text>
+<text class="t-small" x="470.0" y="110.0" text-anchor="start">ロック解除を命じる可否</text>
+<text class="t-small" x="470.0" y="134.0" text-anchor="start">生体認証による解除</text>
+<text class="t-small" x="470.0" y="158.0" text-anchor="start">実務への影響</text>
+</svg>
+</div>
+<figcaption>制度は、既存の記録の提供を間接的に強制するもので、供述を得ようとするものではないから、憲法38条1項に反しない、としました。</figcaption>
+</figure>
+<details class="slide-detail"><summary>合憲の理由・審理の範囲／補足の3項目を開く</summary>
 <div class="cards"><div class="card"><h4>合憲の理由</h4><p>命令は、既存の記録の提供を罰則で間接的に強制するもので、被処分者の供述を得ようとするものではないとして、憲法38条1項に反しないとしました。昭和32年の大法廷判決の趣旨を引いています。</p></div><div class="card"><h4>審理の範囲</h4><p>ほかの抗告の趣旨は、実質は法令違反の主張で、特別抗告の理由に当たらないとしつつ、職権で調べて取り消しました。</p></div></div>
 <ul>
 <li>「それ以外の手法による提供行為の履行が可能であるという疎明がされていない」ため、とあり、本人がすべての提供行為を行える形の請求を、直ちに否定したものではありません。</li>
 <li>決定は、ロックの解除を命ずること自体の可否や、生体認証による解除などについては、述べていません。</li>
 <li>決定が捜査の実務や、今後の請求にどう影響するかは、決定文には書かれていません。</li>
 </ul>
+</details>
 <h2>読むときの注意</h2>
 <ul>
 <li>決定文の判断部分の要旨を、言い換えて整理しています。解釈や適用は、決定文の全文で確認してください。</li>

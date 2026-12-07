@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="生成 AI で調べる人が半数を超えたというサイバーエージェントの調査、ニュースサイトへの訪問の出どころの変化を示す Chartbeat のデータ、架空の統計が AI や論文に引用された Peec AI の実験から、AI に引用される時代の Web の変化と危うさを図で整理する。">
-<title>AI で調べる時代の Web：検索からの訪問の減少と、AI に引用される数字の危うさ | Knowledge Space</title>
+<meta name="description" content="生成 AI で調べる人が増え、Web サイトへの訪問の流れが変わっている。検索からの訪問の減少（Chartbeat）、AI に引用される数字の危うさ（Peec AI、Trakkr）に加え、Google が Search Console に、AI による概要と AI モードのクリック数・クリック率を加えた変更（12月）を、各社の原本から確かめる。">
+<title>AI で調べる時代の Web：検索からの訪問の減少、AI に引用される数字の危うさ、Search Console の AI 検索の指標 | Knowledge Space</title>
 <link rel="icon" href="data:,">
 <style>
 /* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -244,183 +246,193 @@ main.wrap { padding-top: 32px; }
 <div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
 </header>
 <main class="wrap">
-<header class="page-head"><p class="eyebrow">AI</p><h1>AI で調べる時代の Web：検索からの訪問の減少と、AI に引用される数字の危うさ</h1><p class="summary">生成 AI で調べる人が半数を超えたというサイバーエージェントの調査、ニュースサイトへの訪問の出どころの変化を示す Chartbeat のデータ、架空の統計が AI や論文に引用された Peec AI の実験から、AI に引用される時代の Web の変化と危うさを図で整理する。</p><p class="meta">初回公開 2026-10-22 ／ 更新日 2026-10-31</p></header><section class="lede">
+<header class="page-head"><p class="eyebrow">AI</p><h1>AI で調べる時代の Web：検索からの訪問の減少、AI に引用される数字の危うさ、Search Console の AI 検索の指標</h1><p class="summary">生成 AI で調べる人が増え、Web サイトへの訪問の流れが変わっている。検索からの訪問の減少（Chartbeat）、AI に引用される数字の危うさ（Peec AI、Trakkr）に加え、Google が Search Console に、AI による概要と AI モードのクリック数・クリック率を加えた変更（12月）を、各社の原本から確かめる。</p><p class="meta">初回公開 2026-10-22 ／ 更新日 2026-12-07</p></header><section class="lede">
 <h2>ひとことで言うと</h2>
-<p>調べものに生成 AI を使う人が増え、Web サイトへの訪問の流れが変わっています。サイバーエージェントの調査では、検索の手段として生成 AI を使う人が<strong>初めて半分を超えました</strong>。ニュースサイトの解析を手がける Chartbeat のデータでは、Google 検索から来た閲覧の割合が、2年で約9%から約5%に下がっています。</p>
-<p>一方で、AI に「引用される」ことの危うさを示す実験もあります。Peec AI の研究者は、<strong>すべて架空の統計</strong>を載せたサイトを作りました。Google からは外されましたが、ChatGPT からは7か月で1万回以上の訪問があり、架空の数字が論文や金融機関の投資レポートにまで引用されました。</p>
+<p>調べものに生成 AI を使う人が増え、Web サイトへの訪問の流れが変わっています。サイバーエージェントの調査では、検索の手段として生成 AI を使う人が初めて半分を超えました。Chartbeat のデータでは、ニュースサイトなどの閲覧のうち、Google 検索から来た割合が、2年で約9%から約5%に下がっています。</p>
+<p>一方で、AI に「引用される」ことには、危うさもあります。Peec AI の実験では、すべて架空の統計のサイトが、ChatGPT から7か月で1万回以上の訪問を受け、論文や投資レポートにも引用されました。Trakkr の調査では、AI が引用した統計のうち、元の調査に行き着いたのは<strong>40%</strong>でした。12月には Google が、Search Console の生成 AI のレポートに、<strong>クリック数とクリック率</strong>を加えています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">50<small>%超</small></p><p class="stat-label">検索の手段として生成 AI を使う人（サイバーエージェントの調査、2026年8月期）</p></div>
-<div class="stat"><p class="stat-value">9→5<small>%</small></p><p class="stat-label">ニュースサイトなどの閲覧のうち、Google 検索から来た割合（2024年7月→2026年7月、Chartbeat）</p></div>
-<div class="stat"><p class="stat-value">5<small>万</small></p><p class="stat-label">実験で作った、すべて架空の統計のページ（Peec AI）</p></div>
-<div class="stat"><p class="stat-value">330<small>以上</small></p><p class="stat-label">その架空の統計サイトにリンクしたサイト（7か月後）</p></div>
-</div>
-
-<h2>1. 生成 AI で調べる人が増えた</h2>
-<p>サイバーエージェントの GEO ラボは、「生成AIのユーザー利用実態調査」（2026年8月期）の結果として、検索の手段として生成 AI を使う人の割合が初めて50%を超え、生成 AI が検索エンジンに次ぐ「第二の検索プラットフォーム」になったと発表しました。</p>
-<p>GEO（Generative Engine Optimization）は、AI の答えの中で自社の情報が取り上げられ、引用されるようにする取り組みです。検索エンジンで上位に出るための SEO に対する言葉として使われ始めています。</p>
-
-<h2>2. ニュースサイトへの訪問の出どころが変わった</h2>
-<p>Chartbeat は、ニュースなどのサイト向けの解析サービスの会社です。自社のネットワークの2年分のデータをまとめた報告書で、閲覧（ページビュー）がどこから来たかの割合の変化を示しています。</p>
-
 <figure class="viz">
-<p class="viz-title">閲覧の出どころの割合（2024年7月 → 2026年7月）</p>
-<p class="viz-sub">Chartbeat「The 2026 Publisher Playbook」の紹介ページより。ニュースやメディアのサイトが中心のネットワーク</p>
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">サイバーエージェント、Chartbeat、Trakkr、Google の発表より</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 280" role="img" aria-label="閲覧の出どころの割合の変化。Google検索は約9%から約5%に下がった。ダークソーシャルは7.1%から11.3%、直接の訪問は13.5%から15.9%、サイト内の移動は37.9%から40.4%に上がった。">
-<g class="grid">
-<line x1="260" y1="40" x2="260" y2="236"/><line x1="380" y1="40" x2="380" y2="236"/>
-<line x1="500" y1="40" x2="500" y2="236"/><line x1="620" y1="40" x2="620" y2="236"/>
-<line x1="740" y1="40" x2="740" y2="236"/>
-</g>
-<g class="t-muted t-small" text-anchor="middle">
-<text x="260" y="254">0%</text><text x="380" y="254">10%</text><text x="500" y="254">20%</text><text x="620" y="254">30%</text><text x="740" y="254">40%</text>
-</g>
-
-<text class="t-strong" x="20" y="74">Google 検索</text>
-<line class="axis" x1="320" y1="70" x2="368" y2="70"/>
-<circle class="dot-old" cx="368" cy="70" r="7"><title>2024年7月：約9%</title></circle>
-<circle class="mk-found" cx="320" cy="70" r="8"><title>2026年7月：約5%（2年で約46%の減少）</title></circle>
-<text class="t-small" x="320" y="56" text-anchor="middle">約5%</text>
-<text class="t-small t-muted" x="368" y="92" text-anchor="middle">約9%</text>
-
-<text class="t-strong" x="20" y="124">ダークソーシャル</text>
-<text class="t-small t-muted" x="20" y="140">出どころのわからない共有</text>
-<line class="axis" x1="345" y1="120" x2="396" y2="120"/>
-<circle class="dot-old" cx="345" cy="120" r="7"><title>2024年7月：7.1%</title></circle>
-<circle class="mk-found" cx="396" cy="120" r="8"><title>2026年7月：11.3%</title></circle>
-<text class="t-small" x="396" y="106" text-anchor="middle">11.3%</text>
-<text class="t-small t-muted" x="345" y="142" text-anchor="middle">7.1%</text>
-
-<text class="t-strong" x="20" y="174">直接の訪問</text>
-<line class="axis" x1="422" y1="170" x2="451" y2="170"/>
-<circle class="dot-old" cx="422" cy="170" r="7"><title>2024年7月：13.5%</title></circle>
-<circle class="mk-found" cx="451" cy="170" r="8"><title>2026年7月：15.9%</title></circle>
-<text class="t-small" x="451" y="156" text-anchor="middle">15.9%</text>
-<text class="t-small t-muted" x="422" y="192" text-anchor="middle">13.5%</text>
-
-<text class="t-strong" x="20" y="224">サイト内の移動</text>
-<line class="axis" x1="715" y1="220" x2="745" y2="220"/>
-<circle class="dot-old" cx="715" cy="220" r="7"><title>2024年7月：37.9%</title></circle>
-<circle class="mk-found" cx="745" cy="220" r="8"><title>2026年7月：40.4%</title></circle>
-<text class="t-small" x="745" y="206" text-anchor="middle">40.4%</text>
-<text class="t-small t-muted" x="715" y="242" text-anchor="middle">37.9%</text>
-
-<g transform="translate(560 276)">
-<circle class="dot-old" cx="6" cy="-4" r="6"/><text class="t-small" x="18" y="0">2024年7月</text>
-<circle class="mk-found" cx="126" cy="-4" r="6"/><text class="t-small" x="138" y="0">2026年7月</text>
-</g>
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。50%超：検索の手段として生成 AI を使う人（サイバーエージェント）。9→5%：閲覧のうち Google 検索から来た割合（2024年7月→2026年7月）。40%：AI が引用した統計のうち、元の調査に行き着いた割合。3倍：AI モードの検索の長さ（従来の検索との比較。Google）。">
+<rect class="box" x="20.0" y="10.0" width="195.0" height="124" rx="6"><title>50%超</title></rect>
+<text class="t-number" x="36.0" y="46.0">50<tspan class="t-small">%超</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">検索の手段として</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">生成 AI を使う人</text>
+<text class="t-small" x="36.0" y="108.0" text-anchor="start">（サイバーエージェント）</text>
+<rect class="box" x="235.0" y="10.0" width="195.0" height="124" rx="6"><title>9→5%</title></rect>
+<text class="t-number" x="251.0" y="46.0">9→5<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="251.0" y="72.0" text-anchor="start">閲覧のうち Google 検索</text>
+<text class="t-small" x="251.0" y="90.0" text-anchor="start">から来た割合（2024年</text>
+<text class="t-small" x="251.0" y="108.0" text-anchor="start">7月→2026年7月）</text>
+<rect class="box" x="450.0" y="10.0" width="195.0" height="124" rx="6"><title>40%</title></rect>
+<text class="t-number" x="466.0" y="46.0">40<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="466.0" y="72.0" text-anchor="start">AI が引用した統計の</text>
+<text class="t-small" x="466.0" y="90.0" text-anchor="start">うち、元の調査に</text>
+<text class="t-small" x="466.0" y="108.0" text-anchor="start">行き着いた割合</text>
+<rect class="box" x="665.0" y="10.0" width="195.0" height="124" rx="6"><title>3倍</title></rect>
+<text class="t-number" x="681.0" y="46.0">3<tspan class="t-small">倍</tspan></text>
+<text class="t-small" x="681.0" y="72.0" text-anchor="start">AI モードの検索の長さ</text>
+<text class="t-small" x="681.0" y="90.0" text-anchor="start">（従来の検索との比較。</text>
+<text class="t-small" x="681.0" y="108.0" text-anchor="start">Google）</text>
 </svg>
 </div>
-<figcaption>Google Discover（Google のおすすめ記事の欄）から来た閲覧の割合も、同じ2年で28.4%減りました。常連の読者の月平均の閲覧は149.8億から150.2億とほぼ横ばいで、たまに来る読者は8%、新しい読者は14%減っています。</figcaption>
+<figcaption>50%超は調査の見出しの値で、本文は読めていません。それぞれ、対象と数え方が違います。</figcaption>
 </figure>
 
-<p>Chartbeat の顧客はニュースやメディアのサイトが中心なので、Web 全体を表す数字ではありません。また、紹介ページは、検索の減少の原因を AI と特定してはいません。</p>
 
-<h2>3. AI に引用される数字の危うさ</h2>
-<p>GEO のツールを提供する Peec AI の研究者は、2026年3月に新しいドメインを取り、生成 AI（GPT-4.1）を使って、5万ページの統計のサイトを1日で作りました。SEO や SNS、EC などについて200か国の統計をうたうもので、数字はすべて架空、確かめてもいません。7か月後の結果をまとめた記事が、10月7日に公開されました。</p>
-
-<figure class="viz">
-<p class="viz-title">同じ架空の統計サイトの、Google と ChatGPT での扱い</p>
-<p class="viz-sub">Peec AI の研究者のブログより（本人のツールと、他社の SEO ツールでの集計）</p>
-<div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 250" role="img" aria-label="すべて架空の統計を載せた5万ページのサイトは、Googleではインデックスから外され、表示は1ページあたり5から20回だった。ChatGPTからは7か月で1万回以上の訪問があり、直近30日で約7万2千回、回答のためにページが開かれた。追跡している質問での見え方は、統計サイト大手に次ぐ2位だった。">
-<defs><marker id="arrow-fake-stats" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
-<rect class="box" x="20" y="76" width="270" height="100" rx="8" stroke-dasharray="5 4"/>
-<text class="t-strong" x="155" y="108" text-anchor="middle">すべて架空の統計</text>
-<text x="155" y="132" text-anchor="middle">5万ページ</text>
-<text class="t-small t-muted" x="155" y="154" text-anchor="middle">2026年3月、生成 AI で1日で作成</text>
-
-<line class="arrow" x1="292" y1="110" x2="456" y2="66" marker-end="url(#arrow-fake-stats)"/>
-<line class="arrow" x1="292" y1="146" x2="456" y2="176" marker-end="url(#arrow-fake-stats)"/>
-
-<rect class="box" x="460" y="20" width="400" height="88" rx="8"/>
-<text class="t-strong" x="480" y="48">Google 検索</text>
-<text x="480" y="72">インデックスから外された</text>
-<text class="t-small" x="480" y="94">残ったページの表示も、1ページあたり5〜20回</text>
-
-<rect class="box-key" x="460" y="128" width="400" height="108" rx="8" stroke-width="2.5"/>
-<text class="t-strong" x="480" y="156">ChatGPT</text>
-<text x="480" y="180">7か月で訪問1万回以上</text>
-<text class="t-small" x="480" y="202">直近30日で約7.2万回、回答のためにページを開いた</text>
-<text class="t-small" x="480" y="222">追跡した質問での見え方は、統計サイト大手に次ぐ2位</text>
-</svg>
-</div>
-<figcaption>研究者は、Google で上位に出ることと、AI に取ってこられることは別の問題だと書いています。ChatGPT は質問を自分で言い換えて検索し、候補を並べ替え、いくつかのページを開いて答えの根拠にします。約7.2万回は、利用者への回答中にその場でページを開くためのアクセスで、学習用の収集ではないとしています。</figcaption>
-</figure>
-
-<p>架空の数字は、学術論文、カタールの大手金融グループの投資レポート、インドの経済誌、カナダのインフルエンサー団体の調査レポートに引用されました。330以上のサイトからリンクされ、その中には有名な企業のサイトもあります。リンクのある引用だけが分かっているので、実際はもっと多いと研究者はみています。</p>
-
-<figure class="viz">
-<p class="viz-title">架空の数字が「出典のある数字」になるまで</p>
-<p class="viz-sub">研究者が「引用の洗浄（citation laundering）」と呼ぶ流れ。Peec AI のブログをもとに作成</p>
-<div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 280" role="img" aria-label="引用の洗浄の流れ。架空の統計を、AI検索が取ってきて答えに使う。AIで書いた記事や論文、投資レポートが引用する。すると出典のある数字に見え、次の人や次のAIが使い、AI検索がまた取ってくる。やがて学習データに入るおそれもある。">
-<defs><marker id="arrow-launder" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
-<rect class="box" x="20" y="40" width="220" height="60" rx="6" stroke-dasharray="5 4"/>
-<text class="t-strong" x="130" y="76" text-anchor="middle">架空の統計</text>
-<rect class="box" x="330" y="40" width="220" height="60" rx="6"/>
-<text class="t-strong" x="440" y="66" text-anchor="middle">AI 検索が取ってくる</text>
-<text class="t-small" x="440" y="86" text-anchor="middle">答えの根拠に使う</text>
-<rect class="box" x="640" y="40" width="220" height="60" rx="6"/>
-<text class="t-strong" x="750" y="66" text-anchor="middle">記事・論文・レポート</text>
-<text class="t-small" x="750" y="86" text-anchor="middle">AI で書いた記事などが引用</text>
-<rect class="box-key" x="640" y="190" width="220" height="60" rx="6" stroke-width="2.5"/>
-<text class="t-strong" x="750" y="216" text-anchor="middle">「出典のある数字」</text>
-<text class="t-small" x="750" y="236" text-anchor="middle">信頼できる組織が引用している</text>
-<rect class="box" x="330" y="190" width="220" height="60" rx="6"/>
-<text class="t-strong" x="440" y="216" text-anchor="middle">次の人・次の AI</text>
-<text class="t-small" x="440" y="236" text-anchor="middle">その数字を使う</text>
-<rect class="box" x="20" y="190" width="220" height="60" rx="6" stroke-dasharray="5 4"/>
-<text class="t-strong" x="130" y="216" text-anchor="middle">AI の学習データ</text>
-<text class="t-small" x="130" y="236" text-anchor="middle">入るおそれ（研究者の懸念）</text>
-
-<line class="arrow" x1="242" y1="70" x2="326" y2="70" marker-end="url(#arrow-launder)"/>
-<line class="arrow" x1="552" y1="70" x2="636" y2="70" marker-end="url(#arrow-launder)"/>
-<line class="arrow" x1="750" y1="102" x2="750" y2="186" marker-end="url(#arrow-launder)"/>
-<line class="arrow" x1="638" y1="220" x2="554" y2="220" marker-end="url(#arrow-launder)"/>
-<line class="arrow" x1="440" y1="188" x2="440" y2="104" marker-end="url(#arrow-launder)"/>
-<text class="t-small" x="448" y="150">また取ってくる</text>
-<line class="arrow" x1="328" y1="220" x2="244" y2="220" stroke-dasharray="5 4" marker-end="url(#arrow-launder)"/>
-</svg>
-</div>
-<figcaption>研究者は、この実験は研究として公開したもので、偽の内容を作るための手引きではないと断っています。出典を確かめることを、書き手と研究者の作業の欠かせない一部にするべきだとしています。実験のサイトには現在、注意書きが付いています。</figcaption>
-</figure>
-
-<p>研究者は、確かめて出典をつけた本物の統計のページでも、同じことを試しました。こちらもすぐに、AI で記事を書いているとみられるサイトからリンクされたといいます。AI で記事を書く人が増え、AI は知識のすき間を埋めるために数字を探します。統計のページは、まさに探されているものだというのが研究者の見立てです。</p>
-
-<h2>4. AI が引用する数字は、元の調査までたどれるか（10月31日に追加）</h2>
-<p>Trakkr Research の調査（2026年10月）です。</p>
+<h2>生成 AI で調べる人が増えた（サイバーエージェント）</h2>
+<p class="slide-claim">検索の手段としての生成 AI の利用率が、初めて50%を超えました。</p>
+<details class="slide-detail"><summary>補足の2項目を開く</summary>
 <ul>
-<li>調査：Trakkr Research（2026年10月）が、ChatGPT、Perplexity、Gemini、Claude、Google の AI による概要の5つに、数字を答えるよう求める200の質問をして、答えが引用した統計1,285件を、引用元のページから、その元の出典へ、最大5ページ先までたどった。各 AI の引用した統計から無作為に選んだ標本で、AI の判定を、人が150件で確かめ直している。</li>
-<li>結果：40%は、同じことを言う調査に行き着いた（95%の信頼の範囲は34〜46%）。8%は調査に行き着いたが、数字や、誰に聞いたか、いつ・どこかが変わっていた。40%は、出典が名指しされていても、その数字が書かれていない、鍵がかかっている、なくなっているなどで確かめられなかった。11%は、どのページも数字を繰り返すだけで、調査がどこにもなかった（「ゾンビ統計」）。</li>
-<li>AI ごとの違い：調査に行き着いた割合は、ChatGPT が57%、Perplexity が46%、Google の AI による概要が39%、Gemini と Claude が38%。ChatGPT は、答え1つあたりの統計が1.3件と最も少なく、Claude は6.8件、Gemini は6.2件、Google の AI による概要は4.8件、Perplexity は2.2件。ChatGPT 以外の4つは、範囲が重なり、順位をつけていない。実際の日常の検索（5万2,930件）で Google の AI による概要が出した統計300件でも、出典に行き着いたのは40%で、ほぼ同じだった。</li>
-<li>引用されたページ：AI が引用したページに、その数字が書かれていたのは82%。ただし、元の調査のページだったのは21%で、半数超（54%）は企業のブログ。最初の引用が調査会社や政府のページだと、61〜62%が同じ調査に行き着き、企業のブログは37%、統計のまとめは35%。「引用は、AI が数字をどこで見つけたかを示すもので、数字がどこから来たかではない」という整理。</li>
-<li>調査に行き着いても、17%は途中で変わっていた。数字そのものが変わったのは26%にとどまり、測ったもの（20%）、年（17%）、出典（16%）、誰に聞いたか（14%）、場所（4%）が変わった例が多い。例として、2004年の、15人の女性が健康情報サイトを信頼できないと判断した理由の94%がデザインに関するものだった研究が、20年の間に「すべてのサイトの第一印象の94%はデザインによる」に変わり、Google の AI による概要が事実として述べていた。</li>
-<li>答えの食い違い：5つとも割合を答えた71の質問のうち、28の質問で、4つか5つの異なる数字が返った。</li>
-<li>注意：判定には AI を使い、人が一部を確かめ直した調査で、数字は調査した会社の報告。質問は200で、標本は各 AI で108〜300件。Peec AI の実験が「架空の数字が引用される」ことを示したのに対し、この調査は「実在の質問での答えの数字が、元の調査と合っているか」を測ったもの。</li>
-<li>筆者の道具との関係：調べられた5つの AI の1つ（Claude）は、この記事をまとめた筆者の道具に含まれる Anthropic の AI と同じ会社のもの。</li>
+<li>サイバーエージェントの GEO ラボが、「生成AIのユーザー利用実態調査」（2026年8月期）を実施し、検索エンジンに次ぐ「第二の検索プラットフォーム」になった、と発表した（見出しをインターネットアーカイブの保存版で確認。本文は読めていない）。</li>
+<li>GEO（Generative Engine Optimization）：AI の答えの中で、自社の情報が取り上げられ、引用されるようにする取り組み。検索エンジン向けの SEO に対する言葉。</li>
 </ul>
-
-<div class="note">
-<p><strong>筆者の整理</strong>：AI の答えは、Google の検索順位とは別の仕組みで情報源を選んでいます。サイトを運営する側にとっては、検索からの訪問が減る一方で、AI に取ってこられるかどうかという新しい競争が始まっています。読む側にとっては、AI の答えや AI で書かれた記事に出てくる数字が、元の調査までたどれるかを確かめる必要があります。数字に出典が付いていても、その出典が元の調査とは限りません。</p>
+</details>
+<h2>ニュースサイトへの訪問の出どころが変わった（Chartbeat）</h2>
+<p class="slide-claim">2年間で、Google 検索から来る閲覧の割合は約9%から約5%に下がり、直接の訪問やメッセージアプリ経由が増えました。</p>
+<figure class="viz">
+<p class="viz-title">閲覧の出どころの割合の、2024年7月と2026年7月</p>
+<p class="viz-sub">Chartbeat の2年分のデータ（紹介ページ。2026年10月6日）より。単位は%</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 254" role="img" aria-label="閲覧の出どころの割合の、2024年7月と2026年7月。Google 検索（2024年7月）は約9%、Google 検索（2026年7月）は約5%、ダークソーシャル（2024年7月）は7.1%、ダークソーシャル（2026年7月）は11.3%。">
+<text class="t-strong" x="20" y="26">Google 検索（2024年7月）</text>
+<rect class="bar-old" x="20" y="35" width="450.0" height="22" rx="4"><title>Google 検索（2024年7月）：約9%</title></rect>
+<text class="t-strong" x="480.0" y="52">約9%</text>
+<text class="t-strong" x="20" y="84">Google 検索（2026年7月）</text>
+<rect class="bar" x="20" y="93" width="250.0" height="22" rx="4"><title>Google 検索（2026年7月）：約5%</title></rect>
+<text class="t-strong" x="280.0" y="110">約5%</text>
+<text class="t-strong" x="20" y="142">ダークソーシャル（2024年7月）</text>
+<rect class="bar-old" x="20" y="151" width="355.0" height="22" rx="4"><title>ダークソーシャル（2024年7月）：7.1%</title></rect>
+<text class="t-strong" x="385.0" y="168">7.1%</text>
+<text class="t-strong" x="20" y="200">ダークソーシャル（2026年7月）</text>
+<rect class="bar-2" x="20" y="209" width="565.0" height="22" rx="4"><title>ダークソーシャル（2026年7月）：11.3%</title></rect>
+<text class="t-strong" x="595.0" y="226">11.3%</text>
+</svg>
 </div>
-
+<figcaption>Google 検索から来る閲覧は約9%から約5%に下がり、ダークソーシャル（メッセージアプリなど、出どころの分からない共有）は7.1%から11.3%に増えました。</figcaption>
+</figure>
+<details class="slide-detail"><summary>読者の変化・注意を開く</summary>
+<div class="cards"><div class="card"><h4>読者の変化</h4><p>常連の読者の月平均の閲覧は、149.8億から150.2億でほぼ横ばい。たまに来る読者の閲覧は8%、新しい読者の閲覧は14%減りました。Google Discover の割合も28.4%減りました。</p></div><div class="card"><h4>注意</h4><p>Chartbeat の顧客は、ニュースやメディアのサイトが中心で、Web 全体を表す数字ではありません。検索の減少の原因を AI と特定した記述は、紹介ページにはありません。</p></div></div>
+</details>
+<h2>Google の変更：Search Console に、AI の機能のクリックとクリック率（12月）</h2>
+<p class="slide-claim">Google は、生成 AI のレポートに、クリック数と平均クリック率を加え、AI による概要と AI モードから、どのページに訪問があるかを見られるようにしました。</p>
+<figure class="viz">
+<p class="viz-title">生成 AI のレポートで、どこの数が見られるか</p>
+<p class="viz-sub">Google の Search Central ブログ（12月）とヘルプより</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 170" role="img" aria-label="生成 AI のレポートで、どこの数が見られるか。AI による概要・AI モード（リンクが表示される（表示回数、表示の割合））、次にクリック（表示からサイトへ移る（クリック数、クリック率）今回加わった）、次にサイトのページ（ページ、国、日付、デバイスで分けて見る）。">
+<defs><marker id="arrow-ai-search--4-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20.0" y="30.0" width="256.0" height="120" rx="6"><title>AI による概要・AI モード</title></rect>
+<text class="t-strong" x="148.0" y="60.0" text-anchor="middle">AI による概要・AI モード</text>
+<text class="t-small" x="148.0" y="86.0" text-anchor="middle">リンクが表示される</text>
+<text class="t-small" x="148.0" y="104.0" text-anchor="middle">（表示回数、表示の割合）</text>
+<rect class="box-key" x="312.0" y="30.0" width="256.0" height="120" rx="6"><title>クリック</title></rect>
+<text class="t-strong" x="440.0" y="60.0" text-anchor="middle">クリック</text>
+<text class="t-small" x="440.0" y="86.0" text-anchor="middle">表示からサイトへ移る</text>
+<text class="t-small" x="440.0" y="104.0" text-anchor="middle">（クリック数、クリック率）</text>
+<text class="t-small" x="440.0" y="122.0" text-anchor="middle">今回加わった</text>
+<rect class="box" x="604.0" y="30.0" width="256.0" height="120" rx="6"><title>サイトのページ</title></rect>
+<text class="t-strong" x="732.0" y="60.0" text-anchor="middle">サイトのページ</text>
+<text class="t-small" x="732.0" y="86.0" text-anchor="middle">ページ、国、日付、</text>
+<text class="t-small" x="732.0" y="104.0" text-anchor="middle">デバイスで分けて見る</text>
+<line class="arrow" x1="278.0" y1="90.0" x2="308.0" y2="90.0" marker-end="url(#arrow-ai-search--4-0)"/>
+<line class="arrow" x1="570.0" y1="90.0" x2="600.0" y2="90.0" marker-end="url(#arrow-ai-search--4-0)"/>
+</svg>
+</div>
+<figcaption>今回、クリック数と平均クリック率が加わり、AI による概要と AI モードから、どのページに訪問があるかを見られるようになりました。</figcaption>
+</figure>
+<details class="slide-detail"><summary>見られる単位・Google の見方／このレポートの限界（2項目）を開く</summary>
+<div class="cards"><div class="card"><h4>見られる単位</h4><p>ページ、国、日付、デバイスで分けて見られます。検索の種類（テキスト、画像などのマルチモーダル）でも絞れます。分析情報レポートには、生成 AI の検索での、獲得したインプレッションと、クエリグループごとのインプレッションシェアが加わります。</p></div><div class="card"><h4>Google の見方</h4><p>AI モードの検索は、従来の検索クエリの3倍の長さ。世界の AI モード検索の5件に1件は、音声、画像、ドキュメントを使っています。多くのサイトは、クリックだけでなく、会話の中で、ブランドや情報が共有されることにも価値を見出している、と書いています。</p></div></div>
+<ul>
+<li>インプレッションが十分でないサイトでは、レポートが表示されないことがあります。</li>
+<li>Google が示すのは、自社の機能のデータで、AI の検索全般（ほかの会社の AI）のクリックではありません。数字の読み方や、検索順位との関係は、Google の文書を確かめてください。</li>
+</ul>
+</details>
+<h2>AI に引用される数字の危うさ（Peec AI の実験）</h2>
+<p class="slide-claim">すべて架空の統計のサイトが、Google からは外されたのに、ChatGPT からは7か月で1万回以上の訪問を受け、論文や投資レポートにも引用されました。</p>
+<figure class="viz">
+<p class="viz-title">すべて架空の統計のサイトは、どう扱われたか</p>
+<p class="viz-sub">Peec AI の実験（2026年3月から7か月）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 300" role="img" aria-label="すべて架空の統計のサイトは、どう扱われたか。架空の統計のサイトから、Google（インデックスから外された）、ChatGPT（7か月で1万回以上の訪問）、ほかのサイト（330以上のサイトからリンク）、論文・投資レポートなど（架空の数字が引用された（引用の洗浄））。">
+<defs><marker id="arrow-ai-search--5-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="20" y="108.0" width="210" height="84" rx="6"><title>架空の統計のサイト</title></rect>
+<text class="t-strong" x="125" y="144.0" text-anchor="middle">架空の統計のサイト</text>
+<text class="t-small" x="125" y="168.0" text-anchor="middle">生成 AI で5万ページを1日で作成</text>
+<path class="arrow" d="M 232 150.0 C 276 150.0 276 45.0 316 45.0" fill="none" marker-end="url(#arrow-ai-search--5-0)"/>
+<rect class="box" x="320" y="18.0" width="540" height="54" rx="6"><title>Google</title></rect>
+<text class="t-strong" x="338" y="39.0">Google</text>
+<text class="t-small" x="338" y="61.0">インデックスから外された</text>
+<path class="arrow" d="M 232 150.0 C 276 150.0 276 115.0 316 115.0" fill="none" marker-end="url(#arrow-ai-search--5-0)"/>
+<rect class="box" x="320" y="88.0" width="540" height="54" rx="6"><title>ChatGPT</title></rect>
+<text class="t-strong" x="338" y="109.0">ChatGPT</text>
+<text class="t-small" x="338" y="131.0">7か月で1万回以上の訪問</text>
+<path class="arrow" d="M 232 150.0 C 276 150.0 276 185.0 316 185.0" fill="none" marker-end="url(#arrow-ai-search--5-0)"/>
+<rect class="box" x="320" y="158.0" width="540" height="54" rx="6"><title>ほかのサイト</title></rect>
+<text class="t-strong" x="338" y="179.0">ほかのサイト</text>
+<text class="t-small" x="338" y="201.0">330以上のサイトからリンク</text>
+<path class="arrow" d="M 232 150.0 C 276 150.0 276 255.0 316 255.0" fill="none" marker-end="url(#arrow-ai-search--5-0)"/>
+<rect class="box-key" x="320" y="228.0" width="540" height="54" rx="6"><title>論文・投資レポートなど</title></rect>
+<text class="t-strong" x="338" y="249.0">論文・投資レポートなど</text>
+<text class="t-small" x="338" y="271.0">架空の数字が引用された（引用の洗浄）</text>
+</svg>
+</div>
+<figcaption>Google からは外されたのに、ChatGPT からは訪問を受け、論文や投資レポートに引用されました。研究者は、これを「引用の洗浄」と呼んでいます。</figcaption>
+</figure>
+<details class="slide-detail"><summary>実験・引用の洗浄・研究の位置づけを開く</summary>
+<div class="cards"><div class="card"><h4>実験</h4><p>2026年3月、生成 AI で、5万ページの統計のサイトを1日で作りました。数字はすべて架空です。Google では、インデックスから外され、ChatGPT からは1万回以上の訪問があり、330以上のサイトからリンクされました。</p></div><div class="card"><h4>引用の洗浄</h4><p>架空の数字が、学術論文、カタールの大手金融グループの投資レポート、インドの経済誌、カナダのインフルエンサー団体の調査に引用されました。研究者は、これを「引用の洗浄（citation laundering）」と呼び、次の人や AI が使うおそれを指摘しています。</p></div><div class="card"><h4>研究の位置づけ</h4><p>研究として公開したもので、偽の内容を作るための手引きではない、としています。サイトには、注意書きが付いています。Peec AI は、GEO のツールを提供する会社です。</p></div></div>
+</details>
+<h2>AI が引用する数字は、元の調査までたどれるか（Trakkr）</h2>
+<p class="slide-claim">AI が引用した統計を、元の出典までたどると、同じことを言う調査に行き着いたのは40%で、11%は、調査がどこにもない「ゾンビ統計」でした。</p>
+<figure class="viz">
+<p class="viz-title">AI が引用した統計1,285件を、元の出典へたどった結果</p>
+<p class="viz-sub">Trakkr Research の調査（2026年10月）より。単位は%（合計は丸めの差で99%）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="AI が引用した統計1,285件を、元の出典へたどった結果。調査に行き着いたは40%、確認できずは40%、ゾンビ統計は11%、内容が変わっていたは8%。">
+<rect class="bar" x="20.0" y="40" width="339.4" height="40"><title>調査に行き着いた：40%</title></rect>
+<text class="t-strong" x="189.7" y="108" text-anchor="middle">調査に行き着いた</text>
+<text class="t-small" x="189.7" y="128" text-anchor="middle">40%</text>
+<rect class="gray" x="359.4" y="40" width="339.4" height="40"><title>確認できず：40%</title></rect>
+<text class="t-strong" x="529.1" y="108" text-anchor="middle">確認できず</text>
+<text class="t-small" x="529.1" y="128" text-anchor="middle">40%</text>
+<rect class="bar-3" x="698.8" y="40" width="93.3" height="40"><title>ゾンビ統計：11%</title></rect>
+<text class="t-strong" x="745.4" y="108" text-anchor="middle">ゾンビ統計</text>
+<text class="t-small" x="745.4" y="128" text-anchor="middle">11%</text>
+<rect class="bar-2" x="792.1" y="40" width="67.9" height="40"><title>内容が変わっていた：8%</title></rect>
+<line class="tick" x1="826.1" y1="82" x2="826.1" y2="136"/>
+<text class="t-strong" x="826.1" y="154" text-anchor="middle">内容が変わっていた</text>
+<text class="t-small" x="826.1" y="174" text-anchor="middle">8%</text>
+</svg>
+</div>
+<figcaption>同じことを言う調査に行き着いたのは40%で、11%は調査がどこにもない「ゾンビ統計」でした。ChatGPT、Perplexity、Gemini、Claude、Google の AI による概要を調べています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>AI ごとの違い・引用されたページを開く</summary>
+<div class="cards"><div class="card"><h4>AI ごとの違い</h4><p>調査に行き着いた割合は、ChatGPT が57%、Perplexity が46%、Google の AI による概要が39%、Gemini と Claude が38%。ChatGPT 以外の4つは範囲が重なり、順位をつけていません。</p></div><div class="card"><h4>引用されたページ</h4><p>AI が引用したページに、その数字が書かれていたのは82%。ただし、元の調査のページだったのは21%で、半数超（54%）は企業のブログです。「引用は、AI が数字をどこで見つけたかを示すもので、数字がどこから来たかではない」という整理です。</p></div></div>
+</details>
+<h2>読むときの注意</h2>
+<ul>
+<li>サイバーエージェントの調査は、公式サイトのメンテナンスにより、インターネットアーカイブの保存版で、見出しだけを確認しました。細かい数字は、確認できていないため載せていません。</li>
+<li>Peec AI と Trakkr の調査は、それぞれの会社の報告で、判定に AI を使い、人が一部を確かめ直しています。Trakkr の調査の標本は、各 AI で108〜300件です。</li>
+<li>Chartbeat の数字は、同社の顧客のネットワークのデータで、Web 全体を表すものではありません。</li>
+<li>Search Console の変更は、Google の公式の文書にもとづき、導入の範囲や、データの始まりの日は確認していません。</li>
+<li>Trakkr が調べた5つの AI の1つ（Claude）は、この記事をまとめた筆者の道具に含まれる Anthropic の AI と同じ会社のものです。</li>
+</ul>
 <h2>用語メモ</h2>
 <dl class="terms">
-<dt>SEO</dt><dd>検索エンジンで上位に表示されるようにする取り組み。</dd>
-<dt>GEO</dt><dd>生成 AI の答えの中で取り上げられ、引用されるようにする取り組み。</dd>
-<dt>生成 AI による検索</dt><dd>ChatGPT などに質問し、AI が Web を調べてまとめた答えを受け取る使い方。</dd>
-<dt>ダークソーシャル</dt><dd>メッセージアプリやメールなど、どこから来たかが解析ツールで分からない共有。</dd>
-<dt>インデックス</dt><dd>検索エンジンが、検索結果に出すために登録しているページの一覧。</dd>
-<dt>被リンク</dt><dd>ほかのサイトから張られたリンク。</dd>
+<dt>GEO</dt><dd>Generative Engine Optimization。AI の答えの中で、自社の情報が引用されるようにする取り組み。</dd>
+<dt>インプレッション</dt><dd>リンクが、利用者に表示された回数。</dd>
+<dt>インプレッションシェア</dt><dd>あるクエリグループで、AI の答えにサイトへのリンクが含まれた頻度の割合。</dd>
+<dt>ダークソーシャル</dt><dd>メッセージアプリなど、出どころが分からない共有。</dd>
+<dt>ゾンビ統計</dt><dd>元の調査が見つからないまま、さまざまなページが繰り返す数字。</dd>
 </dl>
-
 <div class="note">
-<p><strong>この記事について</strong>：2026年10月31日時点の情報です（10月22日に初版、31日に Trakkr Research の調査を追加）。サイバーエージェントの調査は、公式サイトがメンテナンス中で本文を確かめられず、発表の見出しの範囲で扱いました。報道に出ている細かい数字や、Chartbeat の前年比の数字は、元の資料で確かめられなかったため載せていません。Peec AI の数字は、実験した本人が自分のツールや他社の SEO ツールで集計したものです。</p>
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です（10月22日に初回公開、10月31日に Trakkr の調査を追加、12月7日に Search Console の変更を追加）。</p>
+<p>内容は、サイバーエージェントの発表の見出し、Chartbeat、Peec AI、Trakkr Research、Google の Search Central ブログとヘルプをもとに、独自に整理しました。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-10-31</span>Trakkr Research の調査（5つの AI が引用した統計1,285件のうち、元の調査に行き着いたのは40%）を追加</li><li><span class="date">2026-10-22</span>初回公開（生成 AI で調べる人の増加、訪問の出どころの変化、架空の統計の実験と引用の洗浄）</li></ul>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>Search Console の生成 AI のレポートに、クリック数とクリック率が加わった変更（12月。AI による概要と AI モード）を追加。表示をスライドモードに改めた</li><li><span class="date">2026-10-31</span>Trakkr Research の調査（5つの AI が引用した統計1,285件のうち、元の調査に行き着いたのは40%）を追加</li><li><span class="date">2026-10-22</span>初回公開（生成 AI で調べる人の増加、訪問の出どころの変化、架空の統計の実験と引用の洗浄）</li></ul>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

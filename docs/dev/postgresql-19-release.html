@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -250,44 +252,175 @@ main.wrap { padding-top: 32px; }
 <p>9月24日の Beta 4 では、SQL/PGQ（グラフ問い合わせ）など<strong>複数の機能が差し戻され</strong>ました。当時の発表は、候補版を10月初め、正式版も10月になりうると書いていましたが、正式版は<strong>11月19日</strong>になりました。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">4<small>件</small></p><p class="stat-label">Beta 4 で差し戻された主な機能（公式発表の列挙）</p></div>
-<div class="stat"><p class="stat-value">56<small>日</small></p><p class="stat-label">Beta 4 の発表（9月24日）から正式リリース（11月19日）まで</p></div>
-<div class="stat"><p class="stat-value">約2<small>倍</small></p><p class="stat-label">一括挿入の速さ。外部キーの検査の改善によるテストでの値（公式発表）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">PostgreSQL の公式発表より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。4件：Beta 4 で差し戻された主な機能。56日：Beta 4 の発表（9月24日）から正式リリースまで。約2倍：一括挿入の速さ（テストでの値）。">
+<rect class="box" x="20.0" y="10.0" width="266.6666666666667" height="124" rx="6"><title>4件</title></rect>
+<text class="t-number" x="36.0" y="46.0">4<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">Beta 4 で差し戻された</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">主な機能</text>
+<rect class="box" x="306.6666666666667" y="10.0" width="266.6666666666667" height="124" rx="6"><title>56日</title></rect>
+<text class="t-number" x="322.6666666666667" y="46.0">56<tspan class="t-small">日</tspan></text>
+<text class="t-small" x="322.6666666666667" y="72.0" text-anchor="start">Beta 4 の発表</text>
+<text class="t-small" x="322.6666666666667" y="90.0" text-anchor="start">（9月24日）から</text>
+<text class="t-small" x="322.6666666666667" y="108.0" text-anchor="start">正式リリースまで</text>
+<rect class="box" x="593.3333333333334" y="10.0" width="266.6666666666667" height="124" rx="6"><title>約2倍</title></rect>
+<text class="t-number" x="609.3333333333334" y="46.0">約2<tspan class="t-small">倍</tspan></text>
+<text class="t-small" x="609.3333333333334" y="72.0" text-anchor="start">一括挿入の速さ</text>
+<text class="t-small" x="609.3333333333334" y="90.0" text-anchor="start">（テストでの値）</text>
+</svg>
 </div>
+<figcaption>約2倍は、外部キーの検査の改善によるテストでの値です。</figcaption>
+</figure>
+
 
 <h2>リリースまでの経緯</h2>
 <p class="slide-claim">Beta 4 で複数の機能が差し戻され、予定の10月ではなく11月19日の公開になりました。</p>
 <figure class="viz">
 <p class="viz-title">Beta 4 から正式リリースまで</p>
-<p class="viz-sub">PostgreSQL の公式発表より</p>
+<p class="viz-sub">PostgreSQL の公式発表より。日付に比例</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="Beta 4 から正式リリースまで。9月24日：Beta 4 を公開。複数の機能を差し戻し。10月初め：発表が示した候補版の予定。11月19日：PostgreSQL 19 を正式リリース。">
-<line class="axis" x1="40" y1="105" x2="840" y2="105"/>
-<circle class="mk-found" cx="70.0" cy="105" r="7"><title>9月24日：Beta 4 を公開。複数の機能を差し戻し</title></circle>
-<text class="t-small" x="70.0" y="62" text-anchor="middle">Beta 4 を公開。複</text>
-<text class="t-small" x="70.0" y="78" text-anchor="middle">数の機能を差し戻し</text>
-<text class="t-small t-muted" x="70.0" y="130" text-anchor="middle">9月24日</text>
-<circle class="mk-found" cx="440.0" cy="105" r="7"><title>10月初め：発表が示した候補版の予定</title></circle>
-<text class="t-small" x="440.0" y="152" text-anchor="middle">発表が示した候補版の予定</text>
-<text class="t-small t-muted" x="440.0" y="128" text-anchor="middle">10月初め</text>
-<circle class="mk-found" cx="810.0" cy="105" r="7"><title>11月19日：PostgreSQL 19 を正式リリース</title></circle>
-<text class="t-small" x="810.0" y="62" text-anchor="middle">PostgreSQL 19</text>
-<text class="t-small" x="810.0" y="78" text-anchor="middle">を正式リリース</text>
-<text class="t-small t-muted" x="810.0" y="130" text-anchor="middle">11月19日</text>
+<svg class="viz-wide" viewBox="0 0 880 220" role="img" aria-label="Beta 4 から正式リリースまで。9月24日、Beta 4 で機能を差し戻し。10月初め、候補版の予定（発表時）。11月19日、正式リリース。">
+<line class="axis" x1="40" y1="120" x2="840" y2="120"/>
+<circle class="mk-found" cx="133.8" cy="120" r="7"><title>9月24日：Beta 4 で機能を差し戻し</title></circle>
+<text class="t-small t-muted" x="133.8" y="81" text-anchor="middle">9月24日</text>
+<text class="t-small" x="133.8" y="98" text-anchor="middle">Beta 4 で機能を差し戻し</text>
+<circle class="mk-period" cx="243.1" cy="120" r="7"><title>10月初め：候補版の予定（発表時）</title></circle>
+<text class="t-small t-muted" x="243.1" y="152" text-anchor="middle">10月初め</text>
+<text class="t-small" x="243.1" y="169" text-anchor="middle">候補版の予定（発表時）</text>
+<circle class="mk-announce" cx="746.2" cy="120" r="7"><title>11月19日：正式リリース</title></circle>
+<text class="t-small t-muted" x="746.2" y="81" text-anchor="middle">11月19日</text>
+<text class="t-small" x="746.2" y="98" text-anchor="middle">正式リリース</text>
 </svg>
 </div>
 <figcaption>Beta 4 の発表は候補版を10月初めとしていましたが、正式版は11月19日でした。</figcaption>
 </figure>
+<details class="slide-detail"><summary>差し戻された機能・公式が述べる理由・遅れの原因を開く</summary>
 <div class="cards"><div class="card"><h4>差し戻された機能</h4><p>Beta 4 の発表は、SQL/PGQ（プロパティグラフ問い合わせ）、データチェックサムのオンラインでの有効化・無効化、FOR PORTION OF による時間範囲の更新・削除、パーティションの MERGE と SPLIT を差し戻した、と書いています。pg_get_role_ddl() など3つの関数の削除も含みます。</p></div><div class="card"><h4>公式が述べる理由</h4><p>コミュニティは「まず信頼できること」と「予測できるリリースの日程」を重んじ、機能を後の版に回すことにした、と書いています。個々の機能の差し戻しの理由は、発表には書かれていません。</p></div><div class="card"><h4>遅れの原因</h4><p>報道では、AI によるコードレビューで多くの不具合が見つかったことが原因と伝えられています。公式の発表は、そのように書いていません。本稿では、その報道の内容を確かめていません。</p></div></div>
+</details>
 <h2>運用を楽にする変更</h2>
 <p class="slide-claim">REPACK は、VACUUM FULL と CLUSTER の代わりに、読み書きを止めずにテーブルの無駄を取り除きます。</p>
+<figure class="viz">
+<p class="viz-title">運用を楽にする主な変更</p>
+<p class="viz-sub">PostgreSQL の公式発表より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 284" role="img" aria-label="運用を楽にする主な変更。PostgreSQL 19から、REPACK (CONCURRENTLY)（読み書きを止めずに、肥大化を取り除く）、pg_plan_advice（アプリを変えずに、遅い実行計画を直す）、オートバキューム（インデックスの処理を並列に、優先順位を点数で）、監視（3つのビューと、EXPLAIN ANALYZE の IO）。">
+<defs><marker id="arrow-postgresql-3-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="20" y="100.0" width="210" height="84" rx="6"><title>PostgreSQL 19</title></rect>
+<text class="t-strong" x="125" y="136.0" text-anchor="middle">PostgreSQL 19</text>
+<text class="t-small" x="125" y="160.0" text-anchor="middle">運用</text>
+<path class="arrow" d="M 232 142.0 C 276 142.0 276 43.0 316 43.0" fill="none" marker-end="url(#arrow-postgresql-3-0)"/>
+<rect class="box-key" x="320" y="17.0" width="540" height="52" rx="6"><title>REPACK (CONCURRENTLY)</title></rect>
+<text class="t-strong" x="338" y="37.0">REPACK (CONCURRENTLY)</text>
+<text class="t-small" x="338" y="59.0">読み書きを止めずに、肥大化を取り除く</text>
+<path class="arrow" d="M 232 142.0 C 276 142.0 276 109.0 316 109.0" fill="none" marker-end="url(#arrow-postgresql-3-0)"/>
+<rect class="box" x="320" y="83.0" width="540" height="52" rx="6"><title>pg_plan_advice</title></rect>
+<text class="t-strong" x="338" y="103.0">pg_plan_advice</text>
+<text class="t-small" x="338" y="125.0">アプリを変えずに、遅い実行計画を直す</text>
+<path class="arrow" d="M 232 142.0 C 276 142.0 276 175.0 316 175.0" fill="none" marker-end="url(#arrow-postgresql-3-0)"/>
+<rect class="box" x="320" y="149.0" width="540" height="52" rx="6"><title>オートバキューム</title></rect>
+<text class="t-strong" x="338" y="169.0">オートバキューム</text>
+<text class="t-small" x="338" y="191.0">インデックスの処理を並列に、優先順位を点数で</text>
+<path class="arrow" d="M 232 142.0 C 276 142.0 276 241.0 316 241.0" fill="none" marker-end="url(#arrow-postgresql-3-0)"/>
+<rect class="box" x="320" y="215.0" width="540" height="52" rx="6"><title>監視</title></rect>
+<text class="t-strong" x="338" y="235.0">監視</text>
+<text class="t-small" x="338" y="257.0">3つのビューと、EXPLAIN ANALYZE の IO</text>
+</svg>
+</div>
+<figcaption>REPACK に CONCURRENTLY を付けると、読み書きを止めずにテーブルの肥大化を取り除けます。VACUUM FULL と CLUSTER は互換のために残ります。</figcaption>
+</figure>
+<details class="slide-detail"><summary>REPACK (CONCURRENTLY)・pg_plan_advice・オートバキューム・監視を開く</summary>
 <div class="cards"><div class="card"><h4>REPACK (CONCURRENTLY)</h4><p>更新と削除が多いテーブルに溜まる無駄な領域（肥大化）を取り除き、索引の順にデータを並べ替えることもできます。CONCURRENTLY を付けると、読み書きを止めません。VACUUM FULL と CLUSTER は、互換のために残ります。</p></div><div class="card"><h4>pg_plan_advice</h4><p>実行計画の選び方を安定させ、別の計画を試すための拡張です。組になる pg_stash_advice が、助言を保存して問い合わせの識別子で自動的に適用するため、アプリケーションを変えずに遅い計画を直せる、と書いています。</p></div><div class="card"><h4>オートバキューム</h4><p>インデックスの処理を並列のワーカーで行えるようになり、処理する表の優先順位を点数で決めます。</p></div><div class="card"><h4>監視</h4><p>pg_stat_lock、pg_stat_recovery、pg_stat_autovacuum_scores の3つのビューと、EXPLAIN ANALYZE の IO オプションが加わりました。</p></div></div>
+</details>
 <h2>分散と開発の変更</h2>
 <p class="slide-claim">論理レプリケーションの再起動が不要になり、スタンバイでの「自分の書き込みを読む」整合性が加わりました。</p>
+<figure class="viz">
+<p class="viz-title">分散と開発の主な変更</p>
+<p class="viz-sub">PostgreSQL の公式発表より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 284" role="img" aria-label="分散と開発の主な変更。PostgreSQL 19から、論理レプリケーション（再起動なしで有効に。シーケンスの複製も）、スタンバイの整合性（WAIT FOR LSN で、書いたデータを読める）、開発しやすさ（ON CONFLICT DO SELECT、COPY の JSON 出力）、性能（外部キーの検査の改善で、一括挿入が約2倍）。">
+<defs><marker id="arrow-postgresql-4-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="20" y="100.0" width="210" height="84" rx="6"><title>PostgreSQL 19</title></rect>
+<text class="t-strong" x="125" y="136.0" text-anchor="middle">PostgreSQL 19</text>
+<text class="t-small" x="125" y="160.0" text-anchor="middle">分散と開発</text>
+<path class="arrow" d="M 232 142.0 C 276 142.0 276 43.0 316 43.0" fill="none" marker-end="url(#arrow-postgresql-4-0)"/>
+<rect class="box-key" x="320" y="17.0" width="540" height="52" rx="6"><title>論理レプリケーション</title></rect>
+<text class="t-strong" x="338" y="37.0">論理レプリケーション</text>
+<text class="t-small" x="338" y="59.0">再起動なしで有効に。シーケンスの複製も</text>
+<path class="arrow" d="M 232 142.0 C 276 142.0 276 109.0 316 109.0" fill="none" marker-end="url(#arrow-postgresql-4-0)"/>
+<rect class="box" x="320" y="83.0" width="540" height="52" rx="6"><title>スタンバイの整合性</title></rect>
+<text class="t-strong" x="338" y="103.0">スタンバイの整合性</text>
+<text class="t-small" x="338" y="125.0">WAIT FOR LSN で、書いたデータを読める</text>
+<path class="arrow" d="M 232 142.0 C 276 142.0 276 175.0 316 175.0" fill="none" marker-end="url(#arrow-postgresql-4-0)"/>
+<rect class="box" x="320" y="149.0" width="540" height="52" rx="6"><title>開発しやすさ</title></rect>
+<text class="t-strong" x="338" y="169.0">開発しやすさ</text>
+<text class="t-small" x="338" y="191.0">ON CONFLICT DO SELECT、COPY の JSON 出力</text>
+<path class="arrow" d="M 232 142.0 C 276 142.0 276 241.0 316 241.0" fill="none" marker-end="url(#arrow-postgresql-4-0)"/>
+<rect class="box" x="320" y="215.0" width="540" height="52" rx="6"><title>性能</title></rect>
+<text class="t-strong" x="338" y="235.0">性能</text>
+<text class="t-small" x="338" y="257.0">外部キーの検査の改善で、一括挿入が約2倍</text>
+</svg>
+</div>
+<figcaption>最初の論理レプリケーションスロットを作ると、WAL のレベルが自動で上がり、再起動が要らなくなります。一括挿入の約2倍は、テストでの値です。</figcaption>
+</figure>
+<details class="slide-detail"><summary>論理レプリケーション・スタンバイの整合性・開発しやすさ・性能を開く</summary>
 <div class="cards"><div class="card"><h4>論理レプリケーション</h4><p>最初の論理レプリケーションスロットを作ると、WAL のレベルが自動で logical に上がり、サーバーの再起動が要らなくなります。シーケンスの値の複製、除外する表を指定する EXCEPT、外部サーバーからの接続設定の取得も加わりました。</p></div><div class="card"><h4>スタンバイの整合性</h4><p>WAIT FOR LSN で、スタンバイが指定の位置まで WAL を再生するのを待ってから読めるため、プライマリに書いたデータを読めます。</p></div><div class="card"><h4>開発しやすさ</h4><p>INSERT ... ON CONFLICT DO SELECT で、競合した既存の行を RETURNING で受け取れ、「あれば取得、なければ作成」を1回の往復で行えます。COPY での JSON 出力、ウィンドウ関数の IGNORE NULLS も加わりました。</p></div><div class="card"><h4>性能</h4><p>外部キーの検査の改善により、テストでは一括挿入が約2倍になったと書いています。NOT IN の反結合への変換、結合前の先行集計も入りました。</p></div></div>
+</details>
 <h2>互換性への注意</h2>
 <p class="slide-claim">MD5 認証の警告、RADIUS 認証の削除、JIT の既定の無効化が、アップグレードで影響する変更です。</p>
+<figure class="viz">
+<p class="viz-title">アップグレードで影響する変更の種類</p>
+<p class="viz-sub">PostgreSQL の公式発表より（本稿での分類）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 288" role="img" aria-label="アップグレードで影響する変更の種類。MD5 パスワード認証：警告が出る。RADIUS 認証：削除。JIT コンパイル：既定が変わる。TOAST の圧縮：既定が変わる。SNI のサーバー側の対応：設定が加わる。">
+<text class="t-strong" x="420.0" y="34" text-anchor="middle">削除</text>
+<text class="t-strong" x="553.3333333333334" y="17" text-anchor="middle">警告が</text>
+<text class="t-strong" x="553.3333333333334" y="34" text-anchor="middle">出る</text>
+<text class="t-strong" x="686.6666666666667" y="17" text-anchor="middle">既定が</text>
+<text class="t-strong" x="686.6666666666667" y="34" text-anchor="middle">変わる</text>
+<text class="t-strong" x="820.0" y="17" text-anchor="middle">設定が</text>
+<text class="t-strong" x="820.0" y="34" text-anchor="middle">加わる</text>
+<text class="t-strong" x="20" y="74">MD5 パスワード認証</text>
+<line class="grid" x1="20" y1="88" x2="860" y2="88"/>
+<circle class="dot-old" cx="420.0" cy="70" r="4"><title>MD5 パスワード認証 × 削除：当てはまらない</title></circle>
+<circle class="dot-case" cx="553.3" cy="70" r="8"><title>MD5 パスワード認証 × 警告が出る：当てはまる</title></circle>
+<circle class="dot-old" cx="686.7" cy="70" r="4"><title>MD5 パスワード認証 × 既定が変わる：当てはまらない</title></circle>
+<circle class="dot-old" cx="820.0" cy="70" r="4"><title>MD5 パスワード認証 × 設定が加わる：当てはまらない</title></circle>
+<text class="t-strong" x="20" y="110">RADIUS 認証</text>
+<line class="grid" x1="20" y1="124" x2="860" y2="124"/>
+<circle class="dot-case" cx="420.0" cy="106" r="8"><title>RADIUS 認証 × 削除：当てはまる</title></circle>
+<circle class="dot-old" cx="553.3" cy="106" r="4"><title>RADIUS 認証 × 警告が出る：当てはまらない</title></circle>
+<circle class="dot-old" cx="686.7" cy="106" r="4"><title>RADIUS 認証 × 既定が変わる：当てはまらない</title></circle>
+<circle class="dot-old" cx="820.0" cy="106" r="4"><title>RADIUS 認証 × 設定が加わる：当てはまらない</title></circle>
+<text class="t-strong" x="20" y="146">JIT コンパイル</text>
+<line class="grid" x1="20" y1="160" x2="860" y2="160"/>
+<circle class="dot-old" cx="420.0" cy="142" r="4"><title>JIT コンパイル × 削除：当てはまらない</title></circle>
+<circle class="dot-old" cx="553.3" cy="142" r="4"><title>JIT コンパイル × 警告が出る：当てはまらない</title></circle>
+<circle class="dot-case" cx="686.7" cy="142" r="8"><title>JIT コンパイル × 既定が変わる：当てはまる</title></circle>
+<circle class="dot-old" cx="820.0" cy="142" r="4"><title>JIT コンパイル × 設定が加わる：当てはまらない</title></circle>
+<text class="t-strong" x="20" y="182">TOAST の圧縮</text>
+<line class="grid" x1="20" y1="196" x2="860" y2="196"/>
+<circle class="dot-old" cx="420.0" cy="178" r="4"><title>TOAST の圧縮 × 削除：当てはまらない</title></circle>
+<circle class="dot-old" cx="553.3" cy="178" r="4"><title>TOAST の圧縮 × 警告が出る：当てはまらない</title></circle>
+<circle class="dot-case" cx="686.7" cy="178" r="8"><title>TOAST の圧縮 × 既定が変わる：当てはまる</title></circle>
+<circle class="dot-old" cx="820.0" cy="178" r="4"><title>TOAST の圧縮 × 設定が加わる：当てはまらない</title></circle>
+<text class="t-strong" x="20" y="218">SNI のサーバー側の対応</text>
+<line class="grid" x1="20" y1="232" x2="860" y2="232"/>
+<circle class="dot-old" cx="420.0" cy="214" r="4"><title>SNI のサーバー側の対応 × 削除：当てはまらない</title></circle>
+<circle class="dot-old" cx="553.3" cy="214" r="4"><title>SNI のサーバー側の対応 × 警告が出る：当てはまらない</title></circle>
+<circle class="dot-old" cx="686.7" cy="214" r="4"><title>SNI のサーバー側の対応 × 既定が変わる：当てはまらない</title></circle>
+<circle class="dot-case" cx="820.0" cy="214" r="8"><title>SNI のサーバー側の対応 × 設定が加わる：当てはまる</title></circle>
+<circle class="dot-case" cx="28" cy="264" r="8"/>
+<text class="t-small" x="44" y="268">当てはまる</text>
+<circle class="dot-old" cx="178" cy="264" r="4"/>
+<text class="t-small" x="194" y="268">当てはまらない</text>
+</svg>
+</div>
+<figcaption>RADIUS 認証は削除され、MD5 認証は警告が出ます。JIT は既定で無効になり、LZ4 付きのビルドでは TOAST の既定の圧縮が lz4 になります。</figcaption>
+</figure>
+<details class="slide-detail"><summary>MD5 パスワード認証・RADIUS 認証・JIT コンパイル・TOAST の圧縮・SNI のサーバー側の対応を開く</summary>
 <ul>
 <li>MD5 パスワード認証：成功後に警告が出ます（md5_password_warnings で止められます）。MD5 は18で非推奨になり、将来の版で削除される予定です。パスワード認証が必要なら、SCRAM 認証を使うよう案内しています。</li>
 <li>RADIUS 認証：サポートが削除されました。</li>
@@ -295,6 +428,7 @@ main.wrap { padding-top: 32px; }
 <li>TOAST の圧縮：LZ4 付きでビルドした場合、既定の方式が lz4 になります。</li>
 <li>SNI のサーバー側の対応：接続先のホスト名ごとに TLS 証明書を切り替えられ、対応は pg_hosts.conf に書きます。</li>
 </ul>
+</details>
 <h2>読むときの注意</h2>
 <ul>
 <li>機能の説明は、公式の発表の記述にもとづきます。リリースノートの全項目は読んでいません。</li>

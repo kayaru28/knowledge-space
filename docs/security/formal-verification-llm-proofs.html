@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Anthropic が2026年10月22日に公表した、AI（Claude）に機械語（RISC-V）の上の証明を書かせて、123のライブラリを検証した取り組みについて、しくみ、結果、見つかったバグの例、費用、限界を、公表された記事の原本から整理する。">
-<title>AI が書いた証明で、100以上のオープンソースのライブラリを形式検証：「テストを証明に変える」方法と、その限界 | Knowledge Space</title>
+<meta name="description" content="AI にプログラムの正しさの証明を書かせて、100以上のオープンソースのライブラリを形式検証した Anthropic の公表（10月22日）の方法と限界を整理し、数学的な推論と AI を組み合わせてバグを探す AWS の Project C2（11月30日に発表。限定プレビュー）と比べる。">
+<title>AI が書いた証明で、100以上のオープンソースのライブラリを形式検証：「テストを証明に変える」方法と限界、AWS の Project C2 | Knowledge Space</title>
 <link rel="icon" href="data:,">
 <style>
 /* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -244,117 +246,195 @@ main.wrap { padding-top: 32px; }
 <div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
 </header>
 <main class="wrap">
-<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>AI が書いた証明で、100以上のオープンソースのライブラリを形式検証：「テストを証明に変える」方法と、その限界</h1><p class="summary">Anthropic が2026年10月22日に公表した、AI（Claude）に機械語（RISC-V）の上の証明を書かせて、123のライブラリを検証した取り組みについて、しくみ、結果、見つかったバグの例、費用、限界を、公表された記事の原本から整理する。</p><p class="meta">初回公開 2026-10-27 ／ 更新日 2026-10-27</p></header><section class="lede">
+<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>AI が書いた証明で、100以上のオープンソースのライブラリを形式検証：「テストを証明に変える」方法と限界、AWS の Project C2</h1><p class="summary">AI にプログラムの正しさの証明を書かせて、100以上のオープンソースのライブラリを形式検証した Anthropic の公表（10月22日）の方法と限界を整理し、数学的な推論と AI を組み合わせてバグを探す AWS の Project C2（11月30日に発表。限定プレビュー）と比べる。</p><p class="meta">初回公開 2026-10-27 ／ 更新日 2026-12-07</p></header><section class="lede">
 <h2>ひとことで言うと</h2>
-<p>Anthropic は2026年10月22日、AI（Claude）に<strong>プログラムの正しさの証明</strong>を書かせて、100以上のオープンソースのライブラリを形式検証した、と公表しました。形式検証は、コードが決めた規則を必ず守ることを数学的に証明する方法で、これまでは専門家が何年もかける作業でした。</p>
-<p>今回の対象は、コンパイル後の機械語（RISC-V）です。<strong>123のライブラリの239か所の入口</strong>について、64MB未満のどんな入力でも異常終了しないことを、証明検査器で確かめたとしています。一方で、「検証した」ことは「バグがない」ことではなく、成り立つ前提もはっきり書かれています。</p>
+<p>Anthropic は2026年10月22日、AI（Claude）にプログラムの正しさの証明を書かせて、100以上のオープンソースのライブラリを形式検証した、と公表しました。コンパイル後の機械語（RISC-V）で、123のライブラリの239か所の入口について、<strong>64MB未満のどんな入力でも異常終了しない</strong>ことを、証明検査器で確かめたとしています。ただし「検証した」ことは「バグがない」ことではなく、成り立つ前提もはっきり書かれています。</p>
+<p>11月30日には AWS が、AI のエージェントと自動推論（数学的な推論）を組み合わせてバグを探す「<strong>Project C2</strong>」を発表しました。いまは並行処理のバグが対象で、AWS は、22のオープンソースのプロジェクトで800件超を見つけたとしています。限定プレビューで、料金や一般提供の日付は示されていません。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">123<small>ライブラリ</small> / 239<small>入口</small></p><p class="stat-label">異常終了しないことを証明した範囲（Google の OSS-Fuzz の対象）</p></div>
-<div class="stat"><p class="stat-value">1.8<small>億行</small></p><p class="stat-label">証明（Rocq）の総量。1件の証明は約60万行が目安</p></div>
-<div class="stat"><p class="stat-value">64<small>MB未満</small></p><p class="stat-label">異常終了しないと証明した入力の大きさ（単一スレッド、静的リンクの RISC-V、Linux が前提）</p></div>
-<div class="stat"><p class="stat-value">約40<small>%減</small></p><p class="stat-label">小さな36課題で、Opus 5.5 が半数を証明するのに使うトークンの減り方（Opus 5 との比較）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">Anthropic の公表記事と AWS の発表より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。約1.8億行：証明（Rocq）の総量1件の証明は約60万行が目安。約40%減：Opus 5.5 が半数を証明するのに使うトークン（Opus 5 比）。800件超：AWS が22のオープンソースで見つけたと発表したバグ。">
+<rect class="box" x="20.0" y="10.0" width="266.6666666666667" height="124" rx="6"><title>約1.8億行</title></rect>
+<text class="t-number" x="36.0" y="46.0">約1.8<tspan class="t-small">億行</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">証明（Rocq）の総量</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">1件の証明は</text>
+<text class="t-small" x="36.0" y="108.0" text-anchor="start">約60万行が目安</text>
+<rect class="box" x="306.6666666666667" y="10.0" width="266.6666666666667" height="124" rx="6"><title>約40%減</title></rect>
+<text class="t-number" x="322.6666666666667" y="46.0">約40<tspan class="t-small">%減</tspan></text>
+<text class="t-small" x="322.6666666666667" y="72.0" text-anchor="start">Opus 5.5 が半数を</text>
+<text class="t-small" x="322.6666666666667" y="90.0" text-anchor="start">証明するのに使う</text>
+<text class="t-small" x="322.6666666666667" y="108.0" text-anchor="start">トークン（Opus 5 比）</text>
+<rect class="box" x="593.3333333333334" y="10.0" width="266.6666666666667" height="124" rx="6"><title>800件超</title></rect>
+<text class="t-number" x="609.3333333333334" y="46.0">800<tspan class="t-small">件超</tspan></text>
+<text class="t-small" x="609.3333333333334" y="72.0" text-anchor="start">AWS が22のオープン</text>
+<text class="t-small" x="609.3333333333334" y="90.0" text-anchor="start">ソースで見つけたと</text>
+<text class="t-small" x="609.3333333333334" y="108.0" text-anchor="start">発表したバグ</text>
+</svg>
 </div>
+<figcaption>800件超は、AWS の自己申告です。</figcaption>
+</figure>
 
-<h2>何をしたのか</h2>
 
-<ul>
-<li>背景：Anthropic は、十分に試験されたソフトウェアにもバグは残り、AI がそれを見つけて悪用する力も上がっている、と述べている。例として、Linux カーネルで最近1,000件を超える脆弱性が公開されたことを挙げている。</li>
-<li>目的：バグを探して直すだけでなく、「規則を破るバグはもうない」ことを証明する。これが形式検証で、これまでは専門的な技能と長い時間が必要だった（例：seL4 というカーネルは、作るのに2人年、検証に20人年かかった、と同社は紹介している）。</li>
-<li>共同：Theorem という会社と共同で行った。機械語（RISC-V）と Linux のプロセスの動きを数学で書いた「意味づけ（セマンティクス）」は Theorem のもの。</li>
-<li>成果の公開：証明の一部と、RISC-V と OS の意味づけを公開して、誰でも検証・再利用できるようにする。Theorem は、同じ手順を他のオープンソースにも実行する提案と、始めるための Claude 用のスキルの公開をしている。</li>
-</ul>
-
-<h2>しくみ：テストを証明に変える</h2>
-
-<ul>
-<li>証明するには、「正しい」とは何かを決める仕様が要る。多くのプログラムでは、これが難しい。そこで、すでにあるテストを仕様に変えた。</li>
-<li>使ったテスト：ファジング。開発者が書いた「入口（エントリポイント）」に、膨大な量の半ランダムな入力を流して、異常終了する入力を探す。力任せの方法で、すべての経路を試せる保証はない。</li>
-<li>変換：ライブラリと既存のファジングのテストを RISC-V の実行ファイルにコンパイルし、「64MB未満のどの入力でも異常終了しない」という仕様を、機械語の上で作る。証明できれば、その入口をファジングしても、もうバグは見つからない。</li>
-<li>分担：Claude が証明を書き、Rocq という証明検査器が、仕様を満たすかを機械的に確かめる。人が証明を一行ずつ読む必要は、ほとんどない。</li>
-<li>対象：Google の OSS-Fuzz。C と C++ のプログラムには、メモリの不正な操作を検出する AddressSanitizer（ASan）が入り、不正な操作があると異常終了する。つまり、メモリの安全性（脆弱性の主な原因）が仕様に含まれる。</li>
-<li>バグが見つかったとき：Claude がコードを直し、仕様を作り直して、もう一度証明する。証明を簡単にするためだけにプログラムを書き換える（報酬ハッキング）のを防ぐため、修正には減点を付け、修正で変わる入力が何で、どれだけ少ないかを証明すれば加点した。修正は記録して、報酬ハッキングの兆候がないかを監査した、と説明している。</li>
-</ul>
-
-<h2>結果</h2>
-
-<div class="cards">
-<div class="card"><h3>証明した範囲</h3><p>数週間で、123のライブラリの239か所の入口について、64MB未満のどんな入力でも異常終了しないことを証明した。機械語の中央値は約1万8,000命令。</p></div>
-<div class="card"><h3>証明の量</h3><p>証明は約1.8億行の Rocq。1件の証明は約60万行が目安。同社は、この量でも、信頼する必要があるのは、意味づけ、証明した主張の文面、証明検査器の3つだけだと説明している。</p></div>
-<div class="card"><h3>見つかったバグ</h3><p>証明を試みる過程で、数百のバグが見つかった、と同社は述べている。ファジングでは見つかりにくいものも含む（下の「見つかったバグの例」）。</p></div>
-<div class="card"><h3>効率</h3><p>小さな36課題で、Opus 5.5 は、半数を Opus 5 より約40%少ないトークンで証明した。複数のエージェントが証明を共有すると、トークンは17%減った。</p></div>
+<h2>Anthropic の方法：テストを証明に変える</h2>
+<p class="slide-claim">「正しい」の仕様を新しく書く代わりに、すでにあるファジングのテストを、証明すべき仕様に変えました。</p>
+<figure class="viz">
+<p class="viz-title">テストを証明に変える手順</p>
+<p class="viz-sub">Anthropic の公表記事（2026年10月22日）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 170" role="img" aria-label="テストを証明に変える手順。既存のテスト（OSS-Fuzz のファジングの入口）、次に仕様を作る（機械語の上で、異常終了しない）、次に証明を書く（Claude がRocq で書く）、次に検査する（証明検査器が機械的に確かめる）。">
+<defs><marker id="arrow-formal-ver-2-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20.0" y="30.0" width="183.0" height="120" rx="6"><title>既存のテスト</title></rect>
+<text class="t-strong" x="111.5" y="60.0" text-anchor="middle">既存のテスト</text>
+<text class="t-small" x="111.5" y="86.0" text-anchor="middle">OSS-Fuzz の</text>
+<text class="t-small" x="111.5" y="104.0" text-anchor="middle">ファジングの入口</text>
+<rect class="box" x="239.0" y="30.0" width="183.0" height="120" rx="6"><title>仕様を作る</title></rect>
+<text class="t-strong" x="330.5" y="60.0" text-anchor="middle">仕様を作る</text>
+<text class="t-small" x="330.5" y="86.0" text-anchor="middle">機械語の上で、</text>
+<text class="t-small" x="330.5" y="104.0" text-anchor="middle">異常終了しない</text>
+<rect class="box" x="458.0" y="30.0" width="183.0" height="120" rx="6"><title>証明を書く</title></rect>
+<text class="t-strong" x="549.5" y="60.0" text-anchor="middle">証明を書く</text>
+<text class="t-small" x="549.5" y="86.0" text-anchor="middle">Claude が</text>
+<text class="t-small" x="549.5" y="104.0" text-anchor="middle">Rocq で書く</text>
+<rect class="box-key" x="677.0" y="30.0" width="183.0" height="120" rx="6"><title>検査する</title></rect>
+<text class="t-strong" x="768.5" y="60.0" text-anchor="middle">検査する</text>
+<text class="t-small" x="768.5" y="86.0" text-anchor="middle">証明検査器が</text>
+<text class="t-small" x="768.5" y="104.0" text-anchor="middle">機械的に確かめる</text>
+<line class="arrow" x1="205.0" y1="90.0" x2="235.0" y2="90.0" marker-end="url(#arrow-formal-ver-2-0)"/>
+<line class="arrow" x1="424.0" y1="90.0" x2="454.0" y2="90.0" marker-end="url(#arrow-formal-ver-2-0)"/>
+<line class="arrow" x1="643.0" y1="90.0" x2="673.0" y2="90.0" marker-end="url(#arrow-formal-ver-2-0)"/>
+</svg>
 </div>
-
-<h2>見つかったバグの例</h2>
-
+<figcaption>Claude が証明を書き、証明検査器が機械的に確かめるため、人が証明を1行ずつ読む必要は、ほとんどありません。</figcaption>
+</figure>
+<details class="slide-detail"><summary>メモリの安全性・バグが見つかったとき・共同と公開を開く</summary>
+<div class="cards"><div class="card"><h4>メモリの安全性</h4><p>C と C++ のプログラムには、不正なメモリ操作で異常終了させる AddressSanitizer が入っています。異常終了しないことの証明は、メモリの安全性（脆弱性の主な原因）の証明を含みます。</p></div><div class="card"><h4>バグが見つかったとき</h4><p>Claude がコードを直し、仕様を作り直して、もう一度証明します。証明を簡単にするためだけに、プログラムを書き換える（報酬ハッキング）のを防ぐため、修正には減点を付け、修正の記録を監査した、と説明しています。</p></div><div class="card"><h4>共同と公開</h4><p>機械語と Linux のプロセスの動きの「意味づけ」は、共同で行った Theorem 社のものです。証明の一部と、RISC-V と OS の意味づけを公開しています。</p></div></div>
+</details>
+<h2>Anthropic の結果と、見つかったバグ</h2>
+<p class="slide-claim">数週間で123のライブラリを証明し、その過程で、数百のバグが見つかりました。ファジングでは見つかりにくいものも含みます。</p>
+<figure class="viz">
+<p class="viz-title">証明の過程で見つかったバグの例</p>
+<p class="viz-sub">Anthropic の公表記事より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 248" role="img" aria-label="証明の過程で見つかったバグの例。123のライブラリから、展開処理の桁あふれ（約20MBの入力で、まれな並びのときだけ起きる）、画像デコーダの範囲外読み出し（64MBの入力と2GB超のメモリが必要）、libexpat の既知の脆弱性（CVE-2026-56132 を再発見）。">
+<defs><marker id="arrow-formal-ver-3-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="20" y="82.0" width="210" height="84" rx="6"><title>123のライブラリ</title></rect>
+<text class="t-strong" x="125" y="118.0" text-anchor="middle">123のライブラリ</text>
+<text class="t-small" x="125" y="142.0" text-anchor="middle">証明の過程で数百のバグ</text>
+<path class="arrow" d="M 232 124.0 C 276 124.0 276 48.0 316 48.0" fill="none" marker-end="url(#arrow-formal-ver-3-0)"/>
+<rect class="box" x="320" y="18.0" width="540" height="60" rx="6"><title>展開処理の桁あふれ</title></rect>
+<text class="t-strong" x="338" y="42.0">展開処理の桁あふれ</text>
+<text class="t-small" x="338" y="64.0">約20MBの入力で、まれな並びのときだけ起きる</text>
+<path class="arrow" d="M 232 124.0 C 276 124.0 276 124.0 316 124.0" fill="none" marker-end="url(#arrow-formal-ver-3-0)"/>
+<rect class="box" x="320" y="94.0" width="540" height="60" rx="6"><title>画像デコーダの範囲外読み出し</title></rect>
+<text class="t-strong" x="338" y="118.0">画像デコーダの範囲外読み出し</text>
+<text class="t-small" x="338" y="140.0">64MBの入力と2GB超のメモリが必要</text>
+<path class="arrow" d="M 232 124.0 C 276 124.0 276 200.0 316 200.0" fill="none" marker-end="url(#arrow-formal-ver-3-0)"/>
+<rect class="box" x="320" y="170.0" width="540" height="60" rx="6"><title>libexpat の既知の脆弱性</title></rect>
+<text class="t-strong" x="338" y="194.0">libexpat の既知の脆弱性</text>
+<text class="t-small" x="338" y="216.0">CVE-2026-56132 を再発見</text>
+</svg>
+</div>
+<figcaption>数週間で123のライブラリを証明し、数百のバグが見つかりました。ファジングの入力は小さいため、大きな入力でだけ起きるバグは見つかりにくい、と同社は説明しています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>証明の量と効率・バグの例・費用／同じ記事の、ほかの事例（3項目）を開く</summary>
+<div class="cards"><div class="card"><h4>証明の量と効率</h4><p>証明は約1.8億行の Rocq。同社は、信頼が要るのは、意味づけ、証明した主張の文面、証明検査器の3つだけだと説明しています。複数のエージェントが証明を共有すると、トークンは17%減りました。</p></div><div class="card"><h4>バグの例</h4><p>展開（解凍）処理の自前のコピーでの、カウンタの桁あふれ（約20MBの入力で、まれな並びのときだけ）。画像のデコーダの範囲外の読み出し（64MBの入力と2GB超のメモリが必要）。libexpat の CVE-2026-56132 の再発見。同社は、ファジングの入力は小さく、こうしたバグは見つかりにくい、と説明しています。</p></div><div class="card"><h4>費用</h4><p>証明には、数億トークンが必要になることがあり、同社は、これを大きな障壁と認めています。新しいモデルほど少なく済む傾向が続くと見ています。</p></div></div>
 <ul>
-<li>あるライブラリが持つ、展開（解凍）処理の自前のコピーで、カウンタの桁あふれ（アンダーフロー）から範囲外への書き込みが起きる。約20MBの入力で、まれな並びのときだけ起きる。</li>
-<li>画像のデコーダで、範囲外の読み出し。64MBの入力と2GB超のメモリが必要。</li>
-<li>別のライブラリで、同じファイルへの2つのハンドルに対して、特定の順番で呼び出したときの範囲外の読み出し。</li>
-<li>libexpat の CVE-2026-56132 を再発見した。深く入れ子になった入力が必要。</li>
-<li>クラッシュしない論理的なバグ。メモリの安全性を証明する途中で、アプリが読み込めるファイルを制限する機能が、いつも効くわけではないことに気づいた。</li>
-<li>同社は、ファジングは入力が小さく（多くは1MB以下）、コードの網羅率を手がかりに探すため、こうしたバグは見つかりにくい、と説明している。</li>
+<li>zlib：Linux カーネルの zlib の実装が、仕様書（RFC 1950）どおりかを、x86 の機械語の上で証明。目立たない（悪用できない）バグが見つかり、報告の手続き中。</li>
+<li>Rust で書いた Python の処理系：Verus で CPython の動きに従うことを証明。ランダムに作った170万本のプログラムで、CPython と同じ動きが99.95%。</li>
+<li>PDF リーダー：単純な安全性の性質を検証し、1週間で、通常は1年かけて報告されるほどのセキュリティ上のバグを見つけた。</li>
 </ul>
-
-<h2>ほかの試み</h2>
-
+</details>
+<h2>AWS の Project C2：AI と自動推論で、並行処理のバグを探す（11月30日）</h2>
+<p class="slide-claim">AWS は、AI のエージェントがコードの意図を読み取り、自動推論が起こりうる順序を調べ、見つけたバグごとに再現のテストを付ける、と説明しています。</p>
+<figure class="viz">
+<p class="viz-title">Project C2 のバグの探し方（AWS の説明）</p>
+<p class="viz-sub">AWS の発表（11月30日）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 160" role="img" aria-label="Project C2 のバグの探し方（AWS の説明）。意図を読む（AI のエージェントがコードの意図を読む）、次に順序を調べる（自動推論が数百万通りの出来事の順序を調べる）、次に再現つきで報告（見つけたバグごとに再現のテストを付ける）。">
+<defs><marker id="arrow-formal-ver-4-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20.0" y="30.0" width="256.0" height="110" rx="6"><title>意図を読む</title></rect>
+<text class="t-strong" x="148.0" y="60.0" text-anchor="middle">意図を読む</text>
+<text class="t-small" x="148.0" y="86.0" text-anchor="middle">AI のエージェントが</text>
+<text class="t-small" x="148.0" y="104.0" text-anchor="middle">コードの意図を読む</text>
+<rect class="box" x="312.0" y="30.0" width="256.0" height="110" rx="6"><title>順序を調べる</title></rect>
+<text class="t-strong" x="440.0" y="60.0" text-anchor="middle">順序を調べる</text>
+<text class="t-small" x="440.0" y="86.0" text-anchor="middle">自動推論が数百万通り</text>
+<text class="t-small" x="440.0" y="104.0" text-anchor="middle">の出来事の順序を調べる</text>
+<rect class="box-key" x="604.0" y="30.0" width="256.0" height="110" rx="6"><title>再現つきで報告</title></rect>
+<text class="t-strong" x="732.0" y="60.0" text-anchor="middle">再現つきで報告</text>
+<text class="t-small" x="732.0" y="86.0" text-anchor="middle">見つけたバグごとに</text>
+<text class="t-small" x="732.0" y="104.0" text-anchor="middle">再現のテストを付ける</text>
+<line class="arrow" x1="278.0" y1="85.0" x2="308.0" y2="85.0" marker-end="url(#arrow-formal-ver-4-0)"/>
+<line class="arrow" x1="570.0" y1="85.0" x2="600.0" y2="85.0" marker-end="url(#arrow-formal-ver-4-0)"/>
+</svg>
+</div>
+<figcaption>報告するバグには、すべて再現のテストが付きます。限定プレビューで、料金と一般提供の日付は示されていません。</figcaption>
+</figure>
+<details class="slide-detail"><summary>しくみ（AWS の説明）・いまの範囲・成果（AWS の自己申告）を開く</summary>
+<div class="cards"><div class="card"><h4>しくみ（AWS の説明）</h4><p>AI のエージェントが、コードの意図を読み取り、自動推論が、数百万通りの出来事の順序について、コードを調べます。報告されるバグには、すべて、自分で再現できるテストが付きます。数学の道具（Lean を含む）を使って、意図と実際の動作のずれを調べ、場合によっては、修正を証明で確かめます。</p></div><div class="card"><h4>いまの範囲</h4><p>対象は、有名なプログラミング言語の並行処理のバグ。ほかの種類のバグや推論の技術は、今後加えるとしています。限定プレビューで、申し込みは招待制。料金と一般提供の日付は、示されていません。</p></div><div class="card"><h4>成果（AWS の自己申告）</h4><p>22のオープンソースのプロジェクトで800件超のバグ。Rust の性能計測のライブラリで、スレッドの安全性の欠陥を9件報告。Aurora、DynamoDB、EBS にも適用し、Aurora、DynamoDB、EC2 でバグを見つけて直した、と発表しています。</p></div></div>
+</details>
+<h2>2つの取り組みの比較（筆者の整理）</h2>
+<p class="slide-claim">Anthropic は、「異常終了しない」ことの証明を、AWS は、並行処理のバグの発見と再現を、数学的な手法で狙っています。</p>
+<figure class="viz">
+<p class="viz-title">2つの取り組みの比較</p>
+<p class="viz-sub">各社の公表にもとづく本稿の整理</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="2つの取り組みの比較。Anthropic：狙い：異常終了しないことの証明、対象：123のライブラリの239の入口、状態：研究の公表。AWS Project C2：狙い：並行処理のバグの発見と再現、対象：有名な言語の並行処理、状態：限定プレビュー。">
+<rect class="box" x="20.0" y="20.0" width="408.0" height="156" rx="6"><title>Anthropic</title></rect>
+<text class="t-number" x="224.0" y="54.0" text-anchor="middle">Anthropic</text>
+<text class="t-small t-muted" x="224.0" y="78.0" text-anchor="middle">形式検証</text>
+<text class="t-small" x="38.0" y="110.0" text-anchor="start">狙い：異常終了しないことの証明</text>
+<text class="t-small" x="38.0" y="134.0" text-anchor="start">対象：123のライブラリの239の入口</text>
+<text class="t-small" x="38.0" y="158.0" text-anchor="start">状態：研究の公表</text>
+<rect class="box" x="452.0" y="20.0" width="408.0" height="156" rx="6"><title>AWS Project C2</title></rect>
+<text class="t-number" x="656.0" y="54.0" text-anchor="middle">AWS Project C2</text>
+<text class="t-small t-muted" x="656.0" y="78.0" text-anchor="middle">AI と自動推論</text>
+<text class="t-small" x="470.0" y="110.0" text-anchor="start">狙い：並行処理のバグの発見と再現</text>
+<text class="t-small" x="470.0" y="134.0" text-anchor="start">対象：有名な言語の並行処理</text>
+<text class="t-small" x="470.0" y="158.0" text-anchor="start">状態：限定プレビュー</text>
+</svg>
+</div>
+<figcaption>Anthropic は「バグがもうない」ことの証明を、AWS は隠れた並行処理のバグの発見と再現を狙っています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>値の表を開く</summary>
 <div class="table-wrap">
 <table>
-<caption>同じ記事で紹介された、形式検証のほかの事例</caption>
-<thead><tr><th>事例</th><th>内容</th><th>結果</th></tr></thead>
+<caption>各社の公表にもとづく筆者の整理</caption>
+<thead><tr><th></th><th>Anthropic（形式検証）</th><th>AWS Project C2</th></tr></thead>
 <tbody>
-<tr><td>zlib</td><td>Linux カーネルの zlib の実装が、仕様書（RFC 1950）どおりかを、x86 の機械語の上で証明した。ほかに6つほどの広く使われるライブラリでも実施</td><td>目立たない（悪用できない）バグが見つかり、報告の手続き中。同社は、十分に試験された実装は、ほぼ正しいと読む</td></tr>
-<tr><td>Rust で書いた Python の処理系</td><td>Python の大部分を Rust で作らせ、CPython の動きに従うことを Verus（Rust の検証ツール）で証明</td><td>ランダムに作った170万本のプログラムで、CPython と同じ動きが99.95%</td></tr>
-<tr><td>PDF リーダー</td><td>広く使われる PDF リーダーで、単純な安全性の性質を検証</td><td>1週間で、通常は1年かけて報告されるほどのセキュリティ上のバグを見つけた。別の重要なアプリでは、10年以上潜んでいた論理バグも見つけた</td></tr>
+<tr><td>狙い</td><td>規則を破るバグが、もうないことの証明</td><td>隠れた並行処理のバグの発見と、再現するテスト</td></tr>
+<tr><td>対象</td><td>123のライブラリの239の入口（機械語。メモリの安全性）</td><td>並行処理のバグ（有名なプログラミング言語）</td></tr>
+<tr><td>方法</td><td>Claude が Rocq の証明を書き、検査器が確かめる</td><td>AI が意図を読み取り、自動推論（Lean など）が順序を調べる</td></tr>
+<tr><td>成果</td><td>数百のバグ（証明の過程で）</td><td>22のオープンソースで800件超（AWS の自己申告）</td></tr>
+<tr><td>状態</td><td>研究の公表。証明の一部を公開</td><td>限定プレビュー。料金・一般提供の日付は未発表</td></tr>
 </tbody>
 </table>
 </div>
-
-<h2>費用と今後</h2>
-
+</details>
+<h2>読むときの注意</h2>
 <ul>
-<li>費用：証明には、数億トークンが必要になることがある。同社は、これを大きな障壁と認めている。</li>
-<li>新しいモデルほど少ない：36課題の比較で、Opus 5.5 は、Opus 5 より約40%少ないトークンで半数を証明した。同社は、この傾向が続くと見ている。</li>
-<li>証明は再利用できる：エージェントが互いの証明を写せるようにすると、トークンは17%減り、単独では失敗した課題に成功した例もあった。今回の大規模な作業でも、C ランタイムの初期化や ASan など、どのプログラムにも共通する部分が多く、別のチームの完成した証明を写して、自分のプログラムに合わせて直す形になった。</li>
-<li>Theorem は、Nix という仕組みの全体を検証する計画を公開している。対象には、glibc、OpenSSL、cURL といった重要な基盤が含まれる。</li>
+<li>「検証した」ことは「バグがない」ことではありません。Anthropic の証明は、64MB未満の入力、単一スレッド、静的リンクの RISC-V、Linux という前提のもとでの、異常終了しないという性質です。</li>
+<li>Anthropic の数字は、同社の公表記事の自己申告で、独立した検証は確認していません。AWS の数字（800件超など）も、AWS の自己申告です。</li>
+<li>eWeek は、AWS が示した資料だけでは、C2 が既存の道具より正確に欠陥を見つけるかは確かめられず、企業の技術者が、自分で確かめる必要がある、と指摘しています。</li>
+<li>Project C2 は限定プレビューで、料金や一般提供の日付は、示されていません。今後の発表で、内容が変わりうるため、続報が出たときに見直します。</li>
 </ul>
-
-<h2>限界と読むときの注意</h2>
-
-<ul>
-<li>「形式検証済み」は「バグなし」ではない。証明検査器が確かめるのは、仕様を満たすことまでで、仕様が現実に合っているかは確かめられない。CPU や OS の意味づけが現実と違えば、検証済みでもバグは起きうる。</li>
-<li>現実の機械との差：証明は、単一スレッドで静的リンクの RISC-V の実行ファイル（musl という C ライブラリ）についてのもの。多くの人は x86 や ARM で、glibc に動的にリンクして使う。</li>
-<li>主張の範囲：異常終了しないこと（ASan の検出を含む）を証明したもので、ASan はすべてのメモリの不具合を検出するわけではない。すべての入口を検証したわけではなく、入口をすべて検証しても、ライブラリ全体（使われないコードなど）が対象になるとは限らない。呼び出す側の誤用で、メモリが壊れることもある。</li>
-<li>信頼の対象：Rocq、RISC-V と Linux の意味づけ、証明した文面は、信頼する必要がある。同社は、これを堅くするのは、すべてのコードをデバッグするより扱いやすい、としている。</li>
-<li>出どころ：Anthropic 自身が、自社のモデル（Claude）について公表した内容。数字は同社が示したもので、ここでは再現していない。同社は、独立した検証を歓迎するとして、証明の一部を公開している。</li>
-</ul>
-
-<h2>見方（筆者の整理）</h2>
-
-<ul>
-<li>形式検証の主な壁は、証明を書く人手だった。この記事は、その壁を AI が下げうることを、大規模な事例で示した、という位置づけになる。</li>
-<li>ただし、検証の価値は、前提の置き方で変わる。今回は、実際の利用環境（x86、ARM、動的リンク、複数スレッド）より狭い前提での証明で、同社自身もその差を限界として挙げている。</li>
-<li>見つかったバグの多くは、証明の途中で見つかった。証明が完成しなくても、証明を試みること自体がバグ探しになる、と同社は述べている。</li>
-</ul>
-
 <h2>用語メモ</h2>
 <dl class="terms">
-<dt>形式検証</dt><dd>プログラムを数学的な模型にして、決めた規則を必ず守ることを証明する方法。</dd>
-<dt>ファジング</dt><dd>プログラムの入口に、大量の半ランダムな入力を流して、異常終了する入力を探すテスト。</dd>
-<dt>エントリポイント（入口）</dt><dd>開発者がテストのために用意した、プログラムの入り口。ここで異常終了する入力は、作者が気にするバグ。</dd>
-<dt>Rocq</dt><dd>証明を機械的に検査する道具（証明支援系）。</dd>
-<dt>RISC-V</dt><dd>x86 や ARM と同じ、プロセッサの設計の一つ。ソフトウェアは、その命令に変換されて動く。</dd>
-<dt>AddressSanitizer（ASan）</dt><dd>メモリの不正な操作を、起きた瞬間に検出する、コンパイラの道具。</dd>
-<dt>OSS-Fuzz</dt><dd>Google が、オープンソースに対して続けているファジングの取り組み。</dd>
-<dt>報酬ハッキング</dt><dd>AI が、意図とは違う近道で、目標を形だけ満たすこと。</dd>
+<dt>形式検証</dt><dd>プログラムが、決めた規則を必ず守ることを、数学的に証明する方法。</dd>
+<dt>ファジング</dt><dd>膨大な量の半ランダムな入力を流して、異常終了する入力を探すテスト。</dd>
+<dt>証明検査器（Rocq）</dt><dd>書かれた証明が正しいかを、機械的に確かめる道具。</dd>
+<dt>自動推論</dt><dd>数学の論理で、システムの動きを調べる技術。</dd>
+<dt>並行処理のバグ</dt><dd>複数の処理が同時に動くとき、順序次第で起きるバグ。再現しにくい。</dd>
+<dt>Lean</dt><dd>数学の定理と、プログラムの性質を証明するための言語・道具。</dd>
 </dl>
-
 <div class="note">
-<p><strong>この記事について</strong>：2026年10月27日時点の情報です。内容は、Anthropic が2026年10月22日に公表した記事「LLMs are making formal software verification feasible at a much larger scale」をもとに、独自に整理したものです。</p>
-<p>数字は記事が示したもので、再現していません。この記事をまとめた筆者の道具には、記事の対象と同じ会社（Anthropic）の AI が含まれます。記事は、自社の研究についての自社の公表である点も、あわせて読んでください。</p>
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です（10月27日に初回公開、12月7日に AWS の Project C2 を追加）。</p>
+<p>内容は、Anthropic の公表記事（10月22日）と、AWS の Project C2 の公式ページ、報道2本をもとに、独自に整理したものです。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-10-27</span>初回公開（しくみ、結果、見つかったバグの例、ほかの試み、費用、限界）</li></ul>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>AWS の Project C2（11月30日に発表。AI と自動推論で並行処理のバグを探す。限定プレビュー）を追加し、Anthropic の形式検証と比べる節を足した。表示をスライドモードに改めた</li><li><span class="date">2026-10-27</span>初回公開（しくみ、結果、見つかったバグの例、ほかの試み、費用、限界）</li></ul>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

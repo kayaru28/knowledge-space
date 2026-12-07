@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -250,34 +252,52 @@ main.wrap { padding-top: 32px; }
 <p>声明は、企業名も、発見の中身も、影響を受ける暗号の名前も書いていません。具体的な研究は、Anthropic が7月に公表した2件（耐量子の署名方式 HAWK への攻撃と、縮約版 AES への攻撃）が読めます。どちらも、<strong>実際のシステムを変える必要はない</strong>と Anthropic は書いています。12月3日には Cloudflare が、全面的な耐量子化を2029年から<strong>2027年に前倒し</strong>しました。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">2<small>年</small></p><p class="stat-label">Cloudflare が全面的な耐量子化を前倒しした年数（2029年から2027年へ）</p></div>
-<div class="stat"><p class="stat-value">73<small>%</small></p><p class="stat-label">Cloudflare への、人が使うブラウザの接続のうち、すでに耐量子の暗号化を使っている割合</p></div>
-<div class="stat"><p class="stat-value">200〜800<small>倍</small></p><p class="stat-label">Anthropic が示した、縮約版 AES（10回のうち7回）への攻撃の、従来の最良の攻撃に対する速さ</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">Cloudflare と Anthropic の記事より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。2年：Cloudflare が全面的な耐量子化を前倒しした年数（2029→2027年）。73%：人が使うブラウザの接続のうち、耐量子の暗号化を使う割合。200〜800倍：縮約版 AES への攻撃の、従来の最良の攻撃に対する速さ。">
+<rect class="box" x="20.0" y="10.0" width="266.6666666666667" height="124" rx="6"><title>2年</title></rect>
+<text class="t-number" x="36.0" y="46.0">2<tspan class="t-small">年</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">Cloudflare が全面的な</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">耐量子化を前倒しした</text>
+<text class="t-small" x="36.0" y="108.0" text-anchor="start">年数（2029→2027年）</text>
+<rect class="box" x="306.6666666666667" y="10.0" width="266.6666666666667" height="124" rx="6"><title>73%</title></rect>
+<text class="t-number" x="322.6666666666667" y="46.0">73<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="322.6666666666667" y="72.0" text-anchor="start">人が使うブラウザの</text>
+<text class="t-small" x="322.6666666666667" y="90.0" text-anchor="start">接続のうち、耐量子の</text>
+<text class="t-small" x="322.6666666666667" y="108.0" text-anchor="start">暗号化を使う割合</text>
+<rect class="box" x="593.3333333333334" y="10.0" width="266.6666666666667" height="124" rx="6"><title>200〜800倍</title></rect>
+<text class="t-number" x="609.3333333333334" y="46.0">200〜800<tspan class="t-small">倍</tspan></text>
+<text class="t-small" x="609.3333333333334" y="72.0" text-anchor="start">縮約版 AES への攻撃の、</text>
+<text class="t-small" x="609.3333333333334" y="90.0" text-anchor="start">従来の最良の攻撃に</text>
+<text class="t-small" x="609.3333333333334" y="108.0" text-anchor="start">対する速さ</text>
+</svg>
 </div>
+<figcaption>200〜800倍は、10回のうち7回に縮めた AES への攻撃で、AES 全体は破られていません。</figcaption>
+</figure>
+
 
 <h2>経過</h2>
 <p class="slide-claim">6月の大統領令から、7月の Anthropic の研究、12月2日の共同声明、3日の Cloudflare の前倒しへと、半年ほどで動きました。</p>
 <figure class="viz">
 <p class="viz-title">暗号をめぐる動き（2026年）</p>
-<p class="viz-sub">共同声明、Anthropic の記事、Cloudflare の記事より。間隔は等間隔</p>
+<p class="viz-sub">共同声明、Anthropic の記事、Cloudflare の記事より。月に比例</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="暗号をめぐる動き（2026年）。6月：大統領令 14412 に署名。7月：Anthropic が HAWK と AES への攻撃を公表。12月2日：ONCD・NSA・CISA の共同声明。12月3日：Cloudflare が全面移行を2027年に前倒し。">
-<line class="axis" x1="40" y1="105" x2="840" y2="105"/>
-<circle class="mk-found" cx="70.0" cy="105" r="7"><title>6月：大統領令 14412 に署名</title></circle>
-<text class="t-small" x="70.0" y="78" text-anchor="middle">大統領令 14412 に署名</text>
-<text class="t-small t-muted" x="70.0" y="130" text-anchor="middle">6月</text>
-<circle class="mk-found" cx="316.7" cy="105" r="7"><title>7月：Anthropic が HAWK と AES への攻撃を公表</title></circle>
-<text class="t-small" x="316.7" y="152" text-anchor="middle">Anthropic が HAWK と AES</text>
-<text class="t-small" x="316.7" y="168" text-anchor="middle">への攻撃を公表</text>
-<text class="t-small t-muted" x="316.7" y="128" text-anchor="middle">7月</text>
-<circle class="mk-announce" cx="563.3" cy="105" r="7"><title>12月2日：ONCD・NSA・CISA の共同声明</title></circle>
-<text class="t-small" x="563.3" y="78" text-anchor="middle">ONCD・NSA・CISA の共同声明</text>
-<text class="t-small t-muted" x="563.3" y="130" text-anchor="middle">12月2日</text>
-<circle class="mk-found" cx="810.0" cy="105" r="7"><title>12月3日：Cloudflare が全面移行を2027年に前倒し</title></circle>
-<text class="t-small" x="810.0" y="152" text-anchor="middle">Cloudflare が全面移</text>
-<text class="t-small" x="810.0" y="168" text-anchor="middle">行を2027年に前倒し</text>
-<text class="t-small t-muted" x="810.0" y="128" text-anchor="middle">12月3日</text>
+<svg class="viz-wide" viewBox="0 0 880 220" role="img" aria-label="暗号をめぐる動き（2026年）。6月、大統領令 14412 に署名。7月、Anthropic が2件の攻撃を公表。12月2日、ONCD・NSA・CISA の共同声明。12月3日、Cloudflare が2027年に前倒し。">
+<line class="axis" x1="40" y1="120" x2="840" y2="120"/>
+<circle class="mk-found" cx="139.7" cy="120" r="7"><title>6月：大統領令 14412 に署名</title></circle>
+<text class="t-small t-muted" x="139.7" y="81" text-anchor="middle">6月</text>
+<text class="t-small" x="139.7" y="98" text-anchor="middle">大統領令 14412 に署名</text>
+<circle class="mk-found" cx="246.3" cy="120" r="7"><title>7月：Anthropic が2件の攻撃を公表</title></circle>
+<text class="t-small t-muted" x="246.3" y="152" text-anchor="middle">7月</text>
+<text class="t-small" x="246.3" y="169" text-anchor="middle">Anthropic が2件の攻撃を公表</text>
+<circle class="mk-announce" cx="743.8" cy="120" r="7"><title>12月2日：ONCD・NSA・CISA の共同声明</title></circle>
+<text class="t-small t-muted" x="743.8" y="81" text-anchor="middle">12月2日</text>
+<text class="t-small" x="743.8" y="98" text-anchor="middle">ONCD・NSA・CISA の共同声明</text>
+<circle class="mk-announce" cx="747.4" cy="120" r="7"><title>12月3日：Cloudflare が2027年に前倒し</title></circle>
+<text class="t-small t-muted" x="747.4" y="152" text-anchor="end">12月3日</text>
+<text class="t-small" x="747.4" y="169" text-anchor="end">Cloudflare が2027年に前倒し</text>
 </svg>
 </div>
 <figcaption>声明は、6月の大統領令 14412 の延長にあると書き、AI の能力の進展を理由に、移行をさらに加速したと述べています。</figcaption>
@@ -295,29 +315,29 @@ main.wrap { padding-top: 32px; }
 <p class="viz-title">声明に書いてあることと、書いていないこと</p>
 <p class="viz-sub">共同声明の本文（2ページ）より</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 200" role="img" aria-label="声明に書いてあることと、書いていないこと。書いてあること：未解決の数学の問題を解く力が、暗号に実際の意味を持つ 現時点では、差し迫った広範な脅威ではない、書いてあること（方針）：官民で速やかに基盤を更新する AI 開発者、クラウド、半導体、重要インフラが連携する、書いていないこと：企業名、発見の中身 影響を受ける暗号の名前 移行の期限。">
-<rect class="box-key" x="20" y="30" width="266" height="140" rx="6"><title>書いてあること</title></rect>
-<text class="t-strong" x="153.0" y="58" text-anchor="middle">書いてあること</text>
-<text class="t-small" x="153.0" y="86" text-anchor="middle">未解決の数学の問題を解く力</text>
-<text class="t-small" x="153.0" y="104" text-anchor="middle">が、暗号に実際の意味を持つ</text>
-<text class="t-small" x="153.0" y="122" text-anchor="middle">現時点では、差し迫った</text>
-<text class="t-small" x="153.0" y="140" text-anchor="middle">広範な脅威ではない</text>
-<rect class="box" x="306" y="30" width="266" height="140" rx="6"><title>書いてあること（方針）</title></rect>
-<text class="t-strong" x="439.0" y="58" text-anchor="middle">書いてあること（方針）</text>
-<text class="t-small" x="439.0" y="86" text-anchor="middle">官民で速やかに基盤を更新する</text>
-<text class="t-small" x="439.0" y="104" text-anchor="middle">AI 開発者、クラウド、半導</text>
-<text class="t-small" x="439.0" y="122" text-anchor="middle">体、重要インフラが連携する</text>
-<rect class="box" x="592" y="30" width="266" height="140" rx="6"><title>書いていないこと</title></rect>
-<text class="t-strong" x="725.0" y="58" text-anchor="middle">書いていないこと</text>
-<text class="t-small" x="725.0" y="86" text-anchor="middle">企業名、発見の中身</text>
-<text class="t-small" x="725.0" y="104" text-anchor="middle">影響を受ける暗号の名前</text>
-<text class="t-small" x="725.0" y="122" text-anchor="middle">移行の期限</text>
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="声明に書いてあることと、書いていないこと。評価：AI の数学の力が、、暗号に実際の意味を持つ、今は差し迫った脅威ではない。方針：官民で速やかに、基盤を更新する。書いていない：企業名、発見の中身、影響を受ける暗号の名前、移行の期限。">
+<rect class="box" x="20.0" y="20.0" width="264.0" height="156" rx="6"><title>評価</title></rect>
+<text class="t-number" x="152.0" y="54.0" text-anchor="middle">評価</text>
+<text class="t-small t-muted" x="152.0" y="78.0" text-anchor="middle">書いてある</text>
+<text class="t-small" x="38.0" y="110.0" text-anchor="start">AI の数学の力が、</text>
+<text class="t-small" x="38.0" y="134.0" text-anchor="start">暗号に実際の意味を持つ</text>
+<text class="t-small" x="38.0" y="158.0" text-anchor="start">今は差し迫った脅威ではない</text>
+<rect class="box" x="308.0" y="20.0" width="264.0" height="156" rx="6"><title>方針</title></rect>
+<text class="t-number" x="440.0" y="54.0" text-anchor="middle">方針</text>
+<text class="t-small t-muted" x="440.0" y="78.0" text-anchor="middle">書いてある</text>
+<text class="t-small" x="326.0" y="110.0" text-anchor="start">官民で速やかに</text>
+<text class="t-small" x="326.0" y="134.0" text-anchor="start">基盤を更新する</text>
+<rect class="box-key" x="596.0" y="20.0" width="264.0" height="156" rx="6"><title>書いていない</title></rect>
+<text class="t-number" x="728.0" y="54.0" text-anchor="middle">書いていない</text>
+<text class="t-small" x="614.0" y="110.0" text-anchor="start">企業名、発見の中身</text>
+<text class="t-small" x="614.0" y="134.0" text-anchor="start">影響を受ける暗号の名前</text>
+<text class="t-small" x="614.0" y="158.0" text-anchor="start">移行の期限</text>
 </svg>
 </div>
 <figcaption>評価と方針は書かれていますが、どの暗号が、いつまでに、どう変わるかは書かれていません。</figcaption>
 </figure>
+<details class="slide-detail"><summary>評価・今の脅威の程度・求めていること／声明に「ない」ことを確かめた範囲（2項目）を開く</summary>
 <div class="cards"><div class="card"><h4>評価</h4><p>最先端の AI モデルが、数学の未解決の問題を解いてきており、それが通信などを守る暗号に「実際の意味」を持つ、と書きます。米国の AI 企業が「現在使われている一部の暗号の安全性に影響する発見」を公表した、とも書きます。</p></div><div class="card"><h4>今の脅威の程度</h4><p>AI 企業と相談した現在の評価として、最近の進展は、その暗号への「差し迫った広範な脅威ではない」としています。</p></div><div class="card"><h4>求めていること</h4><p>AI の急速な進展を踏まえ、産業界と政府が協力して、デジタル基盤とサイバーセキュリティの能力を「速やかに」更新すべきだ、と書きます。</p></div></div>
-<details class="slide-detail"><summary>声明に「ない」ことを確かめた範囲（2項目）を開く</summary>
 <ul>
 <li>確かめたのは、ホワイトハウスのサイトに載る声明の本文（2ページ）です。同じ日に出たとされる NSA の勧告は、NSA の公式ページが自動取得を拒否したため、読めていません。</li>
 <li>声明は、どの企業の、どの発見かを書いていません。報道や解説にある企業名や技術の名前は、この声明からは確認できません。</li>
@@ -329,23 +349,25 @@ main.wrap { padding-top: 32px; }
 <p class="viz-title">Anthropic が公表した2つの攻撃</p>
 <p class="viz-sub">Anthropic「Discovering cryptographic weaknesses with Claude」より</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 200" role="img" aria-label="Anthropic が公表した2つの攻撃。HAWK への攻撃：耐量子の署名方式の候補 鍵の強さが約半分に HAWK-256 は 2の64乗から2の38乗へ、縮約版 AES への攻撃：10回のうち7回に縮めた版 従来の最良の攻撃より200〜800倍速い AES 全体は破っていない。">
-<rect class="box" x="20" y="30" width="410" height="140" rx="6"><title>HAWK への攻撃</title></rect>
-<text class="t-strong" x="225.0" y="58" text-anchor="middle">HAWK への攻撃</text>
-<text class="t-small" x="225.0" y="86" text-anchor="middle">耐量子の署名方式の候補</text>
-<text class="t-small" x="225.0" y="104" text-anchor="middle">鍵の強さが約半分に</text>
-<text class="t-small" x="225.0" y="122" text-anchor="middle">HAWK-256 は 2の64乗から2の38乗へ</text>
-<rect class="box" x="450" y="30" width="410" height="140" rx="6"><title>縮約版 AES への攻撃</title></rect>
-<text class="t-strong" x="655.0" y="58" text-anchor="middle">縮約版 AES への攻撃</text>
-<text class="t-small" x="655.0" y="86" text-anchor="middle">10回のうち7回に縮めた版</text>
-<text class="t-small" x="655.0" y="104" text-anchor="middle">従来の最良の攻撃より200〜800倍速い</text>
-<text class="t-small" x="655.0" y="122" text-anchor="middle">AES 全体は破っていない</text>
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="Anthropic が公表した2つの攻撃。HAWK：鍵の回復に必要な量が約半分に、HAWK 専用で、ほかの候補、には影響しない。縮約版 AES：従来の最良の攻撃より、200〜800倍速い、AES 全体は破っていない。">
+<rect class="box" x="20.0" y="20.0" width="408.0" height="156" rx="6"><title>HAWK</title></rect>
+<text class="t-number" x="224.0" y="54.0" text-anchor="middle">HAWK</text>
+<text class="t-small t-muted" x="224.0" y="78.0" text-anchor="middle">耐量子の署名方式の候補</text>
+<text class="t-small" x="38.0" y="110.0" text-anchor="start">鍵の回復に必要な量が約半分に</text>
+<text class="t-small" x="38.0" y="134.0" text-anchor="start">HAWK 専用で、ほかの候補</text>
+<text class="t-small" x="38.0" y="158.0" text-anchor="start">には影響しない</text>
+<rect class="box" x="452.0" y="20.0" width="408.0" height="156" rx="6"><title>縮約版 AES</title></rect>
+<text class="t-number" x="656.0" y="54.0" text-anchor="middle">縮約版 AES</text>
+<text class="t-small t-muted" x="656.0" y="78.0" text-anchor="middle">10回のうち7回に縮めた版</text>
+<text class="t-small" x="470.0" y="110.0" text-anchor="start">従来の最良の攻撃より</text>
+<text class="t-small" x="470.0" y="134.0" text-anchor="start">200〜800倍速い</text>
+<text class="t-small" x="470.0" y="158.0" text-anchor="start">AES 全体は破っていない</text>
 </svg>
 </div>
-<figcaption>どちらも、実際に動いているシステムには当たりません。HAWK は候補で、AES は10回の処理のうち7回に縮めた版です。</figcaption>
+<figcaption>どちらも、実際に動いているシステムには当たりません。HAWK は候補の方式で、AES は10回の処理のうち7回に縮めた版です。</figcaption>
 </figure>
+<details class="slide-detail"><summary>HAWK・AES・費用と検証／発見の過程と、Anthropic が書く含意（3項目）を開く</summary>
 <div class="cards"><div class="card"><h4>HAWK</h4><p>NIST の追加署名方式の公募の、第3ラウンドの候補です。Anthropic は、約60時間の作業で、鍵の回復に必要な量を約半分にする攻撃を見つけた、と述べます。攻撃は HAWK 専用で、ほかの NIST の耐量子の候補や格子暗号一般には影響しない、と書いています。</p></div><div class="card"><h4>AES</h4><p>10回の処理のうち7回に縮めた版が対象で、全体を破るものではありません。Anthropic は、全体を破る場合でも実施に数億ドルかかり、似た方式には影響しない、と脚注で書きます。</p></div><div class="card"><h4>費用と検証</h4><p>それぞれ約10万ドルの API の費用がかかった、と述べます。AES の結果は、発見に約1週間、2人の研究者が正しさを確かめるのに約1か月かかった、と書いています。</p></div></div>
-<details class="slide-detail"><summary>発見の過程と、Anthropic が書く含意（3項目）を開く</summary>
 <ul>
 <li>発見の過程：HAWK は人が最小限の助言をしながらの半自律、AES は、研究者が作った枠組みの上で、ほぼ自律で見つけた、と書いています。AES では、出力のトークンが合計で10億に達した、と述べます。</li>
 <li>含意：Anthropic は、AI で仕様を見直すことは、新しい暗号の標準を作る上で強力な道具になると考える一方、AI が暗号の設計の欠陥を、人の専門家の見直しをすり抜けたものまで見つけうる、と述べます。</li>
@@ -356,35 +378,38 @@ main.wrap { padding-top: 32px; }
 <p class="slide-claim">Cloudflare は、声明を受けて、全面的な耐量子化の期限を2029年から2027年に、2年早めました。</p>
 <figure class="viz">
 <p class="viz-title">Cloudflare の新しい計画</p>
-<p class="viz-sub">Cloudflare のブログの表より。間隔は等間隔</p>
+<p class="viz-sub">Cloudflare のブログの表より</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="Cloudflare の新しい計画。2026年末：主要な基盤（内部の認証局など）が対応。2027年第1四半期：耐量子の証明書（MTC）を発行できる状態に。2027年第2四半期：JWT・TLS・SSH が耐量子に対応。2027年中：全製品と内部基盤が耐量子に。重要な取引先にも要求。">
-<line class="axis" x1="40" y1="105" x2="840" y2="105"/>
-<circle class="mk-found" cx="70.0" cy="105" r="7"><title>2026年末：主要な基盤（内部の認証局など）が対応</title></circle>
-<text class="t-small" x="70.0" y="62" text-anchor="middle">主要な基盤（内部の認</text>
-<text class="t-small" x="70.0" y="78" text-anchor="middle">証局など）が対応</text>
-<text class="t-small t-muted" x="70.0" y="130" text-anchor="middle">2026年末</text>
-<circle class="mk-found" cx="316.7" cy="105" r="7"><title>2027年第1四半期：耐量子の証明書（MTC）を発行できる状態に</title></circle>
-<text class="t-small" x="316.7" y="152" text-anchor="middle">耐量子の証明書（MTC）</text>
-<text class="t-small" x="316.7" y="168" text-anchor="middle">を発行できる状態に</text>
-<text class="t-small t-muted" x="316.7" y="128" text-anchor="middle">2027年第1四半期</text>
-<circle class="mk-found" cx="563.3" cy="105" r="7"><title>2027年第2四半期：JWT・TLS・SSH が耐量子に対応</title></circle>
-<text class="t-small" x="563.3" y="62" text-anchor="middle">JWT・TLS・SSH</text>
-<text class="t-small" x="563.3" y="78" text-anchor="middle">が耐量子に対応</text>
-<text class="t-small t-muted" x="563.3" y="130" text-anchor="middle">2027年第2四半期</text>
-<circle class="mk-announce" cx="810.0" cy="105" r="7"><title>2027年中：全製品と内部基盤が耐量子に。重要な取引先にも要求</title></circle>
-<text class="t-small" x="810.0" y="152" text-anchor="middle">全製品と内部基盤が耐量子</text>
-<text class="t-small" x="810.0" y="168" text-anchor="middle">に。重要な取引先にも要求</text>
-<text class="t-small t-muted" x="810.0" y="128" text-anchor="middle">2027年中</text>
+<svg class="viz-wide" viewBox="0 0 880 170" role="img" aria-label="Cloudflare の新しい計画。2026年末（内部の認証局など主要な基盤が対応）、次に2027年第1四半期（耐量子の証明書（MTC）を発行できる）、次に2027年第2四半期（JWT・TLS・SSH が耐量子に対応）、次に2027年中（全製品と内部基盤（元は2029年））。">
+<defs><marker id="arrow-ai-cryptan-5-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20.0" y="30.0" width="183.0" height="120" rx="6"><title>2026年末</title></rect>
+<text class="t-strong" x="111.5" y="60.0" text-anchor="middle">2026年末</text>
+<text class="t-small" x="111.5" y="86.0" text-anchor="middle">内部の認証局など</text>
+<text class="t-small" x="111.5" y="104.0" text-anchor="middle">主要な基盤が対応</text>
+<rect class="box" x="239.0" y="30.0" width="183.0" height="120" rx="6"><title>2027年第1四半期</title></rect>
+<text class="t-strong" x="330.5" y="60.0" text-anchor="middle">2027年第1四半期</text>
+<text class="t-small" x="330.5" y="86.0" text-anchor="middle">耐量子の証明書</text>
+<text class="t-small" x="330.5" y="104.0" text-anchor="middle">（MTC）を発行できる</text>
+<rect class="box" x="458.0" y="30.0" width="183.0" height="120" rx="6"><title>2027年第2四半期</title></rect>
+<text class="t-strong" x="549.5" y="60.0" text-anchor="middle">2027年第2四半期</text>
+<text class="t-small" x="549.5" y="86.0" text-anchor="middle">JWT・TLS・SSH が</text>
+<text class="t-small" x="549.5" y="104.0" text-anchor="middle">耐量子に対応</text>
+<rect class="box-key" x="677.0" y="30.0" width="183.0" height="120" rx="6"><title>2027年中</title></rect>
+<text class="t-strong" x="768.5" y="60.0" text-anchor="middle">2027年中</text>
+<text class="t-small" x="768.5" y="86.0" text-anchor="middle">全製品と内部基盤</text>
+<text class="t-small" x="768.5" y="104.0" text-anchor="middle">（元は2029年）</text>
+<line class="arrow" x1="205.0" y1="90.0" x2="235.0" y2="90.0" marker-end="url(#arrow-ai-cryptan-5-0)"/>
+<line class="arrow" x1="424.0" y1="90.0" x2="454.0" y2="90.0" marker-end="url(#arrow-ai-cryptan-5-0)"/>
+<line class="arrow" x1="643.0" y1="90.0" x2="673.0" y2="90.0" marker-end="url(#arrow-ai-cryptan-5-0)"/>
 </svg>
 </div>
-<figcaption>2026年末までに内部の基盤を対応させ、2027年の第2四半期までに接続を、2027年中に全製品を、耐量子にします。</figcaption>
+<figcaption>全面的な耐量子化の期限を、2029年から2027年に2年早めました。認証の更新を急ぐ理由に、AI が加速する研究を挙げています。</figcaption>
 </figure>
+<details class="slide-detail"><summary>理由・暗号化と認証の順序／すでに耐量子の通信の割合と、利用者への案内（3項目）を開く</summary>
 <ul>
 <li>理由：ブログは、量子コンピュータに加えて、「AI が加速する研究」が2つ目の理由になった、と書きます。自社の分析と、前日の共同声明が、期限を早めた、としています。</li>
 <li>暗号化と認証の順序：先に暗号化を上げたのは、通信を記録して後で解読される恐れがあるためで、認証は後でもよかった。AI による研究が変えたので、認証の更新を急ぐ、と説明します。</li>
 </ul>
-<details class="slide-detail"><summary>すでに耐量子の通信の割合と、利用者への案内（3項目）を開く</summary>
 <ul>
 <li>現在、人が使うブラウザの Cloudflare への接続の73%が耐量子の暗号化を使っています。ただし、相手の確認に使う証明書は、まだ従来のものです。</li>
 <li>訪問者から Cloudflare への接続は、2022年から既定で耐量子の暗号化です。Cloudflare から配信元のサーバーへの接続も、耐量子の暗号化に対応しています。</li>

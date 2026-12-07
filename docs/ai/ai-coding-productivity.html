@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Microsoft の数万人を追った研究と、802人の開発者を追った研究の、2本の論文（arXiv）をもとに、AIコーディングツールの導入で何がどれだけ増え、何が追いつかなくなったのか、どこまで言えるのかを図で整理する。">
-<title>AIコーディングで生産性は上がったか：2本の研究から見える「増えた量」と「追いつかないレビュー」 | Knowledge Space</title>
+<meta name="description" content="AIコーディングツールで、マージされるプルリクエストは増えた。一方で、レビューが追いつかない。Microsoft などの2本の論文、Anthropic の事例（1日3万件のマージ）、Linux Foundation のオープンソース調査から、増えた量と、レビューの負荷を整理する。">
+<title>AIコーディングで生産性は上がったか：研究と事例から見える「増えた量」と「追いつかないレビュー」 | Knowledge Space</title>
 <link rel="icon" href="data:,">
 <style>
 /* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -244,302 +246,280 @@ main.wrap { padding-top: 32px; }
 <div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
 </header>
 <main class="wrap">
-<header class="page-head"><p class="eyebrow">AI</p><h1>AIコーディングで生産性は上がったか：2本の研究から見える「増えた量」と「追いつかないレビュー」</h1><p class="summary">Microsoft の数万人を追った研究と、802人の開発者を追った研究の、2本の論文（arXiv）をもとに、AIコーディングツールの導入で何がどれだけ増え、何が追いつかなくなったのか、どこまで言えるのかを図で整理する。</p><p class="meta">初回公開 2026-10-19 ／ 更新日 2026-10-21</p></header><section class="lede">
+<header class="page-head"><p class="eyebrow">AI</p><h1>AIコーディングで生産性は上がったか：研究と事例から見える「増えた量」と「追いつかないレビュー」</h1><p class="summary">AIコーディングツールで、マージされるプルリクエストは増えた。一方で、レビューが追いつかない。Microsoft などの2本の論文、Anthropic の事例（1日3万件のマージ）、Linux Foundation のオープンソース調査から、増えた量と、レビューの負荷を整理する。</p><p class="meta">初回公開 2026-10-19 ／ 更新日 2026-12-07</p></header><section class="lede">
 <h2>ひとことで言うと</h2>
-<p>AIコーディングツールを導入した開発者は、マージされるプルリクエスト（PR）の数が増えました。Microsoft の研究では約24%、802人の開発者を追ったもう1つの研究では、1人あたり2.09倍（保守的な推定では1.46倍）です。</p>
-<p>ただし、どちらも測ったのは「PRの数」で、価値や品質そのものではありません。さらに後者の研究では、<strong>提出量が増えたぶん、レビューが追いつかなくなっていました</strong>。1人あたりのレビュー負荷は約2倍になり、人間のレビューは薄くなっています。</p>
+<p>AIコーディングツールを導入した開発者は、マージされるプルリクエスト（PR）の数が増えました。Microsoft の研究では約24%、802人を追ったもう1つの研究では、1人あたり2.09倍（保守的な推定では1.46倍）です。</p>
+<p>ただし、測ったのは「PRの数」で、価値や品質ではありません。<strong>提出量が増えたぶん、レビューが追いつかない</strong>ことも、複数の資料で示されています。802人の研究では1人あたりのレビュー負荷が約2倍になり、Anthropic は1日のマージが3万件を超えてソース管理を作り直し、Linux Foundation の調査は、オープンソースの新しい PR の約25%が低品質だと推定しています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">+24%</p><p class="stat-label">Microsoft の約4か月の研究での、導入者のマージPR数の増加</p></div>
-<div class="stat"><p class="stat-value">2.09<small>倍</small></p><p class="stat-label">802人の開発者を追った研究での、1人あたりPR数の増加</p></div>
-<div class="stat"><p class="stat-value">約2<small>倍</small></p><p class="stat-label">同じ研究での、1人あたりのレビュー負荷</p></div>
-<div class="stat"><p class="stat-value">+216%</p><p class="stat-label">同僚の4分の1超が使っているときの、試用のオッズの上昇</p></div>
-</div>
-
-<h2>2つの研究</h2>
-<p>このページは、2026年7月に arXiv に投稿された2本の論文をもとにしています。どちらも実際の開発組織のデータを使っていますが、対象も測り方も違うので、数字をそのまま比べることはできません。</p>
-
-<div class="table-wrap">
-<table>
-<caption>論文の本文より。arXiv の投稿は、査読を経ていない可能性があります</caption>
-<thead><tr><th>項目</th><th>論文1（Microsoft）</th><th>論文2（802人の企業）</th></tr></thead>
-<tbody>
-<tr><td>題名</td><td>Adoption and Impact of Command-Line AI Coding Agents</td><td>AI Writes Faster Than Humans Can Review</td></tr>
-<tr><td>投稿日</td><td>2026年7月1日</td><td>2026年7月2日</td></tr>
-<tr><td>対象</td><td>Microsoft の数万人のソフトウェアエンジニア</td><td>中規模の B2B ソフトウェア企業（R&amp;D 部門は数百人規模）の開発者802人</td></tr>
-<tr><td>期間</td><td>2026年1月5日〜4月29日（約4か月）。事前の13週間も使用</td><td>2024年1月〜2026年4月</td></tr>
-<tr><td>ツール</td><td>Claude Code、GitHub Copilot CLI</td><td>Cursor、Claude Code</td></tr>
-<tr><td>指標</td><td>28日以内にマージされたPR数</td><td>1人あたりの月間マージ済みPR数</td></tr>
-<tr><td>方法</td><td>合成コントロールと、同一人物内の用量反応分析</td><td>導入時期がずれる差の差分法</td></tr>
-<tr><td>データ</td><td>Azure DevOps のPR</td><td>802人、364リポジトリ、196,212件のPR</td></tr>
-<tr><td>著者の立場</td><td>Microsoft の社員。AIツールを販売・推奨し、GitHub を所有する利害関係を論文が認めている</td><td>研究者ら。企業は、データ共有以外の分析や執筆に関与していない</td></tr>
-</tbody>
-</table>
-</div>
-
-<h2>生産性はどれだけ上がったか</h2>
-<p>導入した人のマージPR数は、どちらの研究でも増えています。次の図は、それぞれの研究が示した増加率を並べたものです。<strong>基準や期間が違うため、棒の長さを直接比べることはできません。</strong></p>
-
 <figure class="viz">
-<p class="viz-title">マージされるPR数の増加率</p>
-<p class="viz-sub">それぞれの研究が基準にしたものとの比較。色は研究の違いを示す</p>
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">2本の論文と Anthropic の記事より</p>
 <div class="viz-scroll">
-<svg class="viz-mid" viewBox="0 0 760 270" role="img" aria-label="マージされるPR数の増加率。論文1のMicrosoftでは導入者が導入しなかった場合の推定より約24%多く、95%信用区間は14.5%から33.7%。論文2の802人の企業では、保守的な推定で46%増の1.46倍、施策前との比較で109%増の2.09倍。">
-<rect class="bar" x="250" y="6" width="14" height="14" rx="2"/><text x="270" y="18">論文1（Microsoft）</text>
-<rect class="bar-2" x="430" y="6" width="14" height="14" rx="2"/><text x="450" y="18">論文2（802人の企業）</text>
-<g class="grid">
-<line x1="250" y1="38" x2="250" y2="236"/><line x1="337" y1="38" x2="337" y2="236"/>
-<line x1="425" y1="38" x2="425" y2="236"/><line x1="512" y1="38" x2="512" y2="236"/>
-<line x1="600" y1="38" x2="600" y2="236"/>
-</g>
-<g text-anchor="middle">
-<text class="t-muted" x="250" y="256">0%</text><text class="t-muted" x="337" y="256">+25%</text>
-<text class="t-muted" x="425" y="256">+50%</text><text class="t-muted" x="512" y="256">+75%</text>
-<text class="t-muted" x="600" y="256">+100%</text>
-</g>
-
-<text class="t-strong" x="8" y="76">論文1：Microsoft</text><text class="t-small" x="8" y="94">導入者 vs 非導入の推定（約4か月）</text>
-<path class="bar" d="M250,64 h80 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-80 z"><title>論文1 導入者のマージPR数は約+24.0%（95%信用区間 +14.5%〜+33.7%）</title></path>
-<text class="t-ink" x="342" y="81">+24%（95%信用区間 +14.5〜+33.7%）</text>
-
-<text class="t-strong" x="8" y="146">論文2：802人の企業</text><text class="t-small" x="8" y="164">保守的な設定の推定</text>
-<path class="bar-2" d="M250,134 h157 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-157 z"><title>論文2 組織全体の月次ショックを吸収する保守的な設定で1.46倍</title></path>
-<text class="t-ink" x="423" y="151">+46%（1.46倍）</text>
-
-<text class="t-strong" x="8" y="216">論文2：802人の企業</text><text class="t-small" x="8" y="234">施策前との比較（2026年4月）</text>
-<path class="bar-2" d="M250,204 h378 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-378 z"><title>論文2 施策前のベースラインに対して2.09倍（21.2件から44.3件）</title></path>
-<text class="t-ink" x="644" y="221">+109%（2.09倍）</text>
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。+24%：Microsoft の研究での、導入者のマージPR数の増加（約4か月）。2.09倍：802人の開発者を追った研究での、1人あたりPR数の増加。約2倍：同じ研究での、1人あたりのレビュー負荷。3万件超：Anthropic の1日のマージ数（9月）5月は約2,500件。">
+<rect class="box" x="20.0" y="10.0" width="195.0" height="124" rx="6"><title>+24%</title></rect>
+<text class="t-number" x="36.0" y="46.0">+24<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">Microsoft の研究での、</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">導入者のマージPR数の</text>
+<text class="t-small" x="36.0" y="108.0" text-anchor="start">増加（約4か月）</text>
+<rect class="box" x="235.0" y="10.0" width="195.0" height="124" rx="6"><title>2.09倍</title></rect>
+<text class="t-number" x="251.0" y="46.0">2.09<tspan class="t-small">倍</tspan></text>
+<text class="t-small" x="251.0" y="72.0" text-anchor="start">802人の開発者を追った</text>
+<text class="t-small" x="251.0" y="90.0" text-anchor="start">研究での、1人あたり</text>
+<text class="t-small" x="251.0" y="108.0" text-anchor="start">PR数の増加</text>
+<rect class="box" x="450.0" y="10.0" width="195.0" height="124" rx="6"><title>約2倍</title></rect>
+<text class="t-number" x="466.0" y="46.0">約2<tspan class="t-small">倍</tspan></text>
+<text class="t-small" x="466.0" y="72.0" text-anchor="start">同じ研究での、</text>
+<text class="t-small" x="466.0" y="90.0" text-anchor="start">1人あたりの</text>
+<text class="t-small" x="466.0" y="108.0" text-anchor="start">レビュー負荷</text>
+<rect class="box" x="665.0" y="10.0" width="195.0" height="124" rx="6"><title>3万件超</title></rect>
+<text class="t-number" x="681.0" y="46.0">3万<tspan class="t-small">件超</tspan></text>
+<text class="t-small" x="681.0" y="72.0" text-anchor="start">Anthropic の1日の</text>
+<text class="t-small" x="681.0" y="90.0" text-anchor="start">マージ数（9月）</text>
+<text class="t-small" x="681.0" y="108.0" text-anchor="start">5月は約2,500件</text>
 </svg>
 </div>
-<figcaption>論文1は、導入しなかった場合の推定との比較で、論文2は、施策前のベースラインとの比較です。論文2の2.09倍は、1人あたりの月間PR数が21.2件から44.3件になったものです。論文2は、これを即時の効果ではないと明記しています。</figcaption>
+<figcaption>+24%と2.09倍は、測った集団も比べ方も違う研究の値です。3万件は Anthropic の自己申告です。</figcaption>
 </figure>
 
-<h3>論文1のそのほかの結果</h3>
-<ul>
-<li>効果は約4か月のあいだ、続いていました。2月は+29.4%、3月〜4月は+20.0%で、信用区間は大きく重なっており、減衰は統計的に確認されませんでした。</li>
-<li>利用頻度が高いほど、増加も大きくなっていました（同一人物内の比較。因果ではなく関連）。週3日の利用で約+15.0%、週5日以上で約+50.1%です。</li>
-<li>単一のツールだけを使った人では、Claude Code の利用週は約+11.4%、Copilot CLI は約+24.9%でした。作業内容の違いなどの交絡の可能性があります。</li>
-</ul>
 
-<h3>論文2のそのほかの結果</h3>
-<ul>
-<li>企業全体のPR数は、ベースラインの3.1倍でした。</li>
-<li>2022年以降のリポジトリでは+44%、それ以前のレガシーなリポジトリでは+12%（有意でない）と、コードベースによって効果が違いました。</li>
-<li>職位による有意な差はありませんでした。モデルのリリースごとの効果は、同時期の組織全体の利用の急増と切り分けられませんでした。</li>
-</ul>
-
+<h2>2つの研究：PR数はどれだけ増えたか</h2>
+<p class="slide-claim">導入者のマージPR数は、Microsoft の研究で約24%、802人の企業の研究で2.09倍に増えました。</p>
+<figure class="viz">
+<p class="viz-title">導入によるマージPR数の変化（倍率）</p>
+<p class="viz-sub">2本の論文より。1.0が導入前</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="導入によるマージPR数の変化（倍率）。802人の企業（ベースライン比）は2.09倍、802人の企業（最も保守的な推定）は1.46倍、Microsoft（導入しなかった場合と比較）は1.24倍。">
+<text class="t-strong" x="20" y="26">802人の企業（ベースライン比）</text>
+<rect class="bar" x="20" y="35" width="600.0" height="22" rx="4"><title>802人の企業（ベースライン比）：2.09倍</title></rect>
+<text class="t-strong" x="630.0" y="52">2.09倍</text>
+<text class="t-strong" x="20" y="84">802人の企業（最も保守的な推定）</text>
+<rect class="bar" x="20" y="93" width="419.1" height="22" rx="4"><title>802人の企業（最も保守的な推定）：1.46倍</title></rect>
+<text class="t-strong" x="449.1" y="110">1.46倍</text>
+<text class="t-strong" x="20" y="142">Microsoft（導入しなかった場合と比較）</text>
+<rect class="bar-2" x="20" y="151" width="356.0" height="22" rx="4"><title>Microsoft（導入しなかった場合と比較）：1.24倍</title></rect>
+<text class="t-strong" x="386.0" y="168">1.24倍</text>
+</svg>
+</div>
+<figcaption>条件の違う2つの集団の値です。Microsoft は導入しなかった場合との比較、802人の研究は導入前のベースラインとの比較です。</figcaption>
+</figure>
+<details class="slide-detail"><summary>論文1（Microsoft）・論文2（802人の企業）を開く</summary>
+<div class="cards"><div class="card"><h4>論文1（Microsoft）</h4><p>2026年1月〜4月の約4か月。数万人のエンジニア、Claude Code と GitHub Copilot CLI。1日あたりのマージPR数が約+24.0%（95%信用区間 +14.5%〜+33.7%）。週5日以上の利用では約+50.1%（同一人物内の関連で、因果ではない）。著者は、自社のツールを販売・推奨する利害関係を認めている。</p></div><div class="card"><h4>論文2（802人の企業）</h4><p>2024年1月〜2026年4月。開発者802人、364リポジトリ、196,212件のPR。1人あたりの月間PR数が21.2件から44.3件の2.09倍。組織全体の月次ショックを吸収する最も保守的な設定では1.46倍。企業全体のPR数は3.1倍。</p></div></div>
+</details>
 <h2>レビューが追いつかない</h2>
-<p>論文2の題名は、「AIは人間がレビューできるより速く書く」という意味です。提出量が増えると、レビューする側の負荷が増えます。</p>
-
+<p class="slide-claim">802人の研究では、PRが3.1倍に増えたのに、レビューをする人は1.5倍にしか増えず、人間のレビューは薄くなりました。</p>
 <figure class="viz">
-<p class="viz-title">提出量とレビューの負荷</p>
-<p class="viz-sub">施策前のベースラインを1倍としたときの倍率（論文2）</p>
+<p class="viz-title">レビューを受けたPRの割合の、導入前と2026年4月</p>
+<p class="viz-sub">論文2（802人の企業）より。単位は%</p>
 <div class="viz-scroll">
-<svg class="viz-mid" viewBox="0 0 760 250" role="img" aria-label="ベースラインを1倍としたときの倍率。組織全体のPR提出量は3.1倍、レビュー担当者の人数は1.5倍、1人あたりのレビュー負荷は約2倍。">
-<g class="grid">
-<line x1="250" y1="36" x2="250" y2="214"/><line x1="510" y1="36" x2="510" y2="214"/>
-<line x1="640" y1="36" x2="640" y2="214"/>
-</g>
-<line class="axis" x1="380" y1="36" x2="380" y2="214"/>
-<text class="t-muted" x="380" y="28" text-anchor="middle">基準（1倍）</text>
-<g text-anchor="middle">
-<text class="t-muted" x="250" y="234">0</text><text class="t-muted" x="380" y="234">1倍</text>
-<text class="t-muted" x="510" y="234">2倍</text><text class="t-muted" x="640" y="234">3倍</text>
-</g>
-
-<text class="t-strong" x="8" y="64">組織全体のPR提出量</text><text class="t-small" x="8" y="82">会社全体の生のPR数</text>
-<path class="bar-old" d="M250,48 h399 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-399 z"><title>組織全体のPR提出量 3.1倍</title></path>
-<text class="t-ink" x="665" y="65">3.1倍</text>
-
-<text class="t-strong" x="8" y="124">レビュー担当者の人数</text><text class="t-small" x="8" y="142">レビューを担う開発者の数</text>
-<path class="bar-old" d="M250,108 h191 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-191 z"><title>レビュー担当者の人数 1.5倍</title></path>
-<text class="t-ink" x="457" y="125">1.5倍</text>
-
-<text class="t-strong" x="8" y="184">1人あたりのレビュー負荷</text><text class="t-small" x="8" y="202">論文の記述：約2倍</text>
-<path class="bar" d="M250,168 h256 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-256 z"><title>1人あたりのレビュー負荷 約2倍</title></path>
-<text class="t-ink" x="522" y="185">約2倍</text>
+<svg class="viz-wide" viewBox="0 0 880 254" role="img" aria-label="レビューを受けたPRの割合の、導入前と2026年4月。人間のレビュー（導入前）は89%、人間のレビュー（2026年4月）は68%、自動の AI レビュー（導入前）は約19%、自動の AI レビュー（2026年4月）は約84%。">
+<text class="t-strong" x="20" y="26">人間のレビュー（導入前）</text>
+<rect class="bar-old" x="20" y="35" width="534.0" height="22" rx="4"><title>人間のレビュー（導入前）：89%</title></rect>
+<text class="t-strong" x="564.0" y="52">89%</text>
+<text class="t-strong" x="20" y="84">人間のレビュー（2026年4月）</text>
+<rect class="bar" x="20" y="93" width="408.0" height="22" rx="4"><title>人間のレビュー（2026年4月）：68%</title></rect>
+<text class="t-strong" x="438.0" y="110">68%</text>
+<text class="t-strong" x="20" y="142">自動の AI レビュー（導入前）</text>
+<rect class="bar-old" x="20" y="151" width="114.0" height="22" rx="4"><title>自動の AI レビュー（導入前）：約19%</title></rect>
+<text class="t-strong" x="144.0" y="168">約19%</text>
+<text class="t-strong" x="20" y="200">自動の AI レビュー（2026年4月）</text>
+<rect class="bar-2" x="20" y="209" width="504.0" height="22" rx="4"><title>自動の AI レビュー（2026年4月）：約84%</title></rect>
+<text class="t-strong" x="534.0" y="226">約84%</text>
 </svg>
 </div>
-<figcaption>PRの提出量は3.1倍になりましたが、レビューを担う開発者は1.5倍にしか増えませんでした。その差が、1人あたりのレビュー負荷が約2倍になった理由です。</figcaption>
+<figcaption>人間のレビューを受けたPRは89%から68%に減り、自動の AI レビューを受けたPRは約19%から約84%に増えて、人間を上回りました。</figcaption>
 </figure>
-
-<p>レビューの中身も変わっていました。次の図は、PRのうち、各種のレビューを受けたものの割合の変化です。</p>
-
+<details class="slide-detail"><summary>実質的なレビュー・AIが作ったPRを開く</summary>
+<div class="cards"><div class="card"><h4>実質的なレビュー</h4><p>コメントを伴う人間のレビューは約39%から約21%に減りました。コメントなしの承認は約50%でほぼ横ばいです。</p></div><div class="card"><h4>AIが作ったPR</h4><p>最初の人間のレビューからマージまでが約20%長く、総サイクル時間は約22%長くなりました。マージ率はほぼ同じで、リバート率は低いものの、欠陥や保守性は捉えていません。</p></div></div>
+</details>
+<h2>Anthropic の事例：1日3万件のマージ</h2>
+<p class="slide-claim">Anthropic は、1日のマージが5か月で10倍以上になり、人間の規模で作られた開発基盤が追いつかなくなったと書いています。</p>
 <figure class="viz">
-<p class="viz-title">レビュー体制の変化</p>
-<p class="viz-sub">PRのうち、当該のレビューを受けたものの割合（論文2）</p>
+<p class="viz-title">Anthropic の1日あたりのマージ数</p>
+<p class="viz-sub">Anthropic の公式の記事（2026年10月13日）より。単位は件</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 262" role="img" aria-label="PRのうち各レビューを受けた割合の、施策前と最終期間の比較。人間のレビューを1件以上受けたPRは89%から68%に低下。自動のAIレビューを受けたPRは約19%から約84%に上昇。コメントを伴う人間のレビューを受けたPRは約39%から約21%に低下。">
-<circle class="dot-old" cx="304" cy="14" r="7"/><text x="318" y="18">施策前（ベースライン）</text>
-<circle class="dot-new" cx="520" cy="14" r="7"/><text x="534" y="18">最終期間</text>
-<g class="grid">
-<line x1="300" y1="40" x2="300" y2="226"/><line x1="425" y1="40" x2="425" y2="226"/>
-<line x1="550" y1="40" x2="550" y2="226"/><line x1="675" y1="40" x2="675" y2="226"/>
-<line x1="800" y1="40" x2="800" y2="226"/>
-</g>
-<g text-anchor="middle">
-<text class="t-muted" x="300" y="246">0%</text><text class="t-muted" x="425" y="246">25%</text>
-<text class="t-muted" x="550" y="246">50%</text><text class="t-muted" x="675" y="246">75%</text>
-<text class="t-muted" x="800" y="246">100%</text>
-</g>
-
-<text class="t-strong" x="8" y="76">人間のレビューを1件以上受けたPR</text><text class="t-small" x="8" y="94">減っている</text>
-<line class="axis" x1="640" y1="82" x2="745" y2="82"/>
-<circle class="dot-old" cx="745" cy="82" r="8"><title>施策前 89%</title></circle>
-<circle class="dot-new" cx="640" cy="82" r="8"><title>最終期間 68%</title></circle>
-<text class="t-ink" x="745" y="62" text-anchor="middle">89%</text><text class="t-ink" x="640" y="62" text-anchor="middle">68%</text>
-
-<text class="t-strong" x="8" y="146">自動のAIレビューを受けたPR</text><text class="t-small" x="8" y="164">AIレビューのボットなどを含む</text>
-<line class="axis" x1="395" y1="152" x2="720" y2="152"/>
-<circle class="dot-old" cx="395" cy="152" r="8"><title>施策前 約19%</title></circle>
-<circle class="dot-new" cx="720" cy="152" r="8"><title>最終期間 約84%</title></circle>
-<text class="t-ink" x="395" y="132" text-anchor="middle">約19%</text><text class="t-ink" x="720" y="132" text-anchor="middle">約84%</text>
-
-<text class="t-strong" x="8" y="216">コメントを伴う人間のレビューを受けたPR</text><text class="t-small" x="8" y="234">実質的なレビュー</text>
-<line class="axis" x1="405" y1="222" x2="495" y2="222"/>
-<circle class="dot-old" cx="495" cy="222" r="8"><title>施策前 約39%</title></circle>
-<circle class="dot-new" cx="405" cy="222" r="8"><title>最終期間 約21%</title></circle>
-<text class="t-ink" x="495" y="202" text-anchor="middle">約39%</text><text class="t-ink" x="405" y="202" text-anchor="middle">約21%</text>
+<svg class="viz-wide" viewBox="0 0 880 138" role="img" aria-label="Anthropic の1日あたりのマージ数。2026年5月は約2,500、2026年9月は3万超。">
+<text class="t-strong" x="20" y="26">2026年5月</text>
+<rect class="bar-old" x="20" y="35" width="50.0" height="22" rx="4"><title>2026年5月：約2,500</title></rect>
+<text class="t-strong" x="80.0" y="52">約2,500</text>
+<text class="t-strong" x="20" y="84">2026年9月</text>
+<rect class="bar" x="20" y="93" width="600.0" height="22" rx="4"><title>2026年9月：3万超</title></rect>
+<text class="t-strong" x="630.0" y="110">3万超</text>
 </svg>
 </div>
-<figcaption>最終期間には、PRの大半が自動のAIレビューを受けるようになり、人間のレビューを受けたPRの割合と、コメントを伴う実質的な人間のレビューの割合は下がりました。コメントなしの承認は約50%で、ほぼ横ばいでした。自動レビューには、AIレビューのボットのほか、デプロイ、カバレッジ、ポリシー系のボットも含まれます。</figcaption>
+<figcaption>2026年5月の約2,500件から、9月には3万件を超えました。9月の値は「3万超」のため、3万の位置まで描いています。</figcaption>
 </figure>
-
-<h3>品質の指標は</h3>
+<details class="slide-detail"><summary>何を作り直したか・なぜ作り直したか・レビューと CI／Anthropic が書く、レビューに関する数字と限界を開く</summary>
+<div class="cards"><div class="card"><h4>何を作り直したか</h4><p>同社は、git から自社のソース管理 Scion へ、5か月で、モノレポを移しました。同時に、レビュー用の画面（Antique）、コード検索、権限管理なども作りました。7人のチームが作った、と書いています。</p></div><div class="card"><h4>なぜ作り直したか</h4><p>同社は、コードを書くことは、もはや制約ではなく、制約は、ソース管理、ビルド、CI など、人間の規模のための基盤だと述べます。ピーク時には、数百台の内部のミラーを運用していました。</p></div><div class="card"><h4>レビューと CI</h4><p>全員のマージを順番に待たせる従来のマージ待ち行列は、このスケールでは意味が薄く、マージ後とデプロイ前の自動テストに投資した、と書きます。レビューの道具は、コメントだけの変更と、重要なロジックの変更を区別でき、人間が重要な変更に集中できるとします。</p></div></div>
 <ul>
-<li>PR単位では、AIが生成したPRのマージ率は、人間のPRとほぼ同じで、リバート（取り消し）率は低めでした。</li>
-<li>ただし、これらは粗く短期的な指標で、欠陥、インシデント、保守性を捉えていません。</li>
-<li>AIが生成したPRは、最初の人間のレビューからマージまでの時間が約20%長く、総サイクル時間は約22%長くなっていました。</li>
+<li>別の記事（Anthropic Institute）は、変更が、マージの前に、自動の Claude のレビューで、バグや脆弱性を調べられると書きます。過去の事故の原因になったバグの約3分の1が、本番の前に見つかったはずだ、という振り返りの分析です。</li>
+<li>同じ記事は、1人1日あたりの、マージしたコードの行数が、2026年第2四半期に約8倍で、これは、生産性の向上を過大に示している可能性が高い、と注意しています。</li>
+<li>Scion は、他の組織が使える形では提供しにくい、と同社自身が書いています。数字は、すべて Anthropic の自己申告です。</li>
 </ul>
-
-<h2>広がり方</h2>
-<p>論文1は、ツールを最初に使うきっかけを調べています。最も強く効いていたのは、周囲の人が使っていることでした。</p>
-
+</details>
+<h2>オープンソースの側：PRの約25%が低品質という推定</h2>
+<p class="slide-claim">Linux Foundation の調査は、オープンソースの新しい PR の約25%が、低品質な AI 生成物だと推定しています。</p>
 <figure class="viz">
-<p class="viz-title">初めて使う確率（オッズ）を押し上げたもの</p>
-<p class="viz-sub">周囲の状況ごとの、初回利用のオッズの上昇（論文1）</p>
+<p class="viz-title">低品質な「AI slop」と推定される、新しいPRの割合</p>
+<p class="viz-sub">Linux Foundation Research の調査（2026年10月20日）より。単位は%</p>
 <div class="viz-scroll">
-<svg class="viz-mid" viewBox="0 0 760 230" role="img" aria-label="初回利用のオッズの上昇。同じ上位マネージャーの同僚の25%超が使っている場合は約216%上昇、直属のマネージャーが使っている場合は約82%上昇、コードレビューの相手の25%超が使っている場合は約54%上昇。">
-<g class="grid">
-<line x1="250" y1="24" x2="250" y2="196"/><line x1="450" y1="24" x2="450" y2="196"/>
-<line x1="650" y1="24" x2="650" y2="196"/>
-</g>
-<g text-anchor="middle">
-<text class="t-muted" x="250" y="216">0%</text><text class="t-muted" x="450" y="216">+100%</text>
-<text class="t-muted" x="650" y="216">+200%</text>
-</g>
-
-<text class="t-strong" x="8" y="46">同じ上位マネージャーの同僚</text><text class="t-small" x="8" y="64">25%超が使っている場合</text>
-<path class="bar" d="M250,38 h428 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-428 z"><title>同じ上位マネージャーの同僚の25%超が使用：オッズ約+216%</title></path>
-<text class="t-ink" x="696" y="55">+216%</text>
-
-<text class="t-strong" x="8" y="106">直属のマネージャー</text><text class="t-small" x="8" y="124">が使っている場合</text>
-<path class="bar" d="M250,98 h160 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-160 z"><title>直属のマネージャーが使用：オッズ約+82%</title></path>
-<text class="t-ink" x="428" y="115">+82%</text>
-
-<text class="t-strong" x="8" y="166">コードレビューの相手</text><text class="t-small" x="8" y="184">の25%超が使っている場合</text>
-<path class="bar" d="M250,158 h104 a4,4 0 0 1 4,4 v16 a4,4 0 0 1 -4,4 h-104 z"><title>コードレビューの相手の25%超が使用：オッズ約+54%</title></path>
-<text class="t-ink" x="372" y="175">+54%</text>
+<svg class="viz-wide" viewBox="0 0 880 138" role="img" aria-label="低品質な「AI slop」と推定される、新しいPRの割合。すべてのプロジェクトは約25%、大きなプロジェクトは31%。">
+<text class="t-strong" x="20" y="26">すべてのプロジェクト</text>
+<rect class="bar-old" x="20" y="35" width="150.0" height="22" rx="4"><title>すべてのプロジェクト：約25%</title></rect>
+<text class="t-strong" x="180.0" y="52">約25%</text>
+<text class="t-strong" x="20" y="84">大きなプロジェクト</text>
+<rect class="bar" x="20" y="93" width="186.0" height="22" rx="4"><title>大きなプロジェクト：31%</title></rect>
+<text class="t-strong" x="216.0" y="110">31%</text>
 </svg>
 </div>
-<figcaption>オッズの上昇は、確率の上昇そのものではありません。また、「同僚の影響」と、「似た人同士が集まること（同類性）」は、この分析では切り分けられないと、論文も述べています。論文1は、組織が展開するときは、周囲で目に見える形で使われることを重視すべきだと提言しています。</figcaption>
+<figcaption>回答者234人の推定で、計測した件数ではありません。大きなプロジェクトほど、高く推定されています。</figcaption>
 </figure>
-
+<details class="slide-detail"><summary>貢献の量・効果と課題を開く</summary>
+<div class="cards"><div class="card"><h4>貢献の量</h4><p>メンテナーの59%が、生成 AI の普及後に貢献の量が増えたと答え、大きなプロジェクトでは69%に上ります。</p></div><div class="card"><h4>効果と課題</h4><p>作業時間の節約は、最大で約50%。一方で、PR のレビューの負荷が課題で、プロジェクトに明文の方針があるのは約3分の1です。同調査は、方針の明文化、開示、貢献者による試験と説明を求めています。</p></div></div>
+</details>
+<h2>広がり方と、広がりの背景（論文1と State of Devs）</h2>
+<p class="slide-claim">採用は、周囲の同僚の利用に強く影響され、開発者の約半数が、コードの75%以上を AI が書いたと答えています。</p>
+<figure class="viz">
+<p class="viz-title">同僚が使っているときの、初回利用のオッズの上がり幅</p>
+<p class="viz-sub">論文1（Microsoft）より。同僚の25%超が使っている場合。単位は%</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 138" role="img" aria-label="同僚が使っているときの、初回利用のオッズの上がり幅。同じ上位マネージャーの同僚は約+216%、コードレビューの相手は約+54%。">
+<text class="t-strong" x="20" y="26">同じ上位マネージャーの同僚</text>
+<rect class="bar" x="20" y="35" width="600.0" height="22" rx="4"><title>同じ上位マネージャーの同僚：約+216%</title></rect>
+<text class="t-strong" x="630.0" y="52">約+216%</text>
+<text class="t-strong" x="20" y="84">コードレビューの相手</text>
+<rect class="bar-old" x="20" y="93" width="150.0" height="22" rx="4"><title>コードレビューの相手：約+54%</title></rect>
+<text class="t-strong" x="180.0" y="110">約+54%</text>
+</svg>
+</div>
+<figcaption>同じ上位マネージャーを持つ同僚の利用は、コードレビューの相手の利用より、強く影響していました。</figcaption>
+</figure>
+<figure class="viz">
+<p class="viz-title">AI が生成したコードの割合を、どう答えたか（回答の一部）</p>
+<p class="viz-sub">State of Devs 2026（回答者5,463人）より。単位は回答者の%</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="AI が生成したコードの割合を、どう答えたか（回答の一部）。「87.5%」と回答は20.8%、「75%」と回答は18.1%、「0%」と回答は9.4%。">
+<text class="t-strong" x="20" y="26">「87.5%」と回答</text>
+<rect class="bar" x="20" y="35" width="416.0" height="22" rx="4"><title>「87.5%」と回答：20.8%</title></rect>
+<text class="t-strong" x="446.0" y="52">20.8%</text>
+<text class="t-strong" x="20" y="84">「75%」と回答</text>
+<rect class="bar" x="20" y="93" width="362.0" height="22" rx="4"><title>「75%」と回答：18.1%</title></rect>
+<text class="t-strong" x="392.0" y="110">18.1%</text>
+<text class="t-strong" x="20" y="142">「0%」と回答</text>
+<rect class="bar-old" x="20" y="151" width="188.0" height="22" rx="4"><title>「0%」と回答：9.4%</title></rect>
+<text class="t-strong" x="218.0" y="168">9.4%</text>
+</svg>
+</div>
+<figcaption>「87.5%」と答えた人が最も多く、75%以上は合わせて48.6%でした。回答は本人の感覚で、生産性や品質を測ったものではありません。</figcaption>
+</figure>
+<details class="slide-detail"><summary>補足の2項目を開く</summary>
 <ul>
-<li>継続して使うかどうかは、事前のPR活動量が多い人（週2件以上）や、直属のマネージャーが使っている人で高くなりました。</li>
-<li>IDE 版 Copilot を以前から使っていた人は、初めて使うオッズは上がる一方、継続利用のオッズは約12〜15%低くなりました。</li>
+<li>同じ上位マネージャーを持つ同僚の25%超が使っているとき、初回利用のオッズが約+216%。コードレビューの相手の25%超が使っている場合は約+54%（論文1）。</li>
+<li>State of Devs 2026（回答者5,463人）：AIが生成したコードの割合は、「87.5%」が最も多く20.8%、「75%」が18.1%。75%以上は合わせて48.6%。「0%」も9.4%います。回答は本人の感覚で、生産性や品質を測ったものではありません。</li>
 </ul>
-
+</details>
 <h2>どこまで言えるか</h2>
-<p>どちらの論文も、自分の限界を明記しています。</p>
-<div class="cards">
-<div class="card"><h3>論文1（Microsoft）</h3>
-<ul><li>採用の分析は横断的で、同僚の影響と同類性を切り分けられない</li><li>導入者は自ら選んでいるため、選択バイアスがありうる</li><li>マージPR数は、品質、複雑性、コストを捉えない。論文自身が「マージPRは価値そのものではない」と明記</li><li>単一企業、単一期間。16週間では長期的な低下は評価できない</li><li>著者は Microsoft の社員で、同社はAIツールを販売し GitHub を所有している</li></ul></div>
-<div class="card"><h3>論文2（802人の企業）</h3>
-<ul><li>導入時期と利用量は開発者自身が選んでおり、ランダムに割り当てられていない。因果は厳密には特定されておらず、「強く示唆する」証拠として読む</li><li>若くAIに積極的な企業で、ツール予算に上限がない好条件。外的妥当性は限定的</li><li>PR数は活動量のみ。マージ率とリバート率は粗く短期的</li><li>論文は、約2倍の増加を「好条件では達成可能だが、即時でも典型的でも無償でもない」と位置づけている</li></ul></div>
-</div>
-
-<h2>関連する調査：State of Devs 2026</h2>
-<p>10月21日の追記です。Devographics の開発者調査「State of Devs 2026」（2026年7月5日〜9月5日、回答者5,463人）の結果ページに基づきます。2本の論文とは違い、<strong>開発者本人が答えた割合</strong>で、生産性や品質を測ったものではありません。</p>
-
+<p class="slide-claim">どの資料も、PRの数や自己申告・推定で、価値や品質を直接には測っていません。</p>
 <figure class="viz">
-<p class="viz-title">AIが生成したコードの割合（本人の回答）</p>
-<p class="viz-sub">回答者4,846人。縦軸は回答者に占める割合（%）。選択肢は 12.5% 刻みの9段階</p>
+<p class="viz-title">資料ごとに、何を測ったか</p>
+<p class="viz-sub">各資料の本文より（本稿での整理）</p>
 <div class="viz-scroll">
-<svg class="viz-mid" viewBox="0 0 760 320" role="img" aria-label="AIが生成したコードの割合についての回答の分布。0%が9.4%、12.5%が11.1%、25%が10.4%、37.5%が4.7%、50%が8.1%、62.5%が7.6%、75%が18.1%、87.5%が20.8%、100%が9.7%。75%以上は合わせて48.6%。">
-<g class="grid">
-<line x1="64" y1="250" x2="740" y2="250"/><line x1="64" y1="210" x2="740" y2="210"/>
-<line x1="64" y1="170" x2="740" y2="170"/><line x1="64" y1="130" x2="740" y2="130"/>
-<line x1="64" y1="90" x2="740" y2="90"/><line x1="64" y1="50" x2="740" y2="50"/>
-</g>
-<g text-anchor="end">
-<text class="t-muted" x="56" y="254">0%</text><text class="t-muted" x="56" y="214">5%</text>
-<text class="t-muted" x="56" y="174">10%</text><text class="t-muted" x="56" y="134">15%</text>
-<text class="t-muted" x="56" y="94">20%</text><text class="t-muted" x="56" y="54">25%</text>
-</g>
-<rect class="bar-old" x="78" y="175" width="44" height="75" rx="4"><title>0%（AIを使わない）：455人、9.4%</title></rect>
-<rect class="bar-old" x="154" y="161" width="44" height="89" rx="4"><title>12.5%：538人、11.1%</title></rect>
-<rect class="bar-old" x="230" y="167" width="44" height="83" rx="4"><title>25%：504人、10.4%</title></rect>
-<rect class="bar-old" x="306" y="212" width="44" height="38" rx="4"><title>37.5%：229人、4.7%</title></rect>
-<rect class="bar-old" x="382" y="185" width="44" height="65" rx="4"><title>50%：394人、8.1%</title></rect>
-<rect class="bar-old" x="458" y="189" width="44" height="61" rx="4"><title>62.5%：368人、7.6%</title></rect>
-<rect class="bar" x="534" y="105" width="44" height="145" rx="4"><title>75%：879人、18.1%</title></rect>
-<rect class="bar" x="610" y="84" width="44" height="166" rx="4"><title>87.5%：1,009人、20.8%</title></rect>
-<rect class="bar" x="686" y="172" width="44" height="78" rx="4"><title>100%：470人、9.7%</title></rect>
-<g text-anchor="middle">
-<text class="t-ink" x="100" y="167">9.4%</text><text class="t-ink" x="176" y="153">11.1%</text>
-<text class="t-ink" x="252" y="159">10.4%</text><text class="t-ink" x="328" y="204">4.7%</text>
-<text class="t-ink" x="404" y="177">8.1%</text><text class="t-ink" x="480" y="181">7.6%</text>
-<text class="t-ink" x="556" y="97">18.1%</text><text class="t-ink" x="632" y="76">20.8%</text>
-<text class="t-ink" x="708" y="164">9.7%</text>
-<text class="t-muted" x="100" y="272">0%</text><text class="t-muted" x="176" y="272">12.5%</text>
-<text class="t-muted" x="252" y="272">25%</text><text class="t-muted" x="328" y="272">37.5%</text>
-<text class="t-muted" x="404" y="272">50%</text><text class="t-muted" x="480" y="272">62.5%</text>
-<text class="t-muted" x="556" y="272">75%</text><text class="t-muted" x="632" y="272">87.5%</text>
-<text class="t-muted" x="708" y="272">100%</text>
-<text class="t-strong" x="632" y="40">75%以上：計48.6%</text>
-<text class="t-small" x="404" y="302">AIが生成したコードの割合（回答の選択肢）</text>
-</g>
+<svg class="viz-wide" viewBox="0 0 880 252" role="img" aria-label="資料ごとに、何を測ったか。論文1（Microsoft）：件数を計測。論文2（802人の企業）：件数を計測。Anthropic の記事：件数を計測。Linux Foundation の調査：。">
+<text class="t-strong" x="420.0" y="34" text-anchor="middle">件数を計測</text>
+<text class="t-strong" x="620.0" y="34" text-anchor="middle">品質を測定</text>
+<text class="t-strong" x="820.0" y="34" text-anchor="middle">因果を特定</text>
+<text class="t-strong" x="20" y="74">論文1（Microsoft）</text>
+<line class="grid" x1="20" y1="88" x2="860" y2="88"/>
+<circle class="dot-case" cx="420.0" cy="70" r="8"><title>論文1（Microsoft） × 件数を計測：当てはまる</title></circle>
+<circle class="dot-old" cx="620.0" cy="70" r="4"><title>論文1（Microsoft） × 品質を測定：当てはまらない</title></circle>
+<circle class="dot-old" cx="820.0" cy="70" r="4"><title>論文1（Microsoft） × 因果を特定：当てはまらない</title></circle>
+<text class="t-strong" x="20" y="110">論文2（802人の企業）</text>
+<line class="grid" x1="20" y1="124" x2="860" y2="124"/>
+<circle class="dot-case" cx="420.0" cy="106" r="8"><title>論文2（802人の企業） × 件数を計測：当てはまる</title></circle>
+<circle class="dot-old" cx="620.0" cy="106" r="4"><title>論文2（802人の企業） × 品質を測定：当てはまらない</title></circle>
+<circle class="dot-old" cx="820.0" cy="106" r="4"><title>論文2（802人の企業） × 因果を特定：当てはまらない</title></circle>
+<text class="t-strong" x="20" y="146">Anthropic の記事</text>
+<line class="grid" x1="20" y1="160" x2="860" y2="160"/>
+<circle class="line-limit" cx="420.0" cy="142" r="7"><title>Anthropic の記事 × 件数を計測：条件つき</title></circle>
+<circle class="dot-old" cx="620.0" cy="142" r="4"><title>Anthropic の記事 × 品質を測定：当てはまらない</title></circle>
+<circle class="dot-old" cx="820.0" cy="142" r="4"><title>Anthropic の記事 × 因果を特定：当てはまらない</title></circle>
+<text class="t-strong" x="20" y="182">Linux Foundation の調査</text>
+<line class="grid" x1="20" y1="196" x2="860" y2="196"/>
+<circle class="dot-old" cx="420.0" cy="178" r="4"><title>Linux Foundation の調査 × 件数を計測：当てはまらない</title></circle>
+<circle class="dot-old" cx="620.0" cy="178" r="4"><title>Linux Foundation の調査 × 品質を測定：当てはまらない</title></circle>
+<circle class="dot-old" cx="820.0" cy="178" r="4"><title>Linux Foundation の調査 × 因果を特定：当てはまらない</title></circle>
+<circle class="dot-case" cx="28" cy="228" r="8"/>
+<text class="t-small" x="44" y="232">当てはまる</text>
+<circle class="dot-old" cx="178" cy="228" r="4"/>
+<text class="t-small" x="194" y="232">当てはまらない</text>
+<circle class="line-limit" cx="328" cy="228" r="7"/>
+<text class="t-small" x="344" y="232">自己申告</text>
 </svg>
 </div>
-<figcaption>最も多い答えは「87.5%」（20.8%）で、75%以上と答えた人は合わせて48.6%です。一方、「0%」（AIを使わない）と答えた人も9.4%います。中央値は63%（結果ページの記載）。割合は、結果ページの人数から筆者が計算しました。</figcaption>
+<figcaption>どの資料も、価値や品質は直接には測っていません。Anthropic の数字は自社の発表で、Linux Foundation の値は回答者の推定です。</figcaption>
 </figure>
-
-<div class="note">
-<p>筆者の整理：「コードの多くをAIに書かせている」と答える開発者が約半数います。論文2が示した「提出量が増え、レビューが追いつかない」状況が、広く起きうることを示す材料になります。ただし、回答者は調査に答えた人に限られ、割合は本人の感覚で、国や職種の偏りもありえます。AIへの感情は、肯定的が49%、否定的が42%でした。</p>
-</div>
-
-<h2>実務に生かすなら</h2>
-<div class="note">
-<p>論文の内容を並べて読んだ上での、筆者の整理です。論文がそう述べているわけではありません。</p>
-</div>
+<details class="slide-detail"><summary>補足の4項目を開く</summary>
 <ul>
-<li>PR数だけでなく、レビューの負荷（1人あたりの件数、コメントのあるレビューの割合）も一緒に測る。</li>
-<li>提出量が増えるなら、レビューの体制（人数、自動化の範囲、承認の基準）も合わせて設計する。</li>
-<li>広げるときは、周囲で目に見える形で使われることが効く（論文1の提言）。</li>
-<li>他社の数字をそのまま目標にしない。測っているもの（PRの数）と、条件（好条件の企業、Microsoft）が違う。</li>
+<li>論文1は、導入者が自ら選んでおり、選択バイアスがありうる。マージPR数は、品質、複雑性、コストを捉えない。単一企業、単一期間。</li>
+<li>論文2は、導入時期と利用量が、開発者自身の選択で、因果は厳密には特定されていない。若くAIに積極的な企業で、ツール予算に上限がない好条件。約2倍の増加は「好条件では達成可能だが、即時でも典型的でも無償でもない」と位置づけている。</li>
+<li>Anthropic の数字は、自社の発表で、独立した検証はない。同社は、自社が、AI で最も多くコードを書く会社で、特殊な負荷だと断っている。</li>
+<li>Linux Foundation の25%は、234人の回答者の推定で、スポンサーに Red Hat などがある。</li>
 </ul>
-
+</details>
+<h2>実務に生かすなら（筆者の整理）</h2>
+<p class="slide-claim">PR数だけでなく、レビューの負荷も一緒に測り、提出量に合わせてレビューの体制を設計します。</p>
+<figure class="viz">
+<p class="viz-title">提出量とレビューを、合わせて設計する</p>
+<p class="viz-sub">本稿の整理</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 160" role="img" aria-label="提出量とレビューを、合わせて設計する。1. 提出量を測る（PR数）、次に2. レビューの負荷も測る（1人あたりの件数コメントのあるレビューの割合）、次に3. 体制を合わせて設計（人数、自動化の範囲、承認の基準）。">
+<defs><marker id="arrow-ai-coding--8-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20.0" y="30.0" width="256.0" height="110" rx="6"><title>1. 提出量を測る</title></rect>
+<text class="t-strong" x="148.0" y="60.0" text-anchor="middle">1. 提出量を測る</text>
+<text class="t-small" x="148.0" y="86.0" text-anchor="middle">PR数</text>
+<rect class="box" x="312.0" y="30.0" width="256.0" height="110" rx="6"><title>2. レビューの負荷も測る</title></rect>
+<text class="t-strong" x="440.0" y="60.0" text-anchor="middle">2. レビューの負荷も測る</text>
+<text class="t-small" x="440.0" y="86.0" text-anchor="middle">1人あたりの件数</text>
+<text class="t-small" x="440.0" y="104.0" text-anchor="middle">コメントのあるレビューの割合</text>
+<rect class="box-key" x="604.0" y="30.0" width="256.0" height="110" rx="6"><title>3. 体制を合わせて設計</title></rect>
+<text class="t-strong" x="732.0" y="60.0" text-anchor="middle">3. 体制を合わせて設計</text>
+<text class="t-small" x="732.0" y="86.0" text-anchor="middle">人数、自動化の範囲、</text>
+<text class="t-small" x="732.0" y="104.0" text-anchor="middle">承認の基準</text>
+<line class="arrow" x1="278.0" y1="85.0" x2="308.0" y2="85.0" marker-end="url(#arrow-ai-coding--8-0)"/>
+<line class="arrow" x1="570.0" y1="85.0" x2="600.0" y2="85.0" marker-end="url(#arrow-ai-coding--8-0)"/>
+</svg>
+</div>
+<figcaption>他社の数字を、そのまま目標にしません。測っているものと条件（好条件の企業、Anthropic の特殊な負荷）が違うためです。</figcaption>
+</figure>
+<details class="slide-detail"><summary>補足の4項目を開く</summary>
+<ul>
+<li>PR数だけでなく、レビューの負荷（1人あたりの件数、コメントのあるレビューの割合）も測る。</li>
+<li>提出量が増えるなら、レビューの体制（人数、自動化の範囲、承認の基準）も合わせて設計する。</li>
+<li>オープンソースでは、AI 利用の方針を明文化し、開示と試験の責任を貢献者に置く（Linux Foundation の提案）。</li>
+<li>他社の数字を、そのまま目標にしない。測っているものと、条件（好条件の企業、Anthropic の特殊な負荷）が違う。</li>
+</ul>
+</details>
+<h2>読むときの注意</h2>
+<ul>
+<li>論文2本は、査読を経ていない可能性がある arXiv の投稿（プレプリント）で、内容は更新される可能性があります。</li>
+<li>数字は、各資料の本文にある値で、独自に検証したものではありません。割合（%）は、結果ページの人数から筆者が計算したものを含みます。</li>
+<li>@IT の記事が挙げた「差し戻し40%減」は、公式の資料で確認できなかったため、載せていません。</li>
+<li>Gartner の予測は、一次情報を確認できていないため、扱っていません。</li>
+</ul>
 <h2>用語メモ</h2>
 <dl class="terms">
 <dt>プルリクエスト（PR）</dt><dd>コードの変更を、取り込んでもらうために出す依頼。</dd>
 <dt>マージ</dt><dd>PRの変更を、本流に取り込むこと。</dd>
 <dt>リバート</dt><dd>取り込んだ変更を、取り消して元に戻すこと。</dd>
-<dt>合成コントロール</dt><dd>導入しなかった場合の姿を、似た非導入者から推定する方法。</dd>
-<dt>差の差分法</dt><dd>導入した人と導入しない人の、導入前後の変化の差を比べる方法。</dd>
+<dt>モノレポ</dt><dd>多数のプロジェクトのコードを、1つのリポジトリにまとめる運用。</dd>
+<dt>AI slop</dt><dd>AI が作った、低品質で、確認の負担だけ増やす成果物を指す俗称。</dd>
 <dt>オッズ</dt><dd>ある事象が起きる確率を、起きない確率で割った値。オッズの上昇は、確率の上昇そのものではない。</dd>
-<dt>信用区間</dt><dd>推定値が入ると考えられる範囲（ベイズ統計）。</dd>
 </dl>
-
-<h2>この記事について</h2>
 <div class="note">
-<p>2026年10月21日時点の情報です。2本の論文は、査読を経ていない可能性がある arXiv の投稿（プレプリント）で、内容は更新される可能性があります。</p>
-<p>数字は、論文の本文と、State of Devs 2026 の結果ページにある値で、独自に検証したものではありません。</p>
-<p>Gartner の予測は、一次情報を確認できていないため、扱っていません。</p>
-<p>内容は、2本の論文をもとに、独自に整理したものです。関連する話題として、<a href="agent-runtime-infrastructure.html">AIエージェントの実行基盤が動いている</a>があります。</p>
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です（10月21日に State of Devs、12月7日に Anthropic の事例と Linux Foundation の調査を追加）。</p>
+<p>内容は、論文2本、Anthropic の公式の記事2本、Linux Foundation のプレスリリース、State of Devs 2026 をもとに、独自に整理したものです。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-10-21</span>関連する調査として、State of Devs 2026 の「AIが生成したコードの割合」の回答分布を図で追加</li><li><span class="date">2026-10-19</span>初回公開（2本の論文の整理、生産性の増加、レビュー負荷、広がり方、限界）</li></ul>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>Anthropic の事例（1日3万件のマージとソース管理の作り直し、レビュー）と、Linux Foundation のオープンソース調査（PR の約25%が低品質）を追加。表示をスライドモードに改めた</li><li><span class="date">2026-10-21</span>関連する調査として、State of Devs 2026 の「AIが生成したコードの割合」の回答分布を図で追加</li><li><span class="date">2026-10-19</span>初回公開（2本の論文の整理、生産性の増加、レビュー負荷、広がり方、限界）</li></ul>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="楽天証券への不正アクセスによる情報漏えいを、公式のお知らせから整理する。11月24日の第2報で示された、個人情報の漏えい約441万件と、IDのみの約1,198万口座、追加で確認された項目、確認されていないこと。11月17日の第1報の内容と利用者への案内も載せる。">
-<title>楽天証券の情報漏えい：テスト環境から、個人情報約441万件と、IDのみの約1,198万口座（11月24日の第2報） | Knowledge Space</title>
+<meta name="description" content="楽天証券の情報漏えいについて、第1報（11月17日）、第2報（11月24日）に加え、第3報（12月4日）で示された原因（ステージング環境の設定漏れと、加工しない本番データの保存）、攻撃の経緯、対応、補償の検討を、同社のお知らせから整理する。">
+<title>楽天証券の情報漏えい：テスト環境から個人情報約441万件。第3報（12月4日）で、原因と経緯、補償の検討が示された | Knowledge Space</title>
 <link rel="icon" href="data:,">
 <style>
 /* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -244,73 +246,172 @@ main.wrap { padding-top: 32px; }
 <div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
 </header>
 <main class="wrap">
-<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>楽天証券の情報漏えい：テスト環境から、個人情報約441万件と、IDのみの約1,198万口座（11月24日の第2報）</h1><p class="summary">楽天証券への不正アクセスによる情報漏えいを、公式のお知らせから整理する。11月24日の第2報で示された、個人情報の漏えい約441万件と、IDのみの約1,198万口座、追加で確認された項目、確認されていないこと。11月17日の第1報の内容と利用者への案内も載せる。</p><p class="meta">初回公開 2026-11-19 ／ 更新日 2026-11-28</p></header><section class="lede">
+<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>楽天証券の情報漏えい：テスト環境から個人情報約441万件。第3報（12月4日）で、原因と経緯、補償の検討が示された</h1><p class="summary">楽天証券の情報漏えいについて、第1報（11月17日）、第2報（11月24日）に加え、第3報（12月4日）で示された原因（ステージング環境の設定漏れと、加工しない本番データの保存）、攻撃の経緯、対応、補償の検討を、同社のお知らせから整理する。</p><p class="meta">初回公開 2026-11-19 ／ 更新日 2026-12-07</p></header><section class="lede">
 <h2>ひとことで言うと</h2>
-<p>11月24日の第2報で、楽天証券は漏えいがわかったとして件数を示しました。部店・お客様コードとログインIDに加え、氏名、カナ氏名、生年月日、住所、電話番号などの<strong>個人情報の漏えいは約441万件</strong>。漏えいが部店・お客様コードとログインIDに限られるのは<strong>約1,198万口座</strong>です。取引に必要なパスワードや暗証番号などの漏えいと、本件に起因すると考えられる不正アクセス・不正取引は、確認していません。次の段落からは、第1報（11月17日）の時点の内容です。</p>
-<p>楽天証券は、2026年11月16日（月）に、一部のシステムへの第三者による不正アクセスの可能性を検知し、調べた結果、11月11日（水）に、テスト環境のシステム内で管理していた一部の情報が外部に漏えいしたおそれがあることを確認した、と公表した。</p>
-<p>対象は、楽天証券に登録していた顧客（退会した顧客を含む）。部店・お客様コードとログインIDは最大約1,125万口座分、そのうち、氏名・住所・生年月日・電話番号・メールなどまで含むものが最大約447万口座分。ログインに必要なパスワードや暗証番号など、取引に必要な各種の情報の漏えいは確認していない。本件に起因すると考えられる不正アクセスや不正取引も、現時点では確認していない。</p>
+<p>楽天証券は、2026年11月16日に不正アクセスの可能性を検知し、第2報（11月24日）で、氏名や住所などの個人情報の漏えいが<strong>約441万件</strong>、部店・お客様コードとログインIDだけの漏えいが<strong>約1,198万口座</strong>だと示しました。ログインパスワードや取引暗証番号の漏えいと、不正取引は、確認していません。</p>
+<p>12月4日の第3報で、原因が示されました。<strong>ステージング環境の一部で、WAF を経由しないアクセスを遮断する設定が漏れ</strong>ていて、そこから SQL インジェクションで侵入されました。しかも、基幹データベースの更新試験のため、<strong>氏名などを加工（マスキング）していない本番データ</strong>を、検証用のデータベースに保存していました。本番環境の基幹データベースへの侵入は、確認されていません。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">441<small>万件</small></p><p class="stat-label">氏名・住所などの個人情報まで漏えいしたもの（第2報。約）</p></div>
-<div class="stat"><p class="stat-value">1,198<small>万口座</small></p><p class="stat-label">漏えいが部店・お客様コードとログインIDに限られるもの（第2報。約）</p></div>
-<div class="stat"><p class="stat-value">0<small>件</small></p><p class="stat-label">本件に起因すると考えられる不正アクセス・不正取引で確認されたもの（11月24日時点）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">楽天証券の第2報・第3報より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。441万件：氏名・住所などの個人情報の漏えい。1,198万口座：漏えいが、部店・お客様コードとログインIDに限られる口座。20日間：攻撃の開始（10月27日）から、気づいた日（11月16日）まで。">
+<rect class="box" x="20.0" y="10.0" width="266.6666666666667" height="124" rx="6"><title>441万件</title></rect>
+<text class="t-number" x="36.0" y="46.0">441<tspan class="t-small">万件</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">氏名・住所などの</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">個人情報の漏えい</text>
+<rect class="box" x="306.6666666666667" y="10.0" width="266.6666666666667" height="124" rx="6"><title>1,198万口座</title></rect>
+<text class="t-number" x="322.6666666666667" y="46.0">1,198<tspan class="t-small">万口座</tspan></text>
+<text class="t-small" x="322.6666666666667" y="72.0" text-anchor="start">漏えいが、部店・お客様</text>
+<text class="t-small" x="322.6666666666667" y="90.0" text-anchor="start">コードとログインIDに</text>
+<text class="t-small" x="322.6666666666667" y="108.0" text-anchor="start">限られる口座</text>
+<rect class="box" x="593.3333333333334" y="10.0" width="266.6666666666667" height="124" rx="6"><title>20日間</title></rect>
+<text class="t-number" x="609.3333333333334" y="46.0">20<tspan class="t-small">日間</tspan></text>
+<text class="t-small" x="609.3333333333334" y="72.0" text-anchor="start">攻撃の開始（10月27日）</text>
+<text class="t-small" x="609.3333333333334" y="90.0" text-anchor="start">から、気づいた日</text>
+<text class="t-small" x="609.3333333333334" y="108.0" text-anchor="start">（11月16日）まで</text>
+</svg>
 </div>
+<figcaption>441万件は、約322万口座と約119万件（口座を開設していない人）の合計です。</figcaption>
+</figure>
 
-<h2>11月24日の第2報で示されたこと</h2>
 
+<h2>攻撃の経緯：開始から気づくまで約3週間</h2>
+<p class="slide-claim">10月27日に、ステージング環境の外部業者提供の API への不正アクセスが始まり、11月16日に担当者が気づくまで、約3週間続きました。</p>
+<figure class="viz">
+<p class="viz-title">攻撃と対応の経緯</p>
+<p class="viz-sub">楽天証券の第3報（2026年12月4日付）より。11月24日までは日付に比例</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 220" role="img" aria-label="攻撃と対応の経緯。10月27日、不正アクセス開始。11月8日、内部に侵入。11月11日、持ち出し。11月16日、検知・遮断。11月17日、第1報。11月20日、調査チーム。11月24日、第2報。12月4日、第3報。">
+<line class="axis" x1="40" y1="120" x2="840" y2="120"/>
+<rect x="683" y="111" width="14" height="18" class="mask"/>
+<text class="t-small t-muted" x="690" y="125" text-anchor="middle">≈</text>
+<circle class="mk-found" cx="124.4" cy="120" r="7"><title>10月27日：不正アクセス開始</title></circle>
+<text class="t-small t-muted" x="124.4" y="81" text-anchor="middle">10月27日</text>
+<text class="t-small" x="124.4" y="98" text-anchor="middle">不正アクセス開始</text>
+<circle class="mk-found" cx="330.6" cy="120" r="7"><title>11月8日：内部に侵入</title></circle>
+<text class="t-small t-muted" x="330.6" y="152" text-anchor="middle">11月8日</text>
+<text class="t-small" x="330.6" y="169" text-anchor="middle">内部に侵入</text>
+<circle class="mk-found" cx="382.2" cy="120" r="7"><title>11月11日：持ち出し</title></circle>
+<text class="t-small t-muted" x="382.2" y="81" text-anchor="middle">11月11日</text>
+<text class="t-small" x="382.2" y="98" text-anchor="middle">持ち出し</text>
+<circle class="mk-announce" cx="468.1" cy="120" r="7"><title>11月16日：検知・遮断</title></circle>
+<text class="t-small t-muted" x="468.1" y="152" text-anchor="middle">11月16日</text>
+<text class="t-small" x="468.1" y="169" text-anchor="middle">検知・遮断</text>
+<circle class="mk-announce" cx="485.3" cy="120" r="7"><title>11月17日：第1報</title></circle>
+<text class="t-small t-muted" x="485.3" y="81" text-anchor="middle">11月17日</text>
+<text class="t-small" x="485.3" y="98" text-anchor="middle">第1報</text>
+<circle class="mk-announce" cx="536.9" cy="120" r="7"><title>11月20日：調査チーム</title></circle>
+<text class="t-small t-muted" x="536.9" y="152" text-anchor="middle">11月20日</text>
+<text class="t-small" x="536.9" y="169" text-anchor="middle">調査チーム</text>
+<circle class="mk-announce" cx="605.6" cy="120" r="7"><title>11月24日：第2報</title></circle>
+<text class="t-small t-muted" x="605.6" y="81" text-anchor="middle">11月24日</text>
+<text class="t-small" x="605.6" y="98" text-anchor="middle">第2報</text>
+<circle class="mk-period" cx="750" cy="120" r="7"><title>12月4日：第3報</title></circle>
+<text class="t-small t-muted" x="750" y="152" text-anchor="middle">12月4日</text>
+<text class="t-small" x="750" y="169" text-anchor="middle">第3報</text>
+</svg>
+</div>
+<figcaption>攻撃の開始から気づくまで20日間でした。情報の持ち出しは、11月11日と、15日から16日に確認されています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>補足の3項目を開く</summary>
 <ul>
-<li><strong>約441万件の内訳：</strong>約322万口座は口座を持つ顧客の情報、約119万件は口座を開設していない人の情報。重複を含む可能性がある（申し込みを途中でやめて、改めて申し込んだ場合など）。</li>
-<li><strong>第1報の項目に加わった7項目：</strong>性別、国籍、FAX番号、入金先口座の情報（楽天証券の口座の情報）、口座の開設・受付・解約の状況、口座開設時のアンケート、口座の登録状況。</li>
-<li><strong>資産などの情報：</strong>商品別の資産の情報は約168万件、顧客が申告した年収の情報は約1.4万件、申告した資産の情報は約271万件。年収と資産は、選んだ番号だけで、詳しい金額は含まない。商品別の資産の情報は、各商品と預かり資産の残高で、保有する銘柄や取引の情報は含まない。</li>
-<li><strong>確認していないもの：</strong>ログインに必要なパスワード、暗証番号を含む取引に必要な各種情報の漏えいと、本件に起因すると考えられる顧客の口座への不正アクセス・不正取引。</li>
+<li>11月16日に、システム担当者が気づき、ステージング環境の全サーバの停止と、攻撃元の IP アドレスの遮断を行った。新たな漏えいは発生していない、としている。</li>
+<li>11月16日に、社長を本部長とする緊急対策本部を設置。金融庁と個人情報保護委員会へ報告した。</li>
+<li>11月20日に、楽天銀行と楽天グループを中心に、みずほフィナンシャルグループや外部の専門家も参加する「調査チーム」を設置した。11月25日にかけて、本番・テスト環境を含む全システムを再点検した。</li>
 </ul>
-
-<h2>漏えいのおそれがある情報（第1報の時点）</h2>
-
+</details>
+<h2>原因：2つの不備が重なった</h2>
+<p class="slide-claim">第3報は、ステージング環境の設定漏れと、本番データの管理の不備を、原因として挙げています。</p>
+<figure class="viz">
+<p class="viz-title">第3報が挙げる原因と、攻撃者が届いた道</p>
+<p class="viz-sub">楽天証券の第3報より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 170" role="img" aria-label="第3報が挙げる原因と、攻撃者が届いた道。設定漏れ（WAF を経由しないアクセスの遮断が漏れた）、次にAPI の脆弱性（外部業者の API がSQL インジェクション）、次に監視の差（監視と防御が本番と同等でなかった）、次に本番データ（マスキングしないデータが検証用 DB に）。">
+<defs><marker id="arrow-rakuten-se-3-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20.0" y="30.0" width="183.0" height="120" rx="6"><title>設定漏れ</title></rect>
+<text class="t-strong" x="111.5" y="60.0" text-anchor="middle">設定漏れ</text>
+<text class="t-small" x="111.5" y="86.0" text-anchor="middle">WAF を経由しない</text>
+<text class="t-small" x="111.5" y="104.0" text-anchor="middle">アクセスの遮断が漏れた</text>
+<rect class="box" x="239.0" y="30.0" width="183.0" height="120" rx="6"><title>API の脆弱性</title></rect>
+<text class="t-strong" x="330.5" y="60.0" text-anchor="middle">API の脆弱性</text>
+<text class="t-small" x="330.5" y="86.0" text-anchor="middle">外部業者の API が</text>
+<text class="t-small" x="330.5" y="104.0" text-anchor="middle">SQL インジェクション</text>
+<rect class="box" x="458.0" y="30.0" width="183.0" height="120" rx="6"><title>監視の差</title></rect>
+<text class="t-strong" x="549.5" y="60.0" text-anchor="middle">監視の差</text>
+<text class="t-small" x="549.5" y="86.0" text-anchor="middle">監視と防御が</text>
+<text class="t-small" x="549.5" y="104.0" text-anchor="middle">本番と同等でなかった</text>
+<rect class="box-key" x="677.0" y="30.0" width="183.0" height="120" rx="6"><title>本番データ</title></rect>
+<text class="t-strong" x="768.5" y="60.0" text-anchor="middle">本番データ</text>
+<text class="t-small" x="768.5" y="86.0" text-anchor="middle">マスキングしない</text>
+<text class="t-small" x="768.5" y="104.0" text-anchor="middle">データが検証用 DB に</text>
+<line class="arrow" x1="205.0" y1="90.0" x2="235.0" y2="90.0" marker-end="url(#arrow-rakuten-se-3-0)"/>
+<line class="arrow" x1="424.0" y1="90.0" x2="454.0" y2="90.0" marker-end="url(#arrow-rakuten-se-3-0)"/>
+<line class="arrow" x1="643.0" y1="90.0" x2="673.0" y2="90.0" marker-end="url(#arrow-rakuten-se-3-0)"/>
+</svg>
+</div>
+<figcaption>ステージング環境の設定漏れと、本番データの管理の不備が重なり、攻撃者が、加工しない本番データのある検証用データベースに届きました。</figcaption>
+</figure>
+<details class="slide-detail"><summary>本番データを使った理由・社内規定との食い違いを開く</summary>
+<div class="cards"><div class="card"><h4>本番データを使った理由</h4><p>基幹データベースの更新の前後で、結果と性能を一致させるため、本番と同じ内容のデータが必要だと判断し、例外的に、加工せずに使いました。主に、広域被災対応（BCP）の強化のための更新でした。</p></div><div class="card"><h4>社内規定との食い違い</h4><p>原則、テスト環境ではダミーかマスキングしたデータを使います。マスキングしない本番データを使う場合は、事前に「例外手続（異例申請）」をして保全措置をとる、と社内規定にありますが、本件は通常の申請だけで、適切な報告と管理がされていませんでした。</p></div></div>
+</details>
+<h2>漏えいした情報と、確認されていないこと</h2>
+<p class="slide-claim">漏えいした情報は第2報のとおりで、本番環境の基幹データベースへの侵入と、パスワード・暗証番号の漏えいは、確認されていません。</p>
+<figure class="viz">
+<p class="viz-title">漏えいした情報と、確認されていないこと</p>
+<p class="viz-sub">楽天証券の第2報・第3報より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="漏えいした情報と、確認されていないこと。漏えいした：個人情報 約441万件、ログインIDなど 約1,198万口座、資産・年収の区分の番号。確認されていない：パスワード・取引暗証番号、口座への不正アクセス・取引、本番の基幹 DB への侵入。">
+<rect class="box-key" x="20.0" y="20.0" width="408.0" height="156" rx="6"><title>漏えいした</title></rect>
+<text class="t-number" x="224.0" y="54.0" text-anchor="middle">漏えいした</text>
+<text class="t-small t-muted" x="224.0" y="78.0" text-anchor="middle">第2報</text>
+<text class="t-small" x="38.0" y="110.0" text-anchor="start">個人情報 約441万件</text>
+<text class="t-small" x="38.0" y="134.0" text-anchor="start">ログインIDなど 約1,198万口座</text>
+<text class="t-small" x="38.0" y="158.0" text-anchor="start">資産・年収の区分の番号</text>
+<rect class="box" x="452.0" y="20.0" width="408.0" height="156" rx="6"><title>確認されていない</title></rect>
+<text class="t-number" x="656.0" y="54.0" text-anchor="middle">確認されていない</text>
+<text class="t-small t-muted" x="656.0" y="78.0" text-anchor="middle">第3報</text>
+<text class="t-small" x="470.0" y="110.0" text-anchor="start">パスワード・取引暗証番号</text>
+<text class="t-small" x="470.0" y="134.0" text-anchor="start">口座への不正アクセス・取引</text>
+<text class="t-small" x="470.0" y="158.0" text-anchor="start">本番の基幹 DB への侵入</text>
+</svg>
+</div>
+<figcaption>本番環境の基幹データベースへの侵入と、パスワード・暗証番号の漏えいは、確認されていません。</figcaption>
+</figure>
+<details class="slide-detail"><summary>補足の3項目を開く</summary>
 <ul>
-<li><strong>最大約447万口座：</strong>楽天証券の部店・お客様コード、ログインID、氏名、カナ氏名、生年月日、住所、電話番号、メールアドレス、勤務先、出金先口座（金融機関・口座番号・名義人）、年収・金融資産（お客様ご申告情報）、商品別資産情報、最終ログイン日。</li>
-<li><strong>最大約1,125万口座：</strong>楽天証券の部店・お客様コード、ログインID。</li>
-<li>ログインIDは、楽天IDとは異なる、と注記されている。</li>
-<li><strong>漏えいを確認していないもの：</strong>ログインに必要なパスワード、暗証番号を含む、取引に必要な各種情報。</li>
+<li>個人情報の漏えいは約441万件：約322万口座は口座を持つ顧客、約119万件は口座を開設していない人の情報。重複を含む可能性がある。</li>
+<li>ログインIDなどに限られるのは約1,198万口座。商品別の資産の情報は約168万件、年収の情報は約1.4万件、資産の情報は約271万件（年収と資産は、選んだ番号だけで、詳しい金額は含まない）。</li>
+<li>確認されていないもの：ログインパスワード、取引暗証番号の漏えい、お客様の口座への不正アクセス・不正取引、本番環境の基幹データベースなどへの侵入、そこからの情報の持ち出し。</li>
 </ul>
-
-<h2>楽天証券の対応と案内</h2>
-
-<ul>
-<li>11月16日に、該当箇所へのアクセスの遮断と修正をした。原因と詳しい経緯は、調査中。</li>
-<li>影響が確認された顧客の特定は完了していて、該当の顧客には個別に報告する。新しい事項は、改めて連絡する。</li>
-<li><strong>利用者への案内：</strong>楽天証券のメールには URL を載せていない。電話で個人情報やログインの情報を尋ねることはない。楽天証券や関係会社を装った不審なメール・SMS・電話・郵送物に注意する。</li>
-<li>パスキー認証（フィッシングへの耐性が高い）のログインの必須化を進めていて、日々ログインする顧客の9割超が使っている。未設定の人は設定する。取引や出金の一時的な利用停止は、ログイン後のセキュリティ設定で、顧客自身が設定できる。</li>
-</ul>
-
+</details>
+<h2>今後の対応と、補償の検討</h2>
+<p class="slide-claim">楽天証券は、預り資産に被害が出た場合には、お客様ごとの事情に応じた補償を検討するとしています。一律の見舞金については、第3報に書かれていません。</p>
+<details class="slide-detail"><summary>補償の検討・再発防止・お客様へのお願いを開く</summary>
+<div class="cards"><div class="card"><h4>補償の検討</h4><p>本事案に起因して、お客様の預り資産に被害が発生した場合には、お客様ごとの事情に応じた被害補償を、真摯に検討する、と書いています。</p></div><div class="card"><h4>再発防止</h4><p>ステージング環境を含む全環境のリアルタイム監視の導入を進め、フォレンジック調査に着手。ダークウェブの監視を24時間体制で続けています。すべての調査結果を踏まえ、モニタリング体制や組織を見直す、としています。</p></div><div class="card"><h4>お客様へのお願い</h4><p>メールには URL を載せていません。電話で個人情報やログインの情報を尋ねることもありません。不審なメール・SMS・電話・郵送物に注意し、取引や出金の一時的な利用停止は、ログイン後の設定で自分で設定できます。パスキー認証の設定も呼びかけています。</p></div></div>
+</details>
 <h2>読むときの注意</h2>
-
 <ul>
-<li>読んだのは、2026年11月17日付と11月24日付のお知らせ。以後の更新は未確認。</li>
-<li>不正アクセスの原因と侵入の方法は、書かれていない。第2報は、原因の究明を進めているとしている。</li>
-<li>第1報の件数は口座の数で、人数ではない。第1報の2つの数字（約447万と約1,125万）の関係は、約447万口座が約1,125万口座の一部とは明記されていない。一部と読むのが自然だが、書かれていない。</li>
-<li>同社が10月31日と11月5日に公表した、外部のサービス提供元・委託先の件とは、別の事案として公表されている。つながりがあるかは、読んだ文書に書かれていない。</li>
+<li>読んだのは、楽天証券の第1報（11月17日付）、第2報（11月24日付）、第3報（12月4日付）です。以後の更新は未確認です。</li>
+<li>件数は口座の数や件数で、人数ではありません。第1報の最大約447万口座、約1,125万口座は、第2報で、約441万件、約1,198万口座に改められています。</li>
+<li>原因と経緯は、楽天証券の説明で、フォレンジック調査はこれからです。攻撃者の特定や、ほかの経路は、書かれていません。</li>
+<li>一律の見舞金の有無や額は、第3報に書かれていません。報道にある内容は、公式の資料で確認できないため載せていません。</li>
+<li>同社が10月31日と11月5日に公表した、外部のサービス提供元・委託先の件とは、別の事案として公表されています。</li>
 </ul>
-
-<h2>見方（筆者の整理）</h2>
-
-<ul>
-<li>「テスト環境」に、本番の顧客情報（出金先口座や年収・金融資産のような申告情報を含む）が置かれていた点が目を引く。なぜテスト環境にこれらがあったかは、書かれていない。</li>
-<li>パスワードと暗証番号の漏えいは確認していない、としている。それでも、氏名、住所、電話、メール、出金先口座の情報がそろうと、本人を装う連絡に使われやすい、という一般的な懸念がある（筆者の整理）。</li>
-<li>楽天証券は、パスキー認証を案内し、一時的な利用停止の設定を勧めている。利用者が自分でできる備えが、お知らせの中心に置かれている。</li>
-</ul>
-
 <h2>用語メモ</h2>
 <dl class="terms">
-<dt>テスト環境</dt><dd>本番のサービスとは別に、開発や検証のために用意するシステム。</dd>
-<dt>パスキー認証</dt><dd>パスワードの代わりに、端末の生体認証などで、本人の確認をする方式。フィッシングに強い。</dd>
+<dt>ステージング環境</dt><dd>ウェブサイトやシステムを公開する直前に、本番とほぼ同じ環境で最終確認をするために作った環境。</dd>
+<dt>WAF</dt><dd>Web Application Firewall。ウェブサイトへの不正な通信を遮断する仕組み。</dd>
+<dt>SQL インジェクション</dt><dd>ウェブの入力欄に不正な命令を紛れ込ませ、システムを不正に操作する攻撃。</dd>
+<dt>マスキング</dt><dd>氏名などを、別の値に置き換える加工。テストで本番のデータをそのまま使わないため。</dd>
+<dt>基幹データベース</dt><dd>お客様情報などを保管する、業務の中心となるシステム。</dd>
 </dl>
-
 <div class="note">
-<p><strong>この記事について</strong>：2026年11月28日時点の情報です。内容は、楽天証券の2026年11月17日付と11月24日付のお知らせをもとに、独自に整理したものです。</p>
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です（11月19日に初回公開、11月28日に第2報、12月7日に第3報を追加）。</p>
+<p>内容は、楽天証券の公式のお知らせ（第1報、第2報、第3報）をもとに、独自に整理しました。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-11-28</span>11月24日の第2報を追加：個人情報の漏えい約441万件、IDのみ約1,198万口座、追加の7項目、資産などの情報の件数</li><li><span class="date">2026-11-19</span>初回公開</li></ul>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>第3報（12月4日付。原因、攻撃の経緯、本番データの管理の不備、補償の検討）を追加。表示をスライドモードに改めた</li><li><span class="date">2026-12-07</span>第3報（12月4日付。原因、攻撃の経緯、本番データの管理の不備、補償の検討）を追加。表示をスライドモードに改めた</li><li><span class="date">2026-11-28</span>11月24日の第2報を追加：個人情報の漏えい約441万件、IDのみ約1,198万口座、追加の7項目、資産などの情報の件数</li><li><span class="date">2026-11-19</span>初回公開</li></ul>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

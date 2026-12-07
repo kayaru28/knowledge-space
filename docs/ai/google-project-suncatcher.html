@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Google が、宇宙で AI の計算基盤を作れるかを探る研究計画「Project Suncatcher」について、2026年9月24日の解説、10月1日の試作衛星の打ち上げ、10月30日の最初の応答（「Hello World」）の3つの公式ブログをもとに、経過、試験の内容、次の予定を整理する。">
-<title>Google の「Project Suncatcher」：試作衛星を打ち上げ、軌道上の TPU から最初の AI の応答を受け取った | Knowledge Space</title>
+<meta name="description" content="Google が、AI の計算基盤を宇宙に置けるかを探る研究計画「Project Suncatcher」で、試作衛星を軌道に乗せ（10月1日）、軌道上の TPU から最初の AI の応答を受け取り（10月30日）、Blue Origin の大型ロケット New Glenn で、2029年第1四半期に衛星を打ち上げる提携（11月19日）を発表した。Google の公式ブログから、確認できる範囲を整理する。">
+<title>Google の「Project Suncatcher」：試作衛星の最初の AI の応答と、Blue Origin の大型ロケットでの2029年の打ち上げ | Knowledge Space</title>
 <link rel="icon" href="data:,">
 <style>
 /* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -244,84 +246,175 @@ main.wrap { padding-top: 32px; }
 <div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
 </header>
 <main class="wrap">
-<header class="page-head"><p class="eyebrow">AI</p><h1>Google の「Project Suncatcher」：試作衛星を打ち上げ、軌道上の TPU から最初の AI の応答を受け取った</h1><p class="summary">Google が、宇宙で AI の計算基盤を作れるかを探る研究計画「Project Suncatcher」について、2026年9月24日の解説、10月1日の試作衛星の打ち上げ、10月30日の最初の応答（「Hello World」）の3つの公式ブログをもとに、経過、試験の内容、次の予定を整理する。</p><p class="meta">初回公開 2026-11-20 ／ 更新日 2026-11-20</p></header><section class="lede">
+<header class="page-head"><p class="eyebrow">AI</p><h1>Google の「Project Suncatcher」：試作衛星の最初の AI の応答と、Blue Origin の大型ロケットでの2029年の打ち上げ</h1><p class="summary">Google が、AI の計算基盤を宇宙に置けるかを探る研究計画「Project Suncatcher」で、試作衛星を軌道に乗せ（10月1日）、軌道上の TPU から最初の AI の応答を受け取り（10月30日）、Blue Origin の大型ロケット New Glenn で、2029年第1四半期に衛星を打ち上げる提携（11月19日）を発表した。Google の公式ブログから、確認できる範囲を整理する。</p><p class="meta">初回公開 2026-11-20 ／ 更新日 2026-12-07</p></header><section class="lede">
 <h2>ひとことで言うと</h2>
-<p>Google は2026年10月1日、AI の計算基盤を宇宙に置けるかを探る研究計画「Project Suncatcher」の試作衛星を、Planet と組んで作り、SpaceX の相乗りの打ち上げ「Transporter-18」で軌道に乗せたと発表しました。連絡はつき、<strong>想定どおりに動いている</strong>と書いています。</p>
-<p>10月30日には、<strong>データセンター級の TPU が、軌道上で出した、最初の AI の応答</strong>を受け取ったと発表しました。地上局との通信の機会に、衛星に積んだオープンモデル「Gemma 4」へ最初の指示を送り、宇宙についての俳句を作らせ、その結果の詩が、ノルウェーのスバールバルの上空で降ろされた、と書いています。</p>
+<p>Google は2026年10月1日、AI の計算基盤を宇宙に置けるかを探る研究計画「Project Suncatcher」の試作衛星を、Planet と組んで作り、SpaceX の相乗りの打ち上げで軌道に乗せたと発表しました。10月30日には、軌道上の TPU が出した、<strong>最初の AI の応答</strong>を受け取った、と発表しています。</p>
+<p>11月19日には、Blue Origin の大型ロケット New Glenn で、<strong>2029年第1四半期</strong>に、最初の大型の打ち上げを行う提携を発表しました。衛星は、それぞれデータセンターのラック1台ほどの能力を持ち、太陽同期軌道に投入する、と書いています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">10月1日</p><p class="stat-label">試作衛星の打ち上げ（2026年）。10月30日に最初の応答を発表</p></div>
-<div class="stat"><p class="stat-value">最大8<small>倍</small></p><p class="stat-label">低軌道の衛星が得られる太陽光の電力（地上との比較。9月24日のブログ）</p></div>
-<div class="stat"><p class="stat-value">2027<small>年</small></p><p class="stat-label">次の節目：相互につながった2機の衛星</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">Google の公式ブログより</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。2027年：次の節目相互につながった2機の衛星。2029年第1四半期：Blue Origin のNew Glenn での大型の打ち上げの目標。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="124" rx="6"><title>2027年</title></rect>
+<text class="t-number" x="36.0" y="46.0">2027<tspan class="t-small">年</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">次の節目</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">相互につながった</text>
+<text class="t-small" x="36.0" y="108.0" text-anchor="start">2機の衛星</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="124" rx="6"><title>2029年第1四半期</title></rect>
+<text class="t-number" x="466.0" y="46.0">2029<tspan class="t-small">年第1四半期</tspan></text>
+<text class="t-small" x="466.0" y="72.0" text-anchor="start">Blue Origin の</text>
+<text class="t-small" x="466.0" y="90.0" text-anchor="start">New Glenn での</text>
+<text class="t-small" x="466.0" y="108.0" text-anchor="start">大型の打ち上げの目標</text>
+</svg>
 </div>
+<figcaption>どちらも計画で、実際の打ち上げ日は決まっていません。</figcaption>
+</figure>
 
-<h2>経過</h2>
 
-<div class="table-wrap">
-<table>
-<caption>Google の公式ブログで確認できる経過</caption>
-<thead><tr><th>時期</th><th>出来事</th></tr></thead>
-<tbody>
-<tr><td>2025年</td><td>Project Suncatcher を発表（9月24日のブログが「昨年に発表した」と書く）</td></tr>
-<tr><td>2026年9月24日</td><td>解説のブログと動画シリーズを公開。試作衛星で、TPU が宇宙の条件でどう動くかを試す計画を説明</td></tr>
-<tr><td>2026年10月1日</td><td>試作衛星を、Planet と組んで作り、SpaceX の Transporter-18 で打ち上げ。連絡を確認。査読済みの論文を、Joule に公開</td></tr>
-<tr><td>10月の数週間</td><td>試運転の確認項目（ホストと TPU のトレイの電源投入、初期の機械学習のテスト）を完了</td></tr>
-<tr><td>2026年10月30日</td><td>「Hello World」の節目。軌道上の TPU の、最初の AI の応答を受信したと発表</td></tr>
-<tr><td>今後</td><td>熱の負荷と放射線の下での TPU の性能の試験。2027年に、相互につながった2機の衛星</td></tr>
-</tbody>
-</table>
+<h2>経過と、これからの予定</h2>
+<p class="slide-claim">試作衛星の打ち上げから最初の応答まで1か月、その先の予定は、2027年の2機と、2029年の大型の打ち上げです。</p>
+<figure class="viz">
+<p class="viz-title">Project Suncatcher の経過と予定</p>
+<p class="viz-sub">Google の公式ブログより。2026年の分は日付に比例</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 220" role="img" aria-label="Project Suncatcher の経過と予定。9月24日、解説と動画を公開。10月1日、試作衛星を打ち上げ。10月30日、TPU が最初の応答。11月19日、Blue Origin と提携。2027年（計画）、つながった2機の衛星。2029年第1四半期、大型の打ち上げ（目標）。">
+<line class="axis" x1="40" y1="120" x2="840" y2="120"/>
+<rect x="533" y="111" width="14" height="18" class="mask"/>
+<text class="t-small t-muted" x="540" y="125" text-anchor="middle">≈</text>
+<circle class="mk-announce" cx="115.4" cy="120" r="7"><title>9月24日：解説と動画を公開</title></circle>
+<text class="t-small t-muted" x="115.4" y="81" text-anchor="middle">9月24日</text>
+<text class="t-small" x="115.4" y="98" text-anchor="middle">解説と動画を公開</text>
+<circle class="mk-found" cx="159.8" cy="120" r="7"><title>10月1日：試作衛星を打ち上げ</title></circle>
+<text class="t-small t-muted" x="159.8" y="152" text-anchor="middle">10月1日</text>
+<text class="t-small" x="159.8" y="169" text-anchor="middle">試作衛星を打ち上げ</text>
+<circle class="mk-found" cx="344.0" cy="120" r="7"><title>10月30日：TPU が最初の応答</title></circle>
+<text class="t-small t-muted" x="344.0" y="81" text-anchor="middle">10月30日</text>
+<text class="t-small" x="344.0" y="98" text-anchor="middle">TPU が最初の応答</text>
+<circle class="mk-announce" cx="471.0" cy="120" r="7"><title>11月19日：Blue Origin と提携</title></circle>
+<text class="t-small t-muted" x="471.0" y="152" text-anchor="middle">11月19日</text>
+<text class="t-small" x="471.0" y="169" text-anchor="middle">Blue Origin と提携</text>
+<circle class="mk-period" cx="600" cy="120" r="7"><title>2027年（計画）：つながった2機の衛星</title></circle>
+<text class="t-small t-muted" x="600" y="81" text-anchor="middle">2027年（計画）</text>
+<text class="t-small" x="600" y="98" text-anchor="middle">つながった2機の衛星</text>
+<circle class="mk-period" cx="750" cy="120" r="7"><title>2029年第1四半期：大型の打ち上げ（目標）</title></circle>
+<text class="t-small t-muted" x="750" y="152" text-anchor="middle">2029年第1四半期</text>
+<text class="t-small" x="750" y="169" text-anchor="middle">大型の打ち上げ（目標）</text>
+</svg>
 </div>
-
+<figcaption>試作衛星の打ち上げから最初の応答まで1か月でした。2027年と2029年は計画で、実際の日付は決まっていません。</figcaption>
+</figure>
 <h2>最初の応答で何をしたか（10月30日）</h2>
-
+<p class="slide-claim">衛星に積んだオープンモデルの Gemma 4 に、宇宙についての俳句を作らせ、その結果が、スバールバルの上空で降ろされました。</p>
+<figure class="viz">
+<p class="viz-title">軌道上の TPU に試したこと</p>
+<p class="viz-sub">Google の公式ブログより</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 170" role="img" aria-label="軌道上の TPU に試したこと。最初のプロンプト（Gemma 4 に宇宙についての俳句を作らせる）、次に地上で受け取る（スバールバルの上空で降ろして成功を確認）、次にほかのプロンプト（リメリックと、機器の状態を返すテレメトリ）、次にこれから（熱と放射線の下での性能の試験）。">
+<defs><marker id="arrow-google-pro-3-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="20.0" y="30.0" width="183.0" height="120" rx="6"><title>最初のプロンプト</title></rect>
+<text class="t-strong" x="111.5" y="60.0" text-anchor="middle">最初のプロンプト</text>
+<text class="t-small" x="111.5" y="86.0" text-anchor="middle">Gemma 4 に</text>
+<text class="t-small" x="111.5" y="104.0" text-anchor="middle">宇宙についての</text>
+<text class="t-small" x="111.5" y="122.0" text-anchor="middle">俳句を作らせる</text>
+<rect class="box" x="239.0" y="30.0" width="183.0" height="120" rx="6"><title>地上で受け取る</title></rect>
+<text class="t-strong" x="330.5" y="60.0" text-anchor="middle">地上で受け取る</text>
+<text class="t-small" x="330.5" y="86.0" text-anchor="middle">スバールバルの上空で</text>
+<text class="t-small" x="330.5" y="104.0" text-anchor="middle">降ろして</text>
+<text class="t-small" x="330.5" y="122.0" text-anchor="middle">成功を確認</text>
+<rect class="box" x="458.0" y="30.0" width="183.0" height="120" rx="6"><title>ほかのプロンプト</title></rect>
+<text class="t-strong" x="549.5" y="60.0" text-anchor="middle">ほかのプロンプト</text>
+<text class="t-small" x="549.5" y="86.0" text-anchor="middle">リメリックと、</text>
+<text class="t-small" x="549.5" y="104.0" text-anchor="middle">機器の状態を返す</text>
+<text class="t-small" x="549.5" y="122.0" text-anchor="middle">テレメトリ</text>
+<rect class="box" x="677.0" y="30.0" width="183.0" height="120" rx="6"><title>これから</title></rect>
+<text class="t-strong" x="768.5" y="60.0" text-anchor="middle">これから</text>
+<text class="t-small" x="768.5" y="86.0" text-anchor="middle">熱と放射線の下での</text>
+<text class="t-small" x="768.5" y="104.0" text-anchor="middle">性能の試験</text>
+<line class="arrow" x1="205.0" y1="90.0" x2="235.0" y2="90.0" marker-end="url(#arrow-google-pro-3-0)"/>
+<line class="arrow" x1="424.0" y1="90.0" x2="454.0" y2="90.0" marker-end="url(#arrow-google-pro-3-0)"/>
+<line class="arrow" x1="643.0" y1="90.0" x2="673.0" y2="90.0" marker-end="url(#arrow-google-pro-3-0)"/>
+</svg>
+</div>
+<figcaption>10月の数週間で、試運転の確認項目を終えました。熱と放射線の下での TPU の性能の試験は、これからです。</figcaption>
+</figure>
+<details class="slide-detail"><summary>補足の3項目を開く</summary>
 <ul>
-<li>地上局との通信の機会に、衛星の Gemma 4 に、最初のプロンプトを送り、宇宙にいることについての俳句を作らせた。</li>
-<li>詩は、衛星がスバールバルの上空を通るときに降ろされ、成功を確認した。</li>
-<li>そのあと、宇宙をテーマにしたリメリックと、搭載の機器の技術的な状態を報告させる、テレメトリのプロンプトも試した。</li>
-<li>Google は、これを、チップが「宇宙での翼を正式に得た」節目と書く。</li>
+<li>地上局との通信の機会に、最初のプロンプトを送り、宇宙にいることについての俳句を作らせた。詩は、衛星がスバールバルの上空を通るときに降ろされ、成功を確認した。</li>
+<li>そのあと、宇宙をテーマにしたリメリックと、搭載の機器の状態を報告させるテレメトリのプロンプトも試した。</li>
+<li>10月の数週間で、試運転の確認項目（電源投入と初期の機械学習のテスト）を完了した。熱の負荷と放射線の下での TPU の性能の試験は、これから。</li>
 </ul>
-
-<h2>計画の狙いと、課題（9月24日のブログ）</h2>
-
+</details>
+<h2>Blue Origin との提携（11月19日）</h2>
+<p class="slide-claim">Google は、Blue Origin の New Glenn で、2029年第1四半期に、最初の大型の打ち上げを行う提携を発表しました。</p>
+<figure class="viz">
+<p class="viz-title">提携の発表に書かれていることと、書かれていないこと</p>
+<p class="viz-sub">Google の公式ブログ（11月19日）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="提携の発表に書かれていることと、書かれていないこと。書かれている：2029年第1四半期に New Glenn で、衛星はラック1台ほどの能力、太陽同期軌道に投入。書かれていない：衛星の数、提携の金額、軌道の高度。">
+<rect class="box-key" x="20.0" y="20.0" width="408.0" height="156" rx="6"><title>書かれている</title></rect>
+<text class="t-number" x="224.0" y="54.0" text-anchor="middle">書かれている</text>
+<text class="t-small" x="38.0" y="110.0" text-anchor="start">2029年第1四半期に New Glenn で</text>
+<text class="t-small" x="38.0" y="134.0" text-anchor="start">衛星はラック1台ほどの能力</text>
+<text class="t-small" x="38.0" y="158.0" text-anchor="start">太陽同期軌道に投入</text>
+<rect class="box" x="452.0" y="20.0" width="408.0" height="156" rx="6"><title>書かれていない</title></rect>
+<text class="t-number" x="656.0" y="54.0" text-anchor="middle">書かれていない</text>
+<text class="t-small" x="470.0" y="110.0" text-anchor="start">衛星の数</text>
+<text class="t-small" x="470.0" y="134.0" text-anchor="start">提携の金額</text>
+<text class="t-small" x="470.0" y="158.0" text-anchor="start">軌道の高度</text>
+</svg>
+</div>
+<figcaption>最初の大型の打ち上げは、New Glenn で2029年第1四半期の目標です。衛星の数や金額は、書かれていません。</figcaption>
+</figure>
+<details class="slide-detail"><summary>発表の内容・書かれていないことを開く</summary>
+<div class="cards"><div class="card"><h4>発表の内容</h4><p>衛星は、それぞれデータセンターのラック1台ほどの能力を持ち、太陽同期軌道（太陽光を多く受けられる軌道）に投入します。この専用の打ち上げは、ほかの衛星と打ち上げの提携先との継続的な作業の上に成り、長期の計画の重要な節目だ、と書いています。</p></div><div class="card"><h4>書かれていないこと</h4><p>衛星の数、提携の金額、軌道の高度は、ブログに書かれていません。New Glenn の運用状況も、このブログには出てきません。</p></div></div>
+</details>
+<h2>計画の狙いと課題（9月24日のブログ）</h2>
+<p class="slide-claim">低軌道は、ほぼ常に太陽光を受けられますが、振動、放射線、真空での冷却に TPU が耐えられるかを、試験で確かめる段階です。</p>
+<figure class="viz">
+<p class="viz-title">得られる太陽光の電力（地上を1とした比）</p>
+<p class="viz-sub">Google の公式ブログ（9月24日）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 138" role="img" aria-label="得られる太陽光の電力（地上を1とした比）。地上は1、低軌道は最大8倍。">
+<text class="t-strong" x="20" y="26">地上</text>
+<rect class="bar-old" x="20" y="35" width="75.0" height="22" rx="4"><title>地上：1</title></rect>
+<text class="t-strong" x="105.0" y="52">1</text>
+<text class="t-strong" x="20" y="84">低軌道</text>
+<rect class="bar" x="20" y="93" width="600.0" height="22" rx="4"><title>低軌道：最大8倍</title></rect>
+<text class="t-strong" x="630.0" y="110">最大8倍</text>
+</svg>
+</div>
+<figcaption>低軌道では、地上より最大8倍の太陽光の電力を得られます。ただし、振動、放射線、真空での冷却に TPU が耐えられるかを、試験で確かめる段階です。</figcaption>
+</figure>
+<details class="slide-detail"><summary>狙い・今回の試験・位置づけを開く</summary>
 <ul>
-<li><strong>狙い：</strong>低軌道では、衛星がほぼ常に太陽光を受けられ、地上より最大8倍の太陽光の電力を得られる。将来は、複数の衛星群を結び、より大きな AI の処理を軌道上で扱えるかもしれない、と書く。</li>
-<li><strong>今回の試験：</strong>Google の TPU が、打ち上げの強い振動、極端な放射線、真空での冷却といった、宇宙の条件に耐えられるかを調べる。</li>
-<li><strong>将来：</strong>高い帯域のレーザーで、衛星の群れをつなぐことを目指す。今回の打ち上げは、規模を広げる前に、何が機能するかを学ぶ最初の一歩で、2027年までに広げる、と書く。</li>
-<li><strong>位置づけ：</strong>長期の研究の「ムーンショット」で、自動運転や量子計算も、実用になるまで長い実験が必要だった、と書く。</li>
+<li>狙い：低軌道では、地上より最大8倍の太陽光の電力を得られる。将来は、複数の衛星群を結び、より大きな AI の処理を、軌道上で扱えるかもしれない。</li>
+<li>今回の試験：Google の TPU が、打ち上げの強い振動、極端な放射線、真空での冷却に耐えられるかを調べる。</li>
+<li>位置づけ：長期の研究の「ムーンショット」。自動運転や量子計算も、実用になるまで長い実験が必要だった、と書く。</li>
 </ul>
-
-<h2>書かれていないこと（未確認）</h2>
-
+</details>
+<h2>読むときの注意</h2>
 <ul>
-<li>試作衛星の仕様（TPU の数、軌道の高度、電力の方式など）：読んだ3本のブログには載っていません。</li>
-<li>熱と放射線の試験の結果：10月30日の時点では、これからの試験として書かれています。</li>
-<li>Blue Origin との、大型ロケットでの最初の打ち上げの提携：ブログの関連記事の見出しに載っていますが、その記事は読んでいません。</li>
-<li>論文（Joule）の内容、費用、実現の見通し。</li>
-</ul>
-
-<h2>読むときの注意（筆者の整理）</h2>
-
-<ul>
-<li>確認できたのは、「軌道上の TPU が、最初の応答を返した」ことと、次の試験の予定です。宇宙で AI の計算を続けられるか、費用に見合うかは、これからの試験の結果次第で、まだ分かっていません。</li>
+<li>確認できたのは、「軌道上の TPU が、最初の応答を返した」ことと、次の試験と打ち上げの予定です。宇宙で AI の計算を続けられるか、費用に見合うかは、これからの試験の結果次第で、まだ分かっていません。</li>
+<li>試作衛星の仕様（TPU の数、軌道の高度、電力の方式など）と、熱と放射線の試験の結果、論文（Joule）の内容は、読んでいません。</li>
+<li>2027年と2029年は、計画と目標です。打ち上げの日程は変わりうるため、続報が出たときに見直します。</li>
 <li>このまとめは、計画の評価や、他社の計画との比較はしません。</li>
 </ul>
-
 <h2>用語メモ</h2>
-
 <dl class="terms">
 <dt>TPU</dt><dd>Google が AI の計算用に作ったチップ。</dd>
 <dt>Gemma 4</dt><dd>Google のオープンモデル。ここでは、衛星の上で動かした。</dd>
 <dt>Transporter</dt><dd>SpaceX の、複数の衛星を相乗りで打ち上げる任務の名前。</dd>
 <dt>低軌道</dt><dd>地上から比較的近い、衛星の軌道。</dd>
+<dt>太陽同期軌道</dt><dd>地上の同じ地点の上を、同じ時刻に通る軌道。衛星が常に太陽光を受けやすい。</dd>
 <dt>テレメトリ</dt><dd>機器の状態を、離れた場所へ送る測定のデータ。</dd>
 </dl>
-
 <div class="note">
-<p><strong>この記事について</strong>：2026年11月20日時点の情報です。内容は、Google の公式ブログ3本（2026年9月24日、10月1日、10月30日）をもとに、独自に整理したものです。</p>
-<p>機体の仕様、試験の結果、論文の内容は、読んでいません。続報が出たときに見直します。</p>
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です（11月20日に初回公開、12月7日に Blue Origin との提携を追加）。</p>
+<p>内容は、Google の公式ブログ4本（9月24日、10月1日、10月30日、11月19日）をもとに、独自に整理したものです。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-11-20</span>初回公開（打ち上げ、最初の応答、試験の内容、次の予定）</li></ul>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>Blue Origin の大型ロケット New Glenn での、2029年第1四半期の打ち上げの提携（11月19日の発表）を追加。表示をスライドモードに改めた</li><li><span class="date">2026-11-20</span>初回公開（打ち上げ、最初の応答、試験の内容、次の予定）</li></ul>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

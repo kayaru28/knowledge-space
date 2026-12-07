@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -250,37 +252,57 @@ main.wrap { padding-top: 32px; }
 <p>目立つのは、Next.js 16.5 の <strong>Turbopack の高速化</strong>（コールドスタートのコンパイルが約4.2倍）と、実験的な <strong>Go のルートハンドラー</strong>です。jQuery は、内部の探索を querySelectorAll に統一し、セレクターの ReDoS の修正を含みます。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">4.2<small>倍</small></p><p class="stat-label">Next.js 16.5 のコールドスタートのコンパイルの速さ（183秒から44秒。Vercel のダッシュボードでの測定）</p></div>
-<div class="stat"><p class="stat-value">38<small>%</small></p><p class="stat-label">同じ測定でのピークメモリの減少（24.1 GBから15.0 GB）</p></div>
-<div class="stat"><p class="stat-value">3<small>件</small></p><p class="stat-label">本稿で整理した更新の数（jQuery、Next.js、Ladybird）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">Next.js のブログより</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。4.2倍：Next.js 16.5 のコールドスタートのコンパイルの速さ。38%：同じ測定でのピークメモリの減少（24.1 GB→15.0 GB）。3件：本稿で整理した更新（jQuery、Next.js、Ladybird）。">
+<rect class="box" x="20.0" y="10.0" width="266.6666666666667" height="124" rx="6"><title>4.2倍</title></rect>
+<text class="t-number" x="36.0" y="46.0">4.2<tspan class="t-small">倍</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">Next.js 16.5 の</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">コールドスタートの</text>
+<text class="t-small" x="36.0" y="108.0" text-anchor="start">コンパイルの速さ</text>
+<rect class="box" x="306.6666666666667" y="10.0" width="266.6666666666667" height="124" rx="6"><title>38%</title></rect>
+<text class="t-number" x="322.6666666666667" y="46.0">38<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="322.6666666666667" y="72.0" text-anchor="start">同じ測定での</text>
+<text class="t-small" x="322.6666666666667" y="90.0" text-anchor="start">ピークメモリの減少</text>
+<text class="t-small" x="322.6666666666667" y="108.0" text-anchor="start">（24.1 GB→15.0 GB）</text>
+<rect class="box" x="593.3333333333334" y="10.0" width="266.6666666666667" height="124" rx="6"><title>3件</title></rect>
+<text class="t-number" x="609.3333333333334" y="46.0">3<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="609.3333333333334" y="72.0" text-anchor="start">本稿で整理した更新</text>
+<text class="t-small" x="609.3333333333334" y="90.0" text-anchor="start">（jQuery、Next.js、</text>
+<text class="t-small" x="609.3333333333334" y="108.0" text-anchor="start">Ladybird）</text>
+</svg>
 </div>
+<figcaption>4.2倍と38%は、Vercel 自身のダッシュボードでの測定です。</figcaption>
+</figure>
+
 
 <h2>Next.js 16.5：ビルドの高速化と Go のルート</h2>
 <p class="slide-claim">Turbopack のコールドスタートのコンパイルが、Vercel のダッシュボードの測定で、183秒から44秒になりました。</p>
 <figure class="viz">
-<p class="viz-title">Vercel のダッシュボードのビルド時間（秒、短いほどよい）</p>
-<p class="viz-sub">Next.js のブログの測定より（30コア・60 GBのマシン）。コールドキャッシュ</p>
+<p class="viz-title">Vercel のダッシュボードのビルド時間（短いほどよい）</p>
+<p class="viz-sub">Next.js のブログの測定より（30コア・60 GBのマシン、コールドキャッシュ）。単位は秒</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 296" role="img" aria-label="Vercel のダッシュボードのビルド時間（秒、短いほどよい）。コンパイル 16.4.6は183、コンパイル 16.5.0は44、本番ビルド 16.4.6は325、本番ビルド 16.5.0は159。">
-<text class="t-strong" x="20" y="28">コンパイル 16.4.6</text>
-<rect class="bar-old" x="20" y="38" width="360.4" height="28" rx="4"><title>コンパイル 16.4.6：183</title></rect>
-<text class="t-strong" x="390.4" y="58">183</text>
-<text class="t-strong" x="20" y="92">コンパイル 16.5.0</text>
-<rect class="bar-2" x="20" y="102" width="86.6" height="28" rx="4"><title>コンパイル 16.5.0：44</title></rect>
-<text class="t-strong" x="116.6" y="122">44</text>
-<text class="t-strong" x="20" y="156">本番ビルド 16.4.6</text>
-<rect class="bar-old" x="20" y="166" width="640.0" height="28" rx="4"><title>本番ビルド 16.4.6：325</title></rect>
-<text class="t-strong" x="670.0" y="186">325</text>
-<text class="t-strong" x="20" y="220">本番ビルド 16.5.0</text>
-<rect class="bar-old" x="20" y="230" width="313.1" height="28" rx="4"><title>本番ビルド 16.5.0：159</title></rect>
-<text class="t-strong" x="343.1" y="250">159</text>
+<svg class="viz-wide" viewBox="0 0 880 254" role="img" aria-label="Vercel のダッシュボードのビルド時間（短いほどよい）。コンパイル（16.4.6）は183秒、コンパイル（16.5.0）は44秒、本番ビルド（16.4.6）は325秒、本番ビルド（16.5.0）は159秒。">
+<text class="t-strong" x="20" y="26">コンパイル（16.4.6）</text>
+<rect class="bar-old" x="20" y="35" width="337.8" height="22" rx="4"><title>コンパイル（16.4.6）：183秒</title></rect>
+<text class="t-strong" x="367.8" y="52">183秒</text>
+<text class="t-strong" x="20" y="84">コンパイル（16.5.0）</text>
+<rect class="bar" x="20" y="93" width="81.2" height="22" rx="4"><title>コンパイル（16.5.0）：44秒</title></rect>
+<text class="t-strong" x="111.2" y="110">44秒</text>
+<text class="t-strong" x="20" y="142">本番ビルド（16.4.6）</text>
+<rect class="bar-old" x="20" y="151" width="600.0" height="22" rx="4"><title>本番ビルド（16.4.6）：325秒</title></rect>
+<text class="t-strong" x="630.0" y="168">325秒</text>
+<text class="t-strong" x="20" y="200">本番ビルド（16.5.0）</text>
+<rect class="bar" x="20" y="209" width="293.5" height="22" rx="4"><title>本番ビルド（16.5.0）：159秒</title></rect>
+<text class="t-strong" x="323.5" y="226">159秒</text>
 </svg>
 </div>
-<figcaption>コンパイルは約4.2倍、本番ビルド全体は約2.0倍の速さです。数字は Vercel 自身の測定です。</figcaption>
+<figcaption>コンパイルは183秒から44秒（約4.2倍）、本番ビルド全体は325秒から159秒（約2.0倍）になりました。数字は Vercel 自身の測定です。</figcaption>
 </figure>
+<details class="slide-detail"><summary>エージェント向けの背景・デプロイをまたぐキャッシュ・そのほか／Go のルートハンドラー（実験的）の使い方と条件を開く</summary>
 <div class="cards"><div class="card"><h4>エージェント向けの背景</h4><p>ブログは、1人の開発者が複数のエージェントで多数のサーバーを動かす使い方が増え、新しい作業ごとに新しいチェックアウトから始めるため、コールドスタートの速さが効く、と書いています。</p></div><div class="card"><h4>デプロイをまたぐキャッシュ</h4><p>「use cache: remote」を付けた関数は、コードと依存が変わっていなければ、前のデプロイのキャッシュを再利用できます。キーを関数・依存するコード・読む環境値から作るためで、依存を判定できないときは、従来どおりデプロイごとのキーに戻ります。</p></div><div class="card"><h4>そのほか</h4><p>next build --analyze でビルド中にバンドルの報告を作れます。next upgrade --ci は、コーディングエージェントがアップグレードして PR を開く GitHub Actions のワークフローを設定します。画像最適化の安全モード（実験的）は、サンドボックスとメモリ安全な画像デコーダーを使います。</p></div></div>
-<details class="slide-detail"><summary>Go のルートハンドラー（実験的）の使い方と条件を開く</summary>
 <ul>
 <li>app 以下の任意の場所に route.go を置くと、Turbopack が実行ファイルにコンパイルして、そのルートで提供します。ほかの部分は TypeScript のままです。</li>
 <li>試すには、Go 1.24 以降を入れ、Turbopack を使うプロジェクトで goRoutes を有効にします。実験的な機能のため、仕様が変わることがあります。</li>
@@ -288,14 +310,47 @@ main.wrap { padding-top: 32px; }
 </details>
 <h2>jQuery 4.1.0 と 3.8.0</h2>
 <p class="slide-claim">jQuery は11月17日に 4.1.0 と 3.8.0 を同時に公開し、内部の探索を querySelectorAll に統一しました。</p>
+<figure class="viz">
+<p class="viz-title">jQuery 4.1.0 と 3.8.0 の主な変更</p>
+<p class="viz-sub">jQuery の公式ブログ（11月17日）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 284" role="img" aria-label="jQuery 4.1.0 と 3.8.0 の主な変更。jQueryから、探索の統一（querySelectorAll に統一し、重複の除去も最適化）、安全に関わる修正（セレクターの ReDoS を修正）、機能の追加（jqXHR の responseURL、カスタム要素のシリアライズ）、貢献の決まり（機械が生成した貢献の指針を追加）。">
+<defs><marker id="arrow-dev-tool-u-3-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="20" y="100.0" width="210" height="84" rx="6"><title>jQuery</title></rect>
+<text class="t-strong" x="125" y="136.0" text-anchor="middle">jQuery</text>
+<text class="t-small" x="125" y="160.0" text-anchor="middle">4.1.0 と 3.8.0（11月17日）</text>
+<path class="arrow" d="M 232 142.0 C 276 142.0 276 43.0 316 43.0" fill="none" marker-end="url(#arrow-dev-tool-u-3-0)"/>
+<rect class="box" x="320" y="17.0" width="540" height="52" rx="6"><title>探索の統一</title></rect>
+<text class="t-strong" x="338" y="37.0">探索の統一</text>
+<text class="t-small" x="338" y="59.0">querySelectorAll に統一し、重複の除去も最適化</text>
+<path class="arrow" d="M 232 142.0 C 276 142.0 276 109.0 316 109.0" fill="none" marker-end="url(#arrow-dev-tool-u-3-0)"/>
+<rect class="box-key" x="320" y="83.0" width="540" height="52" rx="6"><title>安全に関わる修正</title></rect>
+<text class="t-strong" x="338" y="103.0">安全に関わる修正</text>
+<text class="t-small" x="338" y="125.0">セレクターの ReDoS を修正</text>
+<path class="arrow" d="M 232 142.0 C 276 142.0 276 175.0 316 175.0" fill="none" marker-end="url(#arrow-dev-tool-u-3-0)"/>
+<rect class="box" x="320" y="149.0" width="540" height="52" rx="6"><title>機能の追加</title></rect>
+<text class="t-strong" x="338" y="169.0">機能の追加</text>
+<text class="t-small" x="338" y="191.0">jqXHR の responseURL、カスタム要素のシリアライズ</text>
+<path class="arrow" d="M 232 142.0 C 276 142.0 276 241.0 316 241.0" fill="none" marker-end="url(#arrow-dev-tool-u-3-0)"/>
+<rect class="box" x="320" y="215.0" width="540" height="52" rx="6"><title>貢献の決まり</title></rect>
+<text class="t-strong" x="338" y="235.0">貢献の決まり</text>
+<text class="t-small" x="338" y="257.0">機械が生成した貢献の指針を追加</text>
+</svg>
+</div>
+<figcaption>内部の探索を querySelectorAll に統一し、正規表現を悪用した負荷攻撃（ReDoS）の修正も入りました。</figcaption>
+</figure>
+<details class="slide-detail"><summary>探索の統一・安全に関わる修正・機能の追加・貢献の決まりを開く</summary>
 <div class="cards"><div class="card"><h4>探索の統一</h4><p>getElementsByTagName と getElementsByClassName をやめ、querySelectorAll に統一しました。セレクターの uniqueSort の重複の除去も、最適化されています。</p></div><div class="card"><h4>安全に関わる修正</h4><p>セレクターの識別子の一致にあった、正規表現を悪用した負荷攻撃（ReDoS）の修正が入っています。無効なエスケープの文字を U+FFFD にする処理も加わりました。</p></div><div class="card"><h4>機能の追加</h4><p>Ajax に jqXHR の responseURL が加わり、フォームに関連づけられたカスタム要素のシリアライズに対応しました。</p></div><div class="card"><h4>貢献の決まり</h4><p>機械が生成した貢献に関する指針が、文書に追加されています。</p></div></div>
+</details>
 <h2>Ladybird：アルファ版が公開</h2>
 <p class="slide-claim">Ladybird は、既存のエンジンを借りずにゼロから作ったブラウザで、公式サイトは、macOS と Linux 向けのアルファ版を公開中だと書いています。</p>
+<details class="slide-detail"><summary>位置づけ・提供の状況・確かめていないことを開く</summary>
 <ul>
 <li>位置づけ：非営利の団体（501(c)(3)）が支える、新しいブラウザエンジンです。Chromium、Gecko などのフォークではない、と書いています。</li>
 <li>提供の状況：macOS と Linux のアルファ版が、無料のオープンソースで配布されています。</li>
 <li>確かめていないこと：アルファ版の公開の日付、機能の範囲、互換性の水準は、公式サイトのトップの記述の範囲では確かめていません。</li>
 </ul>
+</details>
 <h2>読むときの注意</h2>
 <ul>
 <li>Next.js の性能の数字は、Vercel 自身が自社のダッシュボードで測ったものです。ほかのアプリでは、メモリの減少が6〜27%、ディスクのキャッシュの減少が最大23%と、ブログは書いています。</li>

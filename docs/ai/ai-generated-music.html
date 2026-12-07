@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Deezer に届く曲の半分が AI で作られたものになるなか、Spotify がおすすめから5,000万曲以上を外し、YouTube Music が AI の曲にラベルを付け始めた。3社の公式の発表から、AI の曲の見分け方、知らせ方、おすすめや報酬の扱いを図で比べる。">
-<title>AI が作った曲をどう扱うか：Spotify、YouTube Music、Deezer の「見分ける・知らせる・おすすめから外す」 | Knowledge Space</title>
+<meta name="description" content="生成 AI で作られた曲が音楽配信に大量に届き、各社の対応が「知らせる」から「おすすめや報酬から外す」「受け付けない」へ進んでいる。Spotify、YouTube、Deezer の公式の発表と、TIDAL の全面的な禁止（12月9日から）を整理し、4社の違いを比べる。">
+<title>AI が作った曲をどう扱うか：Spotify、YouTube Music、Deezer、TIDAL の「見分ける・知らせる・外す」 | Knowledge Space</title>
 <link rel="icon" href="data:,">
 <style>
 /* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -244,152 +246,280 @@ main.wrap { padding-top: 32px; }
 <div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
 </header>
 <main class="wrap">
-<header class="page-head"><p class="eyebrow">AI</p><h1>AI が作った曲をどう扱うか：Spotify、YouTube Music、Deezer の「見分ける・知らせる・おすすめから外す」</h1><p class="summary">Deezer に届く曲の半分が AI で作られたものになるなか、Spotify がおすすめから5,000万曲以上を外し、YouTube Music が AI の曲にラベルを付け始めた。3社の公式の発表から、AI の曲の見分け方、知らせ方、おすすめや報酬の扱いを図で比べる。</p><p class="meta">初回公開 2026-10-22 ／ 更新日 2026-10-22</p></header><section class="lede">
+<header class="page-head"><p class="eyebrow">AI</p><h1>AI が作った曲をどう扱うか：Spotify、YouTube Music、Deezer、TIDAL の「見分ける・知らせる・外す」</h1><p class="summary">生成 AI で作られた曲が音楽配信に大量に届き、各社の対応が「知らせる」から「おすすめや報酬から外す」「受け付けない」へ進んでいる。Spotify、YouTube、Deezer の公式の発表と、TIDAL の全面的な禁止（12月9日から）を整理し、4社の違いを比べる。</p><p class="meta">初回公開 2026-10-22 ／ 更新日 2026-12-07</p></header><section class="lede">
 <h2>ひとことで言うと</h2>
-<p>生成 AI で作られた曲が、音楽配信に大量に届いています。Deezer では2026年6月、<strong>新しく届く曲の半分以上</strong>が AI で作られたものになりました（1日約9万曲）。ただし再生に占める割合は1〜3%で、その再生の多くは不正なものでした。</p>
-<p>各社は対応を強めています。Spotify は10月20日、この1年で<strong>5,000万曲以上</strong>の「スロップ（AI で大量に作られた質の低い曲）」やスパムを、おすすめから外したと発表しました。YouTube Music は10月14日、主に生成 AI で作られた曲にラベルを付け始めました。Deezer は、2026年内に利用者が検索から AI の曲を外せる切り替えを用意します。</p>
+<p>生成 AI で作られた曲が、音楽配信に大量に届いています。Deezer では2026年6月に、新しく届く曲の半分以上が AI で作られたものになり（1日約9万曲）、TIDAL は直近90日の配信曲の<strong>43%</strong>が AI 生成と検出したと発表しました。ただし再生は少なく、Deezer では1〜3%、TIDAL では AI の曲の96%が3か月間1回も再生されていません。</p>
+<p>各社の対応は、「知らせる」から「おすすめや報酬から外す」、さらに「受け付けない」へ進んでいます。Spotify は1年で5,000万曲以上をおすすめから外し、YouTube は12月4日、すべて AI で作られた曲を<strong>サブスクの収益の分配から外す</strong>と発表しました。TIDAL は、すべて AI で作られた曲を、<strong>12月9日から削除し、受け付けない</strong>と発表しています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">5,000<small>万曲以上</small></p><p class="stat-label">Spotify がこの1年で、おすすめから外したスロップやスパムの曲</p></div>
-<div class="stat"><p class="stat-value">7,500<small>万曲以上</small></p><p class="stat-label">Spotify が、規則への重大な違反や繰り返しの違反で削除した曲</p></div>
-<div class="stat"><p class="stat-value">約9<small>万曲/日</small></p><p class="stat-label">Deezer に届く AI で作られた曲（2026年6月。新しく届く曲の半分超）</p></div>
-<div class="stat"><p class="stat-value">1〜3<small>%</small></p><p class="stat-label">Deezer の再生のうち、すべて AI で作られた曲の割合</p></div>
-</div>
-
-<h2>届く曲の半分が AI に</h2>
-<p>Deezer は2025年1月から自社の検出ツールで AI の曲を見分けていて、その数を定期的に公表しています。2026年に入ってからも増え続けました。</p>
-
 <figure class="viz">
-<p class="viz-title">Deezer に届く、AI で作られた曲（1日あたり）</p>
-<p class="viz-sub">Deezer のプレスリリース（2026年1月29日、4月20日、7月21日）より。カッコ内は、毎日届く曲に占める割合</p>
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">各社の発表より</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 270" role="img" aria-label="Deezerに届くAIで作られた曲は、2026年1月に1日約6万曲で約39%、4月に約7万5千曲で約44%、6月に約9万曲で、初めて半分を超えた。">
-<g class="grid">
-<line x1="120" y1="230" x2="840" y2="230"/><line x1="120" y1="150" x2="840" y2="150"/><line x1="120" y1="70" x2="840" y2="70"/>
-</g>
-<g class="t-muted t-small" text-anchor="end">
-<text x="110" y="234">0</text><text x="110" y="154">5万曲</text><text x="110" y="74">10万曲</text>
-</g>
-<rect class="bar" x="200" y="134" width="120" height="96" rx="4"><title>2026年1月：1日平均約6万曲、毎日届く曲の約39%</title></rect>
-<rect class="bar" x="420" y="110" width="120" height="120" rx="4"><title>2026年4月：1日約7.5万曲、毎日届く曲の約44%</title></rect>
-<rect class="bar" x="640" y="86" width="120" height="144" rx="4"><title>2026年6月：月平均で1日約9万曲。初めて、新しく届く曲の半分を超えた</title></rect>
-<text class="t-strong" x="260" y="124" text-anchor="middle">約6万曲（約39%）</text>
-<text class="t-strong" x="480" y="100" text-anchor="middle">約7.5万曲（約44%）</text>
-<text class="t-strong" x="700" y="76" text-anchor="middle">約9万曲（50%超）</text>
-<g class="t-small" text-anchor="middle">
-<text x="260" y="252">2026年1月</text><text x="480" y="252">2026年4月</text><text x="700" y="252">2026年6月</text>
-</g>
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。43%：TIDAL に直近90日で届いた曲のうち、すべて AI と検出。5,000万曲以上：Spotify がこの1年でおすすめから外したスロップやスパムの曲。約9万曲/日：Deezer に届く AI の曲（2026年6月）新しく届く曲の半分超。">
+<rect class="box" x="20.0" y="10.0" width="266.6666666666667" height="124" rx="6"><title>43%</title></rect>
+<text class="t-number" x="36.0" y="46.0">43<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">TIDAL に直近90日で</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">届いた曲のうち、</text>
+<text class="t-small" x="36.0" y="108.0" text-anchor="start">すべて AI と検出</text>
+<rect class="box" x="306.6666666666667" y="10.0" width="266.6666666666667" height="124" rx="6"><title>5,000万曲以上</title></rect>
+<text class="t-number" x="322.6666666666667" y="46.0">5,000万<tspan class="t-small">曲以上</tspan></text>
+<text class="t-small" x="322.6666666666667" y="72.0" text-anchor="start">Spotify がこの1年で</text>
+<text class="t-small" x="322.6666666666667" y="90.0" text-anchor="start">おすすめから外した</text>
+<text class="t-small" x="322.6666666666667" y="108.0" text-anchor="start">スロップやスパムの曲</text>
+<rect class="box" x="593.3333333333334" y="10.0" width="266.6666666666667" height="124" rx="6"><title>約9万曲/日</title></rect>
+<text class="t-number" x="609.3333333333334" y="46.0">約9万<tspan class="t-small">曲/日</tspan></text>
+<text class="t-small" x="609.3333333333334" y="72.0" text-anchor="start">Deezer に届く AI の曲</text>
+<text class="t-small" x="609.3333333333334" y="90.0" text-anchor="start">（2026年6月）</text>
+<text class="t-small" x="609.3333333333334" y="108.0" text-anchor="start">新しく届く曲の半分超</text>
 </svg>
 </div>
-<figcaption>Deezer によると、4月までの1年あまりで、1日1万曲から7.5万曲に増えました。一方で、すべて AI で作られた曲の再生は全体の1〜3%にとどまり、2025年はその最大85%（月による）が不正な再生と判定されて、報酬の対象から外されました。カタログ全体では、不正な再生は8%です。</figcaption>
+<figcaption>43%は TIDAL に届いた曲、5,000万曲は Spotify がおすすめから外した曲、約9万曲は Deezer に1日に届く AI の曲で、数え方が違います。</figcaption>
 </figure>
 
-<h2>各社の対応</h2>
-<p>3社とも、AI を使った曲を一律に禁止してはいません。問題にしているのは、大量の投稿や不正な再生、聞き手をだますことです。対応は「見分ける」「知らせる」「おすすめから外す」が中心で、報酬や削除の条件も組み合わせています。</p>
 
+<h2>各社の対応の流れ</h2>
+<p class="slide-claim">2025年の表示から始まった対応は、2026年の秋に、おすすめ・報酬・受け付けへ広がりました。</p>
 <figure class="viz">
-<p class="viz-title">3社の対応の比較</p>
-<p class="viz-sub">各社の公式の発表より（Spotify 10月20日、YouTube 10月14日、Deezer 2026年の各発表）。緑の枠は、聞き手から見える対応</p>
+<p class="viz-title">AI の曲への、各社の主な対応</p>
+<p class="viz-sub">各社の公式の発表と報道より。2026年10月以降は日付に比例</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 330" role="img" aria-label="3社の対応の比較。Spotifyは、聞き手の反応や外部の検出ツールを組み合わせて見分け、AI Creditsの申告とAIの人格のバッジで知らせ、5,000万曲以上をおすすめから外し、1,000再生未満の曲は報酬の対象外、7,500万曲以上を削除した。YouTube Musicは、自社の検出ツールと音楽の提携先で見分け、主にAIで作った曲にラベルを付ける。おすすめ、報酬、削除は発表に記載がない。Deezerは、自社の検出ツールで見分け、AIの曲にラベルを付け、AIと判定した曲をおすすめから自動で外し、不正な再生は報酬の対象外とし、不正に使われた曲や6か月再生のない曲を削除する。">
-<text class="t-strong" x="195" y="34" text-anchor="middle">見分ける</text>
-<text class="t-strong" x="345" y="34" text-anchor="middle">知らせる</text>
-<text class="t-strong" x="495" y="34" text-anchor="middle">おすすめ</text>
-<text class="t-strong" x="645" y="34" text-anchor="middle">報酬</text>
-<text class="t-strong" x="795" y="34" text-anchor="middle">削除</text>
-<text class="t-strong" x="12" y="96">Spotify</text>
-<rect class="box" x="125" y="50" width="140" height="80" rx="6"/>
-<text class="t-small" x="195" y="76" text-anchor="middle">反応・投稿の傾向・</text>
-<text class="t-small" x="195" y="94" text-anchor="middle">外部の検出ツールを</text>
-<text class="t-small" x="195" y="112" text-anchor="middle">組み合わせる</text>
-<rect class="box-key" x="275" y="50" width="140" height="80" rx="6"/>
-<text class="t-small" x="345" y="85" text-anchor="middle">AI Credits（申告）</text>
-<text class="t-small" x="345" y="103" text-anchor="middle">AI の人格にバッジ</text>
-<rect class="box-key" x="425" y="50" width="140" height="80" rx="6"/>
-<text class="t-small" x="495" y="85" text-anchor="middle">5,000万曲以上を</text>
-<text class="t-small" x="495" y="103" text-anchor="middle">おすすめから外した</text>
-<rect class="box" x="575" y="50" width="140" height="80" rx="6"/>
-<text class="t-small" x="645" y="85" text-anchor="middle">1,000再生未満の曲は</text>
-<text class="t-small" x="645" y="103" text-anchor="middle">報酬の対象外</text>
-<rect class="box" x="725" y="50" width="140" height="80" rx="6"/>
-<text class="t-small" x="795" y="85" text-anchor="middle">7,500万曲以上</text>
-<text class="t-small" x="795" y="103" text-anchor="middle">（重大な違反など）</text>
-<text class="t-strong" x="12" y="186">YouTube Music</text>
-<rect class="box" x="125" y="140" width="140" height="80" rx="6"/>
-<text class="t-small" x="195" y="175" text-anchor="middle">自社の検出ツールと</text>
-<text class="t-small" x="195" y="193" text-anchor="middle">音楽の提携先</text>
-<rect class="box-key" x="275" y="140" width="140" height="80" rx="6"/>
-<text class="t-small" x="345" y="175" text-anchor="middle">主に AI で作った曲に</text>
-<text class="t-small" x="345" y="193" text-anchor="middle">ラベル（10月〜）</text>
-<rect class="box" x="425" y="140" width="140" height="80" rx="6" stroke-dasharray="4 4"/>
-<text class="t-small t-muted" x="495" y="184" text-anchor="middle">発表に記載なし</text>
-<rect class="box" x="575" y="140" width="140" height="80" rx="6" stroke-dasharray="4 4"/>
-<text class="t-small t-muted" x="645" y="184" text-anchor="middle">発表に記載なし</text>
-<rect class="box" x="725" y="140" width="140" height="80" rx="6" stroke-dasharray="4 4"/>
-<text class="t-small t-muted" x="795" y="184" text-anchor="middle">発表に記載なし</text>
-<text class="t-strong" x="12" y="276">Deezer</text>
-<rect class="box" x="125" y="230" width="140" height="80" rx="6"/>
-<text class="t-small" x="195" y="265" text-anchor="middle">自社の検出ツール</text>
-<text class="t-small" x="195" y="283" text-anchor="middle">（2025年1月〜）</text>
-<rect class="box-key" x="275" y="230" width="140" height="80" rx="6"/>
-<text class="t-small" x="345" y="265" text-anchor="middle">AI の曲にラベル</text>
-<text class="t-small" x="345" y="283" text-anchor="middle">（2025年6月〜）</text>
-<rect class="box-key" x="425" y="230" width="140" height="80" rx="6"/>
-<text class="t-small" x="495" y="265" text-anchor="middle">AI と判定した曲を</text>
-<text class="t-small" x="495" y="283" text-anchor="middle">自動で外す</text>
-<rect class="box" x="575" y="230" width="140" height="80" rx="6"/>
-<text class="t-small" x="645" y="265" text-anchor="middle">不正な再生は</text>
-<text class="t-small" x="645" y="283" text-anchor="middle">報酬の対象外</text>
-<rect class="box" x="725" y="230" width="140" height="80" rx="6"/>
-<text class="t-small" x="795" y="265" text-anchor="middle">不正に使われた曲、</text>
-<text class="t-small" x="795" y="283" text-anchor="middle">6か月再生なしの曲</text>
+<svg class="viz-wide" viewBox="0 0 880 344" role="img" aria-label="AI の曲への、各社の主な対応。Deezer：2025年6月 AI の曲を表示、10月13日 検索から外す切り替えを発表。YouTube：10月14日 AI の曲にラベル、12月4日 収益分配から外す。Spotify：10月20日 1年の取り組みを発表。TIDAL：11月24日 全面的な禁止を発表、12月9日 削除と受け付け停止。">
+<text class="t-strong" x="20" y="55">Deezer</text>
+<line class="axis" x1="150" y1="50" x2="850" y2="50"/>
+<rect x="191.5" y="42" width="12" height="16" class="mask"/>
+<text class="t-small t-muted" x="197.5" y="55" text-anchor="middle">≈</text>
+<circle class="mk-found" cx="165" cy="50" r="7"><title>Deezer 2025年6月：AI の曲を表示</title></circle>
+<text class="t-small t-muted" x="165" y="36" text-anchor="middle">2025年6月</text>
+<text class="t-small" x="165" y="74" text-anchor="middle">AI の曲を表示</text>
+<circle class="mk-found" cx="322.8" cy="50" r="7"><title>Deezer 10月13日：検索から外す 切り替えを発表</title></circle>
+<text class="t-small t-muted" x="322.8" y="36" text-anchor="middle">10月13日</text>
+<text class="t-small" x="322.8" y="74" text-anchor="middle">検索から外す</text>
+<text class="t-small" x="322.8" y="90" text-anchor="middle">切り替えを発表</text>
+<text class="t-strong" x="20" y="131">YouTube</text>
+<line class="axis" x1="150" y1="126" x2="850" y2="126"/>
+<circle class="mk-found" cx="330.5" cy="126" r="7"><title>YouTube 10月14日：AI の曲に ラベル</title></circle>
+<text class="t-small t-muted" x="330.5" y="112" text-anchor="middle">10月14日</text>
+<text class="t-small" x="330.5" y="150" text-anchor="middle">AI の曲に</text>
+<text class="t-small" x="330.5" y="166" text-anchor="middle">ラベル</text>
+<circle class="mk-found" cx="724.9" cy="126" r="7"><title>YouTube 12月4日：収益分配から 外す</title></circle>
+<text class="t-small t-muted" x="724.9" y="112" text-anchor="middle">12月4日</text>
+<text class="t-small" x="724.9" y="150" text-anchor="middle">収益分配から</text>
+<text class="t-small" x="724.9" y="166" text-anchor="middle">外す</text>
+<text class="t-strong" x="20" y="207">Spotify</text>
+<line class="axis" x1="150" y1="202" x2="850" y2="202"/>
+<circle class="mk-found" cx="376.9" cy="202" r="7"><title>Spotify 10月20日：1年の取り組み を発表</title></circle>
+<text class="t-small t-muted" x="376.9" y="188" text-anchor="middle">10月20日</text>
+<text class="t-small" x="376.9" y="226" text-anchor="middle">1年の取り組み</text>
+<text class="t-small" x="376.9" y="242" text-anchor="middle">を発表</text>
+<text class="t-strong" x="20" y="283">TIDAL</text>
+<line class="axis" x1="150" y1="278" x2="850" y2="278"/>
+<circle class="mk-found" cx="647.6" cy="278" r="7"><title>TIDAL 11月24日：全面的な 禁止を発表</title></circle>
+<text class="t-small t-muted" x="647.6" y="264" text-anchor="middle">11月24日</text>
+<text class="t-small" x="647.6" y="302" text-anchor="middle">全面的な</text>
+<text class="t-small" x="647.6" y="318" text-anchor="middle">禁止を発表</text>
+<circle class="mk-announce" cx="763.6" cy="278" r="7"><title>TIDAL 12月9日：削除と 受け付け停止</title></circle>
+<text class="t-small t-muted" x="763.6" y="264" text-anchor="middle">12月9日</text>
+<text class="t-small" x="763.6" y="302" text-anchor="middle">削除と</text>
+<text class="t-small" x="763.6" y="318" text-anchor="middle">受け付け停止</text>
+<text class="t-small t-muted" x="20" y="328">≈ の左の印は2025年6月。そこから2026年10月までを省略</text>
 </svg>
 </div>
-<figcaption>「発表に記載なし」は、その発表に書かれていないという意味で、対応していないという意味ではありません。Deezer は2026年内に、すべて AI で作られた曲やアルバム、関連するアーティストを、検索の結果から外せる切り替えも用意します。</figcaption>
+<figcaption>2025年の表示から始まった対応が、2026年の秋に、おすすめ・報酬・受け付けへ広がりました。TIDAL は、11月の発表で受け付けない方針に進みました。</figcaption>
 </figure>
-
-<h3>Spotify：おすすめから外し、人に知らせる</h3>
-<p>Spotify は、聞き手が飛ばしたり、聞きたくないと伝えたりした曲を調べると、スロップやスパムと判定された曲が多かったといいます。この6か月でおすすめの仕組みを何度も直し、編集部のプレイリストにも入れていません。変更のあと、おすすめにこうした曲が出るという苦情ははっきり減ったとしています。</p>
-<p>見分けるときは、1つの手がかりでは見抜けないため、聞き手の反応や声、投稿の傾向、曲の情報（メタデータ）、複数の外部の AI 検出ツールの情報を組み合わせます。AI の検出技術には限界があり、生成 AI が進むほど難しくなるとも書いています。</p>
+<h2>Deezer：届く曲の半分が AI に</h2>
+<p class="slide-claim">Deezer に届く曲の約半分が AI で作られた一方、再生に占める割合は1〜3%で、その多くは不正な再生でした。</p>
+<figure class="viz">
+<p class="viz-title">毎日届く曲のうち、AI で作られた曲の割合</p>
+<p class="viz-sub">Deezer の発表（2026年1月・4月・7月）より。単位は%</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="毎日届く曲のうち、AI で作られた曲の割合。2026年1月（1日約6万曲）は約39%、2026年4月（1日約7.5万曲）は約44%、2026年6月（1日約9万曲）は50%超。">
+<text class="t-strong" x="20" y="26">2026年1月（1日約6万曲）</text>
+<rect class="bar-old" x="20" y="35" width="234.0" height="22" rx="4"><title>2026年1月（1日約6万曲）：約39%</title></rect>
+<text class="t-strong" x="264.0" y="52">約39%</text>
+<text class="t-strong" x="20" y="84">2026年4月（1日約7.5万曲）</text>
+<rect class="bar-old" x="20" y="93" width="264.0" height="22" rx="4"><title>2026年4月（1日約7.5万曲）：約44%</title></rect>
+<text class="t-strong" x="294.0" y="110">約44%</text>
+<text class="t-strong" x="20" y="142">2026年6月（1日約9万曲）</text>
+<rect class="bar" x="20" y="151" width="300.0" height="22" rx="4"><title>2026年6月（1日約9万曲）：50%超</title></rect>
+<text class="t-strong" x="330.0" y="168">50%超</text>
+</svg>
+</div>
+<figcaption>6月に初めて半分を超え、月平均で1日約9万曲になりました。6月の値は「50超」のため、50の位置まで描いています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>再生と不正・外す・消すを開く</summary>
+<div class="cards"><div class="card"><h4>再生と不正</h4><p>AI の曲の再生は全体の1〜3%。そのうち最大85%（2025年、月による）が不正な再生と判定され、報酬の対象から外されました。2025年には1,340万曲を AI の曲として検出し、ラベルを付けました。</p></div><div class="card"><h4>外す・消す</h4><p>AI と判定した曲は、自動のおすすめと編集部のプレイリストから外しています（2025年1月〜2026年8月で4,200万曲以上）。2026年内に、利用者が検索から AI の曲を外す切り替えを用意します。不正な再生に使われた曲と、6か月以上再生されていない AI の曲は削除します。</p></div></div>
+</details>
+<h2>Spotify：おすすめから外し、知らせる（10月20日）</h2>
+<p class="slide-claim">Spotify は、AI の曲を一律には禁止せず、おすすめから外し、誰が作ったかを知らせる方向で対応しています。</p>
+<figure class="viz">
+<p class="viz-title">Spotify が1年で対応した曲の数</p>
+<p class="viz-sub">Spotify の発表（2026年10月20日）より。単位は万曲</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 138" role="img" aria-label="Spotify が1年で対応した曲の数。削除（重大・繰り返しの違反）は7,500万超、おすすめから外す（スロップ・スパム）は5,000万超。">
+<text class="t-strong" x="20" y="26">削除（重大・繰り返しの違反）</text>
+<rect class="bar-old" x="20" y="35" width="600.0" height="22" rx="4"><title>削除（重大・繰り返しの違反）：7,500万超</title></rect>
+<text class="t-strong" x="630.0" y="52">7,500万超</text>
+<text class="t-strong" x="20" y="84">おすすめから外す（スロップ・スパム）</text>
+<rect class="bar" x="20" y="93" width="400.0" height="22" rx="4"><title>おすすめから外す（スロップ・スパム）：5,000万超</title></rect>
+<text class="t-strong" x="430.0" y="110">5,000万超</text>
+</svg>
+</div>
+<figcaption>おすすめから外した数と、規則違反で削除した数は、別の数です。</figcaption>
+</figure>
+<details class="slide-detail"><summary>見分け方・知らせる仕組みを開く</summary>
+<div class="cards"><div class="card"><h4>見分け方</h4><p>聞き手の反応、投稿の傾向、曲の情報、複数の外部の検出ツールの情報を組み合わせます。検出技術には限界があり、生成 AI が進むほど難しくなる、としています。</p></div><div class="card"><h4>知らせる仕組み</h4><p>AI Credits（役割や楽器ごとに、AI で作ったかをアーティストが申告）、AI Persona バッジ（アーティストの人格が AI で作られたとみられる場合。既定ではおすすめに入れない）、30万人以上を確認済みにした Verified by Spotify があります。</p></div></div>
+</details>
+<h2>YouTube：ラベル、収益分配の除外、歌声の検出</h2>
+<p class="slide-claim">YouTube は、AI の曲にラベルを付けたうえで、12月4日に、すべて AI の曲をサブスクの収益の分配から外す方針と、歌声の検出ツールを発表しました。</p>
+<figure class="viz">
+<p class="viz-title">YouTube の3つの手立て</p>
+<p class="viz-sub">YouTube の発表（10月14日、12月4日）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="YouTube の3つの手立て。ラベル：主に生成 AI で作られた、曲に表示する、（YouTube Music）。収益分配から除外：すべて AI の曲を、サブスクの分配から外す、（いま展開中）。歌声の検出：歌声をまねた曲を探す、削除を求めるかは、アーティストが選ぶ。">
+<rect class="box" x="20.0" y="20.0" width="264.0" height="156" rx="6"><title>ラベル</title></rect>
+<text class="t-number" x="152.0" y="54.0" text-anchor="middle">ラベル</text>
+<text class="t-small t-muted" x="152.0" y="78.0" text-anchor="middle">10月14日</text>
+<text class="t-small" x="38.0" y="110.0" text-anchor="start">主に生成 AI で作られた</text>
+<text class="t-small" x="38.0" y="134.0" text-anchor="start">曲に表示する</text>
+<text class="t-small" x="38.0" y="158.0" text-anchor="start">（YouTube Music）</text>
+<rect class="box-key" x="308.0" y="20.0" width="264.0" height="156" rx="6"><title>収益分配から除外</title></rect>
+<text class="t-number" x="440.0" y="54.0" text-anchor="middle">収益分配から除外</text>
+<text class="t-small t-muted" x="440.0" y="78.0" text-anchor="middle">12月4日</text>
+<text class="t-small" x="326.0" y="110.0" text-anchor="start">すべて AI の曲を</text>
+<text class="t-small" x="326.0" y="134.0" text-anchor="start">サブスクの分配から外す</text>
+<text class="t-small" x="326.0" y="158.0" text-anchor="start">（いま展開中）</text>
+<rect class="box" x="596.0" y="20.0" width="264.0" height="156" rx="6"><title>歌声の検出</title></rect>
+<text class="t-number" x="728.0" y="54.0" text-anchor="middle">歌声の検出</text>
+<text class="t-small t-muted" x="728.0" y="78.0" text-anchor="middle">12月4日</text>
+<text class="t-small" x="614.0" y="110.0" text-anchor="start">歌声をまねた曲を探す</text>
+<text class="t-small" x="614.0" y="134.0" text-anchor="start">削除を求めるかは</text>
+<text class="t-small" x="614.0" y="158.0" text-anchor="start">アーティストが選ぶ</text>
+</svg>
+</div>
+<figcaption>ラベルで知らせ、サブスクの収益の分配から外し、歌声をまねた曲を探します。広告の収益や「すべて AI」の定義、適用の日付は、発表に書かれていません。</figcaption>
+</figure>
+<details class="slide-detail"><summary>ラベル（10月14日）・収益分配（12月4日）・歌声の検出（12月4日）／YouTube の発表で、おすすめについて書かれていること（1項目）を開く</summary>
+<div class="cards"><div class="card"><h4>ラベル（10月14日）</h4><p>YouTube Music が、主に生成 AI で作られた曲にラベルを付け始めました。再生画面にラベルが出て、タップすると説明が出ます。音楽の提携先と協力し、自社の検出ツールも使います。</p></div><div class="card"><h4>収益分配（12月4日）</h4><p>ファンが払う音楽サブスクの収益が人間のアーティストに届くよう、すべて AI で作られた曲を、サブスクの分配から外す変更を「いま展開中」と書いています。広告の収益や、「すべて AI」の定義、適用の日付は、発表に書かれていません。</p></div><div class="card"><h4>歌声の検出（12月4日）</h4><p>アーティストと代理人向けに、AI で歌声をまねたコンテンツを自動で探すツールの展開を始めました。見つかると、アーティストが、削除を求めるか、そのままにするかを選びます。参加するアーティストが対象です。</p></div></div>
+<ul>
+<li>YouTube と YouTube Music のおすすめは、人間が作った質の高い音楽をつなぎ、AI で作られた質の低い曲の広がりを減らす、と書いています。年初に CEO が、質の低い AI コンテンツへの対策を最優先の課題の1つにした、とも書いています。</li>
+</ul>
+</details>
+<h2>TIDAL：すべて AI の曲を12月9日から削除し、受け付けない</h2>
+<p class="slide-claim">TIDAL は、6月の「表示と報酬の停止」では足りないとして、すべて AI の曲を削除し、受け付けない方針に進みました。</p>
+<figure class="viz">
+<p class="viz-title">TIDAL が示した AI の曲の割合</p>
+<p class="viz-sub">TIDAL の発表（11月24日）を伝える報道より。単位は%</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="TIDAL が示した AI の曲の割合。11月6日に届いた曲は60%超、直近90日に届いた曲は43%、カタログ全体は6.3%。">
+<text class="t-strong" x="20" y="26">11月6日に届いた曲</text>
+<rect class="bar" x="20" y="35" width="360.0" height="22" rx="4"><title>11月6日に届いた曲：60%超</title></rect>
+<text class="t-strong" x="390.0" y="52">60%超</text>
+<text class="t-strong" x="20" y="84">直近90日に届いた曲</text>
+<rect class="bar" x="20" y="93" width="258.0" height="22" rx="4"><title>直近90日に届いた曲：43%</title></rect>
+<text class="t-strong" x="288.0" y="110">43%</text>
+<text class="t-strong" x="20" y="142">カタログ全体</text>
+<rect class="bar-old" x="20" y="151" width="37.8" height="22" rx="4"><title>カタログ全体：6.3%</title></rect>
+<text class="t-strong" x="67.8" y="168">6.3%</text>
+</svg>
+</div>
+<figcaption>11月6日は、1日で6割を超えました。一方、AI のタグが付いた曲の96%は、直近3か月に1回も再生されていません。</figcaption>
+</figure>
+<details class="slide-detail"><summary>何が変わるか・数字と検出を開く</summary>
+<div class="cards"><div class="card"><h4>何が変わるか</h4><p>12月9日から、すべて AI で作られた曲を削除し、新しく届く曲も受け付けません。配信会社（ディストリビューター）が、曲の情報に「AI だけで作った」と書いて届けた場合も、届けを断ります。AI の道具を使っても、それだけで作ったのではない曲は、引き続き認められます。</p></div><div class="card"><h4>数字と検出</h4><p>AI のタグが付いた曲は約2,700万曲（カタログの6.3%）で、94%が Suno 由来とされています。なりすましの疑いで、すでに6.5万曲超を自動で削除しました。検出は、Ircam Amplify の技術です。責任者は、削除は約2,900万曲、受け付けない曲は1日8〜8.5万曲と見込む、と投稿しています。</p></div></div>
+</details>
+<h2>4社の比較</h2>
+<p class="slide-claim">4社とも AI の曲を使うこと自体を一律には禁じていませんが、TIDAL だけは、すべて AI の曲の受け付けを止めます。</p>
+<figure class="viz">
+<p class="viz-title">4社が取っている手立て</p>
+<p class="viz-sub">各社の発表をもとにした本稿の整理</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 252" role="img" aria-label="4社が取っている手立て。Spotify：表示、おすすめから外す、報酬を絞る、削除。YouTube：表示、おすすめから外す、報酬を絞る。Deezer：表示、おすすめから外す、報酬を絞る、削除、利用者の選択。TIDAL：表示、報酬を絞る、削除、受け付け停止。">
+<text class="t-strong" x="230.0" y="34" text-anchor="middle">表示</text>
+<text class="t-strong" x="348.0" y="17" text-anchor="middle">おすすめ</text>
+<text class="t-strong" x="348.0" y="34" text-anchor="middle">から外す</text>
+<text class="t-strong" x="466.0" y="17" text-anchor="middle">報酬を</text>
+<text class="t-strong" x="466.0" y="34" text-anchor="middle">絞る</text>
+<text class="t-strong" x="584.0" y="34" text-anchor="middle">削除</text>
+<text class="t-strong" x="702.0" y="17" text-anchor="middle">受け付け</text>
+<text class="t-strong" x="702.0" y="34" text-anchor="middle">停止</text>
+<text class="t-strong" x="820.0" y="17" text-anchor="middle">利用者の</text>
+<text class="t-strong" x="820.0" y="34" text-anchor="middle">選択</text>
+<text class="t-strong" x="20" y="74">Spotify</text>
+<line class="grid" x1="20" y1="88" x2="860" y2="88"/>
+<circle class="dot-case" cx="230.0" cy="70" r="8"><title>Spotify × 表示：当てはまる</title></circle>
+<circle class="dot-case" cx="348.0" cy="70" r="8"><title>Spotify × おすすめから外す：当てはまる</title></circle>
+<circle class="dot-case" cx="466.0" cy="70" r="8"><title>Spotify × 報酬を絞る：当てはまる</title></circle>
+<circle class="dot-case" cx="584.0" cy="70" r="8"><title>Spotify × 削除：当てはまる</title></circle>
+<circle class="dot-old" cx="702.0" cy="70" r="4"><title>Spotify × 受け付け停止：当てはまらない</title></circle>
+<circle class="dot-old" cx="820.0" cy="70" r="4"><title>Spotify × 利用者の選択：当てはまらない</title></circle>
+<text class="t-strong" x="20" y="110">YouTube</text>
+<line class="grid" x1="20" y1="124" x2="860" y2="124"/>
+<circle class="dot-case" cx="230.0" cy="106" r="8"><title>YouTube × 表示：当てはまる</title></circle>
+<circle class="dot-case" cx="348.0" cy="106" r="8"><title>YouTube × おすすめから外す：当てはまる</title></circle>
+<circle class="dot-case" cx="466.0" cy="106" r="8"><title>YouTube × 報酬を絞る：当てはまる</title></circle>
+<circle class="dot-old" cx="584.0" cy="106" r="4"><title>YouTube × 削除：当てはまらない</title></circle>
+<circle class="dot-old" cx="702.0" cy="106" r="4"><title>YouTube × 受け付け停止：当てはまらない</title></circle>
+<circle class="dot-old" cx="820.0" cy="106" r="4"><title>YouTube × 利用者の選択：当てはまらない</title></circle>
+<text class="t-strong" x="20" y="146">Deezer</text>
+<line class="grid" x1="20" y1="160" x2="860" y2="160"/>
+<circle class="dot-case" cx="230.0" cy="142" r="8"><title>Deezer × 表示：当てはまる</title></circle>
+<circle class="dot-case" cx="348.0" cy="142" r="8"><title>Deezer × おすすめから外す：当てはまる</title></circle>
+<circle class="dot-case" cx="466.0" cy="142" r="8"><title>Deezer × 報酬を絞る：当てはまる</title></circle>
+<circle class="dot-case" cx="584.0" cy="142" r="8"><title>Deezer × 削除：当てはまる</title></circle>
+<circle class="dot-old" cx="702.0" cy="142" r="4"><title>Deezer × 受け付け停止：当てはまらない</title></circle>
+<circle class="dot-case" cx="820.0" cy="142" r="8"><title>Deezer × 利用者の選択：当てはまる</title></circle>
+<text class="t-strong" x="20" y="182">TIDAL</text>
+<line class="grid" x1="20" y1="196" x2="860" y2="196"/>
+<circle class="dot-case" cx="230.0" cy="178" r="8"><title>TIDAL × 表示：当てはまる</title></circle>
+<circle class="dot-old" cx="348.0" cy="178" r="4"><title>TIDAL × おすすめから外す：当てはまらない</title></circle>
+<circle class="dot-case" cx="466.0" cy="178" r="8"><title>TIDAL × 報酬を絞る：当てはまる</title></circle>
+<circle class="dot-case" cx="584.0" cy="178" r="8"><title>TIDAL × 削除：当てはまる</title></circle>
+<circle class="dot-case" cx="702.0" cy="178" r="8"><title>TIDAL × 受け付け停止：当てはまる</title></circle>
+<circle class="dot-old" cx="820.0" cy="178" r="4"><title>TIDAL × 利用者の選択：当てはまらない</title></circle>
+<circle class="dot-case" cx="28" cy="228" r="8"/>
+<text class="t-small" x="44" y="232">している</text>
+<circle class="dot-old" cx="178" cy="228" r="4"/>
+<text class="t-small" x="194" y="232">発表に記載なし</text>
+</svg>
+</div>
+<figcaption>4社とも、AI の曲を使うこと自体は一律に禁じていません。受け付けを止めるのは TIDAL だけです。</figcaption>
+</figure>
+<details class="slide-detail"><summary>値の表を開く</summary>
 <div class="table-wrap">
 <table>
-<caption>Spotify の発表（10月20日）より、この1年の取り組み</caption>
-<thead><tr><th>取り組み</th><th>内容</th></tr></thead>
+<caption>各社の発表をもとにした筆者の整理（発表に書かれていない点は「記載なし」）</caption>
+<thead><tr><th></th><th>Spotify</th><th>YouTube</th><th>Deezer</th><th>TIDAL</th></tr></thead>
 <tbody>
-<tr><td>AI Credits（4月〜）</td><td>どの役割や楽器を AI で作ったかを、アーティストが申告する。毎日数万件。スマホの再生画面の楽曲クレジットで見られる</td></tr>
-<tr><td>Verified by Spotify</td><td>30万人以上のアーティストを確認済みにした（聞き手が検索するものの99%以上）。7割以上はインディーズ</td></tr>
-<tr><td>AI Persona バッジ</td><td>アーティストの人格が AI で作られたとみられる場合に表示（数千件）。既定ではおすすめに入れない</td></tr>
-<tr><td>プロフィールの保護</td><td>自分の名前で届いた作品を、公開前にアーティストが確かめられる。年末までに全アーティストへ</td></tr>
-<tr><td>報酬の条件</td><td>1,000再生に届かない曲には報酬を払わない（2024年から）。AI で作られた可能性が高い曲は、下回る割合が10倍高い</td></tr>
+<tr><td>知らせる</td><td>AI Credits、AI Persona バッジ</td><td>主に AI の曲にラベル（10月〜）</td><td>AI の曲にラベル（2025年6月〜）</td><td>AI の曲にラベル（6月の方針）</td></tr>
+<tr><td>おすすめ</td><td>5,000万曲以上を外した</td><td>質の低い AI の曲の広がりを減らす</td><td>AI と判定した曲を自動で外す</td><td>記載なし</td></tr>
+<tr><td>報酬</td><td>1,000再生のしきい値</td><td>すべて AI の曲をサブスクの分配から外す</td><td>不正な再生は対象外</td><td>6月から報酬なし</td></tr>
+<tr><td>削除・受け付け</td><td>7,500万曲以上を削除（重大な違反）</td><td>記載なし</td><td>不正に使われた曲、6か月再生のない曲</td><td>12月9日から削除、受け付けも停止</td></tr>
+<tr><td>利用者の選択</td><td>記載なし</td><td>記載なし</td><td>検索から外す切り替え（年内）</td><td>記載なし</td></tr>
 </tbody>
 </table>
 </div>
-
-<h3>YouTube Music：AI の曲にラベル</h3>
-<p>YouTube Music は、主に生成 AI で作られた曲に、ラベルを付け始めました。例として、生成モデルで作曲と歌声を作った曲を挙げています。再生画面にラベルが出て、タップすると詳しい説明が表示されます。音楽の提携先と協力し、自社の検出ツールも使って見分けます。このラベルは YouTube のアプリにも広げる予定ですが、時期は書かれていません。</p>
-
-<h3>Deezer：判定した曲をおすすめから外す</h3>
-<p>Deezer は、AI と判定した曲を、自動のおすすめと編集部のプレイリストから外しています。2025年1月から2026年8月までに、4,200万曲以上をおすすめから外しました。聞き手向けのラベルは2025年6月からで、初めて明示した配信サービスだとしています。不正な再生に使われた AI の曲と、6か月以上再生されていない AI の曲は削除します。</p>
-
-<div class="note">
-<p><strong>筆者の整理</strong>：「AI の曲」の範囲は各社で違います。YouTube は「主に生成 AI で作られた曲」、Deezer は「すべて AI で作られた曲」、Spotify は「スロップやスパム」の判定と、アーティストによる申告です。また、Spotify と Deezer はどちらも、検出ツールだけには頼れないとして、聞き手の反応や投稿の傾向などを組み合わせています。</p>
-</div>
-
+</details>
+<h2>読むときの注意</h2>
+<ul>
+<li>TIDAL の発表の原典は X の投稿で、本稿は直接読めていません。独立した3つの報道機関（Music Business Worldwide、DJ Mag、Engadget）が一致して伝える範囲だけを載せています。</li>
+<li>TIDAL の数字は、会社の説明の間で違います。方針の文書は、AI のタグの曲を約2,700万曲とし、責任者の投稿は、削除を約2,900万曲と見込んでいます。差の理由は、読んだ範囲では書かれていません。</li>
+<li>TIDAL は、検出の誤りや、削除への異議申し立ての方法を、読んだ範囲では説明していません。Ircam Amplify のコメントは、誤検出が、アーティストと利用者の信頼に影響しうる、と述べています。</li>
+<li>YouTube の分配除外は、公式の発表が「展開中」と書くだけで、適用の日付、「すべて AI」の定義、広告の収益の扱いは書かれていません。</li>
+<li>「AI の曲」の範囲は、各社で違います。YouTube は「主に生成 AI で作られた曲」、Deezer と TIDAL は「すべて AI で作られた曲」、Spotify は「スロップやスパム」と、アーティストの申告です。</li>
+</ul>
 <h2>用語メモ</h2>
 <dl class="terms">
-<dt>生成 AI</dt><dd>文章、画像、音楽などを作り出す AI。</dd>
-<dt>スロップ（slop）</dt><dd>AI で大量に作られた、質の低いコンテンツを指す言葉。</dd>
-<dt>スパム</dt><dd>大量の投稿や重複、検索を狙った操作など、規則に反する投稿。</dd>
-<dt>不正な再生</dt><dd>ボットなどで再生回数を水増しし、報酬を得ようとすること。</dd>
-<dt>メタデータ</dt><dd>曲名、アーティスト名、ジャンルなど、曲についての情報。</dd>
-<dt>クレジット</dt><dd>曲の作り手や演奏者などの一覧。</dd>
+<dt>スロップ</dt><dd>AI で大量に作られた、質の低い成果物。音楽ではスパム的な投稿を指す。</dd>
+<dt>ディストリビューター</dt><dd>アーティストの曲を、配信サービスに届ける配信会社。</dd>
+<dt>収益の分配（サブスクの分配）</dt><dd>会員が払う料金を、再生に応じて権利者へ配る仕組み。</dd>
+<dt>検出ツール</dt><dd>音声の特徴などから、AI で作られたかを推定する技術。誤りがありうる。</dd>
 </dl>
-
 <div class="note">
-<p><strong>この記事について</strong>：2026年10月22日時点の情報です。数字はすべて各社の発表によるもので、外部の検証はしていません。各社の発表に書かれていない対応は「記載なし」としました。</p>
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です（10月22日に初回公開、12月7日に TIDAL と YouTube の新しい発表を追加）。</p>
+<p>Spotify、Deezer、YouTube は公式の発表を、TIDAL は報道を、それぞれ独自に整理しました。YouTube の分配除外の適用が始まったときに見直します。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-10-22</span>初回公開（Deezer に届く AI の曲の推移、3社の対応の比較、各社の取り組み）</li></ul>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>TIDAL の全面的な禁止（11月24日の発表、12月9日から）と、YouTube の収益分配からの除外・歌声の検出ツール（12月4日）を追加。表示をスライドモードに改めた</li><li><span class="date">2026-10-22</span>初回公開（Deezer に届く AI の曲の推移、3社の対応の比較、各社の取り組み）</li></ul>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

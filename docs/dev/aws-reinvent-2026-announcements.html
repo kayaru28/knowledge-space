@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -250,45 +252,63 @@ main.wrap { padding-top: 32px; }
 <p>多くの発表は、<strong>プレビュー</strong>（限定公開を含む）の段階です。自然言語で決めたルールをエージェントに守らせる「AWS Greenlight」、Athena の <strong>DuckDB 化</strong>、人工知能と自動推論でバグを探す「Project C2」（22のオープンソースで800件超）などが並びます。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">30万<small>組織超</small></p><p class="stat-label">Amazon Bedrock で推論を動かしている組織（AWS の記述）</p></div>
-<div class="stat"><p class="stat-value">800<small>件超</small></p><p class="stat-label">Project C2 が、22のオープンソースのソフトウェアで見つけたバグ（AWS の記述）</p></div>
-<div class="stat"><p class="stat-value">14<small>秒ごと</small></p><p class="stat-label">AWS が AI のチップを1つ設置している頻度（AWS の記述）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">AWS の発表のまとめと AWS Builder Center より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。30万組織超：Amazon Bedrock で推論を動かしている組織。800件超：Project C2 が22のオープンソースで見つけたバグ。14秒ごと：AWS が AI のチップを1つ設置している頻度。">
+<rect class="box" x="20.0" y="10.0" width="266.6666666666667" height="124" rx="6"><title>30万組織超</title></rect>
+<text class="t-number" x="36.0" y="46.0">30万<tspan class="t-small">組織超</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">Amazon Bedrock で</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">推論を動かしている組織</text>
+<rect class="box" x="306.6666666666667" y="10.0" width="266.6666666666667" height="124" rx="6"><title>800件超</title></rect>
+<text class="t-number" x="322.6666666666667" y="46.0">800<tspan class="t-small">件超</tspan></text>
+<text class="t-small" x="322.6666666666667" y="72.0" text-anchor="start">Project C2 が22の</text>
+<text class="t-small" x="322.6666666666667" y="90.0" text-anchor="start">オープンソースで</text>
+<text class="t-small" x="322.6666666666667" y="108.0" text-anchor="start">見つけたバグ</text>
+<rect class="box" x="593.3333333333334" y="10.0" width="266.6666666666667" height="124" rx="6"><title>14秒ごと</title></rect>
+<text class="t-number" x="609.3333333333334" y="46.0">14<tspan class="t-small">秒ごと</tspan></text>
+<text class="t-small" x="609.3333333333334" y="72.0" text-anchor="start">AWS が AI のチップを</text>
+<text class="t-small" x="609.3333333333334" y="90.0" text-anchor="start">1つ設置している頻度</text>
+</svg>
 </div>
+<figcaption>どの数字も AWS 自身の記述です。</figcaption>
+</figure>
+
 
 <h2>信頼とコスト：エージェントを枠に収める</h2>
 <p class="slide-claim">AWS は、エージェントに必要な権限だけを与え、ルールと予算で枠に収める道具を、プレビューで出しました。</p>
 <figure class="viz">
 <p class="viz-title">エージェントを枠に収める4つの道具</p>
-<p class="viz-sub">AWS の発表のまとめと、AWS Builder Center より。すべてプレビュー（限定を含む）</p>
+<p class="viz-sub">AWS の発表のまとめと AWS Builder Center より。すべてプレビュー（限定を含む）</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 200" role="img" aria-label="エージェントを枠に収める4つの道具。Greenlight：自然言語のルールを 決まった規則に変えて エージェントに守らせる、Bedrock Gateway：ユーザーや役割ごとに ドルの上限を決める 上限で要求を止める、IAM Credential Broker：外部のシステムへの 認証を共通の IDで扱う、Continuum：リスクを見つけ、 優先順位を付け、 確かめ、直す。">
-<rect class="box" x="20" y="30" width="195" height="140" rx="6"><title>Greenlight</title></rect>
-<text class="t-strong" x="117.5" y="58" text-anchor="middle">Greenlight</text>
-<text class="t-small" x="117.5" y="86" text-anchor="middle">自然言語のルールを</text>
-<text class="t-small" x="117.5" y="104" text-anchor="middle">決まった規則に変えて</text>
-<text class="t-small" x="117.5" y="122" text-anchor="middle">エージェントに守らせる</text>
-<rect class="box" x="235" y="30" width="195" height="140" rx="6"><title>Bedrock Gateway</title></rect>
-<text class="t-strong" x="332.5" y="58" text-anchor="middle">Bedrock Gateway</text>
-<text class="t-small" x="332.5" y="86" text-anchor="middle">ユーザーや役割ごとに</text>
-<text class="t-small" x="332.5" y="104" text-anchor="middle">ドルの上限を決める</text>
-<text class="t-small" x="332.5" y="122" text-anchor="middle">上限で要求を止める</text>
-<rect class="box" x="450" y="30" width="195" height="140" rx="6"><title>IAM Credential Broker</title></rect>
-<text class="t-strong" x="547.5" y="58" text-anchor="middle">IAM Credential Broker</text>
-<text class="t-small" x="547.5" y="86" text-anchor="middle">外部のシステムへの</text>
-<text class="t-small" x="547.5" y="104" text-anchor="middle">認証を共通の</text>
-<text class="t-small" x="547.5" y="122" text-anchor="middle">IDで扱う</text>
-<rect class="box" x="665" y="30" width="195" height="140" rx="6"><title>Continuum</title></rect>
-<text class="t-strong" x="762.5" y="58" text-anchor="middle">Continuum</text>
-<text class="t-small" x="762.5" y="86" text-anchor="middle">リスクを見つけ、</text>
-<text class="t-small" x="762.5" y="104" text-anchor="middle">優先順位を付け、</text>
-<text class="t-small" x="762.5" y="122" text-anchor="middle">確かめ、直す</text>
+<svg class="viz-wide" viewBox="0 0 880 292" role="img" aria-label="エージェントを枠に収める4つの道具。エージェントから、ルール：AWS Greenlight（自然言語のルールを、自動推論で決まった規則に変える）、予算：Bedrock Gateway（利用者や役割ごとのドルの上限で、要求を止める）、本人確認：IAM Credential Broker（使っている ID の仕組みで、外部のサービスに届く）、見張り：AWS Continuum（エージェントの安全、脅威、ソフトウェアの供給網）。">
+<defs><marker id="arrow-aws-reinve-2-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="20" y="104.0" width="210" height="84" rx="6"><title>エージェント</title></rect>
+<text class="t-strong" x="125" y="140.0" text-anchor="middle">エージェント</text>
+<text class="t-small" x="125" y="164.0" text-anchor="middle">必要な権限だけで動かす</text>
+<path class="arrow" d="M 232 146.0 C 276 146.0 276 44.0 316 44.0" fill="none" marker-end="url(#arrow-aws-reinve-2-0)"/>
+<rect class="box" x="320" y="17.0" width="540" height="54" rx="6"><title>ルール：AWS Greenlight</title></rect>
+<text class="t-strong" x="338" y="38.0">ルール：AWS Greenlight</text>
+<text class="t-small" x="338" y="60.0">自然言語のルールを、自動推論で決まった規則に変える</text>
+<path class="arrow" d="M 232 146.0 C 276 146.0 276 112.0 316 112.0" fill="none" marker-end="url(#arrow-aws-reinve-2-0)"/>
+<rect class="box" x="320" y="85.0" width="540" height="54" rx="6"><title>予算：Bedrock Gateway</title></rect>
+<text class="t-strong" x="338" y="106.0">予算：Bedrock Gateway</text>
+<text class="t-small" x="338" y="128.0">利用者や役割ごとのドルの上限で、要求を止める</text>
+<path class="arrow" d="M 232 146.0 C 276 146.0 276 180.0 316 180.0" fill="none" marker-end="url(#arrow-aws-reinve-2-0)"/>
+<rect class="box" x="320" y="153.0" width="540" height="54" rx="6"><title>本人確認：IAM Credential Broker</title></rect>
+<text class="t-strong" x="338" y="174.0">本人確認：IAM Credential Broker</text>
+<text class="t-small" x="338" y="196.0">使っている ID の仕組みで、外部のサービスに届く</text>
+<path class="arrow" d="M 232 146.0 C 276 146.0 276 248.0 316 248.0" fill="none" marker-end="url(#arrow-aws-reinve-2-0)"/>
+<rect class="box" x="320" y="221.0" width="540" height="54" rx="6"><title>見張り：AWS Continuum</title></rect>
+<text class="t-strong" x="338" y="242.0">見張り：AWS Continuum</text>
+<text class="t-small" x="338" y="264.0">エージェントの安全、脅威、ソフトウェアの供給網</text>
 </svg>
 </div>
 <figcaption>ルール、予算、本人確認、セキュリティの見張りの4つの面を、それぞれの発表が受け持ちます。</figcaption>
 </figure>
+<details class="slide-detail"><summary>AWS Greenlight（プレビュー）・Bedrock Gateway と賢い振り分け（限定プレビュー）・IAM Credential Broker（プレビュー）・AWS Continuum の3つの機能／AWS の観測（MadPot）と、「深い信頼」の考え方（2項目）を開く</summary>
 <div class="cards"><div class="card"><h4>AWS Greenlight（プレビュー）</h4><p>組織が自然言語でルールを書くと、自動推論で、毎回同じ結果になる決まった規則に変えて、エージェントを枠と課題の中に収める、と書いています。</p></div><div class="card"><h4>Bedrock Gateway と賢い振り分け（限定プレビュー）</h4><p>ユーザー・グループ・IAM の役割ごとにドルの上限を決め、上限に達すると、モデルに届く前に要求を止めます。変更は CloudTrail に記録されます。要求ごとに、適したモデルへ振り分ける機能もあります。</p></div><div class="card"><h4>IAM Credential Broker（プレビュー）</h4><p>Snowflake、Databricks、Salesforce、Azure や GCP の上のサービスに、アプリごとに OAuth を作り直さずに届くようにします。Okta、Entra ID、Auth0 など、使っている ID の仕組みで認証します。</p></div><div class="card"><h4>AWS Continuum の3つの機能</h4><p>エージェントの安全、脅威、ソフトウェアの供給網（悪意あるパッケージの排除）について、攻撃の速さに機械の速さで対抗する、と書いています。Anthropic の Mythos と OpenAI の GPT-6 Cyber を組み込んでいます。</p></div></div>
-<details class="slide-detail"><summary>AWS の観測（MadPot）と、「深い信頼」の考え方（2項目）を開く</summary>
 <ul>
 <li>AWS の観測網 MadPot の12か月の調査で、インターネットに公開された AI のシステム（自分で動かす推論サーバー、モデルの入口、MCP サーバー）が、攻撃者の標的として最も増えている、と書いています。クラウドの認証情報を持ち、機微なデータにつながるためです。</li>
 <li>AWS は「trust in depth（深い信頼）」として、エージェントに仕事に必要な権限だけを与える、すべての操作を、誰が実行し誰が承認したかまで追える、回避できないルールを置く、規制当局や取締役会が求める証拠を出す、の4つを挙げています。</li>
@@ -300,59 +320,120 @@ main.wrap { padding-top: 32px; }
 <p class="viz-title">DuckDB が広がる順序</p>
 <p class="viz-sub">AWS の発表のまとめより。時期は書かれた範囲</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 200" role="img" aria-label="DuckDB が広がる順序。Athena、次にEMR、次にRedshift、次にほかのサービス。">
-<defs><marker id="arrow-aws-reinvent-2026--f2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
-<rect class="box-key" x="20" y="40" width="192" height="120" rx="6"><title>Athena：DuckDB で動く プレビュー</title></rect>
-<text class="t-strong" x="116.0" y="68" text-anchor="middle">Athena</text>
-<text class="t-small" x="116.0" y="94" text-anchor="middle">DuckDB で動く</text>
-<text class="t-small" x="116.0" y="112" text-anchor="middle">プレビュー</text>
-<line class="arrow" x1="214" y1="100" x2="232" y2="100" marker-end="url(#arrow-aws-reinvent-2026--f2)"/>
-<rect class="box" x="236" y="40" width="192" height="120" rx="6"><title>EMR：既存のツールと 並んで動く予定</title></rect>
-<text class="t-strong" x="332.0" y="68" text-anchor="middle">EMR</text>
-<text class="t-small" x="332.0" y="94" text-anchor="middle">既存のツールと</text>
-<text class="t-small" x="332.0" y="112" text-anchor="middle">並んで動く予定</text>
-<line class="arrow" x1="430" y1="100" x2="448" y2="100" marker-end="url(#arrow-aws-reinvent-2026--f2)"/>
-<rect class="box" x="452" y="40" width="192" height="120" rx="6"><title>Redshift：内部に組み込む 予定</title></rect>
-<text class="t-strong" x="548.0" y="68" text-anchor="middle">Redshift</text>
-<text class="t-small" x="548.0" y="94" text-anchor="middle">内部に組み込む</text>
-<text class="t-small" x="548.0" y="112" text-anchor="middle">予定</text>
-<line class="arrow" x1="646" y1="100" x2="664" y2="100" marker-end="url(#arrow-aws-reinvent-2026--f2)"/>
-<rect class="box" x="668" y="40" width="192" height="120" rx="6"><title>ほかのサービス：2027年にかけて 続く</title></rect>
-<text class="t-strong" x="764.0" y="68" text-anchor="middle">ほかのサービス</text>
-<text class="t-small" x="764.0" y="94" text-anchor="middle">2027年にかけて</text>
-<text class="t-small" x="764.0" y="112" text-anchor="middle">続く</text>
+<svg class="viz-wide" viewBox="0 0 880 160" role="img" aria-label="DuckDB が広がる順序。Athena（DuckDB で動く（プレビュー））、次にEMR（既存のツールと並んで動く予定）、次にRedshift（内部に組み込む予定）、次にほかのサービス（2027年にかけて続く）。">
+<defs><marker id="arrow-aws-reinve-3-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="20.0" y="30.0" width="183.0" height="110" rx="6"><title>Athena</title></rect>
+<text class="t-strong" x="111.5" y="60.0" text-anchor="middle">Athena</text>
+<text class="t-small" x="111.5" y="86.0" text-anchor="middle">DuckDB で動く</text>
+<text class="t-small" x="111.5" y="104.0" text-anchor="middle">（プレビュー）</text>
+<rect class="box" x="239.0" y="30.0" width="183.0" height="110" rx="6"><title>EMR</title></rect>
+<text class="t-strong" x="330.5" y="60.0" text-anchor="middle">EMR</text>
+<text class="t-small" x="330.5" y="86.0" text-anchor="middle">既存のツールと</text>
+<text class="t-small" x="330.5" y="104.0" text-anchor="middle">並んで動く予定</text>
+<rect class="box" x="458.0" y="30.0" width="183.0" height="110" rx="6"><title>Redshift</title></rect>
+<text class="t-strong" x="549.5" y="60.0" text-anchor="middle">Redshift</text>
+<text class="t-small" x="549.5" y="86.0" text-anchor="middle">内部に組み込む</text>
+<text class="t-small" x="549.5" y="104.0" text-anchor="middle">予定</text>
+<rect class="box" x="677.0" y="30.0" width="183.0" height="110" rx="6"><title>ほかのサービス</title></rect>
+<text class="t-strong" x="768.5" y="60.0" text-anchor="middle">ほかのサービス</text>
+<text class="t-small" x="768.5" y="86.0" text-anchor="middle">2027年にかけて</text>
+<text class="t-small" x="768.5" y="104.0" text-anchor="middle">続く</text>
+<line class="arrow" x1="205.0" y1="85.0" x2="235.0" y2="85.0" marker-end="url(#arrow-aws-reinve-3-0)"/>
+<line class="arrow" x1="424.0" y1="85.0" x2="454.0" y2="85.0" marker-end="url(#arrow-aws-reinve-3-0)"/>
+<line class="arrow" x1="643.0" y1="85.0" x2="673.0" y2="85.0" marker-end="url(#arrow-aws-reinve-3-0)"/>
 </svg>
 </div>
 <figcaption>Athena は今回プレビューで、EMR と Redshift は「これから」、ほかのサービスは2027年にかけて続く、と書かれています。</figcaption>
 </figure>
+<details class="slide-detail"><summary>速さと費用・AWS Context（一般提供）・そのほかを開く</summary>
 <div class="cards"><div class="card"><h4>速さと費用</h4><p>AWS Builder Center は、Athena の前の版（バージョン3）に比べて、大きなデータで、問い合わせが最大2倍速く、費用が最大50%減る、と書いています。1つの問い合わせを多数のノードに分けて、数十テラバイトでも数秒で返す、としています。</p></div><div class="card"><h4>AWS Context（一般提供）</h4><p>会社のデータの関係、業務の用語、規則、方針を結ぶ「地図」を作り、エージェントが関係のある部分だけを引けるようにします。グラフの作成と保存は無償です。</p></div><div class="card"><h4>そのほか</h4><p>Aurora のデータベースのブランチ（コピーの作成）、S3 Tables との連携などが一覧に載っています。個別の仕様は読んでいません。</p></div></div>
+</details>
 <h2>開発とオフィスの道具</h2>
 <p class="slide-claim">Project C2 は、22のオープンソースで800件超のバグを見つけたと AWS は書き、限られた顧客から提供を始めます。</p>
 <figure class="viz">
-<p class="viz-title">AWS Quick の文書・表計算・スライドの提供時期</p>
-<p class="viz-sub">AWS Builder Center より。2026年11月29日の予告</p>
+<p class="viz-title">Project C2 のバグの探し方（AWS の記述）</p>
+<p class="viz-sub">AWS の発表のまとめと AWS Builder Center より</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="AWS Quick の文書・表計算・スライドの提供時期。11月29日：予告（3製品）。2026年12月：Quick Docs の限定プレビュー開始。2027年1月：Quick Sheets と Quick Slides のプレビュー。">
-<line class="axis" x1="40" y1="105" x2="840" y2="105"/>
-<circle class="mk-found" cx="70.0" cy="105" r="7"><title>11月29日：予告（3製品）</title></circle>
-<text class="t-small" x="70.0" y="78" text-anchor="middle">予告（3製品）</text>
-<text class="t-small t-muted" x="70.0" y="130" text-anchor="middle">11月29日</text>
-<circle class="mk-found" cx="440.0" cy="105" r="7"><title>2026年12月：Quick Docs の限定プレビュー開始</title></circle>
-<text class="t-small" x="440.0" y="152" text-anchor="middle">Quick Docs の限</text>
-<text class="t-small" x="440.0" y="168" text-anchor="middle">定プレビュー開始</text>
-<text class="t-small t-muted" x="440.0" y="128" text-anchor="middle">2026年12月</text>
-<circle class="mk-found" cx="810.0" cy="105" r="7"><title>2027年1月：Quick Sheets と Quick Slides のプレビュー</title></circle>
-<text class="t-small" x="810.0" y="62" text-anchor="middle">Quick Sheets と Quick</text>
-<text class="t-small" x="810.0" y="78" text-anchor="middle">Slides のプレビュー</text>
-<text class="t-small t-muted" x="810.0" y="130" text-anchor="middle">2027年1月</text>
+<svg class="viz-wide" viewBox="0 0 880 230" role="img" aria-label="22のオープンソースで、競合状態やスレッド安全性などのバグを800件超見つけた、と AWS は書いています。限られた顧客から提供を始めます。">
+<defs><marker id="arrow-aws-reinve-4-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20" y="20" width="240" height="76" rx="6"><title>エージェント型の AI</title></rect>
+<text class="t-strong" x="140.0" y="53.0" text-anchor="middle">エージェント型の AI</text>
+<text class="t-small" x="140.0" y="75.0" text-anchor="middle">コードを読んで探す</text>
+<rect class="box" x="20" y="130" width="240" height="76" rx="6"><title>自動推論</title></rect>
+<text class="t-strong" x="140.0" y="154.0" text-anchor="middle">自動推論</text>
+<text class="t-small" x="140.0" y="176.0" text-anchor="middle">数学の論理で性質を</text>
+<text class="t-small" x="140.0" y="194.0" text-anchor="middle">証明・反証する</text>
+<rect class="box-key" x="330" y="75" width="220" height="76" rx="6"><title>Project C2</title></rect>
+<text class="t-strong" x="440.0" y="108.0" text-anchor="middle">Project C2</text>
+<text class="t-small" x="440.0" y="130.0" text-anchor="middle">2つを組み合わせる</text>
+<rect class="box" x="620" y="75" width="240" height="76" rx="6"><title>まれなバグ</title></rect>
+<text class="t-strong" x="740.0" y="99.0" text-anchor="middle">まれなバグ</text>
+<text class="t-small" x="740.0" y="121.0" text-anchor="middle">22のオープンソースで</text>
+<text class="t-small" x="740.0" y="139.0" text-anchor="middle">800件超（AWS の記述）</text>
+<path class="arrow" d="M 262 58.0 L 294.0 58.0 L 294.0 113.0 L 326 113.0" fill="none" marker-end="url(#arrow-aws-reinve-4-0)"/>
+<path class="arrow" d="M 262 168.0 L 294.0 168.0 L 294.0 113.0 L 326 113.0" fill="none" marker-end="url(#arrow-aws-reinve-4-0)"/>
+<line class="arrow" x1="552" y1="113.0" x2="616" y2="113.0" marker-end="url(#arrow-aws-reinve-4-0)"/>
+<text class="t-small t-muted" x="584.0" y="105.0" text-anchor="middle">見つける</text>
+</svg>
+</div>
+<figcaption>22のオープンソースで、競合状態やスレッド安全性などのバグを800件超見つけた、と AWS は書いています。限られた顧客から提供を始めます。</figcaption>
+</figure>
+<figure class="viz">
+<p class="viz-title">AWS Quick の文書・表計算・スライドの提供時期</p>
+<p class="viz-sub">AWS Builder Center より（2026年11月29日の予告）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 150" role="img" aria-label="AWS Quick の文書・表計算・スライドの提供時期。11月29日（3製品を予告）、次に2026年12月（Quick Docs の限定プレビュー）、次に2027年1月（Quick Sheets とQuick Slides のプレビュー）。">
+<defs><marker id="arrow-aws-reinve-4-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20.0" y="30.0" width="256.0" height="100" rx="6"><title>11月29日</title></rect>
+<text class="t-strong" x="148.0" y="60.0" text-anchor="middle">11月29日</text>
+<text class="t-small" x="148.0" y="86.0" text-anchor="middle">3製品を予告</text>
+<rect class="box" x="312.0" y="30.0" width="256.0" height="100" rx="6"><title>2026年12月</title></rect>
+<text class="t-strong" x="440.0" y="60.0" text-anchor="middle">2026年12月</text>
+<text class="t-small" x="440.0" y="86.0" text-anchor="middle">Quick Docs の</text>
+<text class="t-small" x="440.0" y="104.0" text-anchor="middle">限定プレビュー</text>
+<rect class="box" x="604.0" y="30.0" width="256.0" height="100" rx="6"><title>2027年1月</title></rect>
+<text class="t-strong" x="732.0" y="60.0" text-anchor="middle">2027年1月</text>
+<text class="t-small" x="732.0" y="86.0" text-anchor="middle">Quick Sheets と</text>
+<text class="t-small" x="732.0" y="104.0" text-anchor="middle">Quick Slides のプレビュー</text>
+<line class="arrow" x1="278.0" y1="80.0" x2="308.0" y2="80.0" marker-end="url(#arrow-aws-reinve-4-1)"/>
+<line class="arrow" x1="570.0" y1="80.0" x2="600.0" y2="80.0" marker-end="url(#arrow-aws-reinve-4-1)"/>
 </svg>
 </div>
 <figcaption>文書（Quick Docs）が12月に限定プレビュー、表計算（Quick Sheets）とスライド（Quick Slides）は2027年1月のプレビューです。</figcaption>
 </figure>
+<details class="slide-detail"><summary>Project C2・Kiro の共有チーム・AWS Quickを開く</summary>
 <div class="cards"><div class="card"><h4>Project C2</h4><p>エージェント型の AI と、数学の論理で性質を証明・反証する自動推論を組み合わせた、バグの探し方です。最先端のモデルでも見逃す、まれなバグを探す、と書きます。22のオープンソースで、競合状態やスレッド安全性などの800件超を見つけた、としています。限られた顧客から提供し、順次広げます。</p></div><div class="card"><h4>Kiro の共有チーム</h4><p>1人の修正が、チームの全員の技能になる、共有の作業場「Kiro Crew」が出ました。コードのレビューや依存関係の更新を、チームの好みに合わせて任せられます。</p></div><div class="card"><h4>AWS Quick</h4><p>AI を前提にした文書・表計算・スライドの3製品を予告しました。法務、通信、金融などの業界ごとの部品も、プレビューで広がっています。</p></div></div>
+</details>
 <h2>パートナーの提携</h2>
 <p class="slide-claim">Anthropic とは Claude を顧客の自社設備で動かす提携を広げ、OpenAI とは GPT-6 Cyber を Bedrock に載せる提携を広げました。</p>
+<figure class="viz">
+<p class="viz-title">AWS が広げた提携</p>
+<p class="viz-sub">AWS の発表のまとめと AWS Builder Center より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 248" role="img" aria-label="AWS が広げた提携。AWSから、Anthropic（AI Factories で、顧客のデータセンターの中で Claude の推論）、OpenAI（GPT-6 Cyber を Bedrock で。最大2,500万ドルのクレジット）、パートナー制度（FDE を持つパートナーを認める「FDE Competency」を新設）。">
+<defs><marker id="arrow-aws-reinve-5-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="20" y="82.0" width="210" height="84" rx="6"><title>AWS</title></rect>
+<text class="t-strong" x="125" y="118.0" text-anchor="middle">AWS</text>
+<text class="t-small" x="125" y="142.0" text-anchor="middle">re:Invent 2026</text>
+<path class="arrow" d="M 232 124.0 C 276 124.0 276 48.0 316 48.0" fill="none" marker-end="url(#arrow-aws-reinve-5-0)"/>
+<rect class="box" x="320" y="17.0" width="540" height="62" rx="6"><title>Anthropic</title></rect>
+<text class="t-strong" x="338" y="42.0">Anthropic</text>
+<text class="t-small" x="338" y="64.0">AI Factories で、顧客のデータセンターの中で Claude の推論</text>
+<path class="arrow" d="M 232 124.0 C 276 124.0 276 124.0 316 124.0" fill="none" marker-end="url(#arrow-aws-reinve-5-0)"/>
+<rect class="box" x="320" y="93.0" width="540" height="62" rx="6"><title>OpenAI</title></rect>
+<text class="t-strong" x="338" y="118.0">OpenAI</text>
+<text class="t-small" x="338" y="140.0">GPT-6 Cyber を Bedrock で。最大2,500万ドルのクレジット</text>
+<path class="arrow" d="M 232 124.0 C 276 124.0 276 200.0 316 200.0" fill="none" marker-end="url(#arrow-aws-reinve-5-0)"/>
+<rect class="box" x="320" y="169.0" width="540" height="62" rx="6"><title>パートナー制度</title></rect>
+<text class="t-strong" x="338" y="194.0">パートナー制度</text>
+<text class="t-small" x="338" y="216.0">FDE を持つパートナーを認める「FDE Competency」を新設</text>
+</svg>
+</div>
+<figcaption>Anthropic とは顧客の自社設備で Claude を動かす形、OpenAI とは GPT-6 Cyber を Bedrock に載せる形で、提携を広げました。</figcaption>
+</figure>
+<details class="slide-detail"><summary>Anthropic・OpenAI・AWS のパートナー制度を開く</summary>
 <div class="cards"><div class="card"><h4>Anthropic</h4><p>AWS AI Factories が、顧客の自社のデータセンターの中で、Claude の推論を動かす形を、初めて提供します。また、顧客自身の AWS 環境で動くエージェントを作る「Claude Managed Agents for Amazon Bedrock」を出します。</p></div><div class="card"><h4>OpenAI</h4><p>OpenAI のサイバー向けのモデル GPT-6 Cyber を、Bedrock で使えるようにします。対象の顧客に、最大2,500万ドル分の AWS のクレジットを用意し、Continuum を OpenAI の Daybreak と統合します。両社の FDE（顧客の現場に入る技術者）で、新しい取り組みを進めるとしています。</p></div><div class="card"><h4>AWS のパートナー制度</h4><p>FDE を持つパートナーを認める「FDE Competency」を新設しました。AWS Builder Center は、FDE への10億ドルの投資と合わせて書いています。</p></div></div>
+</details>
 <h2>読むときの注意</h2>
 <ul>
 <li>このまとめは、AWS 自身の発表のまとめと、AWS の開発者向けの一覧にもとづきます。各発表の個別のページは読んでいません。</li>

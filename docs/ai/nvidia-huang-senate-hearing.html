@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -250,50 +252,114 @@ main.wrap { padding-top: 32px; }
 <p>一方で、Megaspeed がチップを中国へ流したとは「信じていなかった」と繰り返し、過去の「流用の証拠はない」「すべて数えた」という発言について、ウォーレン議員から「うそだったのか」と問われ、「うそではない」と答えました。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">1<small>回</small></p><p class="stat-label">フアン氏が宣誓して証言した、12月3日の公聴会</p></div>
-<div class="stat"><p class="stat-value">3<small>つ</small></p><p class="stat-label">フアン氏が冒頭で挙げた体制の強化（コンプライアンス責任者の新設、取締役会の委員会、Fleet Intelligence）</p></div>
-<div class="stat"><p class="stat-value">17<small>日</small></p><p class="stat-label">12月17日。商務長官の出席を求める、委員会の次の公聴会</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">公聴会の書き起こしより</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。1回：フアン氏が宣誓して証言した、12月3日の公聴会。3つ：冒頭で挙げた体制の強化責任者の新設、委員会、Fleet Intelligence。17日：12月17日。商務長官の出席を求める、委員会の次の公聴会。">
+<rect class="box" x="20.0" y="10.0" width="266.6666666666667" height="124" rx="6"><title>1回</title></rect>
+<text class="t-number" x="36.0" y="46.0">1<tspan class="t-small">回</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">フアン氏が宣誓して</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">証言した、12月3日の</text>
+<text class="t-small" x="36.0" y="108.0" text-anchor="start">公聴会</text>
+<rect class="box" x="306.6666666666667" y="10.0" width="266.6666666666667" height="124" rx="6"><title>3つ</title></rect>
+<text class="t-number" x="322.6666666666667" y="46.0">3<tspan class="t-small">つ</tspan></text>
+<text class="t-small" x="322.6666666666667" y="72.0" text-anchor="start">冒頭で挙げた体制の強化</text>
+<text class="t-small" x="322.6666666666667" y="90.0" text-anchor="start">責任者の新設、委員会、</text>
+<text class="t-small" x="322.6666666666667" y="108.0" text-anchor="start">Fleet Intelligence</text>
+<rect class="box" x="593.3333333333334" y="10.0" width="266.6666666666667" height="124" rx="6"><title>17日</title></rect>
+<text class="t-number" x="609.3333333333334" y="46.0">17<tspan class="t-small">日</tspan></text>
+<text class="t-small" x="609.3333333333334" y="72.0" text-anchor="start">12月17日。商務長官の</text>
+<text class="t-small" x="609.3333333333334" y="90.0" text-anchor="start">出席を求める、</text>
+<text class="t-small" x="609.3333333333334" y="108.0" text-anchor="start">委員会の次の公聴会</text>
+</svg>
 </div>
+<figcaption>次の公聴会は、12月17日に、商務長官の出席を求めて開かれます。</figcaption>
+</figure>
+
 
 <h2>フアン氏が述べたこと</h2>
 <p class="slide-claim">フアン氏は、密輸を認めたうえで、サプライチェーンが複雑で、1社だけでは止められないと説明しました。</p>
 <figure class="viz">
+<p class="viz-title">フアン氏が説明した、チップの流れと漏れる箇所</p>
+<p class="viz-sub">公聴会の書き起こしより（フアン氏の説明）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 260" role="img" aria-label="チップは、コンピューターを組み立てる会社を通り、データセンターやクラウドへ広がるため、途中に漏れる箇所がある、と説明しました。1社だけでは止められないとしています。">
+<defs><marker id="arrow-nvidia-hua-2-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20" y="30" width="240" height="80" rx="6"><title>NVIDIA</title></rect>
+<text class="t-strong" x="140.0" y="65.0" text-anchor="middle">NVIDIA</text>
+<text class="t-small" x="140.0" y="87.0" text-anchor="middle">チップを売る</text>
+<rect class="box" x="320" y="30" width="240" height="80" rx="6"><title>組み立てる会社</title></rect>
+<text class="t-strong" x="440.0" y="56.0" text-anchor="middle">組み立てる会社</text>
+<text class="t-small" x="440.0" y="78.0" text-anchor="middle">チップを買い、</text>
+<text class="t-small" x="440.0" y="96.0" text-anchor="middle">コンピューターを組み立てる</text>
+<rect class="box" x="620" y="30" width="240" height="80" rx="6"><title>データセンター・クラウド</title></rect>
+<text class="t-strong" x="740.0" y="65.0" text-anchor="middle">データセンター・クラウド</text>
+<text class="t-small" x="740.0" y="87.0" text-anchor="middle">コンピューターが配備される</text>
+<rect class="box-key" x="320" y="180" width="240" height="60" rx="6"><title>密輸</title></rect>
+<text class="t-strong" x="440.0" y="205.0" text-anchor="middle">密輸</text>
+<text class="t-small" x="440.0" y="227.0" text-anchor="middle">途中で漏れる</text>
+<line class="arrow" x1="262" y1="70.0" x2="316" y2="70.0" marker-end="url(#arrow-nvidia-hua-2-0)"/>
+<line class="arrow" x1="562" y1="70.0" x2="616" y2="70.0" marker-end="url(#arrow-nvidia-hua-2-0)"/>
+<line class="arrow dashed" x1="440.0" y1="112" x2="440.0" y2="176" marker-end="url(#arrow-nvidia-hua-2-0)"/>
+<path class="arrow dashed" d="M 740.0 112 L 740.0 144.0 L 440.0 144.0 L 440.0 176" fill="none" marker-end="url(#arrow-nvidia-hua-2-0)"/>
+</svg>
+</div>
+<figcaption>チップは、コンピューターを組み立てる会社を通り、データセンターやクラウドへ広がるため、途中に漏れる箇所がある、と説明しました。1社だけでは止められないとしています。</figcaption>
+</figure>
+<figure class="viz">
 <p class="viz-title">冒頭の陳述で挙げた対策（フアン氏の記述）</p>
 <p class="viz-sub">公聴会の書き起こしより</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 200" role="img" aria-label="冒頭の陳述で挙げた対策（フアン氏の記述）。新しい役職：最高コンプライアンス責任者と グローバルインテリジェンス担当の 副社長を新設、取締役会：国家安全保障と輸出管理の 監督委員会を設置、検知の技術：Fleet Intelligence を開発し 密輸の検知と防止に 使い始めた、報告の経路：最高セキュリティ責任者が フアン氏に直接 報告する形へ。">
-<rect class="box" x="20" y="30" width="195" height="140" rx="6"><title>新しい役職</title></rect>
-<text class="t-strong" x="117.5" y="58" text-anchor="middle">新しい役職</text>
-<text class="t-small" x="117.5" y="86" text-anchor="middle">最高コンプライ</text>
-<text class="t-small" x="117.5" y="104" text-anchor="middle">アンス責任者と</text>
-<text class="t-small" x="117.5" y="122" text-anchor="middle">グローバルインテ</text>
-<text class="t-small" x="117.5" y="140" text-anchor="middle">リジェンス担当の</text>
-<text class="t-small" x="117.5" y="158" text-anchor="middle">副社長を新設</text>
-<rect class="box" x="235" y="30" width="195" height="140" rx="6"><title>取締役会</title></rect>
-<text class="t-strong" x="332.5" y="58" text-anchor="middle">取締役会</text>
-<text class="t-small" x="332.5" y="86" text-anchor="middle">国家安全保障と輸出管理の</text>
-<text class="t-small" x="332.5" y="104" text-anchor="middle">監督委員会を設置</text>
-<rect class="box" x="450" y="30" width="195" height="140" rx="6"><title>検知の技術</title></rect>
-<text class="t-strong" x="547.5" y="58" text-anchor="middle">検知の技術</text>
-<text class="t-small" x="547.5" y="86" text-anchor="middle">Fleet Intelligence を開</text>
-<text class="t-small" x="547.5" y="104" text-anchor="middle">発し</text>
-<text class="t-small" x="547.5" y="122" text-anchor="middle">密輸の検知と防止に</text>
-<text class="t-small" x="547.5" y="140" text-anchor="middle">使い始めた</text>
-<rect class="box" x="665" y="30" width="195" height="140" rx="6"><title>報告の経路</title></rect>
-<text class="t-strong" x="762.5" y="58" text-anchor="middle">報告の経路</text>
-<text class="t-small" x="762.5" y="86" text-anchor="middle">最高セキュリティ責任者が</text>
-<text class="t-small" x="762.5" y="104" text-anchor="middle">フアン氏に直接</text>
-<text class="t-small" x="762.5" y="122" text-anchor="middle">報告する形へ</text>
+<svg class="viz-wide" viewBox="0 0 880 172" role="img" aria-label="冒頭の陳述で挙げた対策（フアン氏の記述）。新しい役職：最高コンプライアンス、責任者などを新設。取締役会：国家安全保障と、輸出管理の監督委員会。検知の技術：Fleet Intelligence で、密輸を検知・防止。報告の経路：最高セキュリティ、責任者がフアン氏に直接。">
+<rect class="box" x="20.0" y="20.0" width="192.0" height="132" rx="6"><title>新しい役職</title></rect>
+<text class="t-number" x="116.0" y="54.0" text-anchor="middle">新しい役職</text>
+<text class="t-small" x="116.0" y="110.0" text-anchor="middle">最高コンプライアンス</text>
+<text class="t-small" x="116.0" y="134.0" text-anchor="middle">責任者などを新設</text>
+<rect class="box" x="236.0" y="20.0" width="192.0" height="132" rx="6"><title>取締役会</title></rect>
+<text class="t-number" x="332.0" y="54.0" text-anchor="middle">取締役会</text>
+<text class="t-small" x="332.0" y="110.0" text-anchor="middle">国家安全保障と</text>
+<text class="t-small" x="332.0" y="134.0" text-anchor="middle">輸出管理の監督委員会</text>
+<rect class="box" x="452.0" y="20.0" width="192.0" height="132" rx="6"><title>検知の技術</title></rect>
+<text class="t-number" x="548.0" y="54.0" text-anchor="middle">検知の技術</text>
+<text class="t-small" x="548.0" y="110.0" text-anchor="middle">Fleet Intelligence で</text>
+<text class="t-small" x="548.0" y="134.0" text-anchor="middle">密輸を検知・防止</text>
+<rect class="box" x="668.0" y="20.0" width="192.0" height="132" rx="6"><title>報告の経路</title></rect>
+<text class="t-number" x="764.0" y="54.0" text-anchor="middle">報告の経路</text>
+<text class="t-small" x="764.0" y="110.0" text-anchor="middle">最高セキュリティ</text>
+<text class="t-small" x="764.0" y="134.0" text-anchor="middle">責任者がフアン氏に直接</text>
 </svg>
 </div>
 <figcaption>対策は、人の配置、取締役会の関与、検知の技術、報告の経路の4つです。</figcaption>
 </figure>
+<details class="slide-detail"><summary>密輸について・自社の責任について・政府との関係を開く</summary>
 <div class="cards"><div class="card"><h4>密輸について</h4><p>質問されて、「残念ながら、当社のチップが載ったコンピューターが密輸されていると思う」と答えました。供給網は、チップを買ってコンピューターを組み立てる会社、データセンターやクラウドへと広がり、途中に漏れる箇所がある、と説明しました。</p></div><div class="card"><h4>自社の責任について</h4><p>冒頭で、当社は、流用していると信じていた顧客には、制限対象のチップを売っていないと「信じている」と述べ、Megaspeed についても、流用していたとは信じていなかったと述べました。</p></div><div class="card"><h4>政府との関係</h4><p>「1社だけでは密輸は止められない。複雑すぎる」と述べ、産業と政府の協力が必要だとしました。中国に最先端のチップを渡すことには反対だとも述べました。</p></div></div>
+</details>
 <h2>追及された点</h2>
 <p class="slide-claim">ウォーレン議員は、過去の発言と宣誓の下の証言を突き合わせ、フアン氏は「うそではない」と答えました。</p>
+<figure class="viz">
+<p class="viz-title">過去の発言と、宣誓の下の答え</p>
+<p class="viz-sub">公聴会の書き起こしより</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="過去の発言と、宣誓の下の答え。過去の発言：2025年5月「流用の証拠はない」、2025年11月「すべて追いかけた」、2か月前「すべて調べて数えた」。宣誓の下の答え：当時知っていた調査は、主に Megaspeed について、「うそではない」と答えた。">
+<rect class="box" x="20.0" y="20.0" width="408.0" height="156" rx="6"><title>過去の発言</title></rect>
+<text class="t-number" x="224.0" y="54.0" text-anchor="middle">過去の発言</text>
+<text class="t-small t-muted" x="224.0" y="78.0" text-anchor="middle">ウォーレン議員が引用</text>
+<text class="t-small" x="38.0" y="110.0" text-anchor="start">2025年5月「流用の証拠はない」</text>
+<text class="t-small" x="38.0" y="134.0" text-anchor="start">2025年11月「すべて追いかけた」</text>
+<text class="t-small" x="38.0" y="158.0" text-anchor="start">2か月前「すべて調べて数えた」</text>
+<rect class="box-key" x="452.0" y="20.0" width="408.0" height="156" rx="6"><title>宣誓の下の答え</title></rect>
+<text class="t-number" x="656.0" y="54.0" text-anchor="middle">宣誓の下の答え</text>
+<text class="t-small t-muted" x="656.0" y="78.0" text-anchor="middle">フアン氏</text>
+<text class="t-small" x="470.0" y="110.0" text-anchor="start">当時知っていた調査は</text>
+<text class="t-small" x="470.0" y="134.0" text-anchor="start">主に Megaspeed について</text>
+<text class="t-small" x="470.0" y="158.0" text-anchor="start">「うそではない」と答えた</text>
+</svg>
+</div>
+<figcaption>「繰り返しうそをついた」という趣旨の発言は議員の主張で、この公聴会で事実として認定されたものではありません。</figcaption>
+</figure>
+<details class="slide-detail"><summary>過去の発言との突き合わせ・「数えた」という発言・議員の主張として／そのほかの質疑（3項目）を開く</summary>
 <div class="cards"><div class="card"><h4>過去の発言との突き合わせ</h4><p>ウォーレン議員は、2025年5月の「流用の証拠はない」と、同年11月の取材での「すべて追いかけた」という発言を引き、宣誓の下で、当時チップが流用されていたのかを尋ねました。フアン氏は、当時知っていた調査は主に Megaspeed についてで、流用していたとは信じていなかったと答えました。</p></div><div class="card"><h4>「数えた」という発言</h4><p>ウォーレン議員は、フアン氏が2か月前の取材で、すべての配備先を調べて数えたと述べたことを挙げ、うそだったのかと問いました。フアン氏は、「うそではない。Megaspeed が中国へ流していなかったというのが私の信念だ」と答えました。</p></div><div class="card"><h4>議員の主張として</h4><p>「繰り返しうそをついた」という趣旨の発言は、議員の主張です。この公聴会で、事実として認定されたものではありません。</p></div></div>
-<details class="slide-detail"><summary>そのほかの質疑（3項目）を開く</summary>
 <ul>
 <li>スコット委員長は、東南アジア向けの売上とチップの出荷について、完全な報告を求めました。NVIDIA は、2025年6月にシンガポールの売上の報告の仕方を変えており、委員長はそれが関心の的だと述べました。</li>
 <li>議員の1人は、取締役会の構成員を召喚して、何が開示されたかを確かめるべきだと提案しました。委員長は、反対しないが、時期は検討すると述べました。</li>
@@ -304,30 +370,31 @@ main.wrap { padding-top: 32px; }
 <p class="slide-claim">委員会は、商務長官ルトニック氏が12月17日に出席しない場合に、召喚状を出せるようにする動議を、終わり際に決めました。</p>
 <figure class="viz">
 <p class="viz-title">公聴会のあとの日程</p>
-<p class="viz-sub">公聴会の最後の説明より</p>
+<p class="viz-sub">公聴会の最後の説明より。12月の分は日付に比例</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="公聴会のあとの日程。12月3日：公聴会。フアン氏が宣誓して証言。12月10日：議員が追加の質問を提出する期限（正午）。12月17日：商務長官らの出席を求める次の公聴会。質問から30日以内：フアン氏が書面で答える期限。">
-<line class="axis" x1="40" y1="105" x2="840" y2="105"/>
-<circle class="mk-found" cx="70.0" cy="105" r="7"><title>12月3日：公聴会。フアン氏が宣誓して証言</title></circle>
-<text class="t-small" x="70.0" y="62" text-anchor="middle">公聴会。フアン氏</text>
-<text class="t-small" x="70.0" y="78" text-anchor="middle">が宣誓して証言</text>
-<text class="t-small t-muted" x="70.0" y="130" text-anchor="middle">12月3日</text>
-<circle class="mk-found" cx="316.7" cy="105" r="7"><title>12月10日：議員が追加の質問を提出する期限（正午）</title></circle>
-<text class="t-small" x="316.7" y="152" text-anchor="middle">議員が追加の質問を提</text>
-<text class="t-small" x="316.7" y="168" text-anchor="middle">出する期限（正午）</text>
-<text class="t-small t-muted" x="316.7" y="128" text-anchor="middle">12月10日</text>
-<circle class="mk-found" cx="563.3" cy="105" r="7"><title>12月17日：商務長官らの出席を求める次の公聴会</title></circle>
-<text class="t-small" x="563.3" y="62" text-anchor="middle">商務長官らの出席を</text>
-<text class="t-small" x="563.3" y="78" text-anchor="middle">求める次の公聴会</text>
-<text class="t-small t-muted" x="563.3" y="130" text-anchor="middle">12月17日</text>
-<circle class="mk-found" cx="810.0" cy="105" r="7"><title>質問から30日以内：フアン氏が書面で答える期限</title></circle>
-<text class="t-small" x="810.0" y="152" text-anchor="middle">フアン氏が書面で答える期限</text>
-<text class="t-small t-muted" x="810.0" y="128" text-anchor="middle">質問から30日以内</text>
+<svg class="viz-wide" viewBox="0 0 880 220" role="img" aria-label="公聴会のあとの日程。12月3日、公聴会で宣誓して証言。12月10日、追加の質問の提出期限。12月17日、次の公聴会。質問から30日以内、フアン氏が書面で答える。">
+<line class="axis" x1="40" y1="120" x2="840" y2="120"/>
+<rect x="683" y="111" width="14" height="18" class="mask"/>
+<text class="t-small t-muted" x="690" y="125" text-anchor="middle">≈</text>
+<circle class="mk-found" cx="151.1" cy="120" r="7"><title>12月3日：公聴会で宣誓して証言</title></circle>
+<text class="t-small t-muted" x="151.1" y="81" text-anchor="middle">12月3日</text>
+<text class="t-small" x="151.1" y="98" text-anchor="middle">公聴会で宣誓して証言</text>
+<circle class="mk-announce" cx="365.0" cy="120" r="7"><title>12月10日：追加の質問の提出期限</title></circle>
+<text class="t-small t-muted" x="365.0" y="152" text-anchor="middle">12月10日</text>
+<text class="t-small" x="365.0" y="169" text-anchor="middle">追加の質問の提出期限</text>
+<circle class="mk-announce" cx="578.9" cy="120" r="7"><title>12月17日：次の公聴会</title></circle>
+<text class="t-small t-muted" x="578.9" y="81" text-anchor="middle">12月17日</text>
+<text class="t-small" x="578.9" y="98" text-anchor="middle">次の公聴会</text>
+<circle class="mk-period" cx="750" cy="120" r="7"><title>質問から30日以内：フアン氏が書面で答える</title></circle>
+<text class="t-small t-muted" x="750" y="152" text-anchor="middle">質問から30日以内</text>
+<text class="t-small" x="750" y="169" text-anchor="middle">フアン氏が書面で答える</text>
 </svg>
 </div>
-<figcaption>議員の追加の質問は10日までに提出され、フアン氏は書面で30日以内に答えます。</figcaption>
+<figcaption>商務長官が12月17日に出席しない場合に、召喚状を出せるようにする動議が、終わり際に決まりました。</figcaption>
 </figure>
+<details class="slide-detail"><summary>召喚状の動議・取締役会の召喚を開く</summary>
 <div class="cards"><div class="card"><h4>召喚状の動議</h4><p>ティリス議員の動議は、商務長官が12月17日に出席しない場合に、委員長が召喚状を出すことを認めるものです。書き起こしでは、反対を問うて閉会しており、反対の声は記録されていません。手続きの詳細は、上院の公式な記録では確かめていません。</p></div><div class="card"><h4>取締役会の召喚</h4><p>取締役会の構成員の召喚は、議員が提案し、委員長が時期を検討するとしました。決まっていません。</p></div></div>
+</details>
 <h2>読むときの注意</h2>
 <ul>
 <li>書き起こしは Tech Policy Press が自動生成したもので、「誤りを含みうる」と注記されています。正確な箇所は、動画で確かめる必要があります。</li>

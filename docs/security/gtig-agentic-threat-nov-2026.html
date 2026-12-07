@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Google Threat Intelligence Group（GTIG）が2026年11月17日に公表した、AI を悪用する攻撃者の四半期の報告をもとに、脆弱性の発見と悪用の完全な自動化、マルチエージェントの攻撃の枠組み、LLMJacking、情報工作の5つの傾向を、Google 自身の調査と評価として整理する。">
-<title>AI を使った攻撃が「人の手を離れ」始めた：Google の脅威インテリジェンスが初めて確認した、脆弱性の発見から悪用までを自動化した枠組みと、5つの傾向 | Knowledge Space</title>
+<meta name="description" content="Google の GTIG が、脆弱性の発見から悪用までを人の介在なしに自動化した枠組みを初めて確認したと報告した（11月17日）。その後、米 CISA も、攻撃を自動化する枠組みを使ったインシデントに多数対応していると注意喚起した（11月30日）。両者の内容と、防御側の対策を整理する。">
+<title>AI を使った攻撃が「人の手を離れ」始めた：Google の脅威インテリジェンスの報告（5つの傾向）と、米 CISA の注意喚起 | Knowledge Space</title>
 <link rel="icon" href="data:,">
 <style>
 /* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -244,110 +246,231 @@ main.wrap { padding-top: 32px; }
 <div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
 </header>
 <main class="wrap">
-<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>AI を使った攻撃が「人の手を離れ」始めた：Google の脅威インテリジェンスが初めて確認した、脆弱性の発見から悪用までを自動化した枠組みと、5つの傾向</h1><p class="summary">Google Threat Intelligence Group（GTIG）が2026年11月17日に公表した、AI を悪用する攻撃者の四半期の報告をもとに、脆弱性の発見と悪用の完全な自動化、マルチエージェントの攻撃の枠組み、LLMJacking、情報工作の5つの傾向を、Google 自身の調査と評価として整理する。</p><p class="meta">初回公開 2026-11-20 ／ 更新日 2026-11-20</p></header><section class="lede">
+<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>AI を使った攻撃が「人の手を離れ」始めた：Google の脅威インテリジェンスの報告（5つの傾向）と、米 CISA の注意喚起</h1><p class="summary">Google の GTIG が、脆弱性の発見から悪用までを人の介在なしに自動化した枠組みを初めて確認したと報告した（11月17日）。その後、米 CISA も、攻撃を自動化する枠組みを使ったインシデントに多数対応していると注意喚起した（11月30日）。両者の内容と、防御側の対策を整理する。</p><p class="meta">初回公開 2026-11-20 ／ 更新日 2026-12-07</p></header><section class="lede">
 <h2>ひとことで言うと</h2>
-<p>Google Threat Intelligence Group（GTIG）は、2026年11月17日の報告で、この四半期に、<strong>攻撃者が、大規模言語モデル（LLM）の枠組みを使って、脆弱性の発見と悪用を、人が介在しないまま完全に自動化した</strong>のを、初めて確認したと書きました。</p>
-<p>報告は、傾向を5つ挙げています。(1) 自律的なマルチエージェントの攻撃の枠組み、(2) 脆弱性の調査と悪用の自動化、(3) LLM の認証情報の窃取と転売（LLMJacking）、(4) 情報工作への LLM の組み込み、(5) 標的の調査と、コーディング支援ツールを使った供給網への攻撃。<strong>「完全な自動化」という表現は、GTIG の評価</strong>です。</p>
+<p>Google Threat Intelligence Group（GTIG）は、2026年11月17日の報告で、この四半期に、攻撃者が大規模言語モデル（LLM）の枠組みを使い、<strong>脆弱性の発見と悪用を、人が介在しないまま完全に自動化した</strong>のを、初めて確認したと書きました。傾向は5つで、自律的なマルチエージェントの攻撃、脆弱性の調査と悪用の自動化、LLM の認証情報の窃取と転売（LLMJacking）、情報工作への LLM の組み込み、標的の調査と供給網への攻撃です。</p>
+<p>その後、米国の CISA も、11月30日付の注意喚起で、攻撃を自動化する枠組み（AOF）を使ったインシデントに、連邦政府機関、自治体、重要インフラの組織で<strong>多数対応している</strong>と明らかにしました。CISA は、攻撃の手口や狙う脆弱性は変わらず、<strong>速度と規模が増している</strong>と説明しています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">8→11<small>件／月</small></p><p class="stat-label">ゼロデイの悪用の月平均（2025年→2026年）。8月は22件に急増（GTIG の集計）</p></div>
-<div class="stat"><p class="stat-value">約2<small>倍</small></p><p class="stat-label">2026年1月から8月にかけて、公開された脆弱性とその悪用の件数の増え方（GTIG の集計）</p></div>
-<div class="stat"><p class="stat-value">10万<small>ドル超</small></p><p class="stat-label">LLMJacking で、1日に生じた不正な請求の最大の例（Mandiant の対応）</p></div>
-<div class="stat"><p class="stat-value">100万<small>ドル</small></p><p class="stat-label">最も深刻な例で、対処までに膨らんだ、資源の不正利用の累計</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">GTIG の報告と Mandiant の対応より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。8→11件/月：ゼロデイの悪用の月平均（2025年→2026年）。約2倍：2026年1月から8月の、公開された脆弱性と悪用の増え方。10万ドル超：LLMJacking で1日に生じた不正な請求の最大。100万ドル：最も深刻な例で、対処までに膨らんだ不正利用の累計。">
+<rect class="box" x="20.0" y="10.0" width="195.0" height="124" rx="6"><title>8→11件/月</title></rect>
+<text class="t-number" x="36.0" y="46.0">8→11<tspan class="t-small">件/月</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">ゼロデイの悪用の</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">月平均</text>
+<text class="t-small" x="36.0" y="108.0" text-anchor="start">（2025年→2026年）</text>
+<rect class="box" x="235.0" y="10.0" width="195.0" height="124" rx="6"><title>約2倍</title></rect>
+<text class="t-number" x="251.0" y="46.0">約2<tspan class="t-small">倍</tspan></text>
+<text class="t-small" x="251.0" y="72.0" text-anchor="start">2026年1月から8月の、</text>
+<text class="t-small" x="251.0" y="90.0" text-anchor="start">公開された脆弱性と</text>
+<text class="t-small" x="251.0" y="108.0" text-anchor="start">悪用の増え方</text>
+<rect class="box" x="450.0" y="10.0" width="195.0" height="124" rx="6"><title>10万ドル超</title></rect>
+<text class="t-number" x="466.0" y="46.0">10万<tspan class="t-small">ドル超</tspan></text>
+<text class="t-small" x="466.0" y="72.0" text-anchor="start">LLMJacking で</text>
+<text class="t-small" x="466.0" y="90.0" text-anchor="start">1日に生じた</text>
+<text class="t-small" x="466.0" y="108.0" text-anchor="start">不正な請求の最大</text>
+<rect class="box" x="665.0" y="10.0" width="195.0" height="124" rx="6"><title>100万ドル</title></rect>
+<text class="t-number" x="681.0" y="46.0">100万<tspan class="t-small">ドル</tspan></text>
+<text class="t-small" x="681.0" y="72.0" text-anchor="start">最も深刻な例で、</text>
+<text class="t-small" x="681.0" y="90.0" text-anchor="start">対処までに膨らんだ</text>
+<text class="t-small" x="681.0" y="108.0" text-anchor="start">不正利用の累計</text>
+</svg>
 </div>
+<figcaption>ゼロデイの悪用は、8月に22件に急増しました。</figcaption>
+</figure>
 
-<h2>報告が挙げる5つの傾向</h2>
 
-<div class="table-wrap">
-<table>
-<caption>GTIG の報告の要約（過去の四半期の変化として書かれたもの）</caption>
-<thead><tr><th>傾向</th><th>報告の内容</th></tr></thead>
-<tbody>
-<tr><td>自律的なマルチエージェントの攻撃</td><td>手作業のプロンプトから、ARTEX、CAIRN、CyberStrikeAI、PentAGI などの、自律的なマルチエージェントの攻撃の枠組みへ。複数段階の侵入を、機械の速さで進める</td></tr>
-<tr><td>脆弱性の調査と悪用の自動化</td><td>パッチを前と後で比べる差分の解析をLLMで自動化し、修正済みの脆弱性（n-day）を素早く悪用の道具にする。インターネットに公開されたサーバーへの悪用を、人の手なしで広げる</td></tr>
-<tr><td>LLM の認証情報の窃取と転売</td><td>侵害したクラウドから、LLM の認証情報と計算資源を盗み、地下の中継サービス（LLM Mixers など）で、高性能なモデルへのアクセスを転売する（LLMJacking）</td></tr>
-<tr><td>情報工作への LLM の組み込み</td><td>国家が支援する集団、商用の影響工作の業者、利益目的の政治コンテンツのネットワークが、合成メディアの大量生産、地域に合わせた人格の作成、複数のプラットフォームへの自動配信に、LLM を日常的に使う</td></tr>
-<tr><td>標的の調査と供給網への攻撃</td><td>スパイ活動の集団が、標的の調査やデータの分析に LLM を使い、自律的なコーディング支援ツールの設定を書き換えて、手元の実行時にバックドアを置くといった、新しい供給網の攻撃の入口を使う</td></tr>
-</tbody>
-</table>
+<h2>GTIG の報告が挙げる5つの傾向</h2>
+<p class="slide-claim">手作業のプロンプトから、自律的な攻撃の枠組みへ。GTIG は、変化を5つの傾向にまとめています。</p>
+<figure class="viz">
+<p class="viz-title">GTIG が挙げる5つの傾向（要約）</p>
+<p class="viz-sub">GTIG の報告（2026年11月17日）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 310" role="img" aria-label="GTIG が挙げる5つの傾向（要約）。攻撃での AI の使われ方から、自律的な攻撃（ARTEX などで、複数段階の侵入を自動化）、悪用の自動化（パッチの前後を LLM で比べ、素早く悪用）、LLMJacking（盗んだ鍵で LLM の利用枠を使い、転売）、情報工作（合成メディアを大量に作り、自動で配信）、標的調査と供給網（標的の調査に LLM を使い、設定を書き換え）。">
+<defs><marker id="arrow-gtig-agent-2-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="20" y="113.0" width="210" height="84" rx="6"><title>攻撃での AI の使われ方</title></rect>
+<text class="t-strong" x="125" y="149.0" text-anchor="middle">攻撃での AI の使われ方</text>
+<text class="t-small" x="125" y="173.0" text-anchor="middle">GTIG の5つの傾向</text>
+<path class="arrow" d="M 232 155.0 C 276 155.0 276 39.0 316 39.0" fill="none" marker-end="url(#arrow-gtig-agent-2-0)"/>
+<rect class="box-key" x="320" y="15.0" width="540" height="48" rx="6"><title>自律的な攻撃</title></rect>
+<text class="t-strong" x="338" y="33.0">自律的な攻撃</text>
+<text class="t-small" x="338" y="55.0">ARTEX などで、複数段階の侵入を自動化</text>
+<path class="arrow" d="M 232 155.0 C 276 155.0 276 97.0 316 97.0" fill="none" marker-end="url(#arrow-gtig-agent-2-0)"/>
+<rect class="box" x="320" y="73.0" width="540" height="48" rx="6"><title>悪用の自動化</title></rect>
+<text class="t-strong" x="338" y="91.0">悪用の自動化</text>
+<text class="t-small" x="338" y="113.0">パッチの前後を LLM で比べ、素早く悪用</text>
+<path class="arrow" d="M 232 155.0 C 276 155.0 276 155.0 316 155.0" fill="none" marker-end="url(#arrow-gtig-agent-2-0)"/>
+<rect class="box" x="320" y="131.0" width="540" height="48" rx="6"><title>LLMJacking</title></rect>
+<text class="t-strong" x="338" y="149.0">LLMJacking</text>
+<text class="t-small" x="338" y="171.0">盗んだ鍵で LLM の利用枠を使い、転売</text>
+<path class="arrow" d="M 232 155.0 C 276 155.0 276 213.0 316 213.0" fill="none" marker-end="url(#arrow-gtig-agent-2-0)"/>
+<rect class="box" x="320" y="189.0" width="540" height="48" rx="6"><title>情報工作</title></rect>
+<text class="t-strong" x="338" y="207.0">情報工作</text>
+<text class="t-small" x="338" y="229.0">合成メディアを大量に作り、自動で配信</text>
+<path class="arrow" d="M 232 155.0 C 276 155.0 276 271.0 316 271.0" fill="none" marker-end="url(#arrow-gtig-agent-2-0)"/>
+<rect class="box" x="320" y="247.0" width="540" height="48" rx="6"><title>標的調査と供給網</title></rect>
+<text class="t-strong" x="338" y="265.0">標的調査と供給網</text>
+<text class="t-small" x="338" y="287.0">標的の調査に LLM を使い、設定を書き換え</text>
+</svg>
 </div>
-
+<figcaption>手作業のプロンプトから、自律的な攻撃の枠組みへ移っている、というのが GTIG の評価です。</figcaption>
+</figure>
+<details class="slide-detail"><summary>ゼロデイと n-day・LLMJackingを開く</summary>
+<div class="cards"><div class="card"><h4>ゼロデイと n-day</h4><p>公開された脆弱性とその悪用は、2026年1月から8月でほぼ2倍。ゼロデイの悪用は、月平均が8件から11件へのわずかな増加でしたが、8月に22件に急増しました。n-day（修正済みの脆弱性）は、調べる材料が限られるため、LLM で素早く悪用の道具にしやすい、と見ています。</p></div><div class="card"><h4>LLMJacking</h4><p>利益目的の攻撃者が、クラウドの環境を侵害し、計算資源や LLM の利用枠を使い切りました。1日に10万ドルを超える不正な請求が出た例があり、最も深刻な例では、対処までの累計が100万ドルに達しました。</p></div></div>
+</details>
 <h2>完全な自動化の例：exploit_agent</h2>
-
+<p class="slide-claim">GTIG は、検証用のサーバーで、パッチの前後のコードを継続して比べ、悪用のコードを書き、自動で実行する枠組みを見つけました。</p>
+<figure class="viz">
+<p class="viz-title">exploit_agent の動き</p>
+<p class="viz-sub">GTIG の報告より。人の介在なしに自動で進む</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 160" role="img" aria-label="exploit_agent の動き。比べる（パッチの前後のコードを継続して比較）、次に見つける（差分から脆弱性の可能性を探す）、次に書く（悪用のコードを書く）、次に実行する（人の介在なしに自動で実行）。">
+<defs><marker id="arrow-gtig-agent-3-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20.0" y="30.0" width="183.0" height="110" rx="6"><title>比べる</title></rect>
+<text class="t-strong" x="111.5" y="60.0" text-anchor="middle">比べる</text>
+<text class="t-small" x="111.5" y="86.0" text-anchor="middle">パッチの前後の</text>
+<text class="t-small" x="111.5" y="104.0" text-anchor="middle">コードを継続して比較</text>
+<rect class="box" x="239.0" y="30.0" width="183.0" height="110" rx="6"><title>見つける</title></rect>
+<text class="t-strong" x="330.5" y="60.0" text-anchor="middle">見つける</text>
+<text class="t-small" x="330.5" y="86.0" text-anchor="middle">差分から脆弱性の</text>
+<text class="t-small" x="330.5" y="104.0" text-anchor="middle">可能性を探す</text>
+<rect class="box" x="458.0" y="30.0" width="183.0" height="110" rx="6"><title>書く</title></rect>
+<text class="t-strong" x="549.5" y="60.0" text-anchor="middle">書く</text>
+<text class="t-small" x="549.5" y="86.0" text-anchor="middle">悪用のコードを</text>
+<text class="t-small" x="549.5" y="104.0" text-anchor="middle">書く</text>
+<rect class="box-key" x="677.0" y="30.0" width="183.0" height="110" rx="6"><title>実行する</title></rect>
+<text class="t-strong" x="768.5" y="60.0" text-anchor="middle">実行する</text>
+<text class="t-small" x="768.5" y="86.0" text-anchor="middle">人の介在なしに</text>
+<text class="t-small" x="768.5" y="104.0" text-anchor="middle">自動で実行</text>
+<line class="arrow" x1="205.0" y1="85.0" x2="235.0" y2="85.0" marker-end="url(#arrow-gtig-agent-3-0)"/>
+<line class="arrow" x1="424.0" y1="85.0" x2="454.0" y2="85.0" marker-end="url(#arrow-gtig-agent-3-0)"/>
+<line class="arrow" x1="643.0" y1="85.0" x2="673.0" y2="85.0" marker-end="url(#arrow-gtig-agent-3-0)"/>
+</svg>
+</div>
+<figcaption>複数の最先端のモデルと、手元で動くモデルに接続していました。</figcaption>
+</figure>
+<details class="slide-detail"><summary>補足の2項目を開く</summary>
 <ul>
-<li>GTIG は、外部から見える状態になっていた検証用のサーバーで、マルチエージェントの脆弱性の調査と悪用の枠組み（「exploit_agent」と名付けた）を見つけた。複数の最先端のモデルと、手元で動くモデルに接続していた。</li>
-<li>動き：人気の Web アプリケーションのソフトウェアについて、パッチが発表される前と後のコードを、継続的に比べる。差分を解析して、脆弱性の可能性を見つけ、悪用のコードを書き、人の介在なしに自動で実行する。</li>
-<li>あわせて、被害者から盗んだデータと、侵害後の活動（内部の偵察、総当たりの攻撃、ウェブシェルの設置、他の攻撃者のウェブシェルの削除）に使うスクリプトが見つかった。サーバーの被害者の記録から、運営者は、フランスのメディアなどに関連する Web サイトを標的にしていたとみられる、と書く。</li>
-<li>環境設定のファイルには、ロシア語のコメントで、自動悪用のために、複数の LLM の API キーを設定する指示があった。</li>
-<li>解析の例として、WordPress のプラグイン「Spectra（Ultimate Addons for Gutenberg）」のバージョン 2.19.25 の、アクセス制御の実装を点検している画面が載っている。</li>
+<li>あわせて、被害者から盗んだデータと、侵害後の活動（内部の偵察、総当たりの攻撃、ウェブシェルの設置など）のスクリプトが見つかりました。運営者は、フランスのメディアなどに関連する Web サイトを標的にしていたとみられる、と書いています。</li>
+<li>環境設定のファイルには、ロシア語のコメントで、自動悪用のために、複数の LLM の API キーを設定する指示がありました。</li>
 </ul>
-
-<h2>マルチエージェントの攻撃の枠組み</h2>
-
+</details>
+<h2>悪用されている攻撃の枠組み</h2>
+<p class="slide-claim">報告は、オープンソースの攻撃の枠組みを4つ挙げ、実際の侵入や実験的な利用を確認したとしています。</p>
+<figure class="viz">
+<p class="viz-title">4つの攻撃の枠組みで GTIG が観測したこと</p>
+<p class="viz-sub">GTIG の報告より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 252" role="img" aria-label="4つの攻撃の枠組みで GTIG が観測したこと。CAIRN：実際の侵入。PentAGI：偵察・スキャン。CyberStrikeAI：実験的な利用。HexStrike AI：実験的な利用。">
+<text class="t-strong" x="360.0" y="17" text-anchor="middle">実際の</text>
+<text class="t-strong" x="360.0" y="34" text-anchor="middle">侵入</text>
+<text class="t-strong" x="590.0" y="17" text-anchor="middle">偵察・</text>
+<text class="t-strong" x="590.0" y="34" text-anchor="middle">スキャン</text>
+<text class="t-strong" x="820.0" y="17" text-anchor="middle">実験的な</text>
+<text class="t-strong" x="820.0" y="34" text-anchor="middle">利用</text>
+<text class="t-strong" x="20" y="74">CAIRN</text>
+<line class="grid" x1="20" y1="88" x2="860" y2="88"/>
+<circle class="dot-case" cx="360.0" cy="70" r="8"><title>CAIRN × 実際の侵入：当てはまる</title></circle>
+<circle class="dot-old" cx="590.0" cy="70" r="4"><title>CAIRN × 偵察・スキャン：当てはまらない</title></circle>
+<circle class="dot-old" cx="820.0" cy="70" r="4"><title>CAIRN × 実験的な利用：当てはまらない</title></circle>
+<text class="t-strong" x="20" y="110">PentAGI</text>
+<line class="grid" x1="20" y1="124" x2="860" y2="124"/>
+<circle class="dot-old" cx="360.0" cy="106" r="4"><title>PentAGI × 実際の侵入：当てはまらない</title></circle>
+<circle class="dot-case" cx="590.0" cy="106" r="8"><title>PentAGI × 偵察・スキャン：当てはまる</title></circle>
+<circle class="dot-old" cx="820.0" cy="106" r="4"><title>PentAGI × 実験的な利用：当てはまらない</title></circle>
+<text class="t-strong" x="20" y="146">CyberStrikeAI</text>
+<line class="grid" x1="20" y1="160" x2="860" y2="160"/>
+<circle class="dot-old" cx="360.0" cy="142" r="4"><title>CyberStrikeAI × 実際の侵入：当てはまらない</title></circle>
+<circle class="dot-old" cx="590.0" cy="142" r="4"><title>CyberStrikeAI × 偵察・スキャン：当てはまらない</title></circle>
+<circle class="dot-case" cx="820.0" cy="142" r="8"><title>CyberStrikeAI × 実験的な利用：当てはまる</title></circle>
+<text class="t-strong" x="20" y="182">HexStrike AI</text>
+<line class="grid" x1="20" y1="196" x2="860" y2="196"/>
+<circle class="dot-old" cx="360.0" cy="178" r="4"><title>HexStrike AI × 実際の侵入：当てはまらない</title></circle>
+<circle class="dot-old" cx="590.0" cy="178" r="4"><title>HexStrike AI × 偵察・スキャン：当てはまらない</title></circle>
+<circle class="dot-case" cx="820.0" cy="178" r="8"><title>HexStrike AI × 実験的な利用：当てはまる</title></circle>
+<circle class="dot-case" cx="28" cy="228" r="8"/>
+<text class="t-small" x="44" y="232">観測</text>
+<circle class="dot-old" cx="178" cy="228" r="4"/>
+<text class="t-small" x="194" y="232">当てはまらない</text>
+</svg>
+</div>
+<figcaption>CAIRN は実際の侵入で、PentAGI は偵察とスキャンで使われていました。GTIG は、速度と引き換えに隠密性を手放しているため、検知の可能性は上がると評価しています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>値の表／GTIG の評価：速度と引き換えに、隠密性を手放しているを開く</summary>
 <div class="table-wrap">
 <table>
-<caption>報告が挙げる、悪用されているオープンソースの枠組み</caption>
-<thead><tr><th>名前</th><th>報告の説明</th><th>GTIG の観測</th></tr></thead>
+<caption>GTIG の観測</caption>
+<thead><tr><th>名前</th><th>特徴</th><th>GTIG の観測</th></tr></thead>
 <tbody>
-<tr><td>CAIRN</td><td>オープンソースの、マルチエージェントのペネトレーションテストの枠組み。OODA ループで、専門のエージェントが共有の「黒板」を通じて協力し、最初の入力（標的の IP アドレスなど）から目標に向かう</td><td>実際の侵入で使われているのを確認。標的に、米国の航空宇宙の分野を含む</td></tr>
-<tr><td>PentAGI</td><td>オープンソースの自律的な攻撃の枠組み。経験の浅い運営者でも、複雑な作戦を動かせるよう、技術の壁を下げる</td><td>2026年8月下旬から10月上旬に、ある攻撃者が、PentAGI を土台にした独自の攻撃管理の基盤で、アジアの幅広い組織に、体系的な偵察と脆弱性のスキャンを行った</td></tr>
-<tr><td>CyberStrikeAI</td><td>LLM を前提にした攻撃の枠組み。Go 言語のバックエンドの API が、指令と調整のサーバーとして動き、商用とオープンウェイトの LLM を、100を超えるセキュリティツールにつなぐ</td><td>実験的な利用を確認</td></tr>
-<tr><td>HexStrike AI</td><td>モデル コンテキスト プロトコル（MCP）に対応した攻撃用の道具立て。150を超える攻撃用ツールを、12を超える専門のサブエージェントが調整する</td><td>実験的な利用を確認</td></tr>
+<tr><td>CAIRN</td><td>専門のエージェントが共有の「黒板」で協力するペネトレーションテストの枠組み</td><td>実際の侵入で使用。標的に米国の航空宇宙の分野を含む</td></tr>
+<tr><td>PentAGI</td><td>経験の浅い運営者でも、複雑な作戦を動かせる、自律的な枠組み</td><td>2026年8月下旬から10月上旬に、アジアの幅広い組織を偵察・スキャン</td></tr>
+<tr><td>CyberStrikeAI</td><td>商用とオープンウェイトの LLM を、100を超えるツールにつなぐ</td><td>実験的な利用を確認</td></tr>
+<tr><td>HexStrike AI</td><td>MCP に対応。150を超える攻撃用ツールを、専門のサブエージェントが調整</td><td>実験的な利用を確認</td></tr>
 </tbody>
 </table>
 </div>
-<p>GTIG は、これらの枠組みが、速度の代わりに隠密性を手放していると書いています。制限のない自律的な実行は、調査の手がかりになる通信を生み、識別できる印を使い、コードの痕跡を残すため、検知の可能性は上がるが、目的の達成には十分な力がある、という評価です。</p>
-
-<h2>脆弱性の数字と、修正から悪用までの短縮</h2>
-
 <ul>
-<li>GTIG は、2026年9月に、脆弱性の統計を調べた。2026年1月から8月で、公開された脆弱性とその悪用は、ほぼ2倍になった。一方、ゼロデイの悪用は、2025年の月平均が8件、2026年が11件で、わずかな増加にとどまり、8月に22件に急増した。</li>
-<li>n-day（修正済みの脆弱性）は、ゼロデイを探すより、調べる材料が限られる（ソースコードの版の比較、リリースノート、研究、概念実証のコード）。そのため、攻撃者にとって、LLM で素早く悪用の道具にしやすい、という見方を書く。</li>
-<li>例（オープンソースの調査）：2026年8月下旬、PaperCut の印刷管理サーバーの2つの脆弱性（CVE-2026-81578 の認証回避、CVE-2026-82078 の安全でない動的クラスの読み込み）が、ゼロデイとして、連鎖させて使われ、認証なしでリモートからコードを実行できた。</li>
-<li>例：PHP の脆弱性（CVE-2026-109618、CVE-2026-109619）は、LLM を使った解析で見つかった。公式のパッチ（2026年10月21日）の前に、概念実証の動画と、修正の初期のコードが公開され、研究者も攻撃者も、コードを比べて欠陥を理解し、悪用の作成を試みられた。</li>
+<li>制限のない自律的な実行は、調査の手がかりになる通信を生み、識別できる印を使い、コードの痕跡を残します。</li>
+<li>そのため、検知の可能性は上がるが、目的の達成には十分な力がある、という評価です。</li>
 </ul>
-
-<h2>LLMJacking と、情報工作</h2>
-
-<ul>
-<li><strong>LLMJacking：</strong>2026年を通じて、Mandiant は、利益目的の攻撃者がクラウドの環境を侵害して、標的の組織のクラウドの計算資源や LLM の利用枠を使い切った事案に、複数対応した。数時間で利用量と請求が急増し、1日に10万ドルを超える不正な請求が出た例もある。最も深刻な例では、対処までの累計が100万ドルに達した。</li>
-<li><strong>手口の共通点：</strong>金融、小売、運輸、技術の組織で見られた。権限の昇格では、LiteLLM のサンドボックスからの脱出の脆弱性（CVE-2026-40217）で、限定的な推論キー（Virtual Keys）を、管理者の認証情報に引き上げた例がある。権限のあるサービスアカウントで、マルウェアなしに、居座りを成立させていた。</li>
-<li><strong>情報工作：</strong>GTIG は、情報工作の攻撃者が、LLM の試しから、日常の運用への完全な組み込みに進んだと、高い確度で評価している。商用の影響工作の業者が、Gemini の API を含む複数の提供元を組み合わせて、100,000を超えるアカウントを管理する一括型の基盤を作っていた例を挙げる。</li>
-</ul>
-
+</details>
+<h2>米 CISA の注意喚起（11月30日付）</h2>
+<p class="slide-claim">CISA は、攻撃を自動化する枠組みを使ったインシデントに、多数対応していると明らかにし、手口は変わらず、速度と規模が増していると説明しています。</p>
+<figure class="viz">
+<p class="viz-title">攻撃の枠組みが変えたものと、変えないもの</p>
+<p class="viz-sub">CISA の注意喚起（11月30日付）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="攻撃の枠組みが変えたものと、変えないもの。変えないもの：攻撃者の手口（TTP）、狙う脆弱性。増したもの：攻撃の速度と規模、標的になる組織の数、攻撃の経路の種類。">
+<rect class="box" x="20.0" y="20.0" width="408.0" height="156" rx="6"><title>変えないもの</title></rect>
+<text class="t-number" x="224.0" y="54.0" text-anchor="middle">変えないもの</text>
+<text class="t-small" x="38.0" y="110.0" text-anchor="start">攻撃者の手口（TTP）</text>
+<text class="t-small" x="38.0" y="134.0" text-anchor="start">狙う脆弱性</text>
+<rect class="box-key" x="452.0" y="20.0" width="408.0" height="156" rx="6"><title>増したもの</title></rect>
+<text class="t-number" x="656.0" y="54.0" text-anchor="middle">増したもの</text>
+<text class="t-small" x="470.0" y="110.0" text-anchor="start">攻撃の速度と規模</text>
+<text class="t-small" x="470.0" y="134.0" text-anchor="start">標的になる組織の数</text>
+<text class="t-small" x="470.0" y="158.0" text-anchor="start">攻撃の経路の種類</text>
+</svg>
+</div>
+<figcaption>手口は変わらず、速度と規模が増しているため、多層防御がいっそう重要だ、と CISA は説明しています。連邦政府機関、自治体、重要インフラでの対応を挙げています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>CISA の整理・求めている対策・検知と対応を開く</summary>
+<div class="cards"><div class="card"><h4>CISA の整理</h4><p>枠組みは、攻撃者の手口（TTP）や狙う脆弱性を変えません。その代わり、攻撃の速度と規模を増し、標的になる組織の数と、攻撃の経路の種類を増やしています。そのため、多層防御がいっそう重要だとしています。</p></div><div class="card"><h4>求めている対策</h4><p>インターネットに公開する資産を減らす、リスクの高い脆弱性から更新する、フィッシングに強い多要素認証にして古い認証をなくす、最小権限にする、ネットワークを分ける。</p></div><div class="card"><h4>検知と対応</h4><p>ログを、守られた別の基盤に集める。短時間に集中する操作と、無効にされたセキュリティ製品を監視する。外向きの通信を調べる。対応計画を訓練し、封じ込めの担当者と、証拠の保全の手順を決めておく。</p></div></div>
+</details>
 <h2>Google が書く対策</h2>
-
+<p class="slide-claim">Google は、攻撃を見分ける検知ルールと、設計上の防御の手引きを公開したと書いています。</p>
+<details class="slide-detail"><summary>補足の3項目を開く</summary>
 <ul>
 <li>Google Security Operations で、ARTEX の使用を検知する、ふるまいと量の検知ルールを展開した。</li>
-<li>Mandiant Consulting が、LLM を使った攻撃の道具の、速さと規模の優位に対抗するための、強化の手引きと、設計上の防御の枠組みを公開した。</li>
+<li>Mandiant Consulting が、LLM を使った攻撃の速さと規模に対抗するための、強化の手引きと、設計上の防御の枠組みを公開した。</li>
 <li>モデルの安全策、悪意のあるプロジェクトとアカウントの先回りの停止、Big Sleep（脆弱性を探す AI のエージェント）などで、防御を続ける、と書く。</li>
 </ul>
-
-<h2>読むときの注意（筆者の整理）</h2>
-
+</details>
+<h2>読むときの注意</h2>
 <ul>
-<li>報告は、Google 自身の観測と評価です。「初めて」「完全な自動化」といった表現も、GTIG の評価です。独立した確認は、読んでいません。</li>
-<li>GTIG は、これらの枠組みが使うのは、侵害された認証情報や、未修正のシステムといった、従来と同じ入口だと書いています。変わったのは、速度と規模です。</li>
+<li>GTIG の報告は、Google 自身の観測と評価です。「初めて」「完全な自動化」といった表現も、GTIG の評価で、独立した確認は読んでいません。</li>
+<li>CISA の注意喚起は、多数のインシデントに対応したとしていますが、件数や個別の組織は、示していません。内容は、CISA の説明で、第三者の検証ではありません。</li>
+<li>GTIG も CISA も、使うのは、侵害された認証情報や、未修正のシステムといった、従来と同じ入口だと書いています。変わったのは、速度と規模です。</li>
 <li>このまとめは、報告にある技術の再現手順は載せません。</li>
 </ul>
-
 <h2>用語メモ</h2>
-
 <dl class="terms">
 <dt>LLMJacking</dt><dd>盗んだ認証情報で、他人のクラウドの LLM の利用枠や計算資源を勝手に使うこと。</dd>
 <dt>n-day</dt><dd>すでに修正版が出ている脆弱性。修正前の期間に、悪用される。</dd>
 <dt>ゼロデイ</dt><dd>修正版が出る前から悪用されている、または悪用されうる脆弱性。</dd>
-<dt>差分解析（differential analysis）</dt><dd>修正の前と後のコードを比べて、何が直されたかを調べること。</dd>
+<dt>AOF（Agentic Offensive Framework）</dt><dd>LLM のエージェントで、攻撃の工程を自動化する枠組み。CISA の呼び名。</dd>
 <dt>OODA ループ</dt><dd>観察、状況判断、決定、行動を繰り返す、意思決定の型。</dd>
 <dt>MCP（モデル コンテキスト プロトコル）</dt><dd>LLM が、外部のツールやデータに接続するための共通の規格。</dd>
 </dl>
-
 <div class="note">
-<p><strong>この記事について</strong>：2026年11月20日時点の情報です。内容は、Google Cloud Blog に載った GTIG の報告（2026年11月17日）をもとに、独自に整理したものです。</p>
-<p>報告の他の部分（個別の攻撃集団の詳しい分析、図表の数値の細部）は、すべては載せていません。Google 以外の調査や、第三者の検証は読んでいません。続報が出たときに見直します。</p>
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です（11月20日に初回公開、12月7日に CISA の注意喚起を追加）。</p>
+<p>内容は、Google Cloud Blog の GTIG の報告（11月17日）と、CISA の注意喚起（11月30日付）をもとに、独自に整理したものです。</p>
+<p>ARTEX の使われ方と見分け方は、別のまとめ（AI 侵入テストツール ARTEX の悪用）にあります。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-11-20</span>初回公開（GTIG の AI Threat Tracker（2026年11月17日）の5つの傾向、exploit_agent、LLMJacking、情報工作）</li></ul>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>米 CISA の注意喚起（11月30日付。エージェント型の攻撃の枠組みを使ったインシデントへの対応と、対策）を追加。表示をスライドモードに改めた</li><li><span class="date">2026-12-07</span>米 CISA の注意喚起（11月30日付。エージェント型の攻撃の枠組みを使ったインシデントへの対応と、対策）を追加。表示をスライドモードに改めた</li><li><span class="date">2026-11-20</span>初回公開（GTIG の AI Threat Tracker（2026年11月17日）の5つの傾向、exploit_agent、LLMJacking、情報工作）</li></ul>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

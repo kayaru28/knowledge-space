@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="2026年10月26日に米国証券取引委員会へ提出された Anthropic の S-1 と、その修正版（11月2日、11月10日）から、売上と費用、赤字の内訳、顧客数の推移、議決権の仕組み、リスク要因での AI の危険性の書き方、そして11月10日に入った価格帯（1株70〜78ドル）と同時の私募260億ドルを、原本をもとに整理する。">
-<title>Anthropic の株式公開の目論見書（S-1）を読む：半年で163億ドルの売上、巨額の赤字の中身、創業者と信託が握る議決権、そして価格帯が入った修正版 | Knowledge Space</title>
+<meta name="description" content="Anthropic が2026年11月19日に Nasdaq に上場した。SEC への提出書類（S-1 と修正2回）で読める売上・赤字の中身・議決権の仕組みと、公式発表で確認できる公開価格（83ドル）・調達額・同時の私募、報道が伝える上場初日の取引を整理する。">
+<title>Anthropic の株式公開：目論見書（S-1）を読む、公開価格83ドルと上場初日の取引 | Knowledge Space</title>
 <link rel="icon" href="data:,">
 <style>
 /* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -244,191 +246,189 @@ main.wrap { padding-top: 32px; }
 <div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
 </header>
 <main class="wrap">
-<header class="page-head"><p class="eyebrow">AI</p><h1>Anthropic の株式公開の目論見書（S-1）を読む：半年で163億ドルの売上、巨額の赤字の中身、創業者と信託が握る議決権、そして価格帯が入った修正版</h1><p class="summary">2026年10月26日に米国証券取引委員会へ提出された Anthropic の S-1 と、その修正版（11月2日、11月10日）から、売上と費用、赤字の内訳、顧客数の推移、議決権の仕組み、リスク要因での AI の危険性の書き方、そして11月10日に入った価格帯（1株70〜78ドル）と同時の私募260億ドルを、原本をもとに整理する。</p><p class="meta">初回公開 2026-10-29 ／ 更新日 2026-11-13</p></header><section class="lede">
+<header class="page-head"><p class="eyebrow">AI</p><h1>Anthropic の株式公開：目論見書（S-1）を読む、公開価格83ドルと上場初日の取引</h1><p class="summary">Anthropic が2026年11月19日に Nasdaq に上場した。SEC への提出書類（S-1 と修正2回）で読める売上・赤字の中身・議決権の仕組みと、公式発表で確認できる公開価格（83ドル）・調達額・同時の私募、報道が伝える上場初日の取引を整理する。</p><p class="meta">初回公開 2026-10-29 ／ 更新日 2026-12-07</p></header><section class="lede">
 <h2>ひとことで言うと</h2>
-<p>Anthropic は2026年10月26日、株式公開（IPO）の登録届出書「S-1」を、米国証券取引委員会（SEC）に提出しました。Nasdaq に「ANT」の記号で上場する計画で、書類の本体が公開されたことで、売上や費用、株式の仕組みが原本で読めるようになりました。</p>
-<p>数字で目立つのは、<strong>2026年上半期の売上が163億ドル</strong>（前年同期は11.6億ドル）と、急に伸びたことです。一方で、<strong>最終損益は上半期で807億ドルの赤字</strong>です。ただし、そのほとんどは事業の損失ではなく、転換社債などの評価額の増加という会計上の項目です。なお、最初の版では、IPOの価格、株数、計算資源の契約の総額などは<strong>空欄のまま</strong>でした。</p>
-<p>2026年11月2日に出た修正版（S-1/A）で、<strong>1〜9月の数字が加わり</strong>、計算資源などの契約の総額（約8,954億ドル）が埋まりました。11月10日の修正第2号で、<strong>価格帯（1株70〜78ドル）と株数（8億2,500万株）が入り</strong>、IPO と同時に Google や NVIDIA など7社へ合計260億ドルの Class N を売る私募も明らかになりました。</p>
+<p>Anthropic は2026年11月18日、Class A 普通株を<strong>1株83ドル</strong>で売り出すと発表しました。事前の価格帯（70〜78ドル）を上回る価格です。株は11月19日に Nasdaq で、「ANT」の記号で取引が始まり、報道によれば、初値は111.50ドル（公開価格の約34%高）、終値は97.17ドル（約17%高）でした。</p>
+<p>公式発表では、追加枠を含め、<strong>1,127百万株</strong>を売り、売り出しの総額は約935億ドル（うち Anthropic に入った分は約916億ドル）。同時の私募260億ドルを合わせると約1,195億ドルです。S-1 の提出書類からは、2026年上半期の売上163億ドル、赤字の大半が会計上の項目であること、創業者の1株が議決権の50.1%を持つことが読めます。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">163<small>億ドル</small></p><p class="stat-label">2026年上半期の売上（前年同期は11.6億ドル）</p></div>
-<div class="stat"><p class="stat-value">11,900<small>社超</small></p><p class="stat-label">年間の売上が10万ドル以上の顧客（1年前は950社超）</p></div>
-<div class="stat"><p class="stat-value">70〜78<small>ドル</small></p><p class="stat-label">IPO の価格帯（1株。11月10日の修正第2号で入った）</p></div>
-<div class="stat"><p class="stat-value">50.1<small>%</small></p><p class="stat-label">創業者の有限責任会社が持つ1株（Class F）の議決権の割合</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">Anthropic の公式発表と SEC への提出書類より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。163億ドル：2026年上半期の売上（前年同期は11.6億ドル）。83ドル：IPO の公開価格（価格帯70〜78ドルを上回った）。約935億ドル：追加枠を含む売り出しの総額。50.1%：創業者の有限責任会社が持つ1株（Class F）の議決権の割合。">
+<rect class="box" x="20.0" y="10.0" width="195.0" height="124" rx="6"><title>163億ドル</title></rect>
+<text class="t-number" x="36.0" y="46.0">163<tspan class="t-small">億ドル</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">2026年上半期の売上</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">（前年同期は</text>
+<text class="t-small" x="36.0" y="108.0" text-anchor="start">11.6億ドル）</text>
+<rect class="box" x="235.0" y="10.0" width="195.0" height="124" rx="6"><title>83ドル</title></rect>
+<text class="t-number" x="251.0" y="46.0">83<tspan class="t-small">ドル</tspan></text>
+<text class="t-small" x="251.0" y="72.0" text-anchor="start">IPO の公開価格</text>
+<text class="t-small" x="251.0" y="90.0" text-anchor="start">（価格帯70〜78ドルを</text>
+<text class="t-small" x="251.0" y="108.0" text-anchor="start">上回った）</text>
+<rect class="box" x="450.0" y="10.0" width="195.0" height="124" rx="6"><title>約935億ドル</title></rect>
+<text class="t-number" x="466.0" y="46.0">約935<tspan class="t-small">億ドル</tspan></text>
+<text class="t-small" x="466.0" y="72.0" text-anchor="start">追加枠を含む</text>
+<text class="t-small" x="466.0" y="90.0" text-anchor="start">売り出しの総額</text>
+<rect class="box" x="665.0" y="10.0" width="195.0" height="124" rx="6"><title>50.1%</title></rect>
+<text class="t-number" x="681.0" y="46.0">50.1<tspan class="t-small">%</tspan></text>
+<text class="t-small" x="681.0" y="72.0" text-anchor="start">創業者の有限責任会社</text>
+<text class="t-small" x="681.0" y="90.0" text-anchor="start">が持つ1株（Class F）</text>
+<text class="t-small" x="681.0" y="108.0" text-anchor="start">の議決権の割合</text>
+</svg>
 </div>
+<figcaption>売り出しの総額は、同時の私募260億ドルを除いた値です。</figcaption>
+</figure>
 
-<h2>提出の経緯</h2>
 
-<ul>
-<li>2026年6月1日：Anthropic が、登録届出書の草案を非公開で SEC に提出したと発表した。IPO は、市場の状況などに左右され、株数と価格はまだ決まっていない、と述べている。</li>
-<li>2026年10月26日：公開の版（S-1）が提出された。表紙には「この目論見書は未完成で、変更されることがある」と書かれ、株数と価格帯は空欄になっている。</li>
-<li>2026年11月2日：修正版（S-1/A）を提出。1〜9月の数字などが加わった。</li>
-<li>2026年11月10日：修正第2号（S-1/A）を提出。表紙に価格帯（1株70〜78ドル）と株数（8億2,500万株）が入った。</li>
-<li>上場の計画：Class A 普通株を、Nasdaq Global Select Market に「ANT」の記号で上場する。会社が新たに売る株と、既存の株主が売る株の両方がある。株主が売る分の代金は、会社には入らない。</li>
-</ul>
-
-<h2>修正版（S-1/A、11月2日）で読める数字</h2>
-
-<ul>
-<li>売上：2026年1〜9月は332億ドル（前年同期は25億ドル）。7〜9月の売上は170億ドル。</li>
-<li>営業損益：1〜9月の営業損失は13億ドル（前年同期は52億ドル）。7〜9月は5.67億ドルの営業損失で、4〜6月は9.74億ドルの営業利益だった。会社は、短期契約で調達した計算資源の費用50億ドルと、寄付の上乗せ制度に関する現金を伴わない費用20億ドルを理由に挙げている。</li>
-<li>調整後の営業利益：1〜9月は41億ドルの黒字（前年同期は31億ドルの赤字）。7〜9月は25億ドルで、4〜6月の22億ドルより増えたが、調整後の営業利益率は19%から15%に下がった。</li>
-<li>最終損失：1〜9月は1,040億ドル。うち、転換社債・デリバティブ負債・SAFE の公正価値の変動が943億ドルで、現金が出るものではない。</li>
-<li>現金：2026年9月30日の現金と短期投資は約1,318億ドル。</li>
-<li>顧客：売上の10%を超える顧客はなく、上位5社で約25%。</li>
-<li>購入契約とリース：総額は約8,954億ドルで、実質的にすべて計算資源とインフラ関連。うち約4,475億ドルが2030年末までに、約698億ドルが2026年9月30日からの12か月に出ていく見込み。残りの大半は2031〜2045年。</li>
-<li>この版で空欄だった IPO の価格帯、株数、2026年10月31日時点の年換算の売上（Run-Rate Revenue）は、11月10日の修正第2号で埋まった（次の節）。</li>
-</ul>
-
-<h2>修正第2号（S-1/A、11月10日）で埋まった項目</h2>
-
-<div class="table-wrap">
-<table>
-<caption>IPO の条件（修正第2号の表紙と「The Offering」の記載。価格帯の中央値74ドルを仮定した数字を含む）</caption>
-<thead><tr><th>項目</th><th>内容</th></tr></thead>
-<tbody>
-<tr><td>価格帯</td><td>1株70.00〜78.00ドル（上場は Nasdaq Global Select Market、記号は「ANT」）</td></tr>
-<tr><td>売り出す株数</td><td>8億2,500万株（Class A）。うち会社が売る分が8億135万1,354株、既存の株主が売る分が2,364万8,646株</td></tr>
-<tr><td>追加の購入枠</td><td>引受会社は、会社から最大1億2,375万株を追加で買える</td></tr>
-<tr><td>同時の私募</td><td>IPO の完了の直後に、Google、NVIDIA、AMD、Broadcom、Micron、Microsoft、TSMC の7社が、合計260億ドルの Class N を、IPO と同じ価格で買う。条件付き</td></tr>
-<tr><td>会社が受け取る見込みの純額</td><td>IPO と私募の合計で約846億ドル（引受会社の追加枠を使えば約937億ドル）</td></tr>
-<tr><td>上場後の発行済み株数</td><td>Class A が74億2,799万株、Class N が56億5,868万株、全種類の合計で約130億8,667万株</td></tr>
-</tbody>
-</table>
+<h2>提出から上場までの経緯</h2>
+<p class="slide-claim">非公開の草案から、公開の S-1、2回の修正、価格決定を経て、約5か月半で上場しました。</p>
+<figure class="viz">
+<p class="viz-title">IPO までの主な出来事</p>
+<p class="viz-sub">Anthropic の公式発表と SEC への提出書類より。10月下旬以降は日付に比例</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 220" role="img" aria-label="IPO までの主な出来事。6月1日、草案を非公開で提出。10月26日、公開の S-1 を提出。11月2日、修正版1〜9月の数字。11月10日、修正第2号価格帯70〜78ドル。11月18日、公開価格83ドル。11月19日、Nasdaq で取引開始。">
+<line class="axis" x1="40" y1="120" x2="840" y2="120"/>
+<rect x="133" y="111" width="14" height="18" class="mask"/>
+<text class="t-small t-muted" x="140" y="125" text-anchor="middle">≈</text>
+<circle class="mk-found" cx="80" cy="120" r="7"><title>6月1日：草案を非公開で提出</title></circle>
+<text class="t-small t-muted" x="80" y="81" text-anchor="middle">6月1日</text>
+<text class="t-small" x="80" y="98" text-anchor="middle">草案を非公開で提出</text>
+<circle class="mk-found" cx="276.1" cy="120" r="7"><title>10月26日：公開の S-1 を提出</title></circle>
+<text class="t-small t-muted" x="276.1" y="152" text-anchor="middle">10月26日</text>
+<text class="t-small" x="276.1" y="169" text-anchor="middle">公開の S-1 を提出</text>
+<circle class="mk-found" cx="409.4" cy="120" r="7"><title>11月2日：修正版 1〜9月の数字</title></circle>
+<text class="t-small t-muted" x="409.4" y="64" text-anchor="middle">11月2日</text>
+<text class="t-small" x="409.4" y="81" text-anchor="middle">修正版</text>
+<text class="t-small" x="409.4" y="98" text-anchor="middle">1〜9月の数字</text>
+<circle class="mk-found" cx="561.6" cy="120" r="7"><title>11月10日：修正第2号 価格帯70〜78ドル</title></circle>
+<text class="t-small t-muted" x="561.6" y="152" text-anchor="middle">11月10日</text>
+<text class="t-small" x="561.6" y="169" text-anchor="middle">修正第2号</text>
+<text class="t-small" x="561.6" y="186" text-anchor="middle">価格帯70〜78ドル</text>
+<circle class="mk-announce" cx="713.9" cy="120" r="7"><title>11月18日：公開価格83ドル</title></circle>
+<text class="t-small t-muted" x="713.9" y="81" text-anchor="middle">11月18日</text>
+<text class="t-small" x="713.9" y="98" text-anchor="middle">公開価格83ドル</text>
+<circle class="mk-announce" cx="732.9" cy="120" r="7"><title>11月19日：Nasdaq で取引開始</title></circle>
+<text class="t-small t-muted" x="732.9" y="152" text-anchor="middle">11月19日</text>
+<text class="t-small" x="732.9" y="169" text-anchor="middle">Nasdaq で取引開始</text>
+</svg>
 </div>
-
-<ul>
-<li>私募の内訳（中央値74ドルの仮定）：Google と NVIDIA が各約100億ドル、AMD が約25億ドル、Broadcom・Micron・Microsoft が各約10億ドル、TSMC が約5億ドル。私募の株は、IPO の登録の対象外で、引受会社の手数料はかからず、売却の制限（ロックアップ）もない。</li>
-<li>株数と価格帯を単純に掛けると（筆者の計算）、売り出し全体は約578億〜644億ドル。株主が売る分を含み、その代金は会社に入らない。</li>
-<li>資金の使い道：運転資金、営業費用、計算資源とインフラへの投資を含む設備投資、人材の採用と維持などの一般的な目的。RSU（譲渡制限付き株式）の決済にともなう税の源泉徴収の支払いにも一部を使う。重要な買収や投資の合意はない、と書いている。</li>
-<li>取締役らの購入の意向：取締役の一部と関係する組織が、IPO で最大3億300万ドル分を買う意向を示している。拘束力はなく、引受会社が売る量を変えることもできる、と書いている。</li>
-<li>年換算の売上（Run-Rate Revenue）：2026年10月31日時点で約810億ドル。9月30日から100億ドル増えた。直近28日間の従量課金などを12倍にした運用上の指標で、通常の会計基準の売上でも、将来の予測でもない、と書いている。</li>
-<li>Class N の持ち主：書類は、Class N の保有者の主な顔ぶれを「戦略的な事業パートナー」と説明している。Class A とは議決権と転換の扱いだけが違う。</li>
-</ul>
-
-<h2>売上と費用</h2>
-
-<div class="table-wrap">
-<table>
-<caption>S-1 の要約の損益（単位：百万ドル。2026年上半期までは監査前の数字を含む）</caption>
-<thead><tr><th>項目</th><th>2023年</th><th>2024年</th><th>2025年</th><th>2025年上半期</th><th>2026年上半期</th></tr></thead>
-<tbody>
-<tr><td>売上</td><td>41</td><td>386</td><td>4,585</td><td>1,163</td><td>16,286</td></tr>
-<tr><td>計算資源とインフラの費用</td><td>433</td><td>2,522</td><td>7,326</td><td>2,334</td><td>8,945</td></tr>
-<tr><td>人件費</td><td>95</td><td>454</td><td>1,839</td><td>538</td><td>3,152</td></tr>
-<tr><td>営業損失</td><td>551</td><td>2,980</td><td>8,060</td><td>2,135</td><td>693</td></tr>
-<tr><td>最終損失</td><td>1,531</td><td>8,309</td><td>41,965</td><td>12,969</td><td>80,748</td></tr>
-</tbody>
-</table>
+<figcaption>非公開の草案から、公開の S-1、2回の修正、価格決定を経て、約5か月半で上場しました。価格帯と株数は11月10日の修正第2号で入りました。</figcaption>
+</figure>
+<h2>公開価格と調達額（公式発表）</h2>
+<p class="slide-claim">公開価格は83ドルで、価格帯の上限を超え、追加枠を使い切って、売り出しは1,127百万株になりました。</p>
+<figure class="viz">
+<p class="viz-title">1株あたりの価格</p>
+<p class="viz-sub">価格帯と公開価格は公式発表、初値と終値は報道（Fox Business、Al Jazeera／Reuters）より。単位はドル</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 312" role="img" aria-label="1株あたりの価格。価格帯の下限は70、価格帯の上限は78、公開価格（11月18日）は83、初値（11月19日。報道）は111.50、終値（11月19日。報道）は97.17。">
+<text class="t-strong" x="20" y="26">価格帯の下限</text>
+<rect class="bar-old" x="20" y="35" width="376.7" height="22" rx="4"><title>価格帯の下限：70</title></rect>
+<text class="t-strong" x="406.7" y="52">70</text>
+<text class="t-strong" x="20" y="84">価格帯の上限</text>
+<rect class="bar-old" x="20" y="93" width="419.7" height="22" rx="4"><title>価格帯の上限：78</title></rect>
+<text class="t-strong" x="449.7" y="110">78</text>
+<text class="t-strong" x="20" y="142">公開価格（11月18日）</text>
+<rect class="bar" x="20" y="151" width="446.6" height="22" rx="4"><title>公開価格（11月18日）：83</title></rect>
+<text class="t-strong" x="476.6" y="168">83</text>
+<text class="t-strong" x="20" y="200">初値（11月19日。報道）</text>
+<rect class="bar-2" x="20" y="209" width="600.0" height="22" rx="4"><title>初値（11月19日。報道）：111.50</title></rect>
+<text class="t-strong" x="630.0" y="226">111.50</text>
+<text class="t-strong" x="20" y="258">終値（11月19日。報道）</text>
+<rect class="bar-2" x="20" y="267" width="522.9" height="22" rx="4"><title>終値（11月19日。報道）：97.17</title></rect>
+<text class="t-strong" x="552.9" y="284">97.17</text>
+</svg>
 </div>
-
-<ul>
-<li>売上の伸び：2025年は前年の約12倍。2026年上半期だけで、2025年の通年の3倍を超えた。2026年4〜6月は前年同期より1,368%の増加で、同じ期間の計算資源とインフラの費用の増加（300%）を大きく上回った、と書いている。</li>
-<li>営業損失：2025年の80.6億ドルから、2026年上半期は6.9億ドルに縮んだ。会社が自社で定義した「調整後の営業利益」（営業損失から、株式報酬、現金を伴わない寄付、Bartz の和解金を除いた非GAAP指標）は、上半期で16億ドルの黒字。前年同期は18億ドルの赤字だった。</li>
-<li>2025年の費用には、著作権侵害の集団訴訟（Bartz）の和解金15億ドルが含まれる。裁判所が2026年7月に承認した。ほかに音楽出版社などからの訴訟が係属している、と書かれている。</li>
-</ul>
-
-<h2>最終損失807億ドルの中身</h2>
-
-<ul>
-<li>最終損失の大半は、「転換社債・デリバティブ負債・SAFE（将来株式の合意）の公正価値の変動」で、2026年上半期は724億ドル。注記は、企業価値が上がったため、これらの評価額が増えたことが主な理由だと説明している。</li>
-<li>つまり、評価額の増加が、費用として計上された形。現金が出ていくものではない。営業損失（6.9億ドル）とは、性質が違う。</li>
-<li>貸借対照表（2026年6月30日）：現金と短期の投資は合わせて1,317億ドル。これまでに調達した資金は累計1,411億ドル。優先株式は1,575億ドルで、株主資本の外に置かれているため、株主資本は1,276億ドルのマイナスになっている。上場時に優先株式は普通株に転換される予定。</li>
-</ul>
-
-<h2>顧客と事業の数字</h2>
-
-<div class="table-wrap">
-<table>
-<caption>年間の売上（直近12か月）が10万ドル以上の顧客の数</caption>
-<thead><tr><th>時点</th><th>顧客の数</th></tr></thead>
-<tbody>
-<tr><td>2023年12月末</td><td>約20社</td></tr>
-<tr><td>2024年12月末</td><td>約200社</td></tr>
-<tr><td>2025年12月末</td><td>約1,500社</td></tr>
-<tr><td>2026年9月末</td><td>11,900社超（うち100万ドル以上が1,900社超、1,000万ドル以上が約250社）</td></tr>
-</tbody>
-</table>
+<figcaption>公開価格は価格帯の上限を超えました。初値は公開価格を約34%上回りましたが、終値は97.17ドルでした。</figcaption>
+</figure>
+<details class="slide-detail"><summary>売り出し・同時の私募・市場の動きを開く</summary>
+<div class="cards"><div class="card"><h4>売り出し</h4><p>当初は980百万株（会社が956,351,354株、既存の株主が23,648,646株）。引受会社の追加枠147百万株も使い切り、1,127百万株（会社が1,103,351,354株）になりました。総額は約935億ドルで、会社が受け取った分は約916億ドルです。</p></div><div class="card"><h4>同時の私募</h4><p>AMD、Broadcom、Google、Micron、Microsoft、NVIDIA、TSMC の7社が、Class N 313,253,007株を、同じ83ドルで買いました（約260億ドル）。売り出しと合わせた総額は約1,195億ドル。私募は、登録の対象外です。</p></div><div class="card"><h4>市場の動き</h4><p>報道によれば、上場日に Nasdaq は2.2%下がりました。報道は、過去最大の IPO と伝えています。評価額は、報道によって数字が違うため、載せていません。</p></div></div>
+</details>
+<h2>売上と赤字の中身（S-1 と修正版）</h2>
+<p class="slide-claim">売上は急増し、最終損失の大半は、転換社債などの評価額の増加という、会計上の項目でした。</p>
+<figure class="viz">
+<p class="viz-title">期間ごとの売上</p>
+<p class="viz-sub">S-1 と修正版（2026年11月2日）より。単位は億ドル。期間の長さが違う点に注意</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="期間ごとの売上。2025年（通年・12か月）は約46、2026年上半期（6か月）は163、2026年7〜9月（3か月）は170。">
+<text class="t-strong" x="20" y="26">2025年（通年・12か月）</text>
+<rect class="bar-old" x="20" y="35" width="162.4" height="22" rx="4"><title>2025年（通年・12か月）：約46</title></rect>
+<text class="t-strong" x="192.4" y="52">約46</text>
+<text class="t-strong" x="20" y="84">2026年上半期（6か月）</text>
+<rect class="bar-old" x="20" y="93" width="575.3" height="22" rx="4"><title>2026年上半期（6か月）：163</title></rect>
+<text class="t-strong" x="605.3" y="110">163</text>
+<text class="t-strong" x="20" y="142">2026年7〜9月（3か月）</text>
+<rect class="bar" x="20" y="151" width="600.0" height="22" rx="4"><title>2026年7〜9月（3か月）：170</title></rect>
+<text class="t-strong" x="630.0" y="168">170</text>
+</svg>
 </div>
-
-<ul>
-<li>既存顧客の拡大：「純収益維持率」は2026年9月30日時点で約900%と書いている。同じ顧客が、1年前の約9倍を使っている計算になる。</li>
-<li>顧客の集中：2026年1〜9月に、売上の10%を超える顧客は1社もない。2025年には、12%を占める顧客が1社あった。直近の四半期では、上位5社を除く顧客からの売上が約79%。</li>
-<li>従業員あたりの売上：直近12か月で660万ドル超（1年前は140万ドル）。売上が約1,200%増えた間に、従業員は約170%の増加だった。</li>
-<li>自社のコード：2026年9月の自社のコードへの貢献の90%超を Claude が書いた。エンジニア1人あたりの1日のコード量は、2024年の通年の45倍超。</li>
-<li>計算資源：AWS の Trainium、Google の TPU、NVIDIA の GPU、AMD の GPU を、独自の仕組みで使い分けている。Claude は AWS、Google Cloud、Azure の3つで使える。</li>
-</ul>
-
-<h2>議決権の仕組み</h2>
-
-<div class="table-wrap">
-<table>
-<caption>S-1 が示した普通株の種類（上場の完了後）</caption>
-<thead><tr><th>種類</th><th>持つ主体</th><th>議決権</th></tr></thead>
-<tbody>
-<tr><td>Class A</td><td>一般の株主（今回の上場の対象）</td><td>1株につき1票</td></tr>
-<tr><td>Class N</td><td>主に戦略的な事業パートナー（同時の私募の買い手など）。公益の基金にも渡される</td><td>なし（法律で必要な場合のみ1票）</td></tr>
-<tr><td>Class T</td><td>長期利益信託（LTBT）</td><td>取締役の過半数を選ぶ・解任する権限</td></tr>
-<tr><td>Class F</td><td>共同創業者7人の有限責任会社（1株）</td><td>議決権全体の50.1%</td></tr>
-</tbody>
-</table>
+<figcaption>2026年7〜9月の1四半期の売上は170億ドルで、上半期（6か月）の163億ドルを上回りました。2025年は通年で約46億ドルでした。</figcaption>
+</figure>
+<details class="slide-detail"><summary>赤字の中身・調整後の営業利益・計算資源の契約を開く</summary>
+<div class="cards"><div class="card"><h4>赤字の中身</h4><p>2026年上半期の最終損失は807億ドルで、724億ドルは、転換社債・デリバティブ負債・SAFE の公正価値の変動です。企業価値の上昇が理由で、現金は出ません。1〜9月の最終損失は1,040億ドル（うち943億ドルが同じ項目）、営業損失は13億ドルです。</p></div><div class="card"><h4>調整後の営業利益</h4><p>1〜9月は41億ドルの黒字（前年同期は31億ドルの赤字）。7〜9月の営業損失は5.67億ドルで、会社は、短期契約の計算資源の費用50億ドルなどを理由に挙げています。自社の定義の非 GAAP 指標です。</p></div><div class="card"><h4>計算資源の契約</h4><p>計算資源などの購入契約とリースの総額は、約8,954億ドル。約4,475億ドルが2030年末までに出ていく見込みです。</p></div></div>
+</details>
+<h2>顧客と、議決権の仕組み</h2>
+<p class="slide-claim">年間10万ドル以上の顧客は1年で約12倍に増え、議決権は、創業者の1株と長期利益信託に集まっています。</p>
+<figure class="viz">
+<p class="viz-title">年間売上10万ドル以上の顧客の数</p>
+<p class="viz-sub">S-1 と修正版より。単位は社</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 138" role="img" aria-label="年間売上10万ドル以上の顧客の数。2025年末は約1,500、2026年（修正版の時点）は11,900超。">
+<text class="t-strong" x="20" y="26">2025年末</text>
+<rect class="bar-old" x="20" y="35" width="75.6" height="22" rx="4"><title>2025年末：約1,500</title></rect>
+<text class="t-strong" x="105.6" y="52">約1,500</text>
+<text class="t-strong" x="20" y="84">2026年（修正版の時点）</text>
+<rect class="bar" x="20" y="93" width="600.0" height="22" rx="4"><title>2026年（修正版の時点）：11,900超</title></rect>
+<text class="t-strong" x="630.0" y="110">11,900超</text>
+</svg>
 </div>
-
+<figcaption>約1,500社から11,900社超へ、約12倍になりました。売上の10%を超える顧客はなく、上位5社で約25%です。</figcaption>
+</figure>
+<figure class="viz">
+<p class="viz-title">議決権の内訳</p>
+<p class="viz-sub">S-1 より。単位は議決権全体の%</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 150" role="img" aria-label="議決権の内訳。Class F（創業者の1株）は50.1%、Class A・Class T ほかは49.9%（差し引き）。">
+<rect class="bar" x="20.0" y="40" width="420.8" height="40"><title>Class F（創業者の1株）：50.1%</title></rect>
+<text class="t-strong" x="230.4" y="108" text-anchor="middle">Class F（創業者の1株）</text>
+<text class="t-small" x="230.4" y="128" text-anchor="middle">50.1%</text>
+<rect class="gray" x="440.8" y="40" width="419.2" height="40"><title>Class A・Class T ほか：49.9%（差し引き）</title></rect>
+<text class="t-strong" x="650.4" y="108" text-anchor="middle">Class A・Class T ほか</text>
+<text class="t-small" x="650.4" y="128" text-anchor="middle">49.9%（差し引き）</text>
+</svg>
+</div>
+<figcaption>共同創業者7人の有限責任会社が持つ Class F の1株が、議決権の50.1%を持ちます。Class T（長期利益信託）は取締役の過半数を選びます。49.9%は本稿の差し引きの値です。</figcaption>
+</figure>
+<details class="slide-detail"><summary>顧客と事業・議決権・公益の基金／リスク要因での AI の危険性の書き方を開く</summary>
+<div class="cards"><div class="card"><h4>顧客と事業</h4><p>年間売上10万ドル以上の顧客は11,900社超（2025年末は約1,500社）。純収益維持率は約900%。売上の10%を超える顧客はなく、上位5社で約25%。2026年9月の自社のコードへの貢献の90%超を、Claude が書きました。</p></div><div class="card"><h4>議決権</h4><p>Class A は1株1票。Class N は議決権なし。Class T は長期利益信託が持ち、取締役の過半数を選びます。Class F は共同創業者7人の有限責任会社の1株で、議決権全体の50.1%。デラウェア州の公益法人です。</p></div><div class="card"><h4>公益の基金</h4><p>完全希薄化後の5%（8億4,684万960株）の Class N を、公益の基金に渡しました。共同創業者は、持ち株の80%を慈善に使うと誓約しています。</p></div></div>
 <ul>
-<li>公益法人：Anthropic はデラウェア州の公益法人（PBC）。取締役は、株主の利益、事業の影響を受ける人々の利益、「高度な AI を責任をもって開発し維持して、人類の長期の利益に資する」という目的を、両立させる義務を負う。</li>
-<li>長期利益信託：利害のない5人の受託者が、AI の安全、国家安全保障、公共政策、社会的事業の専門性をもつ。日々の経営や戦略は決めないが、取締役の過半数を選び、解任できる。</li>
-<li>創業者：上場の直前に Class F の1株を、共同創業者7人の有限責任会社に発行する。この1株が、議決権全体の50.1%を持つ。信託と創業者の有限責任会社は、株主間契約で、取締役の構成と指名について合意する。</li>
-<li>支配会社の扱い：信託が取締役の過半数を選べるため、Nasdaq の規則上の「支配会社」にあたる。ただし、指名とガバナンスの委員会を除いて、この例外は使わない見込みと書いている。</li>
-<li>公益の基金：2026年6月30日の完全希薄化後の株式の5%（8億4,684万960株）の Class N を、100%子会社の基金に渡した。さらに、株価が前のマイルストーンから50%上がるたびに、最大2%の追加を、取締役会の裁量で渡せる枠組みを承認した。共同創業者は、個人の持ち株の80%を慈善に使うと誓約している。</li>
+<li>「十分に高度な AI は、適切な安全策や監督がなければ、人類にとって壊滅的または存亡にかかわるリスクをもたらしうる、という懸念が、社内外から示されている」という趣旨で、会社の断定ではない書き方です。</li>
+<li>自社のモデルが、自社の研究のペースを上げていることを観察し、AI の研究開発が大きく自動化されるほど、リスクは高まると書いています。</li>
 </ul>
-
-<h2>リスク要因での AI の危険性の書き方</h2>
-
-<ul>
-<li>書類には、「十分に高度な AI は、適切な安全策や監督がなければ、人類にとって壊滅的または存亡にかかわるリスクをもたらしうる、という懸念が、社内からも、ほかの研究者、規制当局、政策担当者、業界の関係者からも示されている」という趣旨の記述がある。</li>
-<li>続けて、「自社のモデルが、自社の研究のペースを上げていることを観察している。AI の研究開発が大きく自動化されるほど、これらのリスクは高まる」と書いている。</li>
-<li>別のリスク要因として、報道や世間の議論で「AI が仕事を奪う」「悪用される」「存亡のリスクがある」という見方が繰り返されていて、同社がその焦点のひとつだと述べる。「その懸念が正しいか、自社のモデルに当てはまるかにかかわらず」評判に影響しうる、という書き方をしている。</li>
-<li>エージェント型の AI については、ユーザーに代わって、外部のシステムとやり取りし、コードを実行し、取引を完了するなど、限られた人の監督で自律的に動くことで、害を及ぼすリスクが増えうると説明している。</li>
-<li>米国の複数の州の司法長官が、業界の別の会社の AI の安全性について調査を発表したことにも触れている。</li>
-</ul>
-
-<h2>まだ空欄の項目</h2>
-
-<ul>
-<li>IPO の最終的な価格と、それにもとづく代金の総額（表紙の「1株あたりの価格」「合計」の欄）</li>
-<li>引受会社の手数料の額、株式の引き渡し予定日、目論見書の日付</li>
-<li>（価格帯、株数、年換算の売上は11月10日の修正第2号で、購入契約とリースの総額は11月2日の修正版で埋まりました。上の節を参照）</li>
-</ul>
-
+</details>
 <h2>読むときの注意</h2>
-
 <ul>
-<li>未完成の書類：「予備目論見書」で、SEC の審査の途中。株数や価格など、空欄が埋まる前に内容が変わる可能性がある。修正版（11月2日）と修正第2号（11月10日）が出て、数字が増えた。この記事は、2026年11月13日時点で読める版にもとづく。</li>
-<li>価格帯は見込み：70〜78ドルは、SEC の審査の途中で示された見込みの範囲で、最終的な価格は決まっていない。表の「純額」や、筆者の計算の売り出し全体の金額は、価格帯の中央値や上下端を仮定した数字。</li>
-<li>最終損益は読み方に注意：807億ドルの赤字は、評価額の増加による会計上の項目が大半。営業損失は6.9億ドルで、これは別の数字。</li>
-<li>「調整後」は自社の定義：調整後の営業利益は、会社が定義した非GAAP指標。株式報酬（上半期で22億ドル）などを除くため、通常の会計基準の営業損失（6.9億ドル）とは違う。</li>
-<li>「9割」の範囲：Claude が書いたのは「自社のコードへの貢献」の割合で、2026年9月のもの。業界全体の話でも、人間の確認がないという意味でもない。</li>
-<li>危険性の書き方：リスク要因は、投資家への開示として書く部分。「懸念が示されている」という書き方で、会社自身が断定しているわけではない。</li>
-<li>本稿は筆者の整理であり、投資の助言ではない。</li>
+<li>公開価格と調達額は Anthropic の公式発表で、上場初日の取引は、報道2社（Fox Business、Al Jazeera／Reuters）が一致する範囲です。初値や終値は、その日の数字で、株価の見通しではありません。</li>
+<li>最終目論見書（424B4）の細部（引受手数料の額など）は読んでいません。S-1 の数字は、書類に記載されたもので、再計算や検証はしていません。</li>
+<li>最終損益の赤字は、評価額の増加による会計上の項目が大半です。調整後の営業利益は、自社の定義の非 GAAP 指標です。</li>
+<li>「9割」は自社のコードへの貢献で、2026年9月のもの。業界全体の話ではありません。</li>
+<li>本稿は筆者の整理であり、投資の助言ではありません。この記事をまとめた筆者の道具には、題材の会社（Anthropic）の AI が含まれます。</li>
 </ul>
-
 <h2>用語メモ</h2>
 <dl class="terms">
-<dt>S-1</dt><dd>米国で株式を新規に公開するときに、SEC に提出する登録届出書。会社の事業、財務、リスク、株式の仕組みなどを載せる。</dd>
-<dt>公益法人（PBC）</dt><dd>株主の利益だけでなく、定款で定めた公益の目的も考えて経営することを、法律で求められる会社の形。</dd>
-<dt>長期利益信託（LTBT）</dt><dd>株主としての利害をもたない受託者が、取締役の過半数を選ぶ権限をもつ仕組み。</dd>
-<dt>転換社債・SAFE</dt><dd>将来、株式に換えられる資金調達の方法。会社の評価が上がると、それらの評価額も増え、会計上の費用になる。</dd>
-<dt>純収益維持率</dt><dd>同じ顧客の売上が、基準の時点と比べて、どれだけ増減したかを表す割合。900%は約9倍。</dd>
-<dt>調整後の営業利益</dt><dd>会社が定義した、通常の会計基準にない指標。営業損失から、株式報酬、現金を伴わない寄付、和解金を除いて計算する。</dd>
-<dt>支配会社</dt><dd>取締役を選ぶ議決権の過半数を、特定の主体が握る会社。Nasdaq の統治の規則の一部を免れる。</dd>
+<dt>S-1</dt><dd>米国で株式を新規に公開するときに、SEC に提出する登録届出書。</dd>
+<dt>公益法人（PBC）</dt><dd>株主の利益に加え、定款の公益の目的も考えて経営する会社の形。</dd>
+<dt>長期利益信託（LTBT）</dt><dd>利害のない受託者が、取締役の過半数を選ぶ権限をもつ仕組み。</dd>
+<dt>転換社債・SAFE</dt><dd>将来、株式に換えられる資金調達の方法。</dd>
+<dt>私募</dt><dd>広く募らず、特定の相手に株を売ること。登録の対象外。</dd>
+<dt>引受会社の追加枠</dt><dd>引受会社が、同じ価格で追加の株を買える権利。</dd>
 </dl>
-
 <div class="note">
-<p><strong>この記事について</strong>：2026年11月13日時点の情報です（11月2日の修正版と11月10日の修正第2号を追記）。内容は、Anthropic が SEC に提出した S-1（2026年10月26日付）、修正版 S-1/A（2026年11月2日付）、修正第2号 S-1/A（2026年11月10日付）、Anthropic の公式発表をもとに、独自に整理したものです。</p>
-<p>数字は書類に記載されたもので、再計算や検証はしていません。未完成の書類なので、次の修正版が出たときに見直します。この記事をまとめた筆者の道具には、題材の会社（Anthropic）の AI が含まれます。</p>
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です（10月29日に初回公開、11月に修正版を追記、12月7日に価格決定と上場を追加）。</p>
+<p>内容は、SEC への提出書類（S-1、修正第1・第2号）、Anthropic の公式発表（6月1日、11月18日、完了）、上場初日の報道2本をもとに、独自に整理したものです。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-11-13</span>修正第2号 S-1/A（11月10日）を追記。価格帯70〜78ドル、8億2,500万株、同時の私募260億ドル、年換算の売上約810億ドルなど。題名・要約を更新</li><li><span class="date">2026-11-04</span>修正版 S-1/A（11月2日）を追記。1〜9月の売上332億ドル、営業損益、購入契約の総額約8,954億ドルなど</li><li><span class="date">2026-10-29</span>初回公開（提出の経緯、売上と費用、赤字の内訳、顧客数、ガバナンス、リスク要因の書き方、空欄の項目、読むときの注意）</li></ul>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>公開価格の決定（11月18日。83ドルで、価格帯の70〜78ドルを上回った）、上場（11月19日）、IPO の完了（追加枠を含め1,127百万株、同時の私募260億ドル）、上場初日の取引を追加。表示をスライドモードに改めた</li><li><span class="date">2026-11-13</span>修正第2号 S-1/A（11月10日）を追記。価格帯70〜78ドル、8億2,500万株、同時の私募260億ドル、年換算の売上約810億ドルなど。題名・要約を更新</li><li><span class="date">2026-11-04</span>修正版 S-1/A（11月2日）を追記。1〜9月の売上332億ドル、営業損益、購入契約の総額約8,954億ドルなど</li><li><span class="date">2026-10-29</span>初回公開（提出の経緯、売上と費用、赤字の内訳、顧客数、ガバナンス、リスク要因の書き方、空欄の項目、読むときの注意）</li></ul>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

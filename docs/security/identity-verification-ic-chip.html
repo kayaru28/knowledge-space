@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="2026年10月23日にPayPayが発表した、書類を撮影する本人確認の終了とICチップ読み取りへの統一について、2027年4月1日の犯罪収益移転防止法の施行規則の改正、10月20日に始まったJR東日本のteppayの本人確認とあわせて、各社と警察庁の公式の資料から時系列と表で整理する。">
-<title>本人確認は「書類の画像」から「ICチップの読み取り」へ：PayPay の切り替えと、2027年4月の制度改正、teppay の入口 | Knowledge Space</title>
+<meta name="description" content="本人確認（eKYC）が、書類を撮影する方式から、ICチップを読み取る方式へ移っている。PayPay の切り替え（10月23日）、2027年4月1日の施行規則の改正、teppay の入口に加え、メルカリがスマートフォンのマイナンバーカードによる本人確認を、アカウントの復旧に導入した（12月3日）。">
+<title>本人確認は「書類の画像」から「ICチップの読み取り」へ：PayPay の切り替えと、2027年4月の制度改正、teppay の入口、メルカリのスマホのマイナンバーカード | Knowledge Space</title>
 <link rel="icon" href="data:,">
 <style>
 /* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -244,108 +246,161 @@ main.wrap { padding-top: 32px; }
 <div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
 </header>
 <main class="wrap">
-<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>本人確認は「書類の画像」から「ICチップの読み取り」へ：PayPay の切り替えと、2027年4月の制度改正、teppay の入口</h1><p class="summary">2026年10月23日にPayPayが発表した、書類を撮影する本人確認の終了とICチップ読み取りへの統一について、2027年4月1日の犯罪収益移転防止法の施行規則の改正、10月20日に始まったJR東日本のteppayの本人確認とあわせて、各社と警察庁の公式の資料から時系列と表で整理する。</p><p class="meta">初回公開 2026-10-25 ／ 更新日 2026-10-25</p></header><section class="lede">
+<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>本人確認は「書類の画像」から「ICチップの読み取り」へ：PayPay の切り替えと、2027年4月の制度改正、teppay の入口、メルカリのスマホのマイナンバーカード</h1><p class="summary">本人確認（eKYC）が、書類を撮影する方式から、ICチップを読み取る方式へ移っている。PayPay の切り替え（10月23日）、2027年4月1日の施行規則の改正、teppay の入口に加え、メルカリがスマートフォンのマイナンバーカードによる本人確認を、アカウントの復旧に導入した（12月3日）。</p><p class="meta">初回公開 2026-10-25 ／ 更新日 2026-12-07</p></header><section class="lede">
 <h2>ひとことで言うと</h2>
-<p>2026年10月23日、PayPay は、本人確認（eKYC）で、運転免許証などの書類を撮影して申請する方式を、11月初旬までに終わらせ、<strong>書類のICチップを読み取る方式に統一する</strong>と発表しました。対象は、マイナンバーカード、運転免許証、運転経歴証明書を使う、撮影による申請です。</p>
-<p>理由として PayPay は、サイバー攻撃で、運転免許証の画像を含む個人情報が漏えいする事件が最近起きていて、<strong>本人確認書類の画像が、なりすましなどに悪用されるおそれが高まっている</strong>ことを挙げています。2027年4月1日に予定されている、犯罪収益移転防止法の施行規則の改正に先立つ対応です。</p>
-<p>警察庁は、2027年4月1日から、口座開設などで本人確認を受けるとき、マイナンバーカード等のICチップ情報の読み取り等が必要になると案内しています。10月20日に始まった JR東日本の「teppay」は、本人確認の方法が、はじめからマイナンバーカードに限られています。</p>
+<p>本人確認（eKYC）の方式が、書類を撮影して送る方法から、<strong>ICチップを読み取る方法</strong>へ移っています。PayPay は2026年10月23日に、運転免許証などを撮影する方式を11月初旬までに終え、ICチップの読み取りに統一すると発表しました。2027年4月1日には、犯罪収益移転防止法の施行規則の改正で、口座開設などの本人確認に、マイナンバーカード等のICチップ情報の読み取り等が必要になります。</p>
+<p>12月3日には、メルカリが、<strong>スマートフォンに追加したマイナンバーカード</strong>を使う本人確認を、アカウントとパスキーの復旧に導入しました。物理カードの読み取りも、別のアプリへの移動も要らず、スマートフォンの顔認証や指紋認証だけで確認できます。技術は、Digital Credentials API（DC API）です。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">2027/4/1</p><p class="stat-label">施行規則の改正の施行日（口座開設などでICチップ情報の読み取り等が必要に）</p></div>
-<div class="stat"><p class="stat-value">4,400万<small>人超</small></p><p class="stat-label">PayPay で本人確認（eKYC）を終えた人（2026年9月時点）</p></div>
-<div class="stat"><p class="stat-value">3<small>方式</small></p><p class="stat-label">PayPay に残る、ICチップを読み取る申請の方法（マイナンバーカード2通り、運転免許証）</p></div>
-<div class="stat"><p class="stat-value">30<small>万円</small></p><p class="stat-label">teppay で、マイナンバーカードによる本人確認をした場合の、残高での決済の上限</p></div>
-</div>
-
-<h2>切り替えの流れ</h2>
-
 <figure class="viz">
-<p class="viz-title">teppay の開始から、制度の改正まで</p>
-<p class="viz-sub">PayPay、JR東日本、警察庁の公表より。点と帯の位置は日付に比例</p>
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">PayPay、メルカリ、JR東日本の公式の資料より</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 220" role="img" aria-label="時系列。2026年10月20日にteppayが開始し、本人確認はマイナンバーカードのみ。10月23日にPayPayが、書類の撮影による本人確認の終了を発表。11月初旬にPayPayがICチップの読み取りに統一する予定。2027年4月1日に、犯罪収益移転防止法の施行規則の改正が施行され、口座開設などでICチップ情報の読み取り等が必要になる。">
-<line class="axis" x1="60" y1="110" x2="820" y2="110"/>
-<circle class="dot-old" cx="133.7" cy="110" r="7"><title>10月20日：JR東日本の「teppay」が開始。本人確認は、マイナンバーカード（署名用電子証明書のパスワード）に限られる</title></circle>
-<text class="t-small" x="133.7" y="60" text-anchor="end">teppay が開始</text>
-<text class="t-small" x="133.7" y="76" text-anchor="end">（マイナンバーカードのみ）</text>
-<text class="t-small t-muted" x="133.7" y="136" text-anchor="end">10/20</text>
-
-<circle class="mk-announce" cx="145.3" cy="110" r="7"><title>10月23日：PayPay が、書類を撮影する本人確認の終了と、ICチップの読み取りへの統一を発表</title></circle>
-<text class="t-small" x="145.3" y="176" text-anchor="start">PayPay が撮影方式の終了を発表</text>
-<text class="t-small t-muted" x="145.3" y="154" text-anchor="start">10/23</text>
-
-<rect class="bar-2" x="180.2" y="96" width="34.9" height="28" rx="4"><title>11月初旬：PayPay が、書類を撮影する申請を終了し、ICチップの読み取りに統一する（予定。発表の記載による）</title></rect>
-<text class="t-small" x="180" y="60" text-anchor="start">11月初旬（予定）</text>
-<text class="t-small" x="180" y="76" text-anchor="start">PayPay が ICチップに統一</text>
-
-<circle class="mk-advisory" cx="765.7" cy="110" r="7"><title>2027年4月1日：犯罪収益移転防止法の施行規則の改正が施行。口座開設等の本人確認で、マイナンバーカード等のICチップ情報の読み取り等が必要になる</title></circle>
-<text class="t-small" x="765.7" y="60" text-anchor="middle">施行規則の改正が施行</text>
-<text class="t-small" x="765.7" y="76" text-anchor="middle">（ICチップ情報の読み取り等）</text>
-<text class="t-small t-muted" x="765.7" y="136" text-anchor="middle">2027/4/1</text>
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。4,400万人超：PayPay で本人確認を終えた人（2026年9月時点）。1,500万人：メルカリのパスキーの登録者数（2026年11月に突破）。30万円：teppay で、カードで本人確認した場合の残高の上限。">
+<rect class="box" x="20.0" y="10.0" width="266.6666666666667" height="124" rx="6"><title>4,400万人超</title></rect>
+<text class="t-number" x="36.0" y="46.0">4,400万<tspan class="t-small">人超</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">PayPay で本人確認</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">を終えた人</text>
+<text class="t-small" x="36.0" y="108.0" text-anchor="start">（2026年9月時点）</text>
+<rect class="box" x="306.6666666666667" y="10.0" width="266.6666666666667" height="124" rx="6"><title>1,500万人</title></rect>
+<text class="t-number" x="322.6666666666667" y="46.0">1,500万<tspan class="t-small">人</tspan></text>
+<text class="t-small" x="322.6666666666667" y="72.0" text-anchor="start">メルカリのパスキーの</text>
+<text class="t-small" x="322.6666666666667" y="90.0" text-anchor="start">登録者数</text>
+<text class="t-small" x="322.6666666666667" y="108.0" text-anchor="start">（2026年11月に突破）</text>
+<rect class="box" x="593.3333333333334" y="10.0" width="266.6666666666667" height="124" rx="6"><title>30万円</title></rect>
+<text class="t-number" x="609.3333333333334" y="46.0">30万<tspan class="t-small">円</tspan></text>
+<text class="t-small" x="609.3333333333334" y="72.0" text-anchor="start">teppay で、カードで</text>
+<text class="t-small" x="609.3333333333334" y="90.0" text-anchor="start">本人確認した場合の</text>
+<text class="t-small" x="609.3333333333334" y="108.0" text-anchor="start">残高の上限</text>
 </svg>
 </div>
-<figcaption>事業者は、制度の施行よりおよそ5か月早く、撮影方式を終えます。灰色の点は他社のサービスの開始、黒の点は事業者の発表、紫の帯は事業者の切り替え期間（予定）、黄色の点は制度の施行を表します。</figcaption>
+<figcaption>それぞれ、各社の公式の発表の数字です。</figcaption>
 </figure>
 
-<h3>PayPay の発表</h3>
-<ul>
-<li><strong>時期：</strong>2026年11月初旬までに、書類を撮影して申請する方式を終了し、書類のICチップを読み取る方式に統一します。アプリは 4.28.0 以降が必要です。</li>
-<li><strong>終了する方式：</strong>マイナンバーカード、運転免許証、運転経歴証明書を使う、撮影による申請。</li>
-<li><strong>理由：</strong>運転免許証の画像を含む個人情報の漏えいが、サイバー攻撃で起きていて、本人確認書類の画像が、なりすましなどに悪用されるリスクが高まっているため。2027年4月1日の改正に先立って、本人確認の安全性をさらに高めます。</li>
-<li>在留カードや特別永住者証明書を使う方法は、別の案内で確認するよう、発表に書かれています。</li>
-</ul>
 
-<div class="cards">
-<div class="card"><h3>マイナンバーカード（パスワード）</h3><p>カードを作ったときに決めた6〜16文字の英数字のパスワードを使います。最短2分で完了します。署名用電子証明書の情報を使って確認します。</p></div>
-<div class="card"><h3>マイナンバーカード（顔認証）</h3><p>カードに印字された情報を入力し、顔認証とICチップの読み取りで申請します。署名用電子証明書のパスワードを忘れた場合の方法です。</p></div>
-<div class="card"><h3>運転免許証</h3><p>ICチップを読み取り、ICチップに記録された情報を使って確認します。</p></div>
+<h2>PayPay の切り替えと、2027年4月の制度改正</h2>
+<p class="slide-claim">PayPay は、制度の改正に先立って、書類の撮影による本人確認を終え、ICチップの読み取りに統一します。</p>
+<figure class="viz">
+<p class="viz-title">本人確認の方式をめぐる動き</p>
+<p class="viz-sub">各社と警察庁の公式の資料より。日付に比例</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 334" role="img" aria-label="本人確認の方式をめぐる動き。PayPay：10月23日 切り替えを発表、11月初旬 撮影方式を終了。teppay：10月20日 開始。メルカリ：12月3日 DC API を導入。警察庁：2027年4月1日 改正の施行。">
+<text class="t-strong" x="20" y="55">PayPay</text>
+<line class="axis" x1="150" y1="50" x2="850" y2="50"/>
+<circle class="mk-found" cx="233.1" cy="50" r="7"><title>PayPay 10月23日：切り替えを 発表</title></circle>
+<text class="t-small t-muted" x="223.1" y="36" text-anchor="end">10月23日</text>
+<text class="t-small" x="223.1" y="74" text-anchor="end">切り替えを</text>
+<text class="t-small" x="223.1" y="90" text-anchor="end">発表</text>
+<circle class="mk-found" cx="276.2" cy="50" r="7"><title>PayPay 11月初旬：撮影方式を 終了</title></circle>
+<text class="t-small t-muted" x="276.2" y="36" text-anchor="start">11月初旬</text>
+<text class="t-small" x="276.2" y="74" text-anchor="start">撮影方式を</text>
+<text class="t-small" x="276.2" y="90" text-anchor="start">終了</text>
+<text class="t-strong" x="20" y="131">teppay</text>
+<line class="axis" x1="150" y1="126" x2="850" y2="126"/>
+<circle class="mk-found" cx="223.2" cy="126" r="7"><title>teppay 10月20日：開始</title></circle>
+<text class="t-small t-muted" x="223.2" y="112" text-anchor="middle">10月20日</text>
+<text class="t-small" x="223.2" y="150" text-anchor="middle">開始</text>
+<text class="t-strong" x="20" y="207">メルカリ</text>
+<line class="axis" x1="150" y1="202" x2="850" y2="202"/>
+<circle class="mk-found" cx="369.0" cy="202" r="7"><title>メルカリ 12月3日：DC API を 導入</title></circle>
+<text class="t-small t-muted" x="369.0" y="188" text-anchor="middle">12月3日</text>
+<text class="t-small" x="369.0" y="226" text-anchor="middle">DC API を</text>
+<text class="t-small" x="369.0" y="242" text-anchor="middle">導入</text>
+<text class="t-strong" x="20" y="283">警察庁</text>
+<line class="axis" x1="150" y1="278" x2="850" y2="278"/>
+<circle class="mk-announce" cx="763.6" cy="278" r="7"><title>警察庁 2027年4月1日：改正の施行</title></circle>
+<text class="t-small t-muted" x="753.6" y="264" text-anchor="end">2027年4月1日</text>
+<text class="t-small" x="753.6" y="302" text-anchor="end">改正の施行</text>
+</svg>
 </div>
-
-<h2>制度の側：2027年4月1日の改正</h2>
-<p>警察庁の改正命令（犯罪による収益の移転防止に関する法律施行規則の一部を改正する命令）の施行期日は、2027年（令和9年）4月1日です。警察庁の案内（JAFIC）は、この日から、口座開設等で本人確認を受けるとき、マイナンバーカード等のICチップ情報の読み取り等が必要になるとしています。</p>
-
-<div class="table-wrap">
-<table>
-<caption>警察庁のQ&A（パブリックコメントへの回答。2026年3月6日付）より</caption>
-<thead><tr><th>書類の種類</th><th>例</th><th>確認の方法</th></tr></thead>
-<tbody>
-<tr><td>ICチップ付きの写真付き本人確認書類</td><td>マイナンバーカード、運転免許証、在留カード、特別永住者証明書、旅券</td><td>書類の提示に加えて、ICチップ情報を読み取る</td></tr>
-<tr><td>ICチップのない写真付き本人確認書類</td><td>身体障害者手帳、運転経歴証明書、乗員手帳</td><td>書類の提示に加えて、取引関係文書（転送不要郵便物等）の送付が必要になる</td></tr>
-</tbody>
-</table>
+<figcaption>事業者の対応が、2027年4月1日の制度の施行より先に動いています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>PayPay が終える方式・PayPay に残る方式・2027年4月1日の改正を開く</summary>
+<div class="cards"><div class="card"><h4>PayPay が終える方式</h4><p>マイナンバーカード、運転免許証、運転経歴証明書を使う、撮影による申請。理由として、サイバー攻撃で、運転免許証の画像を含む個人情報が漏えいする事件が起きていて、書類の画像が、なりすましに悪用されるおそれが高まっていることを挙げています。</p></div><div class="card"><h4>PayPay に残る方式</h4><p>マイナンバーカード（署名用電子証明書のパスワード）、マイナンバーカード（顔認証とICチップの読み取り。パスワードを忘れた場合）、運転免許証（ICチップの読み取り）の3つ。アプリは 4.28.0 以降が必要です。</p></div><div class="card"><h4>2027年4月1日の改正</h4><p>警察庁は、この日から、口座開設などで本人確認を受けるとき、マイナンバーカード等のICチップ情報の読み取り等が必要になる、と案内しています。ICチップのない書類（運転経歴証明書など）では、書類の提示に加えて、取引関係文書の送付が必要です。</p></div></div>
+</details>
+<h2>メルカリ：スマートフォンのマイナンバーカードで、アカウントの復旧（12月3日）</h2>
+<p class="slide-claim">メルカリは、DC API を使い、スマートフォンの生体認証だけで、アカウントやパスキーの復旧時の本人確認を行えるようにしました。</p>
+<figure class="viz">
+<p class="viz-title">アカウントを復旧するときの流れ</p>
+<p class="viz-sub">メルカリの利用者向けの案内より（スマートフォンのマイナンバーカード）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 160" role="img" aria-label="アカウントを復旧するときの流れ。復旧を始める（電話番号かメールアドレス）、次に方法を選ぶ（マイナンバーカードを選ぶ）、次に顔か指紋で確認（提示する内容を確かめて認証）、次にパスキー登録（新しいパスキーを登録する）。">
+<defs><marker id="arrow-identity-v-3-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20.0" y="30.0" width="183.0" height="110" rx="6"><title>復旧を始める</title></rect>
+<text class="t-strong" x="111.5" y="60.0" text-anchor="middle">復旧を始める</text>
+<text class="t-small" x="111.5" y="86.0" text-anchor="middle">電話番号か</text>
+<text class="t-small" x="111.5" y="104.0" text-anchor="middle">メールアドレス</text>
+<rect class="box" x="239.0" y="30.0" width="183.0" height="110" rx="6"><title>方法を選ぶ</title></rect>
+<text class="t-strong" x="330.5" y="60.0" text-anchor="middle">方法を選ぶ</text>
+<text class="t-small" x="330.5" y="86.0" text-anchor="middle">マイナンバー</text>
+<text class="t-small" x="330.5" y="104.0" text-anchor="middle">カードを選ぶ</text>
+<rect class="box-key" x="458.0" y="30.0" width="183.0" height="110" rx="6"><title>顔か指紋で確認</title></rect>
+<text class="t-strong" x="549.5" y="60.0" text-anchor="middle">顔か指紋で確認</text>
+<text class="t-small" x="549.5" y="86.0" text-anchor="middle">提示する内容を</text>
+<text class="t-small" x="549.5" y="104.0" text-anchor="middle">確かめて認証</text>
+<rect class="box" x="677.0" y="30.0" width="183.0" height="110" rx="6"><title>パスキー登録</title></rect>
+<text class="t-strong" x="768.5" y="60.0" text-anchor="middle">パスキー登録</text>
+<text class="t-small" x="768.5" y="86.0" text-anchor="middle">新しいパスキーを</text>
+<text class="t-small" x="768.5" y="104.0" text-anchor="middle">登録する</text>
+<line class="arrow" x1="205.0" y1="85.0" x2="235.0" y2="85.0" marker-end="url(#arrow-identity-v-3-0)"/>
+<line class="arrow" x1="424.0" y1="85.0" x2="454.0" y2="85.0" marker-end="url(#arrow-identity-v-3-0)"/>
+<line class="arrow" x1="643.0" y1="85.0" x2="673.0" y2="85.0" marker-end="url(#arrow-identity-v-3-0)"/>
+</svg>
 </div>
-<ul>
-<li>どの確認方法を採るかは、事業者に任されています。法令の書類のすべてに対応する必要はありません。</li>
-<li>新しい規則の施行前に、ICチップ付きの写真付き書類の提示で本人確認をして記録を残している場合は、施行後の取引で、その記録の確認をもって本人確認とすることができます（再度の確認は不要）。</li>
-</ul>
-
+<figcaption>物理カードも、別のアプリへの移動も要りません。メルカリは、マイナンバー（個人番号）は取得しません。</figcaption>
+</figure>
+<details class="slide-detail"><summary>導入の理由・DC API とは・使える人を開く</summary>
+<div class="cards"><div class="card"><h4>導入の理由</h4><p>メルカリは、2023年4月からパスキーを進め、2026年11月に登録者数が1,500万人を超えました。一方、本人になりすましてパスキーを新しく登録・復旧できてしまうと、乗っ取られるおそれがあります。これまでの確認方法は、物理カードの読み取りや、別のアプリへの移動が要り、手間が増えるため、気軽に取り入れにくかった、と説明しています。</p></div><div class="card"><h4>DC API とは</h4><p>スマートフォンに搭載されたデジタルクレデンシャル（マイナンバーカードなど）を、ウェブサイトやアプリに安全に提示するための標準技術です。サービスが必要とする項目だけを提示でき、パスキーと同じく、フィッシングに強い仕組みだと説明しています。メルカリは、マイナンバー（個人番号）は取得しません。</p></div><div class="card"><h4>使える人</h4><p>スマートフォンにマイナンバーカードを追加している人です。追加していない人は、これまでどおり、マイナアプリや、運転免許証などの撮影で、本人確認ができます。</p></div></div>
+</details>
 <h2>teppay の入口</h2>
-<p>JR東日本の新しいコード決済サービス「teppay」は、2026年10月20日の11時以降に順次始まりました。モバイルSuicaのアプリで使え、2027年春には、モバイルPASMOでも始まる予定です。</p>
-<ul>
-<li>本人確認は、<strong>マイナンバーカードと、署名用電子証明書のパスワード（6〜16桁の英数字）</strong>が必要です。モバイルSuicaのアプリに登録された、氏名（カナ）、生年月日、郵便番号と照合します。</li>
-<li>マイナンバーカード以外の書類では、本人確認ができません。ウォレットアプリに登録したカードでは確認できず、カードタイプが必要です。電子証明書を読み取れる NFC 対応のスマートフォンが必要です。</li>
-<li>本人確認をすると、銀行口座からのチャージ、teppay JCBプリカの発行、残高の上限の引き上げなどができます。JR東日本は、マイナンバーカードによる本人確認をすると、teppay 残高で最大30万円の決済ができるとしています。</li>
-</ul>
-
-<div class="note">
-<p><strong>筆者の整理</strong>：書類の画像は、漏れると、なりすましに使えます。別のまとめ（国内の情報漏えい）では、タイムズカーが、本人確認書類の画像を会員期間中と退会後7年間保管していて、約146万件に外部送信の痕跡がありました。PayPay は、特定の事件の名前を挙げていません。2つを結びつけているのは筆者です。事業者の対応が、制度の施行より先に動いているのも特徴です。ICチップの読み取りには、利用者の側にも条件があります（対応のカードや端末、パスワード）。PayPay は、パスワードを忘れた場合の別の方法を用意していますが、teppay は、マイナンバーカードのみで、ほかの書類の代わりの手段はありません。ほかの事業者の撮影方式がいつまで残るかは、この記事では確認していません。</p>
+<p class="slide-claim">JR東日本の teppay は、本人確認の方法が、はじめからマイナンバーカード（署名用電子証明書のパスワード）に限られています。</p>
+<figure class="viz">
+<p class="viz-title">teppay の本人確認で使えるものと、使えないもの</p>
+<p class="viz-sub">JR東日本の案内より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="teppay の本人確認で使えるものと、使えないもの。使える：カードタイプの、マイナンバーカード、＋6〜16桁のパスワード。使えない：ウォレットに登録した、マイナンバーカード、ほかの本人確認書類。">
+<rect class="box-key" x="20.0" y="20.0" width="408.0" height="156" rx="6"><title>使える</title></rect>
+<text class="t-number" x="224.0" y="54.0" text-anchor="middle">使える</text>
+<text class="t-small" x="38.0" y="110.0" text-anchor="start">カードタイプの</text>
+<text class="t-small" x="38.0" y="134.0" text-anchor="start">マイナンバーカード</text>
+<text class="t-small" x="38.0" y="158.0" text-anchor="start">＋6〜16桁のパスワード</text>
+<rect class="box" x="452.0" y="20.0" width="408.0" height="156" rx="6"><title>使えない</title></rect>
+<text class="t-number" x="656.0" y="54.0" text-anchor="middle">使えない</text>
+<text class="t-small" x="470.0" y="110.0" text-anchor="start">ウォレットに登録した</text>
+<text class="t-small" x="470.0" y="134.0" text-anchor="start">マイナンバーカード</text>
+<text class="t-small" x="470.0" y="158.0" text-anchor="start">ほかの本人確認書類</text>
+</svg>
 </div>
-
+<figcaption>本人確認は、カードタイプのマイナンバーカードと、署名用電子証明書のパスワードに限られます。</figcaption>
+</figure>
+<details class="slide-detail"><summary>補足の3項目を開く</summary>
+<ul>
+<li>teppay は、2026年10月20日以降、順次開始。モバイルSuicaのアプリで使える。2027年春には、モバイルPASMOでも開始する予定。</li>
+<li>本人確認には、マイナンバーカードと、カードを作ったときに登録した6〜16桁の英数字のパスワードが必要。ほかの書類では確認できない。ウォレットアプリに登録したマイナンバーカードでは確認できず、カードタイプが必要。電子証明書を読み取れる NFC 対応のスマートフォンが必要。</li>
+<li>本人確認をすると、銀行口座からのチャージ、プリカの発行、残高の上限の引き上げ、自治体からの給付金の受け取りなどができる。JR東日本は、マイナンバーカードによる本人確認で、残高で最大30万円の決済ができるとしている。</li>
+</ul>
+</details>
+<h2>読むときの注意</h2>
+<ul>
+<li>PayPay の発表は、英語版のプレスリリースで確認しました。日本語版は確認できていません。</li>
+<li>メルカリの導入は、アカウントとパスキーの復旧時が最初で、ほかの場面への広がりは、同社が今後としているだけです。対応する端末や、利用の必須性は、公式の資料には書かれていません。</li>
+<li>FIDO アライアンスの発表では、提供の開始日が12月1日とされる、との情報がありましたが、メルカリの公式の資料は12月3日の発表です。本稿は、メルカリの公式の資料に従います。</li>
+<li>画像を撮影する方法が、いつまで残るかは、事業者によって違います。PayPay は11月初旬までで、ほかの事業者の状況は確認していません。</li>
+<li>書類の画像と漏えいの関係（国内の情報漏えいのまとめ）を結びつけているのは筆者で、PayPay は、特定の事件の名前を挙げていません。</li>
+</ul>
 <h2>用語メモ</h2>
 <dl class="terms">
 <dt>eKYC</dt><dd>オンラインで完結する本人確認。</dd>
-<dt>ICチップ</dt><dd>マイナンバーカードや運転免許証などに内蔵された、情報を記録した小さな部品。専用の読み取りで、中の情報を取り出す。</dd>
-<dt>署名用電子証明書</dt><dd>マイナンバーカードに入っている、ネット上で本人であることを示す証明書。使うときにパスワード（6〜16桁の英数字）が要る。</dd>
-<dt>犯罪収益移転防止法</dt><dd>金融機関などの事業者に、取引のときの本人確認を義務づけた法律。施行規則で、確認の方法が定められている。</dd>
-<dt>JAFIC</dt><dd>警察庁が運営する、犯罪収益に関する情報を扱う窓口（Japan Financial Intelligence Center）。法令の改正の案内も掲載している。</dd>
-<dt>取引関係文書</dt><dd>本人確認のために、事業者が顧客の住所あてに送る書類。転送不要の郵便で送られる方法がある。</dd>
+<dt>署名用電子証明書</dt><dd>マイナンバーカードのICチップに入った、本人であることを電子的に示す証明書。パスワードで使う。</dd>
+<dt>Digital Credentials API（DC API）</dt><dd>スマートフォンのデジタルな身分証を、ウェブサイトやアプリに安全に提示するための標準技術。</dd>
+<dt>パスキー</dt><dd>パスワードの代わりに、顔や指紋などで認証する、フィッシングに強い方式。</dd>
+<dt>NFC</dt><dd>カードをスマートフォンにかざして読み取る、近距離の無線通信。</dd>
 </dl>
-
 <div class="note">
-<p><strong>この記事について</strong>：2026年10月25日時点の情報です。PayPay の発表は、英語版を確認しました（日本語版は未確認）。「11月初旬」は発表の記載による予定で、変更される可能性があります。内容は、PayPay、JR東日本、警察庁の公式の資料をもとに、独自に整理したものです。この記事をまとめた筆者の道具には Anthropic の AI が含まれます。</p>
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です（10月25日に初回公開、12月7日にメルカリの DC API の導入を追加）。</p>
+<p>内容は、PayPay、JR東日本、teppay、警察庁、メルカリの公式の資料をもとに、独自に整理したものです。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-10-25</span>初回公開（PayPayの切り替え、2027年4月の施行規則の改正、teppayの本人確認）</li></ul>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>メルカリが、Digital Credentials API を使い、スマートフォンのマイナンバーカードによる本人確認を、アカウントとパスキーの復旧に導入した件（12月3日）を追加。表示をスライドモードに改めた</li><li><span class="date">2026-12-07</span>メルカリが、Digital Credentials API を使い、スマートフォンのマイナンバーカードによる本人確認を、アカウントとパスキーの復旧に導入した件（12月3日）を追加。表示をスライドモードに改めた</li><li><span class="date">2026-10-25</span>初回公開（PayPayの切り替え、2027年4月の施行規則の改正、teppayの本人確認）</li></ul>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

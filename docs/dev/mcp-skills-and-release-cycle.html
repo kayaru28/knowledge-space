@@ -73,7 +73,6 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
 .summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
 .meta { margin: 0; color: var(--muted); font-size: 13px; }
 p, li { max-width: 44rem; }
@@ -88,12 +87,6 @@ li { margin: 4px 0; }
 }
 .lede h2 { margin: 0 0 8px; font-size: 17px; }
 .lede p { margin: 8px 0 0; }
-
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
-.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.stat-value small { font-size: 14px; font-weight: 600; }
-.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
 
 figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
 .viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
@@ -128,12 +121,6 @@ th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
 td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
-.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
-.card h3 { margin: 0 0 6px; font-size: 16px; }
-.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
-.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
-.card ul { padding-left: 1.2em; }
 .tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
 .note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
 .note p { margin: 4px 0; }
@@ -237,6 +224,21 @@ main.wrap { padding-top: 32px; }
 .index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
 .history.recent li { margin: 10px 0; }
 
+/* つなぎ: 数字のカード（.stats）と箱（.cards）。Skill は、カードも図として SVG で描く決まりに変え、
+   viz_parts.css からこのスタイルを消した。まだ描き替えていないまとめの見た目を保つために、旧い規則を残す。
+   すべてのまとめを SVG の図に描き替えたら、この節を消す */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+
 </style>
 </head>
 <body>
@@ -250,11 +252,30 @@ main.wrap { padding-top: 32px; }
 <p>あわせて MCP の仕様は、<strong>3月と9月の最終火曜日</strong>に年2回出す形に決まりました。次の版は<strong>2027年3月30日</strong>を目指しています。既存のクライアントやサーバーは、この周期の発表のために変える必要はない、と書かれています。</p>
 </section>
 
-<div class="stats">
-<div class="stat"><p class="stat-value">2<small>回/年</small></p><p class="stat-label">仕様を出す回数（3月と9月の最終火曜日）</p></div>
-<div class="stat"><p class="stat-value">3<small>つ</small></p><p class="stat-label">Skills 拡張が定める操作（skills/list、skills/get、resources/directory/read）。最後は任意</p></div>
-<div class="stat"><p class="stat-value">2027<small>年3月30日</small></p><p class="stat-label">次の仕様の目標の日（2027-03-30）</p></div>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">MCP ブログと Skills 拡張の文書より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。2回/年：仕様を出す回数（3月と9月の最終火曜日）。3つ：Skills 拡張が定める操作（最後の1つは任意）。2027年3月30日：次の仕様の目標の日。">
+<rect class="box" x="20.0" y="10.0" width="266.6666666666667" height="124" rx="6"><title>2回/年</title></rect>
+<text class="t-number" x="36.0" y="46.0">2<tspan class="t-small">回/年</tspan></text>
+<text class="t-small" x="36.0" y="72.0" text-anchor="start">仕様を出す回数</text>
+<text class="t-small" x="36.0" y="90.0" text-anchor="start">（3月と9月の</text>
+<text class="t-small" x="36.0" y="108.0" text-anchor="start">最終火曜日）</text>
+<rect class="box" x="306.6666666666667" y="10.0" width="266.6666666666667" height="124" rx="6"><title>3つ</title></rect>
+<text class="t-number" x="322.6666666666667" y="46.0">3<tspan class="t-small">つ</tspan></text>
+<text class="t-small" x="322.6666666666667" y="72.0" text-anchor="start">Skills 拡張が定める</text>
+<text class="t-small" x="322.6666666666667" y="90.0" text-anchor="start">操作（最後の1つは</text>
+<text class="t-small" x="322.6666666666667" y="108.0" text-anchor="start">任意）</text>
+<rect class="box" x="593.3333333333334" y="10.0" width="266.6666666666667" height="124" rx="6"><title>2027年3月30日</title></rect>
+<text class="t-number" x="609.3333333333334" y="46.0">2027<tspan class="t-small">年3月30日</tspan></text>
+<text class="t-small" x="609.3333333333334" y="72.0" text-anchor="start">次の仕様の</text>
+<text class="t-small" x="609.3333333333334" y="90.0" text-anchor="start">目標の日</text>
+</svg>
 </div>
+<figcaption>仕様は年2回、3月と9月の最終火曜日に出ます。次は2027年3月30日です。</figcaption>
+</figure>
+
 
 <h2>Skills 拡張：サーバーが使い方のスキルを渡す</h2>
 <p class="slide-claim">スキルを、MCP の既存の「リソース」の仕組みに載せて渡し、一覧と取得の方法だけを新しく決めています。</p>
@@ -262,37 +283,33 @@ main.wrap { padding-top: 32px; }
 <p class="viz-title">スキルを読み込むまでの流れ</p>
 <p class="viz-sub">SEP-2640 と Skills 拡張の概要より</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 200" role="img" aria-label="スキルを読み込むまでの流れ。一覧、次に取得、次に読む、次に読み込み。">
-<defs><marker id="arrow-mcp-skills-and-rel-f1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
-<rect class="box" x="20" y="40" width="192" height="120" rx="6"><title>一覧：skills/list で 利用できる スキルを知る</title></rect>
-<text class="t-strong" x="116.0" y="68" text-anchor="middle">一覧</text>
-<text class="t-small" x="116.0" y="94" text-anchor="middle">skills/list で</text>
-<text class="t-small" x="116.0" y="112" text-anchor="middle">利用できる</text>
-<text class="t-small" x="116.0" y="130" text-anchor="middle">スキルを知る</text>
-<line class="arrow" x1="214" y1="100" x2="232" y2="100" marker-end="url(#arrow-mcp-skills-and-rel-f1)"/>
-<rect class="box" x="236" y="40" width="192" height="120" rx="6"><title>取得：skills/get で 1件の情報を URI で得る</title></rect>
-<text class="t-strong" x="332.0" y="68" text-anchor="middle">取得</text>
-<text class="t-small" x="332.0" y="94" text-anchor="middle">skills/get で</text>
-<text class="t-small" x="332.0" y="112" text-anchor="middle">1件の情報を</text>
-<text class="t-small" x="332.0" y="130" text-anchor="middle">URI で得る</text>
-<line class="arrow" x1="430" y1="100" x2="448" y2="100" marker-end="url(#arrow-mcp-skills-and-rel-f1)"/>
-<rect class="box" x="452" y="40" width="192" height="120" rx="6"><title>読む：resources/read で SKILL.md と 付属ファイル</title></rect>
-<text class="t-strong" x="548.0" y="68" text-anchor="middle">読む</text>
-<text class="t-small" x="548.0" y="94" text-anchor="middle">resources/read で</text>
-<text class="t-small" x="548.0" y="112" text-anchor="middle">SKILL.md と</text>
-<text class="t-small" x="548.0" y="130" text-anchor="middle">付属ファイル</text>
-<line class="arrow" x1="646" y1="100" x2="664" y2="100" marker-end="url(#arrow-mcp-skills-and-rel-f1)"/>
-<rect class="box-key" x="668" y="40" width="192" height="120" rx="6"><title>読み込み：ホストが内容を 確かめ、承認を 得て文脈へ</title></rect>
-<text class="t-strong" x="764.0" y="68" text-anchor="middle">読み込み</text>
-<text class="t-small" x="764.0" y="94" text-anchor="middle">ホストが内容を</text>
-<text class="t-small" x="764.0" y="112" text-anchor="middle">確かめ、承認を</text>
-<text class="t-small" x="764.0" y="130" text-anchor="middle">得て文脈へ</text>
+<svg class="viz-wide" viewBox="0 0 880 170" role="img" aria-label="スキルを読み込むまでの流れ。一覧（skills/list で使えるスキルを知る）、次に取得（skills/get で1件の情報を URI で）、次に読む（resources/read でSKILL.md と付属）、次に読み込み（ホストが確かめ、承認を得て文脈へ）。">
+<defs><marker id="arrow-mcp-skills-2-0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20.0" y="30.0" width="183.0" height="120" rx="6"><title>一覧</title></rect>
+<text class="t-strong" x="111.5" y="60.0" text-anchor="middle">一覧</text>
+<text class="t-small" x="111.5" y="86.0" text-anchor="middle">skills/list で</text>
+<text class="t-small" x="111.5" y="104.0" text-anchor="middle">使えるスキルを知る</text>
+<rect class="box" x="239.0" y="30.0" width="183.0" height="120" rx="6"><title>取得</title></rect>
+<text class="t-strong" x="330.5" y="60.0" text-anchor="middle">取得</text>
+<text class="t-small" x="330.5" y="86.0" text-anchor="middle">skills/get で</text>
+<text class="t-small" x="330.5" y="104.0" text-anchor="middle">1件の情報を URI で</text>
+<rect class="box" x="458.0" y="30.0" width="183.0" height="120" rx="6"><title>読む</title></rect>
+<text class="t-strong" x="549.5" y="60.0" text-anchor="middle">読む</text>
+<text class="t-small" x="549.5" y="86.0" text-anchor="middle">resources/read で</text>
+<text class="t-small" x="549.5" y="104.0" text-anchor="middle">SKILL.md と付属</text>
+<rect class="box-key" x="677.0" y="30.0" width="183.0" height="120" rx="6"><title>読み込み</title></rect>
+<text class="t-strong" x="768.5" y="60.0" text-anchor="middle">読み込み</text>
+<text class="t-small" x="768.5" y="86.0" text-anchor="middle">ホストが確かめ、</text>
+<text class="t-small" x="768.5" y="104.0" text-anchor="middle">承認を得て文脈へ</text>
+<line class="arrow" x1="205.0" y1="90.0" x2="235.0" y2="90.0" marker-end="url(#arrow-mcp-skills-2-0)"/>
+<line class="arrow" x1="424.0" y1="90.0" x2="454.0" y2="90.0" marker-end="url(#arrow-mcp-skills-2-0)"/>
+<line class="arrow" x1="643.0" y1="90.0" x2="673.0" y2="90.0" marker-end="url(#arrow-mcp-skills-2-0)"/>
 </svg>
 </div>
-<figcaption>SKILL.md を読んだだけでは、スキルは有効になりません。ホストの読み込みの経路で内容を確かめ、必要なら利用者の承認を得てから、モデルの文脈に入れます。</figcaption>
+<figcaption>SKILL.md を読んだだけでは、スキルは有効になりません。ホストが内容を確かめ、必要なら利用者の承認を得てから、モデルの文脈に入れます。</figcaption>
 </figure>
+<details class="slide-detail"><summary>何を渡すか・なぜ必要か・一覧の中身・拡張の宣言／安全に関する決まり（3項目）と、今の対応の状況を開く</summary>
 <div class="cards"><div class="card"><h4>何を渡すか</h4><p>スキルは、SKILL.md を持つディレクトリです。SKILL.md は YAML の先頭情報（name と description は必須）を持ち、参照資料やスクリプトなどを付けられます。形式そのものは、既存の Agent Skills の仕様に任せています。</p></div><div class="card"><h4>なぜ必要か</h4><p>サーバーと、その使い方を教えるスキルが、別々に配布・管理されていた問題を挙げています。サーバーの説明（instructions）は、実際には大きさに限りがあり、875行のスキルは収まらない例として書かれています。</p></div><div class="card"><h4>一覧の中身</h4><p>skills/list は、各スキルの URI、先頭情報、すべてのファイルの URI・SHA-256 のダイジェスト・サイズを返します。結果には、新鮮さを表す ttlMs と cacheScope も付きます。</p></div><div class="card"><h4>拡張の宣言</h4><p>対応するサーバーは、resources と、io.modelcontextprotocol/skills の拡張の両方を宣言する必要があります。宣言を見てから、クライアントが skills/list と skills/get を送ります。</p></div></div>
-<details class="slide-detail"><summary>安全に関する決まり（3項目）と、今の対応の状況を開く</summary>
 <ul>
 <li>スキルの識別は、サーバーの識別と URI の組で行い、名前は一意と限りません。ホストは、登録・承認・キャッシュで、両方を保持しなければなりません（MUST）。</li>
 <li>ホストは、URI の形式（skill:// など）だけで、リソースをスキルだと判断してはなりません（MUST NOT）。</li>
@@ -304,31 +321,29 @@ main.wrap { padding-top: 32px; }
 <p class="slide-claim">仕様の公開を、3月と9月の最終火曜日の年2回にそろえ、間に合わない提案は次の版に回します。</p>
 <figure class="viz">
 <p class="viz-title">1回のリリースに向けた予定（リリース日からの逆算）</p>
-<p class="viz-sub">MCP ブログ（2026年11月11日付）より</p>
+<p class="viz-sub">MCP ブログ（2026年11月11日付）より。月数に比例</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="1回のリリースに向けた予定（リリース日からの逆算）。8か月前：計画を始める（要望と依存の確認）。6か月前：コアメンテナーのレビューを始める。2か月半前：ソフトフリーズ（取り込む提案は Final にして反映）。リリース日：仕様を公開（次は2027年3月30日）。">
-<line class="axis" x1="40" y1="105" x2="840" y2="105"/>
-<circle class="mk-found" cx="70.0" cy="105" r="7"><title>8か月前：計画を始める（要望と依存の確認）</title></circle>
-<text class="t-small" x="70.0" y="62" text-anchor="middle">計画を始める（要</text>
-<text class="t-small" x="70.0" y="78" text-anchor="middle">望と依存の確認）</text>
-<text class="t-small t-muted" x="70.0" y="130" text-anchor="middle">8か月前</text>
-<circle class="mk-found" cx="316.7" cy="105" r="7"><title>6か月前：コアメンテナーのレビューを始める</title></circle>
-<text class="t-small" x="316.7" y="152" text-anchor="middle">コアメンテナーの</text>
-<text class="t-small" x="316.7" y="168" text-anchor="middle">レビューを始める</text>
-<text class="t-small t-muted" x="316.7" y="128" text-anchor="middle">6か月前</text>
-<circle class="mk-found" cx="563.3" cy="105" r="7"><title>2か月半前：ソフトフリーズ（取り込む提案は Final にして反映）</title></circle>
-<text class="t-small" x="563.3" y="62" text-anchor="middle">ソフトフリーズ（取り込む提</text>
-<text class="t-small" x="563.3" y="78" text-anchor="middle">案は Final にして反映）</text>
-<text class="t-small t-muted" x="563.3" y="130" text-anchor="middle">2か月半前</text>
-<circle class="mk-found" cx="810.0" cy="105" r="7"><title>リリース日：仕様を公開（次は2027年3月30日）</title></circle>
-<text class="t-small" x="810.0" y="152" text-anchor="middle">仕様を公開（次は</text>
-<text class="t-small" x="810.0" y="168" text-anchor="middle">2027年3月30日）</text>
-<text class="t-small t-muted" x="810.0" y="128" text-anchor="middle">リリース日</text>
+<svg class="viz-wide" viewBox="0 0 880 220" role="img" aria-label="1回のリリースに向けた予定（リリース日からの逆算）。8か月前、計画を始める。6か月前、コアメンテナーのレビュー。2か月半前、ソフトフリーズ。リリース日、仕様を公開（次は2027-03-30）。">
+<line class="axis" x1="40" y1="120" x2="840" y2="120"/>
+<circle class="mk-found" cx="128.9" cy="120" r="7"><title>8か月前：計画を始める</title></circle>
+<text class="t-small t-muted" x="128.9" y="81" text-anchor="middle">8か月前</text>
+<text class="t-small" x="128.9" y="98" text-anchor="middle">計画を始める</text>
+<circle class="mk-found" cx="284.4" cy="120" r="7"><title>6か月前：コアメンテナーのレビュー</title></circle>
+<text class="t-small t-muted" x="284.4" y="152" text-anchor="middle">6か月前</text>
+<text class="t-small" x="284.4" y="169" text-anchor="middle">コアメンテナーのレビュー</text>
+<circle class="mk-found" cx="556.7" cy="120" r="7"><title>2か月半前：ソフトフリーズ</title></circle>
+<text class="t-small t-muted" x="556.7" y="81" text-anchor="middle">2か月半前</text>
+<text class="t-small" x="556.7" y="98" text-anchor="middle">ソフトフリーズ</text>
+<circle class="mk-announce" cx="751.1" cy="120" r="7"><title>リリース日：仕様を公開（次は2027-03-30）</title></circle>
+<text class="t-small t-muted" x="751.1" y="152" text-anchor="middle">リリース日</text>
+<text class="t-small" x="751.1" y="169" text-anchor="middle">仕様を公開（次は2027-03-30）</text>
 </svg>
 </div>
-<figcaption>計画は8か月前に始まり、次の版の計画は、現在の版の最後の2か月と重なります。</figcaption>
+<figcaption>計画は8か月前に始まり、次の版の計画は、今の版の最後の2か月と重なります。準備ができていない提案は、次の版に回ります。</figcaption>
 </figure>
+<details class="slide-detail"><summary>日程の決まり・遅れの扱い・リリースマネージャー・影響を開く</summary>
 <div class="cards"><div class="card"><h4>日程の決まり</h4><p>公開は、原則、3月と9月の最終火曜日です。各リリース日の横に、提案の期限と SDK のベータの日を示すと書いています。次の版は2027年3月30日で、MCP のバージョンは「2027-03-30」の形です。</p></div><div class="card"><h4>遅れの扱い</h4><p>準備ができていない提案は、全体を遅らせず、後のリリースに回ります。SDK が遅れた場合も、仕様の公開の日は動かさず、その差を記録する、と書いています。</p></div><div class="card"><h4>リリースマネージャー</h4><p>提案の著者や SDK のメンテナーの作業を見渡す役割を、正式に置きました。Luca Chang 氏が、すでにいる2人に加わります。</p></div><div class="card"><h4>影響</h4><p>準備の仕方が変わるだけで、MCP のメッセージやバージョンの交渉は変わらず、既存のクライアントやサーバーで変える点はない、と書いています。バージョンは、これからも日付で表します。</p></div></div>
+</details>
 <h2>読むときの注意</h2>
 <ul>
 <li>Skills 拡張の細部（メッセージの形式）は、公式の資料の一部を読んだ範囲です。全体の仕様は読んでいません。</li>
