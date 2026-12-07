@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Anthropic の暗号解析の研究（7月）、米国家サイバー長官室・NSA・CISA の共同声明（12月2日）、Cloudflare の全面移行の前倒し（12月3日）を、原本から整理する。何が書かれ、何が書かれていないかを分けて示す。">
+<title>AI で暗号が破られる？：米政府は「差し迫った脅威ではない」としつつ、耐量子暗号への移行を急がせた | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>AI で暗号が破られる？：米政府は「差し迫った脅威ではない」としつつ、耐量子暗号への移行を急がせた</h1><p class="summary">Anthropic の暗号解析の研究（7月）、米国家サイバー長官室・NSA・CISA の共同声明（12月2日）、Cloudflare の全面移行の前倒し（12月3日）を、原本から整理する。何が書かれ、何が書かれていないかを分けて示す。</p><p class="meta">初回公開 2026-12-07 ／ 更新日 2026-12-07</p></header><section class="lede">
+<h2>ひとことで言うと</h2>
+<p>米国家サイバー長官室（ONCD）、NSA、CISA は12月2日の共同声明で、<strong>米国の AI 企業が「一部の暗号の安全性に影響する発見」を公表した</strong>と述べました。同時に、現時点の評価は「<strong>差し迫った広範な脅威ではない</strong>」で、官民で「速やかに」基盤を更新する必要がある、と書いています。</p>
+<p>声明は、企業名も、発見の中身も、影響を受ける暗号の名前も書いていません。具体的な研究は、Anthropic が7月に公表した2件（耐量子の署名方式 HAWK への攻撃と、縮約版 AES への攻撃）が読めます。どちらも、<strong>実際のシステムを変える必要はない</strong>と Anthropic は書いています。12月3日には Cloudflare が、全面的な耐量子化を2029年から<strong>2027年に前倒し</strong>しました。</p>
+</section>
+
+<div class="stats">
+<div class="stat"><p class="stat-value">2<small>年</small></p><p class="stat-label">Cloudflare が全面的な耐量子化を前倒しした年数（2029年から2027年へ）</p></div>
+<div class="stat"><p class="stat-value">73<small>%</small></p><p class="stat-label">Cloudflare への、人が使うブラウザの接続のうち、すでに耐量子の暗号化を使っている割合</p></div>
+<div class="stat"><p class="stat-value">200〜800<small>倍</small></p><p class="stat-label">Anthropic が示した、縮約版 AES（10回のうち7回）への攻撃の、従来の最良の攻撃に対する速さ</p></div>
+</div>
+
+<h2>経過</h2>
+<p class="slide-claim">6月の大統領令から、7月の Anthropic の研究、12月2日の共同声明、3日の Cloudflare の前倒しへと、半年ほどで動きました。</p>
+<figure class="viz">
+<p class="viz-title">暗号をめぐる動き（2026年）</p>
+<p class="viz-sub">共同声明、Anthropic の記事、Cloudflare の記事より。間隔は等間隔</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="暗号をめぐる動き（2026年）。6月：大統領令 14412 に署名。7月：Anthropic が HAWK と AES への攻撃を公表。12月2日：ONCD・NSA・CISA の共同声明。12月3日：Cloudflare が全面移行を2027年に前倒し。">
+<line class="axis" x1="40" y1="105" x2="840" y2="105"/>
+<circle class="mk-found" cx="70.0" cy="105" r="7"><title>6月：大統領令 14412 に署名</title></circle>
+<text class="t-small" x="70.0" y="78" text-anchor="middle">大統領令 14412 に署名</text>
+<text class="t-small t-muted" x="70.0" y="130" text-anchor="middle">6月</text>
+<circle class="mk-found" cx="316.7" cy="105" r="7"><title>7月：Anthropic が HAWK と AES への攻撃を公表</title></circle>
+<text class="t-small" x="316.7" y="152" text-anchor="middle">Anthropic が HAWK と AES</text>
+<text class="t-small" x="316.7" y="168" text-anchor="middle">への攻撃を公表</text>
+<text class="t-small t-muted" x="316.7" y="128" text-anchor="middle">7月</text>
+<circle class="mk-announce" cx="563.3" cy="105" r="7"><title>12月2日：ONCD・NSA・CISA の共同声明</title></circle>
+<text class="t-small" x="563.3" y="78" text-anchor="middle">ONCD・NSA・CISA の共同声明</text>
+<text class="t-small t-muted" x="563.3" y="130" text-anchor="middle">12月2日</text>
+<circle class="mk-found" cx="810.0" cy="105" r="7"><title>12月3日：Cloudflare が全面移行を2027年に前倒し</title></circle>
+<text class="t-small" x="810.0" y="152" text-anchor="middle">Cloudflare が全面移</text>
+<text class="t-small" x="810.0" y="168" text-anchor="middle">行を2027年に前倒し</text>
+<text class="t-small t-muted" x="810.0" y="128" text-anchor="middle">12月3日</text>
+</svg>
+</div>
+<figcaption>声明は、6月の大統領令 14412 の延長にあると書き、AI の能力の進展を理由に、移行をさらに加速したと述べています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>声明が書いている経緯と、日付の注意（3項目）を開く</summary>
+<ul>
+<li>声明は、6月に大統領が署名した大統領令 14412「Securing the Nation Against Advanced Cryptographic Attacks」が、耐量子暗号への準備を加速するためのものだと書いています。</li>
+<li>声明は、AI の能力が進んだことを受けて、政権がこの取り組みを「政府全体と産業全体」の枠組みでさらに加速した、と述べています。</li>
+<li>Anthropic の記事の日付は、記事に「7月29日に所属の記載を更新した」という注記があるため、7月の公表と読めます。正確な公表日は、記事のページには書かれていません。</li>
+</ul>
+</details>
+<h2>米政府の共同声明（12月2日）</h2>
+<p class="slide-claim">声明は、AI の数学の成果が暗号に実際の意味を持つと認めつつ、今は広範な脅威ではない、と評価しています。</p>
+<figure class="viz">
+<p class="viz-title">声明に書いてあることと、書いていないこと</p>
+<p class="viz-sub">共同声明の本文（2ページ）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 200" role="img" aria-label="声明に書いてあることと、書いていないこと。書いてあること：未解決の数学の問題を解く力が、暗号に実際の意味を持つ 現時点では、差し迫った広範な脅威ではない、書いてあること（方針）：官民で速やかに基盤を更新する AI 開発者、クラウド、半導体、重要インフラが連携する、書いていないこと：企業名、発見の中身 影響を受ける暗号の名前 移行の期限。">
+<rect class="box-key" x="20" y="30" width="266" height="140" rx="6"><title>書いてあること</title></rect>
+<text class="t-strong" x="153.0" y="58" text-anchor="middle">書いてあること</text>
+<text class="t-small" x="153.0" y="86" text-anchor="middle">未解決の数学の問題を解く力</text>
+<text class="t-small" x="153.0" y="104" text-anchor="middle">が、暗号に実際の意味を持つ</text>
+<text class="t-small" x="153.0" y="122" text-anchor="middle">現時点では、差し迫った</text>
+<text class="t-small" x="153.0" y="140" text-anchor="middle">広範な脅威ではない</text>
+<rect class="box" x="306" y="30" width="266" height="140" rx="6"><title>書いてあること（方針）</title></rect>
+<text class="t-strong" x="439.0" y="58" text-anchor="middle">書いてあること（方針）</text>
+<text class="t-small" x="439.0" y="86" text-anchor="middle">官民で速やかに基盤を更新する</text>
+<text class="t-small" x="439.0" y="104" text-anchor="middle">AI 開発者、クラウド、半導</text>
+<text class="t-small" x="439.0" y="122" text-anchor="middle">体、重要インフラが連携する</text>
+<rect class="box" x="592" y="30" width="266" height="140" rx="6"><title>書いていないこと</title></rect>
+<text class="t-strong" x="725.0" y="58" text-anchor="middle">書いていないこと</text>
+<text class="t-small" x="725.0" y="86" text-anchor="middle">企業名、発見の中身</text>
+<text class="t-small" x="725.0" y="104" text-anchor="middle">影響を受ける暗号の名前</text>
+<text class="t-small" x="725.0" y="122" text-anchor="middle">移行の期限</text>
+</svg>
+</div>
+<figcaption>評価と方針は書かれていますが、どの暗号が、いつまでに、どう変わるかは書かれていません。</figcaption>
+</figure>
+<div class="cards"><div class="card"><h4>評価</h4><p>最先端の AI モデルが、数学の未解決の問題を解いてきており、それが通信などを守る暗号に「実際の意味」を持つ、と書きます。米国の AI 企業が「現在使われている一部の暗号の安全性に影響する発見」を公表した、とも書きます。</p></div><div class="card"><h4>今の脅威の程度</h4><p>AI 企業と相談した現在の評価として、最近の進展は、その暗号への「差し迫った広範な脅威ではない」としています。</p></div><div class="card"><h4>求めていること</h4><p>AI の急速な進展を踏まえ、産業界と政府が協力して、デジタル基盤とサイバーセキュリティの能力を「速やかに」更新すべきだ、と書きます。</p></div></div>
+<details class="slide-detail"><summary>声明に「ない」ことを確かめた範囲（2項目）を開く</summary>
+<ul>
+<li>確かめたのは、ホワイトハウスのサイトに載る声明の本文（2ページ）です。同じ日に出たとされる NSA の勧告は、NSA の公式ページが自動取得を拒否したため、読めていません。</li>
+<li>声明は、どの企業の、どの発見かを書いていません。報道や解説にある企業名や技術の名前は、この声明からは確認できません。</li>
+</ul>
+</details>
+<h2>Anthropic が7月に示した2件</h2>
+<p class="slide-claim">Anthropic の2件は、候補の署名方式と、縮約した AES への攻撃で、実際のシステムを変える必要はない、と本人が述べています。</p>
+<figure class="viz">
+<p class="viz-title">Anthropic が公表した2つの攻撃</p>
+<p class="viz-sub">Anthropic「Discovering cryptographic weaknesses with Claude」より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 200" role="img" aria-label="Anthropic が公表した2つの攻撃。HAWK への攻撃：耐量子の署名方式の候補 鍵の強さが約半分に HAWK-256 は 2の64乗から2の38乗へ、縮約版 AES への攻撃：10回のうち7回に縮めた版 従来の最良の攻撃より200〜800倍速い AES 全体は破っていない。">
+<rect class="box" x="20" y="30" width="410" height="140" rx="6"><title>HAWK への攻撃</title></rect>
+<text class="t-strong" x="225.0" y="58" text-anchor="middle">HAWK への攻撃</text>
+<text class="t-small" x="225.0" y="86" text-anchor="middle">耐量子の署名方式の候補</text>
+<text class="t-small" x="225.0" y="104" text-anchor="middle">鍵の強さが約半分に</text>
+<text class="t-small" x="225.0" y="122" text-anchor="middle">HAWK-256 は 2の64乗から2の38乗へ</text>
+<rect class="box" x="450" y="30" width="410" height="140" rx="6"><title>縮約版 AES への攻撃</title></rect>
+<text class="t-strong" x="655.0" y="58" text-anchor="middle">縮約版 AES への攻撃</text>
+<text class="t-small" x="655.0" y="86" text-anchor="middle">10回のうち7回に縮めた版</text>
+<text class="t-small" x="655.0" y="104" text-anchor="middle">従来の最良の攻撃より200〜800倍速い</text>
+<text class="t-small" x="655.0" y="122" text-anchor="middle">AES 全体は破っていない</text>
+</svg>
+</div>
+<figcaption>どちらも、実際に動いているシステムには当たりません。HAWK は候補で、AES は10回の処理のうち7回に縮めた版です。</figcaption>
+</figure>
+<div class="cards"><div class="card"><h4>HAWK</h4><p>NIST の追加署名方式の公募の、第3ラウンドの候補です。Anthropic は、約60時間の作業で、鍵の回復に必要な量を約半分にする攻撃を見つけた、と述べます。攻撃は HAWK 専用で、ほかの NIST の耐量子の候補や格子暗号一般には影響しない、と書いています。</p></div><div class="card"><h4>AES</h4><p>10回の処理のうち7回に縮めた版が対象で、全体を破るものではありません。Anthropic は、全体を破る場合でも実施に数億ドルかかり、似た方式には影響しない、と脚注で書きます。</p></div><div class="card"><h4>費用と検証</h4><p>それぞれ約10万ドルの API の費用がかかった、と述べます。AES の結果は、発見に約1週間、2人の研究者が正しさを確かめるのに約1か月かかった、と書いています。</p></div></div>
+<details class="slide-detail"><summary>発見の過程と、Anthropic が書く含意（3項目）を開く</summary>
+<ul>
+<li>発見の過程：HAWK は人が最小限の助言をしながらの半自律、AES は、研究者が作った枠組みの上で、ほぼ自律で見つけた、と書いています。AES では、出力のトークンが合計で10億に達した、と述べます。</li>
+<li>含意：Anthropic は、AI で仕様を見直すことは、新しい暗号の標準を作る上で強力な道具になると考える一方、AI が暗号の設計の欠陥を、人の専門家の見直しをすり抜けたものまで見つけうる、と述べます。</li>
+<li>実際に影響する攻撃が見つかった場合に、研究者がどう反応すべきかは、学界・政府・産業界の意見が要る、と書いています。</li>
+</ul>
+</details>
+<h2>Cloudflare の前倒し（12月3日）</h2>
+<p class="slide-claim">Cloudflare は、声明を受けて、全面的な耐量子化の期限を2029年から2027年に、2年早めました。</p>
+<figure class="viz">
+<p class="viz-title">Cloudflare の新しい計画</p>
+<p class="viz-sub">Cloudflare のブログの表より。間隔は等間隔</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="Cloudflare の新しい計画。2026年末：主要な基盤（内部の認証局など）が対応。2027年第1四半期：耐量子の証明書（MTC）を発行できる状態に。2027年第2四半期：JWT・TLS・SSH が耐量子に対応。2027年中：全製品と内部基盤が耐量子に。重要な取引先にも要求。">
+<line class="axis" x1="40" y1="105" x2="840" y2="105"/>
+<circle class="mk-found" cx="70.0" cy="105" r="7"><title>2026年末：主要な基盤（内部の認証局など）が対応</title></circle>
+<text class="t-small" x="70.0" y="62" text-anchor="middle">主要な基盤（内部の認</text>
+<text class="t-small" x="70.0" y="78" text-anchor="middle">証局など）が対応</text>
+<text class="t-small t-muted" x="70.0" y="130" text-anchor="middle">2026年末</text>
+<circle class="mk-found" cx="316.7" cy="105" r="7"><title>2027年第1四半期：耐量子の証明書（MTC）を発行できる状態に</title></circle>
+<text class="t-small" x="316.7" y="152" text-anchor="middle">耐量子の証明書（MTC）</text>
+<text class="t-small" x="316.7" y="168" text-anchor="middle">を発行できる状態に</text>
+<text class="t-small t-muted" x="316.7" y="128" text-anchor="middle">2027年第1四半期</text>
+<circle class="mk-found" cx="563.3" cy="105" r="7"><title>2027年第2四半期：JWT・TLS・SSH が耐量子に対応</title></circle>
+<text class="t-small" x="563.3" y="62" text-anchor="middle">JWT・TLS・SSH</text>
+<text class="t-small" x="563.3" y="78" text-anchor="middle">が耐量子に対応</text>
+<text class="t-small t-muted" x="563.3" y="130" text-anchor="middle">2027年第2四半期</text>
+<circle class="mk-announce" cx="810.0" cy="105" r="7"><title>2027年中：全製品と内部基盤が耐量子に。重要な取引先にも要求</title></circle>
+<text class="t-small" x="810.0" y="152" text-anchor="middle">全製品と内部基盤が耐量子</text>
+<text class="t-small" x="810.0" y="168" text-anchor="middle">に。重要な取引先にも要求</text>
+<text class="t-small t-muted" x="810.0" y="128" text-anchor="middle">2027年中</text>
+</svg>
+</div>
+<figcaption>2026年末までに内部の基盤を対応させ、2027年の第2四半期までに接続を、2027年中に全製品を、耐量子にします。</figcaption>
+</figure>
+<ul>
+<li>理由：ブログは、量子コンピュータに加えて、「AI が加速する研究」が2つ目の理由になった、と書きます。自社の分析と、前日の共同声明が、期限を早めた、としています。</li>
+<li>暗号化と認証の順序：先に暗号化を上げたのは、通信を記録して後で解読される恐れがあるためで、認証は後でもよかった。AI による研究が変えたので、認証の更新を急ぐ、と説明します。</li>
+</ul>
+<details class="slide-detail"><summary>すでに耐量子の通信の割合と、利用者への案内（3項目）を開く</summary>
+<ul>
+<li>現在、人が使うブラウザの Cloudflare への接続の73%が耐量子の暗号化を使っています。ただし、相手の確認に使う証明書は、まだ従来のものです。</li>
+<li>訪問者から Cloudflare への接続は、2022年から既定で耐量子の暗号化です。Cloudflare から配信元のサーバーへの接続も、耐量子の暗号化に対応しています。</li>
+<li>耐量子の更新は追加の費用を取らない、と書いています。最初の証明書の発行は2027年の初めの予定です。</li>
+</ul>
+</details>
+<h2>読むときの注意</h2>
+<ul>
+<li>この記事は、読めた原本の範囲で書いています。共同声明は企業名や暗号の名前を書いていないため、「どの暗号が危ないのか」は、公式の資料からは分かりません。</li>
+<li>「RSA 暗号が AI に破られた」といううわさは、読めた原本のどれにも書かれていません。Anthropic の2件も、実際のシステムに影響しないと本人が述べています。</li>
+<li>次の資料は、取得できないか読めていないため、扱っていません：NSA の勧告（公式ページが自動取得を拒否）、米国の大手8社の共同声明の本文、Anthropic の11月30日の格子暗号の論文、Coinbase の社内向けの文書。</li>
+<li>Anthropic の数字（60時間、約10万ドル、200〜800倍など）は、Anthropic 自身の記述で、独立した確認は確かめていません。</li>
+<li>株価や暗号資産の価格の動きは、確認していません。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>耐量子暗号（PQC）</dt><dd>量子コンピュータでも破りにくいとされる暗号。NIST が標準を決めている。</dd>
+<dt>HAWK</dt><dd>NIST が公募した、追加の耐量子の署名方式の候補の1つ。</dd>
+<dt>AES</dt><dd>広く使われる共通鍵の暗号。標準は10回の処理を繰り返す（AES-128）。</dd>
+<dt>縮約版</dt><dd>研究のために、処理の回数を減らして弱くした版。全体の強さを見積もる手がかりにする。</dd>
+<dt>MTC（Merkle Tree Certificates）</dt><dd>証明書の仕組みを、耐量子に向けて設計し直した方式。</dd>
+<dt>ONCD</dt><dd>米国家サイバー長官室。ホワイトハウスのサイバーセキュリティの調整役。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です。内容は、米国家サイバー長官室・NSA・CISA の共同声明、Anthropic の7月の記事、Cloudflare のブログをもとに、独自に整理したものです。</p>
+<p>NSA の勧告、8社の共同声明、Anthropic の11月の論文、Coinbase の動きは、原本を読めていません。続報や原本が読めたときに見直します。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>初回公開（共同声明、Anthropic の研究、Cloudflare の前倒し）</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="2026年12月初めの時点で、悪用が確認された脆弱性（CISA のカタログ）、JPCERT/CC の週報12月2日号、Hex.pm の侵害事案、Joomla の修正を、公式の資料から整理する。開発元の勧告を読んでいないものは、読んでいないと区別して書く。">
+<title>今月の重要な脆弱性（2026年12月・4日まで）：GeoServer と Drupal の悪用、Hex.pm への侵入、Joomla の修正、週報の15項目 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>今月の重要な脆弱性（2026年12月・4日まで）：GeoServer と Drupal の悪用、Hex.pm への侵入、Joomla の修正、週報の15項目</h1><p class="summary">2026年12月初めの時点で、悪用が確認された脆弱性（CISA のカタログ）、JPCERT/CC の週報12月2日号、Hex.pm の侵害事案、Joomla の修正を、公式の資料から整理する。開発元の勧告を読んでいないものは、読んでいないと区別して書く。</p><p class="meta">初回公開 2026-12-07 ／ 更新日 2026-12-07</p></header><section class="lede">
+<h2>ひとことで言うと</h2>
+<p>12月の初めに公式が示した重要な脆弱性のうち、<strong>悪用が確認されたもの</strong>を中心に整理します。CISA の悪用確認カタログには、11月27日から12月4日に<strong>9件</strong>が加わりました。11月27日の GeoServer 2件と Drupal 1件は、期限が3日後の11月30日でした。</p>
+<p>別の事案として、パッケージ管理のサイト <strong>hex.pm</strong> が11月23日に、認証のない要求で任意のコマンドを実行される攻撃を受けました。運営は<strong>20分で修正を配備</strong>しましたが、データベースの読み取りを否定できないとして、利用者にパスワードと2要素認証の再設定を求めています。</p>
+</section>
+
+<div class="stats">
+<div class="stat"><p class="stat-value">9<small>件</small></p><p class="stat-label">CISA の悪用確認カタログに、11月27日〜12月4日に加わった数</p></div>
+<div class="stat"><p class="stat-value">15<small>項目</small></p><p class="stat-label">JPCERT/CC の週報12月2日号（11月22〜28日分）の項目数</p></div>
+<div class="stat"><p class="stat-value">20<small>分</small></p><p class="stat-label">hex.pm が攻撃を確認してから、修正を配備するまでの時間（運営の記述）</p></div>
+</div>
+
+<h2>悪用が確認された脆弱性（CISA のカタログ）</h2>
+<p class="slide-claim">11月27日から12月4日に、GeoServer、Drupal、TYPO3、Rejetto HFS、Acronis、Azure API Management、PingIDM の9件が加わりました。</p>
+<figure class="viz">
+<p class="viz-title">カタログに加わった件数（追加の日ごと）</p>
+<p class="viz-sub">CISA のカタログの公開データ（2026.12.04 版）より。単位は件</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 296" role="img" aria-label="カタログに加わった件数（追加の日ごと）。11月27日は3、11月30日は2、12月3日は1、12月4日は3。">
+<text class="t-strong" x="20" y="28">11月27日</text>
+<rect class="bar" x="20" y="38" width="640.0" height="28" rx="4"><title>11月27日：3</title></rect>
+<text class="t-strong" x="670.0" y="58">3</text>
+<text class="t-strong" x="20" y="92">11月30日</text>
+<rect class="bar-2" x="20" y="102" width="426.7" height="28" rx="4"><title>11月30日：2</title></rect>
+<text class="t-strong" x="456.7" y="122">2</text>
+<text class="t-strong" x="20" y="156">12月3日</text>
+<rect class="bar-3" x="20" y="166" width="213.3" height="28" rx="4"><title>12月3日：1</title></rect>
+<text class="t-strong" x="243.3" y="186">1</text>
+<text class="t-strong" x="20" y="220">12月4日</text>
+<rect class="bar-old" x="20" y="230" width="640.0" height="28" rx="4"><title>12月4日：3</title></rect>
+<text class="t-strong" x="670.0" y="250">3</text>
+</svg>
+</div>
+<figcaption>12月4日の3件は、Azure API Management と Ping Identity の PingIDM の2件で、いずれも期限は12月7日です。</figcaption>
+</figure>
+<div class="cards"><div class="card"><h4>Drupal core（SA-CORE-2026-019）</h4><p>11月18日に公開された脆弱性（CVE-2026-132165）の修正の後も、特定のインストールの状態にあるサイトで残っていた問題です。開発者は、悪用した攻撃を確認していると書いています。JPCERT/CC の週報も、更新で解決すると書いています。</p></div><div class="card"><h4>GeoServer</h4><p>複数の脆弱性があり、CISA によれば、修正された一部が悪用された可能性があります。開発元の勧告の本文は、本稿では読んでいません。</p></div><div class="card"><h4>読んでいないもの</h4><p>TYPO3、Rejetto HFS、Acronis、Azure API Management、PingIDM は、カタログの項目の記述だけで、各社の勧告は読んでいません。製品の影響の範囲や、修正版の情報は、各社の勧告で確かめる必要があります。</p></div></div>
+<div class="table-wrap">
+<table>
+<caption>11月27日〜12月4日にカタログに加わった脆弱性（CISA の公開データ。期限は連邦機関の修正の期限）</caption>
+<thead><tr><th>追加日</th><th>CVE</th><th>製品</th><th>種類</th><th>期限</th></tr></thead>
+<tbody>
+<tr><td>11月27日</td><td>CVE-2026-120705</td><td>OSGeo GeoServer</td><td>XML インジェクション</td><td>11月30日</td></tr>
+<tr><td>11月27日</td><td>CVE-2026-129243</td><td>OSGeo GeoServer</td><td>不適切な認可</td><td>11月30日</td></tr>
+<tr><td>11月27日</td><td>CVE-2026-136716</td><td>Drupal Core</td><td>例外的な状況の確認の不備</td><td>11月30日</td></tr>
+<tr><td>11月30日</td><td>CVE-2026-125160</td><td>TYPO3 CMS</td><td>情報の漏えい</td><td>12月14日</td></tr>
+<tr><td>11月30日</td><td>CVE-2026-61500</td><td>Rejetto HFS</td><td>弱い疑似乱数の利用</td><td>12月3日</td></tr>
+<tr><td>12月3日</td><td>CVE-2026-87887</td><td>Acronis Backup</td><td>不適切な認可</td><td>12月17日</td></tr>
+<tr><td>12月4日</td><td>CVE-2026-139934</td><td>Microsoft Azure API Management</td><td>不適切な認可</td><td>12月7日</td></tr>
+<tr><td>12月4日</td><td>CVE-2026-80325</td><td>Ping Identity PingIDM</td><td>重要な資源への不適切な権限</td><td>12月7日</td></tr>
+<tr><td>12月4日</td><td>CVE-2026-80326</td><td>Ping Identity PingIDM</td><td>権限の不適切な維持</td><td>12月7日</td></tr>
+</tbody>
+</table>
+</div>
+<h2>hex.pm への侵入（CVE-2026-129514）</h2>
+<p class="slide-claim">認証のない要求で、Erlang の項（term）形式のデータを復号する処理から、任意のコマンドが実行されました。</p>
+<figure class="viz">
+<p class="viz-title">hex.pm の対応の流れ（11月23日、UTC）</p>
+<p class="viz-sub">Hex の公表より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="hex.pm の対応の流れ（11月23日、UTC）。18:16：攻撃の要求が始まる（69件、13分間）。18:27：ファイアウォールの規則で遮断。18:30：修正した版にすべてのサーバーを置き換え。18:49：サーバーが使っていた AWS のアクセスキーを無効化。13:48：CVE-2026-129514 を公開（24日）。">
+<line class="axis" x1="40" y1="105" x2="840" y2="105"/>
+<circle class="mk-found" cx="70.0" cy="105" r="7"><title>18:16：攻撃の要求が始まる（69件、13分間）</title></circle>
+<text class="t-small" x="70.0" y="62" text-anchor="middle">攻撃の要求が始まる</text>
+<text class="t-small" x="70.0" y="78" text-anchor="middle">（69件、13分間）</text>
+<text class="t-small t-muted" x="70.0" y="130" text-anchor="middle">18:16</text>
+<circle class="mk-found" cx="255.0" cy="105" r="7"><title>18:27：ファイアウォールの規則で遮断</title></circle>
+<text class="t-small" x="255.0" y="152" text-anchor="middle">ファイアウォールの規則で遮断</text>
+<text class="t-small t-muted" x="255.0" y="128" text-anchor="middle">18:27</text>
+<circle class="mk-found" cx="440.0" cy="105" r="7"><title>18:30：修正した版にすべてのサーバーを置き換え</title></circle>
+<text class="t-small" x="440.0" y="62" text-anchor="middle">修正した版にすべての</text>
+<text class="t-small" x="440.0" y="78" text-anchor="middle">サーバーを置き換え</text>
+<text class="t-small t-muted" x="440.0" y="130" text-anchor="middle">18:30</text>
+<circle class="mk-found" cx="625.0" cy="105" r="7"><title>18:49：サーバーが使っていた AWS のアクセスキーを無効化</title></circle>
+<text class="t-small" x="625.0" y="152" text-anchor="middle">サーバーが使っていた AWS</text>
+<text class="t-small" x="625.0" y="168" text-anchor="middle">のアクセスキーを無効化</text>
+<text class="t-small t-muted" x="625.0" y="128" text-anchor="middle">18:49</text>
+<circle class="mk-found" cx="810.0" cy="105" r="7"><title>13:48：CVE-2026-129514 を公開（24日）</title></circle>
+<text class="t-small" x="810.0" y="62" text-anchor="middle">CVE-2026-129514</text>
+<text class="t-small" x="810.0" y="78" text-anchor="middle">を公開（24日）</text>
+<text class="t-small t-muted" x="810.0" y="130" text-anchor="middle">13:48</text>
+</svg>
+</div>
+<figcaption>攻撃は13分間の69件の要求で、運営は最初の誤りの記録から約11分で遮断の規則を入れ、約14分で修正した版に置き換えました。</figcaption>
+</figure>
+<div class="cards"><div class="card"><h4>分かっていないこと</h4><p>パッケージの不正な変更や、データベースの変更の証拠はなく、攻撃者が侵入を維持した形跡もありません。ただし、データベースの読み取りは記録されないため、メールアドレス、パスワードのハッシュ、API キーのハッシュ、2要素認証の秘密、セッション、監査ログを読まれた可能性は否定できない、と書いています。</p></div><div class="card"><h4>運営の対応</h4><p>サーバーが読めた認証情報（保管先、CDN、メール、データベース、セッションとトークンの署名の鍵）を入れ替えたため、全員がログアウトされました。新しいレジストリの署名の仕組みを作っており、新しいクライアントが近く出ます。</p></div><div class="card"><h4>利用者への案内</h4><p>hex.pm のパスワードを変え、2要素認証を新しく設定し直すこと。新しい署名の仕組みに対応したクライアントが出るまでは、第三者のミラーを使わず、repo.hex.pm からだけ取得すること。Hex を名乗るメールには、リンクの先を確かめること。</p></div></div>
+<details class="slide-detail"><summary>攻撃の仕組み（要点）を開く</summary>
+<ul>
+<li>あるエンドポイントが、認証とルーティングの前に、Erlang の項形式（application/vnd.hex+erlang）の本文を復号していました。復号の関数は、関数と新しい atom は拒否しましたが、マップ（Elixir の構造体）は確かめていませんでした。</li>
+<li>細工した構造体が、後続の処理でエラーを起こし、エラーの記録や整形の処理が、構造体に対して inspect を実行することで、攻撃者が指定した処理が走る、という連鎖です。詳細は Hex の公表に書かれています。</li>
+</ul>
+</details>
+<h2>Joomla の修正（CVE-2026-133347）</h2>
+<p class="slide-claim">Joomla は12月1日に、キャッシュの扱いに起因する PHP オブジェクトインジェクションを修正しました。</p>
+<div class="cards"><div class="card"><h4>内容</h4><p>ファイルキャッシュの保管処理が、データの先頭だけでなく、保護用のヘッダーのすべての出現を取り除いていたため、PHP オブジェクトを注入される経路が生じました。Joomla は、影響を Critical、深刻度と可能性を Moderate と評価しています。</p></div><div class="card"><h4>影響を受けるもの</h4><p>Joomla! CMS の 1.5.0〜5.4.11 と 6.0.0〜6.2.1。5.4.12 と 6.2.2 で修正されました。</p></div><div class="card"><h4>回避策</h4><p>キャッシュのハンドラーに「File」以外を使うこと（全体設定で変更）。</p></div><div class="card"><h4>直前の更新</h4><p>11月24日にも、Web サービスのエンドポイントでの権限確認の不備（CVE-2026-120653）が修正されており、1週間ほどで再度の更新になりました。</p></div></div>
+<h2>JPCERT/CC の週報（12月2日号）の項目</h2>
+<p class="slide-claim">週報12月2日号（11月22日〜28日分）は、14の脆弱性の項目と、1件の報告書の公開を載せています。</p>
+<details class="slide-detail"><summary>週報の15項目の一覧を開く</summary>
+<ul>
+<li>1. GeoServer（複数の脆弱性）　2. Drupal core　3. Jenkins のプラグイン　4. Mozilla 製品（Firefox、Firefox ESR、Thunderbird）　5. Apache Tomcat　6. OpenSSL　7. VMware 製品　8. ASUS 製品　9. Adobe 製品　10. Hex.pm　11. Ghostscript（解放済みメモリの使用）　12. Elastic 製品　13. Google Chrome（不適切な入力検証）　14. HPE 製品</li>
+<li>15. JPCERT/CC が「TSUBAME レポート Overflow（2026年7-9月）」を公開</li>
+<li>週報が「悪用を確認」と書くのは、GeoServer（CISA による）、Drupal core（開発者による）、Hex.pm（運営による）の3件です。ほかの項目は、更新で解決するという案内で、各勧告は読んでいません。</li>
+</ul>
+</details>
+<h2>読むときの注意</h2>
+<ul>
+<li>このまとめは、12月4日の CISA のカタログのデータ、週報12月2日号、Hex.pm と Joomla の公表の本文にもとづきます。週報が示すそのほかの勧告は読んでいません。</li>
+<li>Chrome の修正（報道では229件、うち21件がクリティカル）、Cacti、Exim の脆弱性は、開発元の勧告を読んでいないため、載せていません。</li>
+<li>カタログの期限は、米国の連邦機関に課される修正の期限で、一般の組織の対応の期限ではありません。</li>
+<li>「悪用が確認された」は、カタログの掲載と、各社・運営の記述にもとづきます。被害の規模は示されていません。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>CVE</dt><dd>脆弱性につける共通の識別番号。</dd>
+<dt>CISA の悪用確認カタログ（KEV）</dt><dd>米国の CISA が、悪用が確認された脆弱性を載せる一覧。連邦機関に、修正の期限を設ける。</dd>
+<dt>PHP オブジェクトインジェクション</dt><dd>細工したデータを復元させて、PHP の処理を悪用する攻撃。</dd>
+<dt>ハッシュ</dt><dd>パスワードなどを、元に戻せない形に変換した値。</dd>
+<dt>JPCERT/CC</dt><dd>日本のコンピュータセキュリティ情報の連絡や調整を行う団体。週報で、脆弱性の情報を伝える。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です。内容は、CISA の公開データ、JPCERT/CC の週報、Hex.pm と Joomla の公表をもとに、独自に整理したものです。</p>
+<p>続報や、週報12月9日号以降の情報が出たときに追記します。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>初回公開（12月4日までの CISA のカタログの追加、週報12月2日号、Hex.pm、Joomla）</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

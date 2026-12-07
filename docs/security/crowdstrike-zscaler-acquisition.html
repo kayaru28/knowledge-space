@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="2026年11月23日、CrowdStrike は Zscaler を全株式交換で約439億ドルで買収すると発表した。取引の条件、両社が挙げる狙い（AI エージェントの接続の保護）、完了の条件を、両社の共同の発表文から整理する。数字は両社の見込みで、実現したものではない。">
+<title>CrowdStrike が Zscaler を約439億ドルで買収へ：端末の保護とネットワークの保護を一つのプラットフォームに | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>CrowdStrike が Zscaler を約439億ドルで買収へ：端末の保護とネットワークの保護を一つのプラットフォームに</h1><p class="summary">2026年11月23日、CrowdStrike は Zscaler を全株式交換で約439億ドルで買収すると発表した。取引の条件、両社が挙げる狙い（AI エージェントの接続の保護）、完了の条件を、両社の共同の発表文から整理する。数字は両社の見込みで、実現したものではない。</p><p class="meta">初回公開 2026-12-07 ／ 更新日 2026-12-07</p></header><section class="lede">
+<h2>ひとことで言うと</h2>
+<p>CrowdStrike は11月23日、Zscaler を<strong>全株式交換で、企業価値約439億ドル</strong>で買収すると発表しました。Zscaler の株主は、1株につき CrowdStrike の株1.135株を受け取ります（11月20日の終値で、1株あたり約260.41ドル、プレミアム約34%）。</p>
+<p>両社は、端末やクラウドの保護（CrowdStrike）と、接続の保護（Zscaler）を一つにして、「<strong>AI エージェントの接続</strong>」を守る基盤にすると説明しています。完了は、CrowdStrike の2028会計年度の後半の見込みで、<strong>Zscaler の株主と規制当局の承認が必要</strong>です。</p>
+</section>
+
+<div class="stats">
+<div class="stat"><p class="stat-value">439<small>億ドル</small></p><p class="stat-label">Zscaler の企業価値（全株式交換、11月20日の終値で算出）</p></div>
+<div class="stat"><p class="stat-value">84.1<small>%</small></p><p class="stat-label">完了後に CrowdStrike の既存の株主が持つ見込みの割合（Zscaler の株主は15.9%）</p></div>
+<div class="stat"><p class="stat-value">100<small>億ドル超</small></p><p class="stat-label">完了時に見込まれる、両社の合計の年間経常収益（ARR）</p></div>
+</div>
+
+<h2>取引の条件</h2>
+<p class="slide-claim">全株式交換で、完了後は CrowdStrike の既存の株主が約84%を持ちます。</p>
+<figure class="viz">
+<p class="viz-title">完了後の株主の持ち分（見込み）</p>
+<p class="viz-sub">共同の発表文より。単位は%</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 168" role="img" aria-label="完了後の株主の持ち分（見込み）。CrowdStrike の既存の株主は84.1、Zscaler の既存の株主は15.9。">
+<text class="t-strong" x="20" y="28">CrowdStrike の既存の株主</text>
+<rect class="bar" x="20" y="38" width="640.0" height="28" rx="4"><title>CrowdStrike の既存の株主：84.1</title></rect>
+<text class="t-strong" x="670.0" y="58">84.1</text>
+<text class="t-strong" x="20" y="92">Zscaler の既存の株主</text>
+<rect class="bar-2" x="20" y="102" width="121.0" height="28" rx="4"><title>Zscaler の既存の株主：15.9</title></rect>
+<text class="t-strong" x="151.0" y="122">15.9</text>
+</svg>
+</div>
+<figcaption>Zscaler の株主は、約15.9%の CrowdStrike の株を持つ側になります。</figcaption>
+</figure>
+<div class="cards"><div class="card"><h4>交換の比率</h4><p>Zscaler の普通株1株につき、CrowdStrike の普通株1.135株です。11月20日の終値では、1株あたり約260.41ドルにあたり、同日の Zscaler の終値に対して約34%のプレミアムと書いています。</p></div><div class="card"><h4>承認と時期</h4><p>両社の取締役会が全会一致で承認しました。完了は、CrowdStrike の2028会計年度の後半の見込みで、Zscaler の株主の承認と、必要な規制当局の承認が条件です。Zscaler の創業者 Jay Chaudhry 氏と関係者（Zscaler の株の約34%）は、賛成する議決の合意を結んでいます。</p></div><div class="card"><h4>完了までと完了後</h4><p>完了までは、両社は独立して事業を行います。完了後、Chaudhry 氏は Zscaler の事業を率い、CrowdStrike の取締役会に加わります。</p></div></div>
+<h2>両社が挙げる狙い</h2>
+<p class="slide-claim">「エージェントが動く端末」と「エージェントがつながる経路」の2つの管制点を、一つのプラットフォームに置くと説明しています。</p>
+<figure class="viz">
+<p class="viz-title">統合で一つにする、2つの管制点</p>
+<p class="viz-sub">共同の発表文の説明より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 200" role="img" aria-label="統合で一つにする、2つの管制点。端末とワークロード：Falcon のセンサーが、 端末とクラウド上の 処理を見る、接続の経路：Zero Trust Exchange が、 利用者・エージェント・ アプリの間に入る、データ：Next-Gen SIEM で、 端末とネットワークの 記録を一つにする、契約：Falcon Flex で、 一つの契約から 両社の製品を追加する。">
+<rect class="box" x="20" y="30" width="195" height="140" rx="6"><title>端末とワークロード</title></rect>
+<text class="t-strong" x="117.5" y="58" text-anchor="middle">端末とワークロード</text>
+<text class="t-small" x="117.5" y="86" text-anchor="middle">Falcon のセンサーが、</text>
+<text class="t-small" x="117.5" y="104" text-anchor="middle">端末とクラウド上の</text>
+<text class="t-small" x="117.5" y="122" text-anchor="middle">処理を見る</text>
+<rect class="box" x="235" y="30" width="195" height="140" rx="6"><title>接続の経路</title></rect>
+<text class="t-strong" x="332.5" y="58" text-anchor="middle">接続の経路</text>
+<text class="t-small" x="332.5" y="86" text-anchor="middle">Zero Trust Exchange が、</text>
+<text class="t-small" x="332.5" y="104" text-anchor="middle">利用者・エージェント・</text>
+<text class="t-small" x="332.5" y="122" text-anchor="middle">アプリの間に入る</text>
+<rect class="box" x="450" y="30" width="195" height="140" rx="6"><title>データ</title></rect>
+<text class="t-strong" x="547.5" y="58" text-anchor="middle">データ</text>
+<text class="t-small" x="547.5" y="86" text-anchor="middle">Next-Gen SIEM で、</text>
+<text class="t-small" x="547.5" y="104" text-anchor="middle">端末とネットワークの</text>
+<text class="t-small" x="547.5" y="122" text-anchor="middle">記録を一つにする</text>
+<rect class="box" x="665" y="30" width="195" height="140" rx="6"><title>契約</title></rect>
+<text class="t-strong" x="762.5" y="58" text-anchor="middle">契約</text>
+<text class="t-small" x="762.5" y="86" text-anchor="middle">Falcon Flex で、</text>
+<text class="t-small" x="762.5" y="104" text-anchor="middle">一つの契約から</text>
+<text class="t-small" x="762.5" y="122" text-anchor="middle">両社の製品を追加する</text>
+</svg>
+</div>
+<figcaption>発表文は、端末はエージェントが動く場所で、ネットワークは、エージェントが向かう先だと書いています。</figcaption>
+</figure>
+<div class="cards"><div class="card"><h4>市場の拡大</h4><p>CrowdStrike は、Zscaler により、2029暦年の対象市場が1,850億ドル超広がると見込んでいます。Zscaler の顧客のうち、まだ CrowdStrike の顧客でない約8,000社に、製品を売る道ができる、としています。</p></div><div class="card"><h4>既存の関係</h4><p>両社はすでに、2,000社超の共通の顧客と16の連携を持つと書いています。</p></div><div class="card"><h4>規模</h4><p>Zscaler の ARR は、直近の四半期で39億ドルと書いています。完了時の合計は、100億ドル超の見込みです。</p></div></div>
+<h2>見込まれる効果の数字</h2>
+<p class="slide-claim">収益面の相乗効果は約30か月で年換算10億ドル、費用面は18〜24か月で年換算5億ドルを見込んでいます。</p>
+<figure class="viz">
+<p class="viz-title">相乗効果の見込みの時期（完了後）</p>
+<p class="viz-sub">共同の発表文より。いずれも会社の見込み</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="相乗効果の見込みの時期（完了後）。完了後18〜24か月：費用の相乗効果：年換算5億ドルに到達。完了後30か月：収益の相乗効果：年換算約10億ドルに到達。">
+<line class="axis" x1="40" y1="105" x2="840" y2="105"/>
+<circle class="mk-found" cx="70.0" cy="105" r="7"><title>完了後18〜24か月：費用の相乗効果：年換算5億ドルに到達</title></circle>
+<text class="t-small" x="70.0" y="62" text-anchor="middle">費用の相乗効果：年</text>
+<text class="t-small" x="70.0" y="78" text-anchor="middle">換算5億ドルに到達</text>
+<text class="t-small t-muted" x="70.0" y="130" text-anchor="middle">完了後18〜24か月</text>
+<circle class="mk-found" cx="810.0" cy="105" r="7"><title>完了後30か月：収益の相乗効果：年換算約10億ドルに到達</title></circle>
+<text class="t-small" x="810.0" y="152" text-anchor="middle">収益の相乗効果：年換</text>
+<text class="t-small" x="810.0" y="168" text-anchor="middle">算約10億ドルに到達</text>
+<text class="t-small t-muted" x="810.0" y="128" text-anchor="middle">完了後30か月</text>
+</svg>
+</div>
+<figcaption>費用の削減は、データセンターや取引先、全体の運営の見直しで進めると書かれています。</figcaption>
+</figure>
+<ul>
+<li>フリーキャッシュフロー：1株あたりで、相乗効果を見込む前でも、すぐに大きく増える（accretive）と見込んでいます。</li>
+<li>収益の伸び、営業利益率、フリーキャッシュフローの利益率：完了後の最初の会計年度に、相乗効果を含めて増える見込みと書いています。</li>
+</ul>
+<h2>読むときの注意</h2>
+<ul>
+<li>数字（439億ドル、1,850億ドル、10億ドル、5億ドルなど）は、両社の発表文の記述で、見込みを含みます。実現を確かめたものではありません。</li>
+<li>発表文は、共同の宣伝の性格を持ちます。取引の妥当性や、AI 安全の位置づけの評価は、本稿では行っていません。</li>
+<li>SEC の提出書類は、自動取得を拒否されたため、読んでいません。解約の違約金などの条件は、確かめていません。</li>
+<li>規制当局の審査の結果は、まだ出ていません。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>全株式交換</dt><dd>買収の対価を現金でなく、買う側の株式で支払う方式。</dd>
+<dt>ゼロトラスト</dt><dd>ネットワークの内側でも信頼せず、接続のたびに確かめる考え方。</dd>
+<dt>SASE／SSE</dt><dd>ネットワークとセキュリティをクラウドから一体で提供する仕組み。SSE はそのセキュリティ側。</dd>
+<dt>ARR</dt><dd>年間経常収益。契約が続くとした場合の、1年あたりの収益。</dd>
+<dt>相乗効果（シナジー）</dt><dd>統合によって見込む、収益の増加や費用の削減。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です。内容は、両社の共同の発表文（Business Wire の配信）をもとに、独自に整理したものです。</p>
+<p>株主の承認や規制当局の判断が出たときに見直します。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>初回公開（取引の条件、狙い、完了の条件）</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

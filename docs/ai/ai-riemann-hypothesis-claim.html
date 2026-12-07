@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Anthropic の数学者 Levent Alpöge 氏が2026年11月20日に、Claude と共同でリーマン予想の証明を見つけたと公表し、Lean 側の団体が翌日ごろに「記述も証明も正しい」と認定した。何が認定され、何がまだ確かめられていないかを、本人の注記と Lean コミュニティの声明から整理する。">
+<title>Claude と「リーマン予想を証明した」という主張：Lean での検証は認定されたが、数学の議論はこれから | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">AI</p><h1>Claude と「リーマン予想を証明した」という主張：Lean での検証は認定されたが、数学の議論はこれから</h1><p class="summary">Anthropic の数学者 Levent Alpöge 氏が2026年11月20日に、Claude と共同でリーマン予想の証明を見つけたと公表し、Lean 側の団体が翌日ごろに「記述も証明も正しい」と認定した。何が認定され、何がまだ確かめられていないかを、本人の注記と Lean コミュニティの声明から整理する。</p><p class="meta">初回公開 2026-12-07 ／ 更新日 2026-12-07</p></header><section class="lede">
+<h2>ひとことで言うと</h2>
+<p>Anthropic の数学者 Levent Alpöge 氏は11月20日、「Claude と共同で、リーマン予想の証明を見つけたと信じている」と公表しました。証明は自然言語の論文ではなく、<strong>1,700万行の Lean のコード</strong>として公開されました。</p>
+<p>Lean を作る Lean FRO と、数学ライブラリを育てる Mathlib Initiative は、公開の約1日後に共同声明を出し、<strong>「記述も証明も正しい」と認定</strong>しました。一方で、人が読める形の証明は出ておらず、数学としての議論は<strong>これから</strong>です。</p>
+</section>
+
+<div class="stats">
+<div class="stat"><p class="stat-value">1,700<small>万行</small></p><p class="stat-label">公開された Lean のコードの量（Lean 側の声明）</p></div>
+<div class="stat"><p class="stat-value">4<small>つ</small></p><p class="stat-label">声明が確かめたとした基準の数（記述・コンパイル・記述の一致・証明の検査）</p></div>
+<div class="stat"><p class="stat-value">5<small>つ</small></p><p class="stat-label">コミュニティのリポジトリが証明するとして掲げる定理の数</p></div>
+</div>
+
+<h2>何が起きたか</h2>
+<p class="slide-claim">証明は Lean のコードとして先に出され、数学の論文の形では出ていません。</p>
+<figure class="viz">
+<p class="viz-title">公表から検証までの動き</p>
+<p class="viz-sub">Alpöge 氏の注記と、Lean 側の声明、コミュニティのリポジトリより</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="公表から検証までの動き。11月20日：Alpöge 氏が公表。Lean のコード14分割で公開。約1日後：Lean FRO と Mathlib Initiative が共同で認定。11月25日：コミュニティが約30万行に整理した版へ移行。">
+<line class="axis" x1="40" y1="105" x2="840" y2="105"/>
+<circle class="mk-found" cx="70.0" cy="105" r="7"><title>11月20日：Alpöge 氏が公表。Lean のコード14分割で公開</title></circle>
+<text class="t-small" x="70.0" y="62" text-anchor="middle">Alpöge 氏が公表。Lean</text>
+<text class="t-small" x="70.0" y="78" text-anchor="middle">のコード14分割で公開</text>
+<text class="t-small t-muted" x="70.0" y="130" text-anchor="middle">11月20日</text>
+<circle class="mk-found" cx="440.0" cy="105" r="7"><title>約1日後：Lean FRO と Mathlib Initiative が共同で認定</title></circle>
+<text class="t-small" x="440.0" y="152" text-anchor="middle">Lean FRO と Mathlib</text>
+<text class="t-small" x="440.0" y="168" text-anchor="middle">Initiative が共同で認定</text>
+<text class="t-small t-muted" x="440.0" y="128" text-anchor="middle">約1日後</text>
+<circle class="mk-found" cx="810.0" cy="105" r="7"><title>11月25日：コミュニティが約30万行に整理した版へ移行</title></circle>
+<text class="t-small" x="810.0" y="62" text-anchor="middle">コミュニティが約30万行</text>
+<text class="t-small" x="810.0" y="78" text-anchor="middle">に整理した版へ移行</text>
+<text class="t-small t-muted" x="810.0" y="130" text-anchor="middle">11月25日</text>
+</svg>
+</div>
+<figcaption>公表から声明までは約1日、コミュニティが整理した版への移行は5日後です。</figcaption>
+</figure>
+<div class="cards"><div class="card"><h4>主張の範囲</h4><p>Alpöge 氏は注記で、リーマン予想の証明を見つけたと「信じている」と書き、同じ方法で一般化リーマン予想（ディリクレの L 関数）も解けるとし、拡張リーマン予想も「時間をかければ」と期待を書いています。</p></div><div class="card"><h4>公開の形</h4><p>人が読める文書は出さず、Lean のコードだけを出したと本人が書いています。読める文書は、機械的には作れるが、巨大で読めないものになる、とも書いています。</p></div><div class="card"><h4>共同の位置づけ</h4><p>証明は Claude と共同で見つけたもので、Lean への形式化も同じく共同で行った、と本人が書いています。</p></div></div>
+<h2>Lean 側が認定したこと</h2>
+<p class="slide-claim">声明は、記述の正しさ、コンパイル、記述の一致、証明の検査の4点を確かめたとして、証明を正しいと認定しました。</p>
+<figure class="viz">
+<p class="viz-title">声明が挙げた4つの確認</p>
+<p class="viz-sub">Lean community blog の共同声明より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 200" role="img" aria-label="声明が挙げた4つの確認。記述の正しさ、次にコンパイル、次に記述の一致、次に証明の検査。">
+<defs><marker id="arrow-ai-riemann-hypothe-f2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box" x="20" y="40" width="192" height="120" rx="6"><title>記述の正しさ：Mathlib の RiemannHypothesis を 専門家が確認済み</title></rect>
+<text class="t-strong" x="116.0" y="68" text-anchor="middle">記述の正しさ</text>
+<text class="t-small" x="116.0" y="94" text-anchor="middle">Mathlib の</text>
+<text class="t-small" x="116.0" y="112" text-anchor="middle">RiemannHypothesis を</text>
+<text class="t-small" x="116.0" y="130" text-anchor="middle">専門家が確認済み</text>
+<line class="arrow" x1="214" y1="100" x2="232" y2="100" marker-end="url(#arrow-ai-riemann-hypothe-f2)"/>
+<rect class="box" x="236" y="40" width="192" height="120" rx="6"><title>コンパイル：数十人が 同じ出力を 再現</title></rect>
+<text class="t-strong" x="332.0" y="68" text-anchor="middle">コンパイル</text>
+<text class="t-small" x="332.0" y="94" text-anchor="middle">数十人が</text>
+<text class="t-small" x="332.0" y="112" text-anchor="middle">同じ出力を</text>
+<text class="t-small" x="332.0" y="130" text-anchor="middle">再現</text>
+<line class="arrow" x1="430" y1="100" x2="448" y2="100" marker-end="url(#arrow-ai-riemann-hypothe-f2)"/>
+<rect class="box" x="452" y="40" width="192" height="120" rx="6"><title>記述の一致：2つの道具で Mathlib の記述と 一致を確認</title></rect>
+<text class="t-strong" x="548.0" y="68" text-anchor="middle">記述の一致</text>
+<text class="t-small" x="548.0" y="94" text-anchor="middle">2つの道具で</text>
+<text class="t-small" x="548.0" y="112" text-anchor="middle">Mathlib の記述と</text>
+<text class="t-small" x="548.0" y="130" text-anchor="middle">一致を確認</text>
+<line class="arrow" x1="646" y1="100" x2="664" y2="100" marker-end="url(#arrow-ai-riemann-hypothe-f2)"/>
+<rect class="box-key" x="668" y="40" width="192" height="120" rx="6"><title>証明の検査：公式の核と 複数の検査器が 受理</title></rect>
+<text class="t-strong" x="764.0" y="68" text-anchor="middle">証明の検査</text>
+<text class="t-small" x="764.0" y="94" text-anchor="middle">公式の核と</text>
+<text class="t-small" x="764.0" y="112" text-anchor="middle">複数の検査器が</text>
+<text class="t-small" x="764.0" y="130" text-anchor="middle">受理</text>
+</svg>
+</div>
+<figcaption>最後の検査は、悪意のあるコードが入り込めない「書き出した証明」に対して行ったと書かれています。</figcaption>
+</figure>
+<div class="cards"><div class="card"><h4>記述の一致</h4><p>コミュニティが、Mathlib だけを読み込む記述のファイルを足し、その記述と Alpöge 氏の定理が同じだと、comparator と con-leche の2つの道具で確かめたと書いています。</p></div><div class="card"><h4>証明の検査</h4><p>書き出した証明を、Lean の公式の核、con-leche、con-ron、異なる言語で作られた第三者の検査器が検査したと書いています。con-leche と con-ron は、集合論に対して「偽の証明を受け入れない」ことの形式的な証明を持つとしています。</p></div><div class="card"><h4>声明の結び</h4><p>「この証明の新しい考え方を説明する数学者の活動を楽しみにしている」と結んでいます。</p></div></div>
+<details class="slide-detail"><summary>声明の「認定」の範囲（2項目）を開く</summary>
+<ul>
+<li>声明が認定したのは、リーマン予想の記述と証明です。一般化リーマン予想については、声明では認定の対象として書かれていません。</li>
+<li>コミュニティのリポジトリの README は、リーマン予想（Mathlib の RiemannHypothesis）と、ディリクレの L 関数についての一般化の結果を含む5つの定理を、Lean で証明するものとして掲げています。</li>
+</ul>
+</details>
+<h2>まだ確かめられていないこと</h2>
+<p class="slide-claim">確かめられたのは「Lean の上で正しい」ことで、人が読める形の議論や、専門家による数学的な評価は、まだありません。</p>
+<ul>
+<li>人が読める証明がない：本人は、読める文書を作ると250,000ページ以上になったと脚注に書き、公開は Lean のみにしたと説明しています。</li>
+<li>考え方の説明がこれから：本人は、これから理解を深めて説明し、簡略化する意向を書いています。声明も、数学の側の活動を待つと結んでいます。</li>
+<li>読むための整理は進行中：コミュニティは、読みやすさと、手元で動かせる軽さを目標に、コードを整理しています。11月25日に約30万行の版に移りました。</li>
+<li>本稿が確かめた範囲：本人の注記、Lean 側の声明、コミュニティのリポジトリの README です。コードそのものを動かして確かめてはいません。</li>
+</ul>
+<h2>別の成果との区別</h2>
+<p class="slide-claim">Anthropic は先に、リーマン予想そのものではなく、ゼロ点の割合の下限を41.6%から67.2%に上げた成果を公表しています。</p>
+<figure class="viz">
+<p class="viz-title">臨界線上のゼロ点の割合の下限（先に公表された別の成果）</p>
+<p class="viz-sub">Anthropic の研究ノートより。単位は%</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 168" role="img" aria-label="臨界線上のゼロ点の割合の下限（先に公表された別の成果）。従来の下限は41.6、Claude による下限は67.2。">
+<text class="t-strong" x="20" y="28">従来の下限</text>
+<rect class="bar-old" x="20" y="38" width="396.2" height="28" rx="4"><title>従来の下限：41.6</title></rect>
+<text class="t-strong" x="426.2" y="58">41.6</text>
+<text class="t-strong" x="20" y="92">Claude による下限</text>
+<rect class="bar-2" x="20" y="102" width="640.0" height="28" rx="4"><title>Claude による下限：67.2</title></rect>
+<text class="t-strong" x="670.0" y="122">67.2</text>
+</svg>
+</div>
+<figcaption>この成果はリーマン予想の証明ではなく、ノート自身も、この技術では予想の証明に至るとは期待しないと書いています。</figcaption>
+</figure>
+<div class="cards"><div class="card"><h4>別の成果の位置づけ</h4><p>Anthropic の研究ノートは、非公開の研究用の Claude が「リーマン予想に本気で挑戦して」と頼まれた中で、副産物として下限を上げたと書いています。Anthropic の数学者2人が論文を検証し、専門家2人にも見てもらったとしています。</p></div><div class="card"><h4>今回の主張との関係</h4><p>今回の11月20日の主張は、その研究ノートとは別の、予想そのものの証明です。研究ノートは、予想の証明に至るとは期待していないと書いていましたが、その後の主張はそれと異なる内容です。</p></div></div>
+<h2>読むときの注意</h2>
+<ul>
+<li>証明の数学的な中身は読んでいません。Lean 側の「正しい」という認定を、そのまま伝えています。</li>
+<li>声明の日付は、声明の本文が「過去1日」と書くことと報道から、公開の約1日後としています。ページ上の日付は確かめていません。</li>
+<li>賞金（クレイ数学研究所）の扱い、数学者の個別の評価は、原本で確かめていないため書いていません。</li>
+<li>Anthropic の研究ノートの日付は、ページから確かめられなかったため、書いていません。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>リーマン予想</dt><dd>素数の分布を決めるゼロ点が、ある縦の線の上にだけある、という1859年からの未解決の予想。</dd>
+<dt>一般化リーマン予想</dt><dd>ディリクレの L 関数という、より広い関数についての同じ形の予想。</dd>
+<dt>Lean</dt><dd>数学の証明を機械が1歩ずつ検査できる形で書く言語。</dd>
+<dt>Mathlib</dt><dd>Lean 用の数学のライブラリ。リーマン予想の記述も入っている。</dd>
+<dt>comparator</dt><dd>証明された定理が、決められた記述と同じかを確かめる道具。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です。内容は、Alpöge 氏の注記、Lean 側の共同声明、Lean コミュニティのリポジトリの記述をもとに、独自に整理したものです。</p>
+<p>数学者による評価や、人が読める証明が出たときに見直します。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>初回公開（主張、Lean での検証、残る確認）</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="AWS が re:Invent 2026（2026年11月29日〜12月4日の発表）で示した、エージェントの信頼とコストの管理、データの基盤（Athena の DuckDB 化）、開発とセキュリティの道具、パートナーの提携を、AWS の公式のまとめから整理する。多くは「プレビュー」段階であることを区別して書く。">
+<title>AWS re:Invent 2026 の発表から：エージェントを枠に収める仕組み、DuckDB への全面移行、バグを見つける Project C2 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">開発</p><h1>AWS re:Invent 2026 の発表から：エージェントを枠に収める仕組み、DuckDB への全面移行、バグを見つける Project C2</h1><p class="summary">AWS が re:Invent 2026（2026年11月29日〜12月4日の発表）で示した、エージェントの信頼とコストの管理、データの基盤（Athena の DuckDB 化）、開発とセキュリティの道具、パートナーの提携を、AWS の公式のまとめから整理する。多くは「プレビュー」段階であることを区別して書く。</p><p class="meta">初回公開 2026-12-07 ／ 更新日 2026-12-07</p></header><section class="lede">
+<h2>ひとことで言うと</h2>
+<p>AWS は、re:Invent 2026 の発表を、「エージェントを<strong>作る</strong>段階から、<strong>動かして信頼する</strong>段階へ」と位置づけました。AWS のまとめでは、Bedrock で推論を動かす組織が30万を超え、エージェントを動かす上での「信頼・コスト・データ・セキュリティ」に発表が集まっています。</p>
+<p>多くの発表は、<strong>プレビュー</strong>（限定公開を含む）の段階です。自然言語で決めたルールをエージェントに守らせる「AWS Greenlight」、Athena の <strong>DuckDB 化</strong>、人工知能と自動推論でバグを探す「Project C2」（22のオープンソースで800件超）などが並びます。</p>
+</section>
+
+<div class="stats">
+<div class="stat"><p class="stat-value">30万<small>組織超</small></p><p class="stat-label">Amazon Bedrock で推論を動かしている組織（AWS の記述）</p></div>
+<div class="stat"><p class="stat-value">800<small>件超</small></p><p class="stat-label">Project C2 が、22のオープンソースのソフトウェアで見つけたバグ（AWS の記述）</p></div>
+<div class="stat"><p class="stat-value">14<small>秒ごと</small></p><p class="stat-label">AWS が AI のチップを1つ設置している頻度（AWS の記述）</p></div>
+</div>
+
+<h2>信頼とコスト：エージェントを枠に収める</h2>
+<p class="slide-claim">AWS は、エージェントに必要な権限だけを与え、ルールと予算で枠に収める道具を、プレビューで出しました。</p>
+<figure class="viz">
+<p class="viz-title">エージェントを枠に収める4つの道具</p>
+<p class="viz-sub">AWS の発表のまとめと、AWS Builder Center より。すべてプレビュー（限定を含む）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 200" role="img" aria-label="エージェントを枠に収める4つの道具。Greenlight：自然言語のルールを 決まった規則に変えて エージェントに守らせる、Bedrock Gateway：ユーザーや役割ごとに ドルの上限を決める 上限で要求を止める、IAM Credential Broker：外部のシステムへの 認証を共通の IDで扱う、Continuum：リスクを見つけ、 優先順位を付け、 確かめ、直す。">
+<rect class="box" x="20" y="30" width="195" height="140" rx="6"><title>Greenlight</title></rect>
+<text class="t-strong" x="117.5" y="58" text-anchor="middle">Greenlight</text>
+<text class="t-small" x="117.5" y="86" text-anchor="middle">自然言語のルールを</text>
+<text class="t-small" x="117.5" y="104" text-anchor="middle">決まった規則に変えて</text>
+<text class="t-small" x="117.5" y="122" text-anchor="middle">エージェントに守らせる</text>
+<rect class="box" x="235" y="30" width="195" height="140" rx="6"><title>Bedrock Gateway</title></rect>
+<text class="t-strong" x="332.5" y="58" text-anchor="middle">Bedrock Gateway</text>
+<text class="t-small" x="332.5" y="86" text-anchor="middle">ユーザーや役割ごとに</text>
+<text class="t-small" x="332.5" y="104" text-anchor="middle">ドルの上限を決める</text>
+<text class="t-small" x="332.5" y="122" text-anchor="middle">上限で要求を止める</text>
+<rect class="box" x="450" y="30" width="195" height="140" rx="6"><title>IAM Credential Broker</title></rect>
+<text class="t-strong" x="547.5" y="58" text-anchor="middle">IAM Credential Broker</text>
+<text class="t-small" x="547.5" y="86" text-anchor="middle">外部のシステムへの</text>
+<text class="t-small" x="547.5" y="104" text-anchor="middle">認証を共通の</text>
+<text class="t-small" x="547.5" y="122" text-anchor="middle">IDで扱う</text>
+<rect class="box" x="665" y="30" width="195" height="140" rx="6"><title>Continuum</title></rect>
+<text class="t-strong" x="762.5" y="58" text-anchor="middle">Continuum</text>
+<text class="t-small" x="762.5" y="86" text-anchor="middle">リスクを見つけ、</text>
+<text class="t-small" x="762.5" y="104" text-anchor="middle">優先順位を付け、</text>
+<text class="t-small" x="762.5" y="122" text-anchor="middle">確かめ、直す</text>
+</svg>
+</div>
+<figcaption>ルール、予算、本人確認、セキュリティの見張りの4つの面を、それぞれの発表が受け持ちます。</figcaption>
+</figure>
+<div class="cards"><div class="card"><h4>AWS Greenlight（プレビュー）</h4><p>組織が自然言語でルールを書くと、自動推論で、毎回同じ結果になる決まった規則に変えて、エージェントを枠と課題の中に収める、と書いています。</p></div><div class="card"><h4>Bedrock Gateway と賢い振り分け（限定プレビュー）</h4><p>ユーザー・グループ・IAM の役割ごとにドルの上限を決め、上限に達すると、モデルに届く前に要求を止めます。変更は CloudTrail に記録されます。要求ごとに、適したモデルへ振り分ける機能もあります。</p></div><div class="card"><h4>IAM Credential Broker（プレビュー）</h4><p>Snowflake、Databricks、Salesforce、Azure や GCP の上のサービスに、アプリごとに OAuth を作り直さずに届くようにします。Okta、Entra ID、Auth0 など、使っている ID の仕組みで認証します。</p></div><div class="card"><h4>AWS Continuum の3つの機能</h4><p>エージェントの安全、脅威、ソフトウェアの供給網（悪意あるパッケージの排除）について、攻撃の速さに機械の速さで対抗する、と書いています。Anthropic の Mythos と OpenAI の GPT-6 Cyber を組み込んでいます。</p></div></div>
+<details class="slide-detail"><summary>AWS の観測（MadPot）と、「深い信頼」の考え方（2項目）を開く</summary>
+<ul>
+<li>AWS の観測網 MadPot の12か月の調査で、インターネットに公開された AI のシステム（自分で動かす推論サーバー、モデルの入口、MCP サーバー）が、攻撃者の標的として最も増えている、と書いています。クラウドの認証情報を持ち、機微なデータにつながるためです。</li>
+<li>AWS は「trust in depth（深い信頼）」として、エージェントに仕事に必要な権限だけを与える、すべての操作を、誰が実行し誰が承認したかまで追える、回避できないルールを置く、規制当局や取締役会が求める証拠を出す、の4つを挙げています。</li>
+</ul>
+</details>
+<h2>データ：Athena が DuckDB に</h2>
+<p class="slide-claim">Athena が DuckDB で動くようになり、DuckDB の SQL が、AWS の分析の共通の言語になる、と AWS は述べています。</p>
+<figure class="viz">
+<p class="viz-title">DuckDB が広がる順序</p>
+<p class="viz-sub">AWS の発表のまとめより。時期は書かれた範囲</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 200" role="img" aria-label="DuckDB が広がる順序。Athena、次にEMR、次にRedshift、次にほかのサービス。">
+<defs><marker id="arrow-aws-reinvent-2026--f2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><polygon class="arrowhead" points="0,0 10,5 0,10"/></marker></defs>
+<rect class="box-key" x="20" y="40" width="192" height="120" rx="6"><title>Athena：DuckDB で動く プレビュー</title></rect>
+<text class="t-strong" x="116.0" y="68" text-anchor="middle">Athena</text>
+<text class="t-small" x="116.0" y="94" text-anchor="middle">DuckDB で動く</text>
+<text class="t-small" x="116.0" y="112" text-anchor="middle">プレビュー</text>
+<line class="arrow" x1="214" y1="100" x2="232" y2="100" marker-end="url(#arrow-aws-reinvent-2026--f2)"/>
+<rect class="box" x="236" y="40" width="192" height="120" rx="6"><title>EMR：既存のツールと 並んで動く予定</title></rect>
+<text class="t-strong" x="332.0" y="68" text-anchor="middle">EMR</text>
+<text class="t-small" x="332.0" y="94" text-anchor="middle">既存のツールと</text>
+<text class="t-small" x="332.0" y="112" text-anchor="middle">並んで動く予定</text>
+<line class="arrow" x1="430" y1="100" x2="448" y2="100" marker-end="url(#arrow-aws-reinvent-2026--f2)"/>
+<rect class="box" x="452" y="40" width="192" height="120" rx="6"><title>Redshift：内部に組み込む 予定</title></rect>
+<text class="t-strong" x="548.0" y="68" text-anchor="middle">Redshift</text>
+<text class="t-small" x="548.0" y="94" text-anchor="middle">内部に組み込む</text>
+<text class="t-small" x="548.0" y="112" text-anchor="middle">予定</text>
+<line class="arrow" x1="646" y1="100" x2="664" y2="100" marker-end="url(#arrow-aws-reinvent-2026--f2)"/>
+<rect class="box" x="668" y="40" width="192" height="120" rx="6"><title>ほかのサービス：2027年にかけて 続く</title></rect>
+<text class="t-strong" x="764.0" y="68" text-anchor="middle">ほかのサービス</text>
+<text class="t-small" x="764.0" y="94" text-anchor="middle">2027年にかけて</text>
+<text class="t-small" x="764.0" y="112" text-anchor="middle">続く</text>
+</svg>
+</div>
+<figcaption>Athena は今回プレビューで、EMR と Redshift は「これから」、ほかのサービスは2027年にかけて続く、と書かれています。</figcaption>
+</figure>
+<div class="cards"><div class="card"><h4>速さと費用</h4><p>AWS Builder Center は、Athena の前の版（バージョン3）に比べて、大きなデータで、問い合わせが最大2倍速く、費用が最大50%減る、と書いています。1つの問い合わせを多数のノードに分けて、数十テラバイトでも数秒で返す、としています。</p></div><div class="card"><h4>AWS Context（一般提供）</h4><p>会社のデータの関係、業務の用語、規則、方針を結ぶ「地図」を作り、エージェントが関係のある部分だけを引けるようにします。グラフの作成と保存は無償です。</p></div><div class="card"><h4>そのほか</h4><p>Aurora のデータベースのブランチ（コピーの作成）、S3 Tables との連携などが一覧に載っています。個別の仕様は読んでいません。</p></div></div>
+<h2>開発とオフィスの道具</h2>
+<p class="slide-claim">Project C2 は、22のオープンソースで800件超のバグを見つけたと AWS は書き、限られた顧客から提供を始めます。</p>
+<figure class="viz">
+<p class="viz-title">AWS Quick の文書・表計算・スライドの提供時期</p>
+<p class="viz-sub">AWS Builder Center より。2026年11月29日の予告</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="AWS Quick の文書・表計算・スライドの提供時期。11月29日：予告（3製品）。2026年12月：Quick Docs の限定プレビュー開始。2027年1月：Quick Sheets と Quick Slides のプレビュー。">
+<line class="axis" x1="40" y1="105" x2="840" y2="105"/>
+<circle class="mk-found" cx="70.0" cy="105" r="7"><title>11月29日：予告（3製品）</title></circle>
+<text class="t-small" x="70.0" y="78" text-anchor="middle">予告（3製品）</text>
+<text class="t-small t-muted" x="70.0" y="130" text-anchor="middle">11月29日</text>
+<circle class="mk-found" cx="440.0" cy="105" r="7"><title>2026年12月：Quick Docs の限定プレビュー開始</title></circle>
+<text class="t-small" x="440.0" y="152" text-anchor="middle">Quick Docs の限</text>
+<text class="t-small" x="440.0" y="168" text-anchor="middle">定プレビュー開始</text>
+<text class="t-small t-muted" x="440.0" y="128" text-anchor="middle">2026年12月</text>
+<circle class="mk-found" cx="810.0" cy="105" r="7"><title>2027年1月：Quick Sheets と Quick Slides のプレビュー</title></circle>
+<text class="t-small" x="810.0" y="62" text-anchor="middle">Quick Sheets と Quick</text>
+<text class="t-small" x="810.0" y="78" text-anchor="middle">Slides のプレビュー</text>
+<text class="t-small t-muted" x="810.0" y="130" text-anchor="middle">2027年1月</text>
+</svg>
+</div>
+<figcaption>文書（Quick Docs）が12月に限定プレビュー、表計算（Quick Sheets）とスライド（Quick Slides）は2027年1月のプレビューです。</figcaption>
+</figure>
+<div class="cards"><div class="card"><h4>Project C2</h4><p>エージェント型の AI と、数学の論理で性質を証明・反証する自動推論を組み合わせた、バグの探し方です。最先端のモデルでも見逃す、まれなバグを探す、と書きます。22のオープンソースで、競合状態やスレッド安全性などの800件超を見つけた、としています。限られた顧客から提供し、順次広げます。</p></div><div class="card"><h4>Kiro の共有チーム</h4><p>1人の修正が、チームの全員の技能になる、共有の作業場「Kiro Crew」が出ました。コードのレビューや依存関係の更新を、チームの好みに合わせて任せられます。</p></div><div class="card"><h4>AWS Quick</h4><p>AI を前提にした文書・表計算・スライドの3製品を予告しました。法務、通信、金融などの業界ごとの部品も、プレビューで広がっています。</p></div></div>
+<h2>パートナーの提携</h2>
+<p class="slide-claim">Anthropic とは Claude を顧客の自社設備で動かす提携を広げ、OpenAI とは GPT-6 Cyber を Bedrock に載せる提携を広げました。</p>
+<div class="cards"><div class="card"><h4>Anthropic</h4><p>AWS AI Factories が、顧客の自社のデータセンターの中で、Claude の推論を動かす形を、初めて提供します。また、顧客自身の AWS 環境で動くエージェントを作る「Claude Managed Agents for Amazon Bedrock」を出します。</p></div><div class="card"><h4>OpenAI</h4><p>OpenAI のサイバー向けのモデル GPT-6 Cyber を、Bedrock で使えるようにします。対象の顧客に、最大2,500万ドル分の AWS のクレジットを用意し、Continuum を OpenAI の Daybreak と統合します。両社の FDE（顧客の現場に入る技術者）で、新しい取り組みを進めるとしています。</p></div><div class="card"><h4>AWS のパートナー制度</h4><p>FDE を持つパートナーを認める「FDE Competency」を新設しました。AWS Builder Center は、FDE への10億ドルの投資と合わせて書いています。</p></div></div>
+<h2>読むときの注意</h2>
+<ul>
+<li>このまとめは、AWS 自身の発表のまとめと、AWS の開発者向けの一覧にもとづきます。各発表の個別のページは読んでいません。</li>
+<li>多くの発表は、プレビューまたは限定プレビューです。提供の時期、価格、対応の範囲は、各発表のページで確かめる必要があります。</li>
+<li>数字（30万組織、800件超、最大2倍速、最大50%減、14秒ごと）は、AWS の記述です。独立した確認はしていません。</li>
+<li>Amazon の新しいモデル Ergo は、別のまとめで扱っています。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>プレビュー／限定プレビュー</dt><dd>正式な提供の前の段階。限定プレビューは、申し込んだ一部の顧客だけが使える。</dd>
+<dt>自動推論</dt><dd>数学の論理で、システムの性質を証明したり、反証したりする技術。</dd>
+<dt>DuckDB</dt><dd>手元でも大きなデータを速く分析できる、オープンソースの分析用データベース。</dd>
+<dt>FDE（Forward Deployed Engineer）</dt><dd>顧客の現場に入って、導入や開発を支援する技術者。</dd>
+<dt>MadPot</dt><dd>AWS が世界中に置いている、攻撃を観測するための模擬のサーバー網。</dd>
+<dt>OAuth</dt><dd>あるサービスが別のサービスの情報を使うときの、認可の標準的な仕組み。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です。内容は、Amazon の re:Invent 2026 の発表のまとめ（12月4日更新）と、AWS Builder Center の一覧をもとに、独自に整理したものです。</p>
+<p>個々の発表のページは読んでいません。続報や個別のページが読めたときに見直します。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>初回公開（信頼、データ、開発とセキュリティ、パートナー）</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

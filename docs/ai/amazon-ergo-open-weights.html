@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Amazon が12月1日に公開したオープンウェイトモデル Ergo の仕様、公開された評価の数字、価格と使い方、本人が書く限界を、モデルカードと Amazon の発表から整理する。評価の数字は Amazon の記述として区別して書く。">
+<title>Amazon の「Ergo」：1.1兆パラメータのオープンウェイトモデルが、コーディングとエージェント向けに公開された | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">AI</p><h1>Amazon の「Ergo」：1.1兆パラメータのオープンウェイトモデルが、コーディングとエージェント向けに公開された</h1><p class="summary">Amazon が12月1日に公開したオープンウェイトモデル Ergo の仕様、公開された評価の数字、価格と使い方、本人が書く限界を、モデルカードと Amazon の発表から整理する。評価の数字は Amazon の記述として区別して書く。</p><p class="meta">初回公開 2026-12-07 ／ 更新日 2026-12-07</p></header><section class="lede">
+<h2>ひとことで言うと</h2>
+<p>Amazon は12月1日、ソフトウェア開発とエージェントの作業向けのモデル「<strong>Amazon Ergo</strong>」を、重みを公開するオープンウェイトで出しました。<strong>総パラメータは1.1兆、1トークンごとに使うのは550億</strong>の専門家混合モデルで、文脈は約100万トークンです。</p>
+<p>Amazon Bedrock では、100万トークンあたり<strong>入力1ドル、出力3ドル</strong>で、毎秒400トークン超で動くとしています。ライセンスは無償で、商用利用もできます（利用規約に従う場合）。評価の数字は、Amazon 自身の実行か、独立の公開ランキングのものです。</p>
+</section>
+
+<div class="stats">
+<div class="stat"><p class="stat-value">1.1<small>兆</small></p><p class="stat-label">総パラメータ数。1トークンごとに使うのは550億</p></div>
+<div class="stat"><p class="stat-value">400<small>トークン/秒超</small></p><p class="stat-label">Amazon Bedrock での出力の速さ（Amazon の記述）</p></div>
+<div class="stat"><p class="stat-value">74.2<small>%</small></p><p class="stat-label">コーディングの評価 DeepSWE の Ergo の数字（Amazon の記述。同じ表の Kimi K3.1 Pro は77.9%）</p></div>
+</div>
+
+<h2>仕様</h2>
+<p class="slide-claim">Ergo は、1.1兆のうち1トークンごとに550億を使う専門家混合モデルで、テキストだけを扱います。</p>
+<figure class="viz">
+<p class="viz-title">総パラメータと、1トークンごとに使う数</p>
+<p class="viz-sub">モデルカードより。単位は十億（棒の長さは数に比例）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 168" role="img" aria-label="総パラメータと、1トークンごとに使う数。総パラメータは1.1兆（1,100十億）、1トークンごとに使う数は550億（55十億）。">
+<text class="t-strong" x="20" y="28">総パラメータ</text>
+<rect class="bar" x="20" y="38" width="640.0" height="28" rx="4"><title>総パラメータ：1.1兆（1,100十億）</title></rect>
+<text class="t-strong" x="670.0" y="58">1.1兆（1,100十億）</text>
+<text class="t-strong" x="20" y="92">1トークンごとに使う数</text>
+<rect class="bar-2" x="20" y="102" width="32.0" height="28" rx="4"><title>1トークンごとに使う数：550億（55十億）</title></rect>
+<text class="t-strong" x="62.0" y="122">550億（55十億）</text>
+</svg>
+</div>
+<figcaption>各層に256の専門家があり、1トークンごとに8つと共有の1つが動くため、使う量は総数の約5%です。</figcaption>
+</figure>
+<div class="cards"><div class="card"><h4>構成</h4><p>各層に256の専門家（8つが動く）と、共有の専門家1つがあります。知識の期限は2026年6月と書かれています。</p></div><div class="card"><h4>長さ</h4><p>文脈は1,048,576トークン（約100万）、出力は最大131,072トークンです。</p></div><div class="card"><h4>配布</h4><p>精度ごとの3種類で、大きさは、MXFP4が626 GB、MXFP8が1.17 TB、BF16が2.22 TBです。</p></div></div>
+<details class="slide-detail"><summary>ライセンスと、使える環境（3項目）を開く</summary>
+<ul>
+<li>ライセンスは「Amazon Ergo Open-Weights License」です。無償で、実行、追加の学習、改変、再配布、商用製品への組み込みができます。ただし、利用規約に従う必要があります。</li>
+<li>手元の機器では、SGLang と vLLM が初日から対応しています。追加の学習などに Hugging Face Transformers を使う場合は、BF16 の版を使うよう案内しています。</li>
+<li>Amazon Bedrock、Bedrock AgentCore の実行環境、Kiro、Hugging Face で使える、と Amazon は書いています。</li>
+</ul>
+</details>
+<h2>評価の数字</h2>
+<p class="slide-claim">Amazon の比較表では、Ergo は行によって、Kimi K3.1 Pro に勝つ行と負ける行があります。</p>
+<figure class="viz">
+<p class="viz-title">コーディング評価 DeepSWE の比較（pass@1、%）</p>
+<p class="viz-sub">モデルカードの比較表より。数字は Amazon の記述</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 296" role="img" aria-label="コーディング評価 DeepSWE の比較（pass@1、%）。Kimi K3.1 Proは77.9、Amazon Ergoは74.2、GLM 5.3は69.5、Mistral Large 4は59.1。">
+<text class="t-strong" x="20" y="28">Kimi K3.1 Pro</text>
+<rect class="bar-old" x="20" y="38" width="640.0" height="28" rx="4"><title>Kimi K3.1 Pro：77.9</title></rect>
+<text class="t-strong" x="670.0" y="58">77.9</text>
+<text class="t-strong" x="20" y="92">Amazon Ergo</text>
+<rect class="bar-2" x="20" y="102" width="609.6" height="28" rx="4"><title>Amazon Ergo：74.2</title></rect>
+<text class="t-strong" x="639.6" y="122">74.2</text>
+<text class="t-strong" x="20" y="156">GLM 5.3</text>
+<rect class="bar-old" x="20" y="166" width="571.0" height="28" rx="4"><title>GLM 5.3：69.5</title></rect>
+<text class="t-strong" x="601.0" y="186">69.5</text>
+<text class="t-strong" x="20" y="220">Mistral Large 4</text>
+<rect class="bar-old" x="20" y="230" width="485.5" height="28" rx="4"><title>Mistral Large 4：59.1</title></rect>
+<text class="t-strong" x="515.5" y="250">59.1</text>
+</svg>
+</div>
+<figcaption>同じ表で、DeepSWE と Terminal-Bench 4.0 は Kimi K3.1 Pro のほうが高く、FrontierSWE v2 と Amazon の内部の評価では Ergo のほうが高い。</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<caption>Ergo と、比較対象のオープンウェイトモデル（Amazon の比較表から抜粋。数字が高いほどよい）</caption>
+<thead><tr><th>評価</th><th>Ergo</th><th>Kimi K3.1 Pro</th><th>GLM 5.3</th><th>Mistral Large 4</th></tr></thead>
+<tbody>
+<tr><td>AI SWE（Amazon の内部。pass@1）</td><td>65.4</td><td>58.6</td><td>44.3</td><td>39.4</td></tr>
+<tr><td>DeepSWE（pass@1）</td><td>74.2</td><td>77.9</td><td>69.5</td><td>59.1</td></tr>
+<tr><td>FrontierSWE v2（得点）</td><td>31.5</td><td>29.3</td><td>30.2†</td><td>15.8</td></tr>
+<tr><td>Terminal-Bench 4.0（pass@1）</td><td>46.2</td><td>63.3</td><td>36.9</td><td>30.1</td></tr>
+<tr><td>ProgramBench（ほぼ解決）</td><td>23.5</td><td>24.1</td><td>14.8</td><td>12.7</td></tr>
+<tr><td>GDPval-AA 1.0（重みつきの得点）</td><td>86.2</td><td>89.0</td><td>87.4</td><td>86.7</td></tr>
+</tbody>
+</table>
+</div>
+<details class="slide-detail"><summary>数字の出どころと、読むときの注意（3項目）を開く</summary>
+<ul>
+<li>†の付いた数字は、独立して動いている公開ランキングの結果で、付いていないものは Amazon 自身の実行です。「AI SWE」は Amazon の内部の評価（FMR-Bench）で、第三者は再現できません。</li>
+<li>モデルカードは、Ergo が最も強いのは自社の内部の評価で、公開の評価では、Kimi K3.1 Pro が上回る行がある、と同じ表で示しています。「オープンウェイトで首位」とは書かれていません。</li>
+<li>Amazon は、一発で正しく解く率は、最も強い非公開のモデルに及ばないと書いています。</li>
+</ul>
+</details>
+<h2>価格と使い方</h2>
+<p class="slide-claim">Bedrock では100万トークンあたり入力1ドル、出力3ドルで、プロンプトも出力も保存しないと書いています。</p>
+<div class="cards"><div class="card"><h4>価格（Bedrock）</h4><p>100万トークンあたり、入力が1ドル、キャッシュされた入力が0.03ドル、出力が3ドルです。</p></div><div class="card"><h4>速さ</h4><p>毎秒400トークン超で、AWS の Trainium3 の上で動きます。毎秒2,200トークンに届く「Turbo」は限定プレビューで、価格は後で発表するとしています。</p></div><div class="card"><h4>データの扱い</h4><p>Bedrock では、プロンプトも出力も保存せず、モデルの学習に使わない、と書いています。AWS Nitro System の上で、運用者のアクセスはないとしています。</p></div><div class="card"><h4>手元で動かす場合</h4><p>重みは公開されているので、自分で動かす人は、安全の評価と運用の保護を自分で行う必要がある、とモデルカードは書いています。</p></div></div>
+<h2>Amazon が書く限界</h2>
+<p class="slide-claim">テキスト専用で、常に推論するため簡単な課題でも出力が増える、と Amazon 自身が書いています。</p>
+<ul>
+<li>テキストだけ：画像、スクリーンショット、図は読めません。</li>
+<li>推論の量が固定：常に推論するため、難しい課題には効くが、簡単な課題でも出力のトークンが増えます。</li>
+<li>最初の一回の正しさ：最も強い非公開のモデルに及ばないため、長い作業では、エージェント自身に変更を試験させることを勧めています。</li>
+<li>狙いが狭い：コーディングとエージェントの作業に絞った版で、一般知識や科学の推論の評価では、相対的に低いと書いています。</li>
+<li>誤り：自信を持って誤った答えを返すことがあり、見た目は正しくても失敗するコードも出します。本番に入れる前に、変更を見直すよう求めています。</li>
+</ul>
+<h2>読むときの注意</h2>
+<ul>
+<li>評価の数字は、Amazon 自身の実行か、Amazon が引いた公開ランキングのものです。第三者による再現は、確かめていません。</li>
+<li>「安全に関する報告書」は、モデルカードで「近く公開」とされており、読めていません。</li>
+<li>価格、速さ、提供の状況は、2026年12月7日時点の記述です。変わることがあります。</li>
+<li>ほかのモデル（Kimi K3.1 Pro、GLM 5.3、Mistral Large 4）の数字は、Amazon の比較表に載る範囲だけです。各社の公式の数字とは確かめていません。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>オープンウェイト</dt><dd>モデルの重み（学習の結果の数値）を公開し、利用者が手元で動かせるようにしたもの。学習の元データは、公開とは限らない。</dd>
+<dt>専門家混合（MoE）</dt><dd>多くの「専門家」のうち、入力ごとに一部だけを動かす構造。総数より少ない量で計算する。</dd>
+<dt>アクティブパラメータ</dt><dd>1つのトークンの処理で、実際に使われるパラメータの数。</dd>
+<dt>pass@1</dt><dd>1回の試行で課題を解けた割合。</dd>
+<dt>DeepSWE、Terminal-Bench</dt><dd>ソフトウェア開発の課題を、エージェントが解けるかを測る評価の名前。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です。内容は、Hugging Face のモデルカードと、Amazon の re:Invent の発表のまとめをもとに、独自に整理したものです。</p>
+<p>評価の数字は Amazon の記述のままで、再計算や検証はしていません。第三者の評価や、安全に関する報告書が出たときに見直します。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>初回公開（仕様、評価、価格、限界）</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

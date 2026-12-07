@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="2026年11月25日に米 FCC が SpaceX の軌道上データセンター「Starmind」を最大100万基まで条件つきで承認し、12月1日に NVIDIA が SpaceX と設計した宇宙向けの計算基盤「Kyber Galaxy」を発表した。承認の範囲と条件、NVIDIA の発表の内容、まだ決まっていないことを、FCC の命令文と NVIDIA の発表から整理する。">
+<title>軌道上のデータセンター：FCC が最大100万基の「Starmind」を条件つきで承認し、NVIDIA は搭載用の「Kyber Galaxy」を発表した | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 6px; padding-left: 0; border-left: 0; }
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 24px 0; }
+.stat { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-value { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.3; }
+.stat-value small { font-size: 14px; font-weight: 600; }
+.stat-label { margin: 4px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.6; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+.card { padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.card h3 { margin: 0 0 6px; font-size: 16px; }
+.card h4 { margin: 0 0 6px; font-size: 16px; line-height: 1.5; }
+.card p, .card ul { margin: 6px 0 0; font-size: 14px; line-height: 1.75; }
+.card ul { padding-left: 1.2em; }
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">AI</p><h1>軌道上のデータセンター：FCC が最大100万基の「Starmind」を条件つきで承認し、NVIDIA は搭載用の「Kyber Galaxy」を発表した</h1><p class="summary">2026年11月25日に米 FCC が SpaceX の軌道上データセンター「Starmind」を最大100万基まで条件つきで承認し、12月1日に NVIDIA が SpaceX と設計した宇宙向けの計算基盤「Kyber Galaxy」を発表した。承認の範囲と条件、NVIDIA の発表の内容、まだ決まっていないことを、FCC の命令文と NVIDIA の発表から整理する。</p><p class="meta">初回公開 2026-12-07 ／ 更新日 2026-12-07</p></header><section class="lede">
+<h2>ひとことで言うと</h2>
+<p>米 FCC は11月25日、SpaceX の軌道上データセンター「Starmind」を、<strong>最大100万基</strong>まで、条件つきで承認しました（一部は判断を保留）。FCC が承認したのは、主に<strong>電波を使う通信の権限</strong>で、事業としての成り立ちは判断していません。</p>
+<p>12月1日には NVIDIA が、SpaceX と共同で設計した宇宙向けの計算基盤「<strong>Kyber Galaxy</strong>」を発表しました。地上の Vera Rubin NVL72 と同じ計算の密度を、約3分の1の大きさで実現するとしていますが、価格や打ち上げ日は発表文に書かれていません。</p>
+</section>
+
+<div class="stats">
+<div class="stat"><p class="stat-value">100<small>万基</small></p><p class="stat-label">FCC が承認した Starmind の最大の数</p></div>
+<div class="stat"><p class="stat-value">2040<small>年11月25日</small></p><p class="stat-label">全数を打ち上げる期限（途中の期限が2033・2035・2038年にある）</p></div>
+<div class="stat"><p class="stat-value">72<small>GPU</small></p><p class="stat-label">Kyber Galaxy が1つの系に束ねる Rubin GPU の数（Vera CPU は36）</p></div>
+</div>
+
+<h2>FCC の承認：範囲と条件</h2>
+<p class="slide-claim">FCC が承認したのは、バックアップの通信用の電波の権限と、100万基の配置の期限で、配置は2040年までに分けて求められます。</p>
+<figure class="viz">
+<p class="viz-title">承認の条件になっている配備の期限</p>
+<p class="viz-sub">FCC の命令文（DA 26-1273）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 210" role="img" aria-label="承認の条件になっている配備の期限。2033年11月25日：1基を配備して運用する。2035年11月25日：承認した数の10%を配備。2038年11月25日：承認した数の50%を配備。2040年11月25日：残りをすべて打ち上げる。">
+<line class="axis" x1="40" y1="105" x2="840" y2="105"/>
+<circle class="mk-found" cx="70.0" cy="105" r="7"><title>2033年11月25日：1基を配備して運用する</title></circle>
+<text class="t-small" x="70.0" y="78" text-anchor="middle">1基を配備して運用する</text>
+<text class="t-small t-muted" x="70.0" y="130" text-anchor="middle">2033年11月25日</text>
+<circle class="mk-found" cx="316.7" cy="105" r="7"><title>2035年11月25日：承認した数の10%を配備</title></circle>
+<text class="t-small" x="316.7" y="152" text-anchor="middle">承認した数の10%を配備</text>
+<text class="t-small t-muted" x="316.7" y="128" text-anchor="middle">2035年11月25日</text>
+<circle class="mk-found" cx="563.3" cy="105" r="7"><title>2038年11月25日：承認した数の50%を配備</title></circle>
+<text class="t-small" x="563.3" y="78" text-anchor="middle">承認した数の50%を配備</text>
+<text class="t-small t-muted" x="563.3" y="130" text-anchor="middle">2038年11月25日</text>
+<circle class="mk-found" cx="810.0" cy="105" r="7"><title>2040年11月25日：残りをすべて打ち上げる</title></circle>
+<text class="t-small" x="810.0" y="152" text-anchor="middle">残りをすべて打ち上げる</text>
+<text class="t-small t-muted" x="810.0" y="128" text-anchor="middle">2040年11月25日</text>
+</svg>
+</div>
+<figcaption>期限までに配備できなければ、承認は無効になります。ライセンスの期間は、最初の1基が運用に入った日から15年です。</figcaption>
+</figure>
+<div class="cards"><div class="card"><h4>承認の範囲</h4><p>100万基の衛星が、高度500〜1,002 kmの軌道（各層は幅50 km）にあるものとして承認されました。通信は、主に光の衛星間リンクで行い、電波（Ka帯）は、光のリンクが故障した場合のバックアップの管制用だけに、他の利用者を妨げない・保護を求めない条件で認められました。</p></div><div class="card"><h4>保留と追加の条件</h4><p>高度600 kmを超える衛星の宇宙ごみ対策は、計画が足りないとして、配備の前に変更の申請を出すことが条件になりました。大気圏に再突入させない廃棄の免除の求めは、判断が保留されました。半年ごとに、接近の回数や廃棄した数などを報告する義務もあります。</p></div><div class="card"><h4>退けられた異議</h4><p>Viasat、Amazon の Kuiper Systems、米国天文学会が出していた、承認を拒むべきだという申立ては、退けられました。</p></div></div>
+<details class="slide-detail"><summary>高度の帯と、宇宙ごみ対策の線引き（2項目）を開く</summary>
+<ul>
+<li>命令文に並ぶ6つの高度の帯は、550〜568 km、565〜585 km、686〜718 km、707〜744 km、946〜978 km、967〜1,002 kmです。うち、前の2つは600 km未満で、宇宙ごみ対策の計画が規則に合うと認められ、残り4つは600 kmを超えます。</li>
+<li>再突入による廃棄の免除は、情報が足りないため判断が保留され、再突入させない衛星を展開する前に、改めて申請して説明する必要があります。</li>
+</ul>
+</details>
+<h2>FCC が判断しなかったこと</h2>
+<p class="slide-claim">FCC は、軌道上のデータセンターが事業として成り立つかという点は、自らの役割ではないとして、判断しませんでした。</p>
+<div class="cards"><div class="card"><h4>事業としての実現性</h4><p>「データセンターは不要だ」「経済的に成り立たない」という意見に対して、命令文は、事業の成否の判断を民間の事業者に代わって政府が行うことは、しないと書いています。</p></div><div class="card"><h4>電波以外の影響</h4><p>環境への影響（NEPA）の審査を求める主張は退けられ、再突入による大気への影響などは、「記録の上で裏づけがなく、推測」と書かれました。電波の運用に由来しない影響は、FCC の審査の対象外だという立場です。</p></div><div class="card"><h4>承認の性格</h4><p>承認は、衛星を打ち上げて運用してよいという電波の権限で、100万基がいつ飛ぶかを示すものではありません。打ち上げの方法や時期は、命令文には書かれていません。</p></div></div>
+<h2>NVIDIA の Kyber Galaxy</h2>
+<p class="slide-claim">Kyber Galaxy は、Vera Rubin NVL72 を宇宙で使える形にしたもので、SpaceX と共同で設計し、参照の設計として公開する、と NVIDIA は書いています。</p>
+<figure class="viz">
+<p class="viz-title">Kyber Galaxy の特徴（NVIDIA の記述）</p>
+<p class="viz-sub">NVIDIA の発表文（2026年12月1日）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 200" role="img" aria-label="Kyber Galaxy の特徴（NVIDIA の記述）。計算：72個の Rubin GPU と 36個の Vera CPU を NVLink で一つに、宇宙向けの作り：放射線への耐性、 誤作動からの回復、 ガスの少ない材料、電力と冷却：太陽光だけで動き、 液冷の経路と展開式の 放熱板で熱を逃がす、ソフトウェア：CUDA を共通にし、 GeoNeMo、cuGeo、cuRF で地理空間の AI。">
+<rect class="box" x="20" y="30" width="195" height="140" rx="6"><title>計算</title></rect>
+<text class="t-strong" x="117.5" y="58" text-anchor="middle">計算</text>
+<text class="t-small" x="117.5" y="86" text-anchor="middle">72個の Rubin GPU と</text>
+<text class="t-small" x="117.5" y="104" text-anchor="middle">36個の Vera CPU を</text>
+<text class="t-small" x="117.5" y="122" text-anchor="middle">NVLink で一つに</text>
+<rect class="box" x="235" y="30" width="195" height="140" rx="6"><title>宇宙向けの作り</title></rect>
+<text class="t-strong" x="332.5" y="58" text-anchor="middle">宇宙向けの作り</text>
+<text class="t-small" x="332.5" y="86" text-anchor="middle">放射線への耐性、</text>
+<text class="t-small" x="332.5" y="104" text-anchor="middle">誤作動からの回復、</text>
+<text class="t-small" x="332.5" y="122" text-anchor="middle">ガスの少ない材料</text>
+<rect class="box" x="450" y="30" width="195" height="140" rx="6"><title>電力と冷却</title></rect>
+<text class="t-strong" x="547.5" y="58" text-anchor="middle">電力と冷却</text>
+<text class="t-small" x="547.5" y="86" text-anchor="middle">太陽光だけで動き、</text>
+<text class="t-small" x="547.5" y="104" text-anchor="middle">液冷の経路と展開式の</text>
+<text class="t-small" x="547.5" y="122" text-anchor="middle">放熱板で熱を逃がす</text>
+<rect class="box" x="665" y="30" width="195" height="140" rx="6"><title>ソフトウェア</title></rect>
+<text class="t-strong" x="762.5" y="58" text-anchor="middle">ソフトウェア</text>
+<text class="t-small" x="762.5" y="86" text-anchor="middle">CUDA を共通にし、</text>
+<text class="t-small" x="762.5" y="104" text-anchor="middle">GeoNeMo、cuGeo、cuRF</text>
+<text class="t-small" x="762.5" y="122" text-anchor="middle">で地理空間の AI</text>
+</svg>
+</div>
+<figcaption>発表文は、打ち上げの時期、価格、台数を書いていません。製品の多くは「提供できるときに」の扱いと断っています。</figcaption>
+</figure>
+<div class="cards"><div class="card"><h4>大きさ</h4><p>地上の同等の系と同じ計算の密度を、3分の1の大きさで実現し、配線のない小型の設計で、衛星への組み込みを簡単にする、と書いています。</p></div><div class="card"><h4>狙い</h4><p>地上のエージェントが使うトークンが増えていること、衛星が集めるデータを機上で処理しきれないことを背景に挙げ、地球の推論の一部と、地球観測データの処理を、宇宙で担う構想です。</p></div><div class="card"><h4>SpaceX の側の説明</h4><p>マスク氏は、「計算を置く経済的に最も魅力的な場所は宇宙になる」と述べ、Starship の完全な再利用が、Starmind の大量の打ち上げの前提だと述べています。これは SpaceX 側の見方です。</p></div></div>
+<h2>読むときの注意</h2>
+<ul>
+<li>FCC の命令文は、「承認と保留の組み合わせ（一部承認・一部保留）」です。100万基がすべて打ち上げられるとは限りません。</li>
+<li>NVIDIA の発表文は、製品の多くが「提供できるときに」の扱いで、発表文の内容を約束や義務と解釈しないよう断っています。</li>
+<li>Starmind と Kyber Galaxy の関係（Kyber Galaxy を載せる衛星）は、NVIDIA の発表文が書く範囲です。搭載の時期や台数は、公式の資料で確かめていません。</li>
+<li>報道が伝える、初号機の打ち上げ時期（2027年）などの数字は、公式の資料で確かめていないため、書いていません。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>軌道上データセンター</dt><dd>衛星の上に計算機を載せ、宇宙で AI の処理などを行う構想。</dd>
+<dt>TT&amp;C</dt><dd>衛星の追跡、遠隔計測、指令の通信。管制のために使う。</dd>
+<dt>Ka帯</dt><dd>衛星通信に使う周波数帯の一つ。</dd>
+<dt>NVLink</dt><dd>NVIDIA の、GPU どうしを高速でつなぐ技術。</dd>
+<dt>NEPA</dt><dd>米国の、連邦の行為の環境への影響を審査する法律。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です。内容は、FCC の命令文と、NVIDIA の発表文をもとに、独自に整理したものです。</p>
+<p>SpaceX の追加の変更の申請や、Kyber Galaxy の打ち上げの計画が出たときに見直します。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>初回公開（FCC の承認の範囲と条件、NVIDIA の発表、未確定の点）</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>
