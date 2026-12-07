@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Databricks Data + AI Platform の主な12の製品を、土台から業務向けまでの層、扱うもの、主な利用者で、公式の資料から比べる。">
+<title>Databricks Data + AI Platform：主な12の製品の層・扱うもの・利用者の比較 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">開発</p><h1>Databricks Data + AI Platform：主な12の製品の層・扱うもの・利用者の比較</h1><p class="summary">Databricks Data + AI Platform の主な12の製品を、土台から業務向けまでの層、扱うもの、主な利用者で、公式の資料から比べる。</p><p class="meta">初回公開 2026-12-07 ／ 更新日 2026-12-07</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p><strong>Databricks Data + AI Platform</strong> は、データ・分析・AI の解決策を作り、配備し、共有し、保守するための、統合されたオープンな分析の基盤です。データを1か所に置いたまま、管理・処理・分析・AI・アプリの製品を、その上に重ねる点が特徴です（後半の言い方は、筆者の整理）。</p>
+</section>
+<h2>含まれるもの</h2>
+<p class="slide-claim">主な製品は12あり、土台から業務向けまで、7つの層に分けて見られます（層の分け方は、筆者の整理）。</p>
+<figure class="viz">
+<p class="viz-title">主な12の製品と、7つの層</p>
+<p class="viz-sub">下が土台。層の分け方は筆者の整理</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 376" role="img" aria-label="主な12の製品を7つの層に積んだ図。下から、土台にレイクハウス、管理に Unity Catalog と Unity Gateway、データの処理に Lakeflow、分析にデータウェアハウスと AI/BI、AI に Agent Bricks と Genie、アプリと業務のデータベースに Databricks Apps と Lakebase、業務向けに Lakewatch と CustomerLake。層の分け方は筆者の整理。">
+<rect class="box-key" x="20" y="10" width="150" height="44" rx="6"><title>業務向け</title></rect>
+<text class="t-strong" x="95" y="37" text-anchor="middle">業務向け</text>
+<rect class="box" x="190" y="10" width="330" height="44" rx="6"><title>Lakewatch</title></rect>
+<text class="t-strong" x="355" y="29" text-anchor="middle">Lakewatch</text>
+<text class="t-small" x="355" y="46" text-anchor="middle">セキュリティの SIEM</text>
+<rect class="box" x="530" y="10" width="330" height="44" rx="6"><title>CustomerLake</title></rect>
+<text class="t-strong" x="695" y="29" text-anchor="middle">CustomerLake</text>
+<text class="t-small" x="695" y="46" text-anchor="middle">顧客データの基盤（CDP）</text>
+<rect class="box-key" x="20" y="62" width="150" height="44" rx="6"><title>アプリと業務 DB</title></rect>
+<text class="t-strong" x="95" y="89" text-anchor="middle">アプリと業務 DB</text>
+<rect class="box" x="190" y="62" width="330" height="44" rx="6"><title>Databricks Apps</title></rect>
+<text class="t-strong" x="355" y="81" text-anchor="middle">Databricks Apps</text>
+<text class="t-small" x="355" y="98" text-anchor="middle">データと AI のアプリ</text>
+<rect class="box" x="530" y="62" width="330" height="44" rx="6"><title>Lakebase</title></rect>
+<text class="t-strong" x="695" y="81" text-anchor="middle">Lakebase</text>
+<text class="t-small" x="695" y="98" text-anchor="middle">管理された Postgres</text>
+<rect class="box-key" x="20" y="114" width="150" height="44" rx="6"><title>AI</title></rect>
+<text class="t-strong" x="95" y="141" text-anchor="middle">AI</text>
+<rect class="box" x="190" y="114" width="330" height="44" rx="6"><title>Agent Bricks</title></rect>
+<text class="t-strong" x="355" y="133" text-anchor="middle">Agent Bricks</text>
+<text class="t-small" x="355" y="150" text-anchor="middle">エージェントの開発の基盤</text>
+<rect class="box" x="530" y="114" width="330" height="44" rx="6"><title>Genie</title></rect>
+<text class="t-strong" x="695" y="133" text-anchor="middle">Genie</text>
+<text class="t-small" x="695" y="150" text-anchor="middle">利用者のための AI の体験</text>
+<rect class="box-key" x="20" y="166" width="150" height="44" rx="6"><title>分析</title></rect>
+<text class="t-strong" x="95" y="193" text-anchor="middle">分析</text>
+<rect class="box" x="190" y="166" width="330" height="44" rx="6"><title>データウェアハウス</title></rect>
+<text class="t-strong" x="355" y="185" text-anchor="middle">データウェアハウス</text>
+<text class="t-small" x="355" y="202" text-anchor="middle">Databricks SQL・Lakehouse//RT</text>
+<rect class="box" x="530" y="166" width="330" height="44" rx="6"><title>AI/BI</title></rect>
+<text class="t-strong" x="695" y="185" text-anchor="middle">AI/BI</text>
+<text class="t-small" x="695" y="202" text-anchor="middle">ダッシュボード・メトリックビュー</text>
+<rect class="box-key" x="20" y="218" width="150" height="44" rx="6"><title>データの処理</title></rect>
+<text class="t-strong" x="95" y="245" text-anchor="middle">データの処理</text>
+<rect class="box" x="190" y="218" width="670" height="44" rx="6"><title>Lakeflow</title></rect>
+<text class="t-strong" x="525" y="237" text-anchor="middle">Lakeflow</text>
+<text class="t-small" x="525" y="254" text-anchor="middle">取り込み・変換・実行の順序</text>
+<rect class="box-key" x="20" y="270" width="150" height="44" rx="6"><title>管理</title></rect>
+<text class="t-strong" x="95" y="297" text-anchor="middle">管理</text>
+<rect class="box" x="190" y="270" width="330" height="44" rx="6"><title>Unity Catalog</title></rect>
+<text class="t-strong" x="355" y="289" text-anchor="middle">Unity Catalog</text>
+<text class="t-small" x="355" y="306" text-anchor="middle">データと AI のガバナンス</text>
+<rect class="box" x="530" y="270" width="330" height="44" rx="6"><title>Unity Gateway</title></rect>
+<text class="t-strong" x="695" y="289" text-anchor="middle">Unity Gateway</text>
+<text class="t-small" x="695" y="306" text-anchor="middle">AI のやり取りのガバナンス</text>
+<rect class="box-key" x="20" y="322" width="150" height="44" rx="6"><title>土台</title></rect>
+<text class="t-strong" x="95" y="349" text-anchor="middle">土台</text>
+<rect class="box" x="190" y="322" width="670" height="44" rx="6"><title>レイクハウス</title></rect>
+<text class="t-strong" x="525" y="341" text-anchor="middle">レイクハウス</text>
+<text class="t-small" x="525" y="358" text-anchor="middle">Delta Lake の表を持つ、データの置き場</text>
+</svg>
+</div>
+<figcaption>レイクハウスを土台に、管理・データの処理・分析・AI・アプリ・業務向けの製品が重なります。</figcaption>
+</figure>
+<details class="slide-detail"><summary>12の製品の1行の説明と、公式の資料の分け方を開く</summary>
+<ul>
+<li><strong>レイクハウス</strong>：データレイクとデータウェアハウスの利点を合わせた土台。表は Delta Lake の形式で持つ。</li>
+<li><strong>Unity Catalog</strong>：データと AI を1つの名前空間で管理する、統合ガバナンスの層。</li>
+<li><strong>Unity Gateway</strong>：モデル・エージェント・MCP のサーバー・ツールのやり取りを管理する、AI のガバナンスの仕組み。</li>
+<li><strong>Lakeflow</strong>：データの取り込み・変換・実行の順序を、1つにまとめた解決策。</li>
+<li><strong>データウェアハウス</strong>：Databricks SQL と、リアルタイム向けの Lakehouse//RT。レイクのデータに、直接 SQL で問い合わせる。</li>
+<li><strong>AI/BI</strong>：AI を組み合わせた BI。ダッシュボードと、業務の指標を1か所で定義するメトリックビューを持つ。</li>
+<li><strong>Agent Bricks</strong>：エージェントを作って配備する、開発の基盤。観測と評価に MLflow を使う。</li>
+<li><strong>Genie</strong>：自然言語でデータを聞き、ダッシュボードやアプリを使う、利用者のための AI の体験。</li>
+<li><strong>Databricks Apps</strong>：データと AI のアプリを、Databricks の上で作って配備する仕組み。</li>
+<li><strong>Lakebase</strong>：Databricks に組み込まれた、管理された Postgres のデータベース。</li>
+<li><strong>Lakewatch</strong>：セキュリティのレイクハウスの上に作られた、エージェント型の SIEM。</li>
+<li><strong>CustomerLake</strong>：Databricks に組み込まれた、エージェント型の CDP（顧客データの基盤）。</li>
+</ul>
+<p>この12は、製品ページに並ぶ主なものに絞ったものです（筆者の整理）。公式に数は決まっていません。</p>
+<p>製品ページは、データの土台、統合ガバナンス、企業の文脈、エージェントによる仕事、エージェントの開発、エージェントのアプリの6つに分けます。ドキュメントは、データエンジニアリング、データウェアハウスと BI、ガバナンスと共有、オンラインの更新の処理など、用途別に分けます。</p>
+<p>基盤は Apache Spark の上に作られ、利用者のクラウドのアカウントのストレージにつながります。</p>
+</details>
+<h2>項目の比較</h2>
+<p class="slide-claim">利用者が書かれている製品は6つで、AI・アプリ・業務向けの製品が、データの担当者の外の人（開発者・業務の利用者・セキュリティ・マーケティング）に広がっています。</p>
+<figure class="viz">
+<p class="viz-title">製品と、資料に書かれた主な利用者</p>
+<p class="viz-sub">塗りの点は資料に書かれた利用者。白抜きの輪は、利用者が書かれていない製品</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 420" role="img" aria-label="製品と、資料に書かれた主な利用者の対応。Lakeflow はデータの担当者と開発者、Agent Bricks は開発者と業務の利用者、Genie はデータの担当者と開発者と業務の利用者、Databricks Apps は開発者、Lakewatch はセキュリティ、CustomerLake はデータの担当者とマーケティング。レイクハウス、Unity Catalog、Unity Gateway、データウェアハウス、AI/BI、Lakebase は、利用者が書かれていない。">
+<text class="t-small" x="250" y="28" text-anchor="middle">データの担当者</text>
+<line class="grid" x1="250" y1="40" x2="250" y2="414"/>
+<text class="t-small" x="358" y="28" text-anchor="middle">開発者</text>
+<line class="grid" x1="358" y1="40" x2="358" y2="414"/>
+<text class="t-small" x="466" y="28" text-anchor="middle">業務の利用者</text>
+<line class="grid" x1="466" y1="40" x2="466" y2="414"/>
+<text class="t-small" x="574" y="28" text-anchor="middle">セキュリティ</text>
+<line class="grid" x1="574" y1="40" x2="574" y2="414"/>
+<text class="t-small" x="682" y="28" text-anchor="middle">マーケティング</text>
+<line class="grid" x1="682" y1="40" x2="682" y2="414"/>
+<text class="t-small" x="790" y="28" text-anchor="middle">書かれていない</text>
+<line class="grid" x1="790" y1="40" x2="790" y2="414"/>
+<line class="grid" x1="20" y1="58" x2="840" y2="58"/>
+<text class="t-strong" x="20" y="63">レイクハウス</text>
+<circle class="dot-ring" cx="790" cy="58" r="7"><title>レイクハウス：書かれていない</title></circle>
+<line class="grid" x1="20" y1="89" x2="840" y2="89"/>
+<text class="t-strong" x="20" y="94">Unity Catalog</text>
+<circle class="dot-ring" cx="790" cy="89" r="7"><title>Unity Catalog：書かれていない</title></circle>
+<line class="grid" x1="20" y1="120" x2="840" y2="120"/>
+<text class="t-strong" x="20" y="125">Unity Gateway</text>
+<circle class="dot-ring" cx="790" cy="120" r="7"><title>Unity Gateway：書かれていない</title></circle>
+<line class="grid" x1="20" y1="151" x2="840" y2="151"/>
+<text class="t-strong" x="20" y="156">Lakeflow</text>
+<circle class="dot-new" cx="250" cy="151" r="7"><title>Lakeflow：データの担当者</title></circle>
+<circle class="dot-new" cx="358" cy="151" r="7"><title>Lakeflow：開発者</title></circle>
+<line class="grid" x1="20" y1="182" x2="840" y2="182"/>
+<text class="t-strong" x="20" y="187">データウェアハウス</text>
+<circle class="dot-ring" cx="790" cy="182" r="7"><title>データウェアハウス：書かれていない</title></circle>
+<line class="grid" x1="20" y1="213" x2="840" y2="213"/>
+<text class="t-strong" x="20" y="218">AI/BI</text>
+<circle class="dot-ring" cx="790" cy="213" r="7"><title>AI/BI：書かれていない</title></circle>
+<line class="grid" x1="20" y1="244" x2="840" y2="244"/>
+<text class="t-strong" x="20" y="249">Agent Bricks</text>
+<circle class="dot-new" cx="358" cy="244" r="7"><title>Agent Bricks：開発者</title></circle>
+<circle class="dot-new" cx="466" cy="244" r="7"><title>Agent Bricks：業務の利用者</title></circle>
+<line class="grid" x1="20" y1="275" x2="840" y2="275"/>
+<text class="t-strong" x="20" y="280">Genie</text>
+<circle class="dot-new" cx="250" cy="275" r="7"><title>Genie：データの担当者</title></circle>
+<circle class="dot-new" cx="358" cy="275" r="7"><title>Genie：開発者</title></circle>
+<circle class="dot-new" cx="466" cy="275" r="7"><title>Genie：業務の利用者</title></circle>
+<line class="grid" x1="20" y1="306" x2="840" y2="306"/>
+<text class="t-strong" x="20" y="311">Databricks Apps</text>
+<circle class="dot-new" cx="358" cy="306" r="7"><title>Databricks Apps：開発者</title></circle>
+<line class="grid" x1="20" y1="337" x2="840" y2="337"/>
+<text class="t-strong" x="20" y="342">Lakebase</text>
+<circle class="dot-ring" cx="790" cy="337" r="7"><title>Lakebase：書かれていない</title></circle>
+<line class="grid" x1="20" y1="368" x2="840" y2="368"/>
+<text class="t-strong" x="20" y="373">Lakewatch</text>
+<circle class="dot-new" cx="574" cy="368" r="7"><title>Lakewatch：セキュリティ</title></circle>
+<line class="grid" x1="20" y1="399" x2="840" y2="399"/>
+<text class="t-strong" x="20" y="404">CustomerLake</text>
+<circle class="dot-new" cx="250" cy="399" r="7"><title>CustomerLake：データの担当者</title></circle>
+<circle class="dot-new" cx="682" cy="399" r="7"><title>CustomerLake：マーケティング</title></circle>
+</svg>
+</div>
+<figcaption>利用者が書かれているのは6つで、土台・管理・分析の製品と Lakebase には、利用者が書かれていません。</figcaption>
+</figure>
+<details class="slide-detail"><summary>比較表（12の製品。層・扱うもの・主な利用者。軸は筆者の整理）を開く</summary>
+<p>比べる軸は、筆者の整理です。各欄の事実は、各資料によります。</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>製品</th><th>層（筆者の整理）</th><th>扱うもの</th><th>主な利用者</th></tr></thead>
+<tbody>
+<tr><td>レイクハウス</td><td>土台</td><td>生のデータから層ごとに整えた表まで。表は Delta Lake の形式</td><td>未確認</td></tr>
+<tr><td>Unity Catalog</td><td>管理</td><td>表・ビュー・ボリューム・関数・モデル・MCP のサービス。アクセス制御、系譜、監査、共有</td><td>未確認</td></tr>
+<tr><td>Unity Gateway</td><td>管理</td><td>モデル・エージェント・MCP のサーバー・ツールの、実行時のやり取り。利用の制限、ガードレール、費用の記録</td><td>未確認</td></tr>
+<tr><td>Lakeflow</td><td>データの処理</td><td>取り込み（Lakeflow Connect）、変換（パイプライン）、実行と監視（Lakeflow Jobs）</td><td>データエンジニア、ソフトウェア開発者、SQL の開発者、アナリスト、データサイエンティスト</td></tr>
+<tr><td>データウェアハウス</td><td>分析</td><td>SQL のクエリ、アラート、マテリアライズドビュー。Lakehouse//RT は、運用の分析とアプリへの提供</td><td>未確認</td></tr>
+<tr><td>AI/BI</td><td>分析</td><td>ダッシュボード、メトリックビュー（業務の指標の定義）</td><td>未確認</td></tr>
+<tr><td>Agent Bricks</td><td>AI</td><td>エージェント、MCP のサーバーとツール、モデル。観測と評価は MLflow</td><td>開発者（コードを書くチームから、業務のチームまで）</td></tr>
+<tr><td>Genie</td><td>AI</td><td>自然言語の質問、ダッシュボード、アプリ、領域ごとのエージェント</td><td>組織の全員（Genie One）、データチーム（Genie Agents）、開発者と技術者（Genie Code）</td></tr>
+<tr><td>Databricks Apps</td><td>アプリと業務のデータベース</td><td>Python・Node.js のアプリ（ダッシュボード、RAG のチャット、入力のフォームなど）</td><td>開発者</td></tr>
+<tr><td>Lakebase</td><td>アプリと業務のデータベース</td><td>Postgres の更新の処理。変更を Delta の表に保存。LTAP の土台</td><td>未確認</td></tr>
+<tr><td>Lakewatch</td><td>業務向け</td><td>セキュリティのテレメトリ、IT のログ、業務のデータ</td><td>セキュリティのチーム</td></tr>
+<tr><td>CustomerLake</td><td>業務向け</td><td>Databricks にある顧客のデータ。名寄せ、オーディエンス、キャンペーン</td><td>マーケティングのチームと、データ・IT のチーム</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<h2>読むときの注意</h2>
+<ul>
+<li>2026年12月7日時点で読んだ、Databricks の公式の資料にもとづきます。製品の名前と中身は、よく変わります。</li>
+<li>項目の選び方、層の分け方、比較の軸は、筆者の整理です。</li>
+<li>「未確認」は、読んだ資料に利用者が書かれていなかったものです。</li>
+<li>提供の状態は、多くの資料に書かれていないため、比べていません。資料に書かれていたのは、Genie One・Genie Agents・Genie Code が一般提供（2026年6月の発表）、LTAP が Lakebase の一部として近日提供（同）、Lakewatch が限定プレビュー（2026年3月の発表）です。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>レイクハウス</dt><dd>データレイクとデータウェアハウスの利点を合わせた、データの管理の仕組み。</dd>
+<dt>ACID</dt><dd>データの更新が、途中で壊れずに、全部か無しかで反映される性質。</dd>
+<dt>オーケストレーション</dt><dd>複数の処理を、決めた順序と条件で動かすこと。</dd>
+<dt>MCP</dt><dd>AI のモデルが、外部の道具やデータにつなぐための決まり（Model Context Protocol）。</dd>
+<dt>SIEM</dt><dd>セキュリティのログを集めて、脅威を見つける仕組み。</dd>
+<dt>CDP</dt><dd>顧客のデータを集めて、1人ずつの全体像をつくる基盤。</dd>
+<dt>OLTP</dt><dd>注文や登録など、細かい更新を素早くこなす処理。分析の処理（OLAP）と対になる。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です。内容は、Databricks のドキュメント、製品ページ、公式のブログとプレスリリースをもとに、独自に整理したものです。</p>
+<p>この記事をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>初回公開</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

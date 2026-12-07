@@ -1,0 +1,1463 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="2026年秋の国内の情報漏えいのうち、メール配信やマーケティング、予約、配送、開発などの委託先・外部のサービスが侵入されて広がったものを、起点のサービスごとに、サービスで起きたことと、影響を受けた会社の件数・項目の2スライドで整理する。">
+<title>委託先・外部のサービスで起きた情報漏えい：起点のサービスと、影響を受けた会社 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>委託先・外部のサービスで起きた情報漏えい：起点のサービスと、影響を受けた会社</h1><p class="summary">2026年秋の国内の情報漏えいのうち、メール配信やマーケティング、予約、配送、開発などの委託先・外部のサービスが侵入されて広がったものを、起点のサービスごとに、サービスで起きたことと、影響を受けた会社の件数・項目の2スライドで整理する。</p><p class="meta">初回公開 2026-12-07 ／ 更新日 2026-12-07</p></header><section class="lede">
+<h2>ひとことで言うと</h2>
+<p>2026年秋の国内の情報漏えいでは、組織が自分のシステムを直接侵入されなくても、メール配信、マーケティング、予約、配送、開発などを任せた外部のサービスや委託先が侵入され、預けていた情報が漏れる例が続いた。</p>
+<p>1つのサービスに多くの会社の情報が集まっていると、一度の侵入で多くの会社に波及する。このまとめは、起点になったサービスごとに、そこで何が起きたかと、影響を受けた会社が公表した件数と項目を並べる。</p>
+</section>
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">各組織の公式発表と注意喚起より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。20サービス：このまとめで取り上げた、起点の委託先・外部のサービス。約77百万件：アララメッセージから持ち出されたメールアドレス（精査中）。延べ47,864,147件：ユミルリンクの Cuenote FC から漏えいした配信先の情報。754社：KARTE で、外部サービスとの連携の認証情報が対象になった企業。">
+<rect class="box" x="20.0" y="10.0" width="195.0" height="124.0" rx="6"><title>20サービス</title></rect>
+<text class="t-number" x="36.0" y="46.0">20<tspan class="t-small">サービス</tspan></text>
+<text class="t-small" x="36.0" y="72.0">このまとめで取り上げた、起点</text>
+<text class="t-small" x="36.0" y="90.0">の委託先・外部のサービス</text>
+<rect class="box" x="235.0" y="10.0" width="195.0" height="124.0" rx="6"><title>約77百万件</title></rect>
+<text class="t-number" x="251.0" y="46.0">約77<tspan class="t-small">百万件</tspan></text>
+<text class="t-small" x="251.0" y="72.0">アララメッセージから持ち出さ</text>
+<text class="t-small" x="251.0" y="90.0">れたメールアドレス（精査中）</text>
+<rect class="box" x="450.0" y="10.0" width="195.0" height="124.0" rx="6"><title>延べ47,864,147件</title></rect>
+<text class="t-number" x="466.0" y="46.0">延べ47,864,147<tspan class="t-small">件</tspan></text>
+<text class="t-small" x="466.0" y="72.0">ユミルリンクの Cuenote FC </text>
+<text class="t-small" x="466.0" y="90.0">から漏えいした配信先の情報</text>
+<rect class="box" x="665.0" y="10.0" width="195.0" height="124.0" rx="6"><title>754社</title></rect>
+<text class="t-number" x="681.0" y="46.0">754<tspan class="t-small">社</tspan></text>
+<text class="t-small" x="681.0" y="72.0">KARTE で、外部サービスとの</text>
+<text class="t-small" x="681.0" y="90.0">連携の認証情報が対象になった</text>
+<text class="t-small" x="681.0" y="108.0">企業</text>
+</svg>
+</div>
+<figcaption>数字は、各組織の発表の時点のもの。</figcaption>
+</figure>
+<h2>Studio（Web 制作サービス）</h2>
+<h3>Studio で起きたこと</h3>
+<p class="slide-claim">Web 制作サービスの一部機能の脆弱性を悪用され、サイトのフォームに送られた内容や API キーなどが、全顧客で対象になった可能性がある。</p>
+<figure class="viz">
+<p class="viz-title">Studio で起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 198" role="img" aria-label="Studio で起きたことの要点。公表：10月16日（第一報）、17日・18日に更新。原因（公表のとおり）：一部機能の脆弱性の悪用。漏えいした情報：アカウント情報、サイトのフォームに送信された内容、外部サービスの API キーなどの認証情報。規模：全顧客が対象の可能性。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">10月16日（第一報）、17日・18日に更新</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">一部機能の脆弱性の悪用</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="88.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="142.0">アカウント情報、サイトのフォームに送信された内容、外部サービスの AP</text>
+<text class="t-small" x="36.0" y="160.0">I キーなどの認証情報</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="88.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="118.0">規模</text>
+<text class="t-small" x="466.0" y="142.0">全顧客が対象の可能性</text>
+</svg>
+</div>
+<figcaption>規模：全顧客が対象の可能性。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（2項目）を開く</summary>
+<ul>
+<li>9月30日〜10月1日に不正アクセスがあり、10月13日に検知して修正した。暗号化していた情報も、復号の鍵が同じ不正アクセスで読み出され、内容を知られた可能性がある</li>
+<li>利用した組織は、個人情報保護委員会への報告と、フォームに入力した人への通知を検討する必要があると案内された（個別の報告は、委員会の要請でいったん保留）</li>
+</ul>
+</details>
+<h3>Studio の影響を受けた会社</h3>
+<p class="slide-claim">Studio でサイトを作った自治体や官庁で、問い合わせフォームなどに入力された情報が対象になった。</p>
+<figure class="viz">
+<p class="viz-title">Studio の影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 206" role="img" aria-label="Studio の影響を受けた会社。埼玉県（10月20日までに）：件数は162件、項目は県の施設のイベント申し込みと問い合わせで得た個人情報。デジタル庁（10月22日）：件数は問い合わせ最大13,323件（筆者の計算）、項目は2021年5月〜2023年3月の問い合わせフォームの入力内容、Studio アカウント35件。">
+<rect class="box-key" x="20" y="74.0" width="200" height="48.0" rx="6"><title>Studio </title></rect>
+<text class="t-strong" x="120.0" y="100.0" text-anchor="middle">Studio </text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="82.0" rx="6"><title>埼玉県</title></rect>
+<text class="t-strong" x="296.0" y="34.0">埼玉県<tspan class="t-small t-muted">　10月20日までに</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：162件</text>
+<text class="t-small" x="296.0" y="74.0">項目：県の施設のイベント申し込みと問い合わせで得た個人情報</text>
+<rect class="box" x="280.0" y="104.0" width="580.0" height="82.0" rx="6"><title>デジタル庁</title></rect>
+<text class="t-strong" x="296.0" y="128.0">デジタル庁<tspan class="t-small t-muted">　10月22日</tspan></text>
+<text class="t-small" x="296.0" y="150.0">件数：問い合わせ最大13,323件（筆者の計算）</text>
+<text class="t-small" x="296.0" y="168.0">項目：2021年5月〜2023年3月の問い合わせフォームの入力内容、Studio アカウント35件</text>
+<path class="line-thin" d="M220 98.0 H250 V51.0 H280" fill="none"/>
+<path class="line-thin" d="M220 98.0 H250 V145.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>2組織が、Studio を起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>デジタル庁の内訳は、一般の意見・要望8,833件、採用250件、接種証明書アプリ3,661件、着ぐるみの借用117件、ワークショップ等の参加462件（最大の件数）。氏名やメールアドレスは任意入力の欄が多い</li>
+</ul>
+</details>
+<h2>Cuenote FC（ユミルリンク）</h2>
+<h3>Cuenote FC で起きたこと</h3>
+<p class="slide-claim">メール配信サービスの脆弱性を突かれ、不正プログラムによる持ち出しと、盗んだセッションで管理画面に入る持ち出しの2つの手法で、49システムの配信先の情報が漏えいした。</p>
+<figure class="viz">
+<p class="viz-title">Cuenote FC で起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 216" role="img" aria-label="Cuenote FC で起きたことの要点。公表：10月19日（第一報）、10月26日（第二報）、11月11日（第三報）。原因（公表のとおり）：プログラムの脆弱性の悪用（サポート担当者の認証情報とセッション情報の取得）。漏えいした情報：メールアドレス、会員 ID、氏名、性別、生年月日、電話番号、住所、ハッシュ化されたパスワードなど。規模：延べ47,864,147件（49システム）。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="88.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">10月19日（第一報）、10月26日（第二報）、11月11日（第三報）</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="88.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">プログラムの脆弱性の悪用（サポート担当者の認証情報とセッション情報の</text>
+<text class="t-small" x="466.0" y="78.0">取得）</text>
+<rect class="box" x="20.0" y="110.0" width="410.0" height="88.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="136.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="160.0">メールアドレス、会員 ID、氏名、性別、生年月日、電話番号、住所、ハッ</text>
+<text class="t-small" x="36.0" y="178.0">シュ化されたパスワードなど</text>
+<rect class="box" x="450.0" y="110.0" width="410.0" height="88.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="136.0">規模</text>
+<text class="t-small" x="466.0" y="160.0">延べ47,864,147件（49システム）</text>
+</svg>
+</div>
+<figcaption>規模：延べ47,864,147件（49システム）。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（3項目）を開く</summary>
+<ul>
+<li>件数は、第一報の延べ約900万件（5システム）から、第二報で最大の試算値の51,628,280件に上がり、第三報で重複を除いて47,864,147件に下がった</li>
+<li>2つ目の手法は、正規の管理画面の CSV 出力機能を使ったため、管理者の通常の操作と見分けにくく、全システムのログをさかのぼる監査で見つかった</li>
+<li>顧客管理システム「Cuenote BASE」では、契約者の情報190件が閲覧できる状態だった</li>
+</ul>
+</details>
+<h3>Cuenote FC の影響を受けた会社</h3>
+<p class="slide-claim">Cuenote FC でメールを配信していた鉄道、ゲーム、銀行のアプリで、会員のメールアドレスなどが漏えいした。</p>
+<figure class="viz">
+<p class="viz-title">Cuenote FC の影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 300" role="img" aria-label="Cuenote FC の影響を受けた会社。東海旅客鉄道・西日本旅客鉄道・九州旅客鉄道（10月26日）：件数はユミルリンクで確認中、項目はエクスプレス予約・スマートEX の会員のメールアドレス、会員 ID、氏名（カタカナ）、会員種別。バンダイナムコエンターテインメント・BANDAI SPIRITS（10月27日）：件数は346,247件、項目はTHE GUNDAM BASE MEMBERS のメールアドレスと内部識別子。八十二長野銀行（Wallet+）（10月29日）：件数は88,107件、項目はWallet+ に口座を登録した人のメールアドレス。">
+<rect class="box-key" x="20" y="121.0" width="200" height="48.0" rx="6"><title>Cuenote FC </title></rect>
+<text class="t-strong" x="120.0" y="147.0" text-anchor="middle">Cuenote FC </text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="82.0" rx="6"><title>東海旅客鉄道・西日本旅客鉄道・九州旅客鉄道</title></rect>
+<text class="t-strong" x="296.0" y="34.0">東海旅客鉄道・西日本旅客鉄道・九州旅客鉄道<tspan class="t-small t-muted">　10月26日</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：ユミルリンクで確認中</text>
+<text class="t-small" x="296.0" y="74.0">項目：エクスプレス予約・スマートEX の会員のメールアドレス、会員 ID、氏名（カタカナ）、会員種別</text>
+<rect class="box" x="280.0" y="104.0" width="580.0" height="82.0" rx="6"><title>バンダイナムコエンターテインメント・BANDAI SPIRITS</title></rect>
+<text class="t-strong" x="296.0" y="128.0">バンダイナムコエンターテインメント・BANDAI SPIRITS<tspan class="t-small t-muted">　10月27日</tspan></text>
+<text class="t-small" x="296.0" y="150.0">件数：346,247件</text>
+<text class="t-small" x="296.0" y="168.0">項目：THE GUNDAM BASE MEMBERS のメールアドレスと内部識別子</text>
+<rect class="box" x="280.0" y="198.0" width="580.0" height="82.0" rx="6"><title>八十二長野銀行（Wallet+）</title></rect>
+<text class="t-strong" x="296.0" y="222.0">八十二長野銀行（Wallet+）<tspan class="t-small t-muted">　10月29日</tspan></text>
+<text class="t-small" x="296.0" y="244.0">件数：88,107件</text>
+<text class="t-small" x="296.0" y="262.0">項目：Wallet+ に口座を登録した人のメールアドレス</text>
+<path class="line-thin" d="M220 145.0 H250 V51.0 H280" fill="none"/>
+<path class="line-thin" d="M220 145.0 H250 V145.0 H280" fill="none"/>
+<path class="line-thin" d="M220 145.0 H250 V239.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>3組織が、Cuenote FC を起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（2項目）を開く</summary>
+<ul>
+<li>JR の3社は、10月16日の時点では影響はないと報告を受けていたが、10月26日に、会員の情報が閲覧・取得されたと連絡を受けた。委託先の最初の「影響なし」は、あとで変わりうる</li>
+<li>八十二長野銀行の件は、アプリを提供する iBank マーケティングが、メール配信にユミルリンクを使っていた。Wallet+ のシステム自体への不正アクセスは確認されていない</li>
+</ul>
+</details>
+<h2>SpeeCAN RAIDEN（アルカディア）</h2>
+<h3>SpeeCAN RAIDEN で起きたこと</h3>
+<p class="slide-claim">一斉配信サービスで、添付ファイルを公開するサーバーの脆弱性から秘密鍵を取られて侵入され、残された裏口から不正なメールが約142万通送られた。</p>
+<figure class="viz">
+<p class="viz-title">SpeeCAN RAIDEN で起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 180" role="img" aria-label="SpeeCAN RAIDEN で起きたことの要点。公表：10月19日（経過の報告）。原因（公表のとおり）：ディレクトリトラバーサルの脆弱性と、設定ファイルにあった秘密鍵の取得。漏えいした情報：SpeeCAN RAIDEN のメールアドレスなど。規模：メールアドレス約313万6000件など。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">10月19日（経過の報告）</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">ディレクトリトラバーサルの脆弱性と、設定ファイルにあった秘密鍵の取得</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="70.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="142.0">SpeeCAN RAIDEN のメールアドレスなど</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="70.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="118.0">規模</text>
+<text class="t-small" x="466.0" y="142.0">メールアドレス約313万6000件など</text>
+</svg>
+</div>
+<figcaption>規模：メールアドレス約313万6000件など。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>10月11日6時26分に不正アクセスが始まり、23時40分に検知した。経路を遮断したあとも裏口が残っていて、1,423,428通の不正なメール（フィッシングの疑い）が送られた。15日に全サービスが復旧した</li>
+</ul>
+</details>
+<h3>SpeeCAN RAIDEN の影響を受けた会社</h3>
+<p class="slide-claim">防災情報などの一斉配信に使っていた自治体で、職員の参集連絡に登録した情報が影響を受けた。</p>
+<figure class="viz">
+<p class="viz-title">SpeeCAN RAIDEN の影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 112" role="img" aria-label="SpeeCAN RAIDEN の影響を受けた会社。広島市（10月21日までに）：件数は公表なし、項目は職員の参集連絡に使うシステムに登録された職員の一部の氏名、メールアドレスなど。">
+<rect class="box-key" x="20" y="27.0" width="200" height="48.0" rx="6"><title>SpeeCAN RAIDEN </title></rect>
+<text class="t-strong" x="120.0" y="53.0" text-anchor="middle">SpeeCAN RAIDEN </text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="82.0" rx="6"><title>広島市</title></rect>
+<text class="t-strong" x="296.0" y="34.0">広島市<tspan class="t-small t-muted">　10月21日までに</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：公表なし</text>
+<text class="t-small" x="296.0" y="74.0">項目：職員の参集連絡に使うシステムに登録された職員の一部の氏名、メールアドレスなど</text>
+<path class="line-thin" d="M220 51.0 H250 V51.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>1組織が、SpeeCAN RAIDEN を起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>広島市は、市民向けの防災情報メールには影響がないとしている</li>
+</ul>
+</details>
+<h2>NEC の再委託先</h2>
+<h3>NEC の再委託先で起きたこと</h3>
+<p class="slide-claim">システム開発・保守の委託先がサイバー攻撃を受け、盗まれた正規のアカウントで顧客のシステムに入られ、共有用のクラウドストレージのファイルも漏えいした。</p>
+<figure class="viz">
+<p class="viz-title">NEC の再委託先で起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 198" role="img" aria-label="NEC の再委託先で起きたことの要点。公表：10月20日。原因（公表のとおり）：委託先の正規アカウントの認証情報の窃取。漏えいした情報：情報共有に使っていたクラウドストレージ内の、顧客の個人情報とシステム関連情報。規模：公表なし（委託先と顧客の名前も公表なし）。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">10月20日</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">委託先の正規アカウントの認証情報の窃取</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="88.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="142.0">情報共有に使っていたクラウドストレージ内の、顧客の個人情報とシステム</text>
+<text class="t-small" x="36.0" y="160.0">関連情報</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="88.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="118.0">規模</text>
+<text class="t-small" x="466.0" y="142.0">公表なし（委託先と顧客の名前も公表なし）</text>
+</svg>
+</div>
+<figcaption>規模：公表なし（委託先と顧客の名前も公表なし）。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>委託先は9月下旬に攻撃を受けた。顧客のシステムのサーバー内のファイルが暗号化され、使えなくなった</li>
+</ul>
+</details>
+<h3>NEC の再委託先の影響を受けた会社</h3>
+<p class="slide-claim">NEC に運用を任せていた2つの大学で、卒業生や在学生などの情報が漏えいした。</p>
+<figure class="viz">
+<p class="viz-title">NEC の再委託先の影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 206" role="img" aria-label="NEC の再委託先の影響を受けた会社。大阪大学（10月21日）：件数は77,851人、項目は卒業生・在学生・教職員の氏名、大学の個人 ID、メールアドレス、学籍番号・職員番号、所属。大阪公立大学（10月21日（第5報））：件数はNEC に確認中、項目は大学に関連する個人情報とシステム関連情報。">
+<rect class="box-key" x="20" y="74.0" width="200" height="48.0" rx="6"><title>NEC の再委託先</title></rect>
+<text class="t-strong" x="120.0" y="100.0" text-anchor="middle">NEC の再委託先</text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="82.0" rx="6"><title>大阪大学</title></rect>
+<text class="t-strong" x="296.0" y="34.0">大阪大学<tspan class="t-small t-muted">　10月21日</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：77,851人</text>
+<text class="t-small" x="296.0" y="74.0">項目：卒業生・在学生・教職員の氏名、大学の個人 ID、メールアドレス、学籍番号・職員番号、所属</text>
+<rect class="box" x="280.0" y="104.0" width="580.0" height="82.0" rx="6"><title>大阪公立大学</title></rect>
+<text class="t-strong" x="296.0" y="128.0">大阪公立大学<tspan class="t-small t-muted">　10月21日（第5報）</tspan></text>
+<text class="t-small" x="296.0" y="150.0">件数：NEC に確認中</text>
+<text class="t-small" x="296.0" y="168.0">項目：大学に関連する個人情報とシステム関連情報</text>
+<path class="line-thin" d="M220 98.0 H250 V51.0 H280" fill="none"/>
+<path class="line-thin" d="M220 98.0 H250 V145.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>2組織が、NEC の再委託先を起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（2項目）を開く</summary>
+<ul>
+<li>大阪大学は、NEC が大学に報告していない協力会社を業務に関わらせ、契約に基づかずにクラウドストレージでファイルを共有し、作業後も持っていたと説明している。大学のシステムへの侵入の痕跡はない</li>
+<li>大阪公立大学は、10月2日からの仮想化基盤の障害（教務システム関連の約13万件などの漏えいの可能性）を、NEC 経由の漏えいとは別の件として説明している</li>
+</ul>
+</details>
+<h2>ブラストメール（ラクスライトクラウド）</h2>
+<h3>ブラストメールで起きたこと</h3>
+<p class="slide-claim">メール配信システムの API 用のサーバーに侵入され、すべての契約者の情報と、一部の契約者の配信先リストが持ち出された。</p>
+<figure class="viz">
+<p class="viz-title">ブラストメールで起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 198" role="img" aria-label="ブラストメールで起きたことの要点。公表：10月21日（第2報）。原因（公表のとおり）：API 用のサーバー2台への侵入とコマンドの実行（経路の詳細は調査中）。漏えいした情報：契約者の会社名、担当者名、電話番号、メールアドレス、契約と支払いの履歴。一部は配信先リスト。規模：すべての契約者。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">10月21日（第2報）</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">API 用のサーバー2台への侵入とコマンドの実行（経路の詳細は調査中）</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="88.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="142.0">契約者の会社名、担当者名、電話番号、メールアドレス、契約と支払いの履</text>
+<text class="t-small" x="36.0" y="160.0">歴。一部は配信先リスト</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="88.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="118.0">規模</text>
+<text class="t-small" x="466.0" y="142.0">すべての契約者</text>
+</svg>
+</div>
+<figcaption>規模：すべての契約者。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>10月21日0時30分からサービスを止めた。クレジットカード番号は持っていない</li>
+</ul>
+</details>
+<h3>ブラストメールの影響を受けた会社</h3>
+<p class="slide-claim">ホテル会員のメールマガジンなどに使っていた会社で、配信先の氏名とメールアドレスが漏れた可能性がある。</p>
+<figure class="viz">
+<p class="viz-title">ブラストメールの影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 206" role="img" aria-label="ブラストメールの影響を受けた会社。H.I.S.ホテルホールディングス（10月22日）：件数は約14万人分、項目はホテル会員の氏名とメールアドレス。靖國神社（11月11日）：件数は漏えいは確認されていない、項目はメールマガジンの配信先。">
+<rect class="box-key" x="20" y="74.0" width="200" height="48.0" rx="6"><title>ブラストメール</title></rect>
+<text class="t-strong" x="120.0" y="100.0" text-anchor="middle">ブラストメール</text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="82.0" rx="6"><title>H.I.S.ホテルホールディングス</title></rect>
+<text class="t-strong" x="296.0" y="34.0">H.I.S.ホテルホールディングス<tspan class="t-small t-muted">　10月22日</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：約14万人分</text>
+<text class="t-small" x="296.0" y="74.0">項目：ホテル会員の氏名とメールアドレス</text>
+<rect class="box" x="280.0" y="104.0" width="580.0" height="82.0" rx="6"><title>靖國神社</title></rect>
+<text class="t-strong" x="296.0" y="128.0">靖國神社<tspan class="t-small t-muted">　11月11日</tspan></text>
+<text class="t-small" x="296.0" y="150.0">件数：漏えいは確認されていない</text>
+<text class="t-small" x="296.0" y="168.0">項目：メールマガジンの配信先</text>
+<path class="line-thin" d="M220 98.0 H250 V51.0 H280" fill="none"/>
+<path class="line-thin" d="M220 98.0 H250 V145.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>2組織が、ブラストメールを起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（2項目）を開く</summary>
+<ul>
+<li>H.I.S.ホテルホールディングスの発表には、外部サービスの事業者名の記載がない。時期と内容が、10月21日に公表されたブラストメールの件と符合する</li>
+<li>靖國神社は、このサービスの利用をやめ、メールマガジンの配信と社報デジタル版の登録受付を止めた</li>
+</ul>
+</details>
+<h2>Amadeus の旅客サービスシステム</h2>
+<h3>Amadeus の旅客サービスシステムで起きたこと</h3>
+<p class="slide-claim">航空会社が予約や搭乗手続きに使う、委託先 Amadeus のシステムへの不正アクセスで、予約情報の一部が参照された形跡が見つかった。</p>
+<figure class="viz">
+<p class="viz-title">Amadeus の旅客サービスシステムで起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 198" role="img" aria-label="Amadeus の旅客サービスシステムで起きたことの要点。公表：10月28日（日本航空・日本トランスオーシャン航空）、10月29日（全日本空輸）。原因（公表のとおり）：委託先のシステムへの不正アクセス（詳細は公表なし）。漏えいした情報：予約番号、氏名、搭乗日、区間など。一部はパスポート番号など。規模：日本航空・日本トランスオーシャン航空で約92,000名。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="88.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">10月28日（日本航空・日本トランスオーシャン航空）、10月29日（全日本</text>
+<text class="t-small" x="36.0" y="78.0">空輸）</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="88.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">委託先のシステムへの不正アクセス（詳細は公表なし）</text>
+<rect class="box" x="20.0" y="110.0" width="410.0" height="70.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="136.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="160.0">予約番号、氏名、搭乗日、区間など。一部はパスポート番号など</text>
+<rect class="box" x="450.0" y="110.0" width="410.0" height="70.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="136.0">規模</text>
+<text class="t-small" x="466.0" y="160.0">日本航空・日本トランスオーシャン航空で約92,000名</text>
+</svg>
+</div>
+<figcaption>規模：日本航空・日本トランスオーシャン航空で約92,000名。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>航空会社2社の発表から整理した。日本航空によると、参照された形跡がある期間は2023年8月10日から2026年9月23日で、委託先は必要な対策を終えた</li>
+</ul>
+</details>
+<h3>Amadeus の旅客サービスシステムの影響を受けた会社</h3>
+<p class="slide-claim">同じ委託先のシステムを使う航空会社2社が、相次いで予約情報の参照を公表した。</p>
+<figure class="viz">
+<p class="viz-title">Amadeus の旅客サービスシステムの影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 224" role="img" aria-label="Amadeus の旅客サービスシステムの影響を受けた会社。日本航空・日本トランスオーシャン航空（10月28日）：件数は約92,000名、項目は約90,000名は予約番号・氏名・搭乗日・区間・クラス。約2,000名はメールアドレス、電話番号、パスポート番号、国籍なども。全日本空輸（10月29日）：件数は公表なし、項目はANA 便の予約情報の一部（影響範囲を特定中）。">
+<rect class="box-key" x="20" y="73.0" width="200" height="68.0" rx="6"><title>Amadeus の旅客サービスシステム</title></rect>
+<text class="t-strong" x="120.0" y="99.0" text-anchor="middle">Amadeus の旅客サービスシ</text>
+<text class="t-strong" x="120.0" y="119.0" text-anchor="middle">ステム</text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="100.0" rx="6"><title>日本航空・日本トランスオーシャン航空</title></rect>
+<text class="t-strong" x="296.0" y="34.0">日本航空・日本トランスオーシャン航空<tspan class="t-small t-muted">　10月28日</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：約92,000名</text>
+<text class="t-small" x="296.0" y="74.0">項目：約90,000名は予約番号・氏名・搭乗日・区間・クラス。約2,000名はメールアドレス、電話番号、パス</text>
+<text class="t-small" x="296.0" y="92.0">ポート番号、国籍なども</text>
+<rect class="box" x="280.0" y="122.0" width="580.0" height="82.0" rx="6"><title>全日本空輸</title></rect>
+<text class="t-strong" x="296.0" y="146.0">全日本空輸<tspan class="t-small t-muted">　10月29日</tspan></text>
+<text class="t-small" x="296.0" y="168.0">件数：公表なし</text>
+<text class="t-small" x="296.0" y="186.0">項目：ANA 便の予約情報の一部（影響範囲を特定中）</text>
+<path class="line-thin" d="M220 107.0 H250 V60.0 H280" fill="none"/>
+<path class="line-thin" d="M220 107.0 H250 V163.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>2組織が、Amadeus の旅客サービスシステムを起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>カード番号と各種パスワードの漏えいはない、と日本航空は書く。運航への影響はない</li>
+</ul>
+</details>
+<h2>フォレステック（ベネフィット・ワンの委託先）</h2>
+<h3>フォレステックのシステムで起きたこと</h3>
+<p class="slide-claim">業務委託先が運用するシステムに約6日間、断続的に不正アクセスがあり、決済の連携に使う認証情報の一部も漏えいしたおそれがある。</p>
+<figure class="viz">
+<p class="viz-title">フォレステックのシステムで起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 180" role="img" aria-label="フォレステックのシステムで起きたことの要点。公表：10月28日（ベネフィット・ワン）。原因（公表のとおり）：委託先のシステムへの不正アクセス（詳細は公表なし）。漏えいした情報：会員の情報と、決済システムとの連携に使う認証関連情報の一部。規模：29,465人。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">10月28日（ベネフィット・ワン）</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">委託先のシステムへの不正アクセス（詳細は公表なし）</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="70.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="142.0">会員の情報と、決済システムとの連携に使う認証関連情報の一部</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="70.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="118.0">規模</text>
+<text class="t-small" x="466.0" y="142.0">29,465人</text>
+</svg>
+</div>
+<figcaption>規模：29,465人。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>10月14日13時45分から20日14時5分まで断続的に不正アクセスがあり、21日に一部を検知した。24〜25日に、把握していなかった不正アクセスを追加で検知した</li>
+</ul>
+</details>
+<h3>フォレステックの影響を受けた会社</h3>
+<p class="slide-claim">クレディセゾン会員向けのサービスを運営するベネフィット・ワンで、会員の情報が漏えいした。</p>
+<figure class="viz">
+<p class="viz-title">フォレステックの影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 130" role="img" aria-label="フォレステックの影響を受けた会社。ベネフィット・ワン（10月28日）：件数は29,465人、項目はクレディセゾン会員向けサービス「トク買」の会員の氏名、生年月日、メールアドレス、お客様番号、会費の決済の管理番号など。">
+<rect class="box-key" x="20" y="36.0" width="200" height="48.0" rx="6"><title>フォレステック</title></rect>
+<text class="t-strong" x="120.0" y="62.0" text-anchor="middle">フォレステック</text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="100.0" rx="6"><title>ベネフィット・ワン</title></rect>
+<text class="t-strong" x="296.0" y="34.0">ベネフィット・ワン<tspan class="t-small t-muted">　10月28日</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：29,465人</text>
+<text class="t-small" x="296.0" y="74.0">項目：クレディセゾン会員向けサービス「トク買」の会員の氏名、生年月日、メールアドレス、お客様番号、</text>
+<text class="t-small" x="296.0" y="92.0">会費の決済の管理番号など</text>
+<path class="line-thin" d="M220 60.0 H250 V60.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>1組織が、フォレステックを起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>管理番号と認証関連情報を組み合わせると、会費の不正な決済ができる可能性があったため、10月26日に認証情報を変えた。それまでに不正な決済は確認されていない。カード情報は決済代行事業者が管理していて、漏えいはない</li>
+</ul>
+</details>
+<h2>NTTデータの委託先の SaaS（デジタル証券プラットフォーム）</h2>
+<h3>NTTデータの委託先の SaaS で起きたこと</h3>
+<p class="slide-claim">社債の購入者への特典の付与を支える、NTTデータの委託先の SaaS が不正アクセスを受け、サービスを止めた。</p>
+<figure class="viz">
+<p class="viz-title">NTTデータの委託先の SaaS で起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 180" role="img" aria-label="NTTデータの委託先の SaaS で起きたことの要点。公表：10月31日。原因（公表のとおり）：委託先の SaaS への第三者による不正アクセス（侵入経路は調査中）。漏えいした情報：社債の購入者の情報の一部。規模：楽天証券で延べ362件。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">10月31日</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">委託先の SaaS への第三者による不正アクセス（侵入経路は調査中）</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="70.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="142.0">社債の購入者の情報の一部</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="70.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="118.0">規模</text>
+<text class="t-small" x="466.0" y="142.0">楽天証券で延べ362件</text>
+</svg>
+</div>
+<figcaption>規模：楽天証券で延べ362件。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>NTTデータは、個人情報が漏えいした可能性があるとして、サービスを止めた</li>
+</ul>
+</details>
+<h3>NTTデータの委託先の SaaS の影響を受けた会社</h3>
+<p class="slide-claim">デジタル特典付き社債を扱った証券会社で、一部の顧客の情報が持ち出された可能性がある。</p>
+<figure class="viz">
+<p class="viz-title">NTTデータの委託先の SaaS の影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 130" role="img" aria-label="NTTデータの委託先の SaaS の影響を受けた会社。楽天証券（10月31日）：件数は延べ362件、項目はカゴメ、西日本旅客鉄道、近鉄グループホールディングスのデジタル特典付き社債を買った一部の顧客の情報（項目の一覧は公表なし）。">
+<rect class="box-key" x="20" y="26.0" width="200" height="68.0" rx="6"><title>NTTデータの委託先の SaaS </title></rect>
+<text class="t-strong" x="120.0" y="52.0" text-anchor="middle">NTTデータの委託先の SaaS</text>
+<text class="t-strong" x="120.0" y="72.0" text-anchor="middle"> </text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="100.0" rx="6"><title>楽天証券</title></rect>
+<text class="t-strong" x="296.0" y="34.0">楽天証券<tspan class="t-small t-muted">　10月31日</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：延べ362件</text>
+<text class="t-small" x="296.0" y="74.0">項目：カゴメ、西日本旅客鉄道、近鉄グループホールディングスのデジタル特典付き社債を買った一部の顧客</text>
+<text class="t-small" x="296.0" y="92.0">の情報（項目の一覧は公表なし）</text>
+<path class="line-thin" d="M220 60.0 H250 V60.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>1組織が、NTTデータの委託先の SaaS を起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>楽天証券のシステムが不正アクセスを受けたのではなく、ログイン用の ID・パスワードと取引に必要な情報は含まれないと報告を受けている。楽天証券のテスト環境からの漏えい（11月）は別の件</li>
+</ul>
+</details>
+<h2>アララメッセージ（アララ）</h2>
+<h3>アララメッセージで起きたこと</h3>
+<p class="slide-claim">メール配信サービスの Web サーバーの脆弱性などから侵入され、契約企業のサーバー97台から、メールアドレス約77百万件と会員情報が持ち出された。</p>
+<figure class="viz">
+<p class="viz-title">アララメッセージで起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 198" role="img" aria-label="アララメッセージで起きたことの要点。公表：10月29日（第1報）、11月2日（第2報）。原因（公表のとおり）：Web サーバーの脆弱性と、システム環境の問題。漏えいした情報：メールアドレスと、契約企業ごとの会員情報（氏名、性別、生年月日、電話番号、住所など）。規模：メールアドレス約77百万件（精査中。最大約380社）。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">10月29日（第1報）、11月2日（第2報）</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">Web サーバーの脆弱性と、システム環境の問題</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="88.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="142.0">メールアドレスと、契約企業ごとの会員情報（氏名、性別、生年月日、電話</text>
+<text class="t-small" x="36.0" y="160.0">番号、住所など）</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="88.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="118.0">規模</text>
+<text class="t-small" x="466.0" y="142.0">メールアドレス約77百万件（精査中。最大約380社）</text>
+</svg>
+</div>
+<figcaption>規模：メールアドレス約77百万件（精査中。最大約380社）。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（2項目）を開く</summary>
+<ul>
+<li>共用環境の管理画面に不正にログインし、データの出力機能を悪用して持ち出したあと、サービスのサーバーを経由して多数のサーバーへ侵入した。第1報の約301万件から、第2報で大きく広がった</li>
+<li>サービスが不正に使われ、カード会社を装ったメールが最大約713万通送られた。10月31日に全サービスを止めた</li>
+</ul>
+</details>
+<h3>アララメッセージの影響を受けた会社</h3>
+<p class="slide-claim">レジャー予約、外食、小売、通信、ゲーム、官庁と、業種の違う組織が、それぞれ自社の会員のメールアドレスなどの流出を公表した。</p>
+<figure class="viz">
+<p class="viz-title">アララメッセージの影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 582" role="img" aria-label="アララメッセージの影響を受けた会社。アソビュー（11月3日）：件数は15,821,184件、項目はメールアドレス、会員情報、連絡先、チケットの購入・利用情報。モスバーガー（11月4日）：件数は7,517,087件、項目はモス WEB 会員のメールアドレスなど。ワークマン（11月4日）：件数は最大約145万件、項目はメールマガジンの利用者のメールアドレス。IIJ（IIJmio）（11月4日）：件数は983,458件、項目は契約者のメールアドレス（解約済みを含む）。セガ（11月9日）：件数は2,196,044件、項目はメールマガジンの配信先のメールアドレス（付随する情報を含むもの92,273件）。内閣府（11月11日）：件数は62,863件（重複を除くと61,751件）、項目はメールマガジンの利用者のメールアドレス。">
+<rect class="box-key" x="20" y="262.0" width="200" height="48.0" rx="6"><title>アララメッセージ</title></rect>
+<text class="t-strong" x="120.0" y="288.0" text-anchor="middle">アララメッセージ</text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="82.0" rx="6"><title>アソビュー</title></rect>
+<text class="t-strong" x="296.0" y="34.0">アソビュー<tspan class="t-small t-muted">　11月3日</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：15,821,184件</text>
+<text class="t-small" x="296.0" y="74.0">項目：メールアドレス、会員情報、連絡先、チケットの購入・利用情報</text>
+<rect class="box" x="280.0" y="104.0" width="580.0" height="82.0" rx="6"><title>モスバーガー</title></rect>
+<text class="t-strong" x="296.0" y="128.0">モスバーガー<tspan class="t-small t-muted">　11月4日</tspan></text>
+<text class="t-small" x="296.0" y="150.0">件数：7,517,087件</text>
+<text class="t-small" x="296.0" y="168.0">項目：モス WEB 会員のメールアドレスなど</text>
+<rect class="box" x="280.0" y="198.0" width="580.0" height="82.0" rx="6"><title>ワークマン</title></rect>
+<text class="t-strong" x="296.0" y="222.0">ワークマン<tspan class="t-small t-muted">　11月4日</tspan></text>
+<text class="t-small" x="296.0" y="244.0">件数：最大約145万件</text>
+<text class="t-small" x="296.0" y="262.0">項目：メールマガジンの利用者のメールアドレス</text>
+<rect class="box" x="280.0" y="292.0" width="580.0" height="82.0" rx="6"><title>IIJ（IIJmio）</title></rect>
+<text class="t-strong" x="296.0" y="316.0">IIJ（IIJmio）<tspan class="t-small t-muted">　11月4日</tspan></text>
+<text class="t-small" x="296.0" y="338.0">件数：983,458件</text>
+<text class="t-small" x="296.0" y="356.0">項目：契約者のメールアドレス（解約済みを含む）</text>
+<rect class="box" x="280.0" y="386.0" width="580.0" height="82.0" rx="6"><title>セガ</title></rect>
+<text class="t-strong" x="296.0" y="410.0">セガ<tspan class="t-small t-muted">　11月9日</tspan></text>
+<text class="t-small" x="296.0" y="432.0">件数：2,196,044件</text>
+<text class="t-small" x="296.0" y="450.0">項目：メールマガジンの配信先のメールアドレス（付随する情報を含むもの92,273件）</text>
+<rect class="box" x="280.0" y="480.0" width="580.0" height="82.0" rx="6"><title>内閣府</title></rect>
+<text class="t-strong" x="296.0" y="504.0">内閣府<tspan class="t-small t-muted">　11月11日</tspan></text>
+<text class="t-small" x="296.0" y="526.0">件数：62,863件（重複を除くと61,751件）</text>
+<text class="t-small" x="296.0" y="544.0">項目：メールマガジンの利用者のメールアドレス</text>
+<path class="line-thin" d="M220 286.0 H250 V51.0 H280" fill="none"/>
+<path class="line-thin" d="M220 286.0 H250 V145.0 H280" fill="none"/>
+<path class="line-thin" d="M220 286.0 H250 V239.0 H280" fill="none"/>
+<path class="line-thin" d="M220 286.0 H250 V333.0 H280" fill="none"/>
+<path class="line-thin" d="M220 286.0 H250 V427.0 H280" fill="none"/>
+<path class="line-thin" d="M220 286.0 H250 V521.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>6組織が、アララメッセージを起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（2項目）を開く</summary>
+<ul>
+<li>ワークマンは、10月29日に「含まれていない」と連絡を受けたあと、11月2日に「含まれていた」と報告を受けた</li>
+<li>件数はメールアドレスの数で、人数ではない。アララ全体の件数と、各社の件数は別の数字</li>
+</ul>
+</details>
+<h2>Vプリカの委託先（GMOペイメントゲートウェイ）</h2>
+<h3>GMOペイメントゲートウェイのシステムで起きたこと</h3>
+<p class="slide-claim">ライフカード向けの個別の機能で、不正なユーザーの行為により、Vプリカの利用者の情報の一部が盗まれた。</p>
+<figure class="viz">
+<p class="viz-title">GMOペイメントゲートウェイのシステムで起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 180" role="img" aria-label="GMOペイメントゲートウェイのシステムで起きたことの要点。公表：11月2日。原因（公表のとおり）：不正なユーザーの行為（詳細は公表なし）。漏えいした情報：氏名、メールアドレス、電話番号、住所の一部、Vプリカ番号など。規模：69アカウント。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">11月2日</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">不正なユーザーの行為（詳細は公表なし）</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="70.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="142.0">氏名、メールアドレス、電話番号、住所の一部、Vプリカ番号など</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="70.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="118.0">規模</text>
+<text class="t-small" x="466.0" y="142.0">69アカウント</text>
+</svg>
+</div>
+<figcaption>規模：69アカウント。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>GMOペイメントゲートウェイは、ほかの顧客向けのシステムや決済処理とは別の基盤なので、影響はないと説明している</li>
+</ul>
+</details>
+<h3>GMOペイメントゲートウェイの影響を受けた会社</h3>
+<p class="slide-claim">件数は69アカウントと小さいが、3件にはカードの番号、セキュリティコード、有効期限が含まれた。</p>
+<figure class="viz">
+<p class="viz-title">GMOペイメントゲートウェイの影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 130" role="img" aria-label="GMOペイメントゲートウェイの影響を受けた会社。ライフカード（Vプリカ）（11月2日）：件数は69アカウント、項目は氏名・メールアドレス・電話番号・住所の一部が63件、Vプリカ番号・セキュリティコード・有効期限・氏名が3件、番号の一部が3件。">
+<rect class="box-key" x="20" y="36.0" width="200" height="48.0" rx="6"><title>GMOペイメントゲートウェイ</title></rect>
+<text class="t-strong" x="120.0" y="62.0" text-anchor="middle">GMOペイメントゲートウェイ</text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="100.0" rx="6"><title>ライフカード（Vプリカ）</title></rect>
+<text class="t-strong" x="296.0" y="34.0">ライフカード（Vプリカ）<tspan class="t-small t-muted">　11月2日</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：69アカウント</text>
+<text class="t-small" x="296.0" y="74.0">項目：氏名・メールアドレス・電話番号・住所の一部が63件、Vプリカ番号・セキュリティコード・有効期限・</text>
+<text class="t-small" x="296.0" y="92.0">氏名が3件、番号の一部が3件</text>
+<path class="line-thin" d="M220 60.0 H250 V60.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>1組織が、GMOペイメントゲートウェイを起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>不正利用は確認されておらず、該当の3件は10月31日付で退会処理をした</li>
+</ul>
+</details>
+<h2>消防庁の安否情報システムの運用保守の委託先（富士ソフト）</h2>
+<h3>運用保守の委託先で起きたこと</h3>
+<p class="slide-claim">国の安否情報システムの運用保守を任されていた委託先から、第三者による不正アクセスの報告があり、システムを止めた。</p>
+<figure class="viz">
+<p class="viz-title">運用保守の委託先で起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 180" role="img" aria-label="運用保守の委託先で起きたことの要点。公表：11月5日。原因（公表のとおり）：委託先が調査中。漏えいした情報：確認されていない。規模：なし。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">11月5日</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">委託先が調査中</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="70.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="142.0">確認されていない</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="70.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="118.0">規模</text>
+<text class="t-small" x="466.0" y="142.0">なし</text>
+</svg>
+</div>
+<figcaption>規模：なし。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>影響範囲の調査のため、サービスを止め、外部からのアクセスを遮断した</li>
+</ul>
+</details>
+<h3>運用保守の委託先の影響を受けた会社</h3>
+<p class="slide-claim">委託元の消防庁は、委託先に原因の調査と再発防止を指導するとしている。</p>
+<figure class="viz">
+<p class="viz-title">運用保守の委託先の影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 112" role="img" aria-label="運用保守の委託先の影響を受けた会社。消防庁（11月5日）：件数は漏えいは確認されていない、項目は武力攻撃事態等における安否情報収集・提供システム。">
+<rect class="box-key" x="20" y="27.0" width="200" height="48.0" rx="6"><title>運用保守の委託先</title></rect>
+<text class="t-strong" x="120.0" y="53.0" text-anchor="middle">運用保守の委託先</text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="82.0" rx="6"><title>消防庁</title></rect>
+<text class="t-strong" x="296.0" y="34.0">消防庁<tspan class="t-small t-muted">　11月5日</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：漏えいは確認されていない</text>
+<text class="t-small" x="296.0" y="74.0">項目：武力攻撃事態等における安否情報収集・提供システム</text>
+<path class="line-thin" d="M220 51.0 H250 V51.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>1組織が、運用保守の委託先を起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>国家サイバー統括室の注意喚起が示す、委託先の環境を足がかりにする型と重なる</li>
+</ul>
+</details>
+<h2>住友生命 Vitality の申し込みのサービス（NTTデータが受託）</h2>
+<h3>申し込みのサービスで起きたこと</h3>
+<p class="slide-claim">NTTデータが住友生命から構築・運用を受託している申し込みのサービスに不正アクセスがあり、利用者約8万名の情報が漏えいした。</p>
+<figure class="viz">
+<p class="viz-title">申し込みのサービスで起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 198" role="img" aria-label="申し込みのサービスで起きたことの要点。公表：11月9日（NTTデータ）。原因（公表のとおり）：調査中。漏えいした情報：氏名、住所、電話番号、生年月日、メールアドレス、カード番号（一部マスキング済み）のいずれか。規模：約8万名（カード番号は約1,000名）。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">11月9日（NTTデータ）</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">調査中</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="88.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="142.0">氏名、住所、電話番号、生年月日、メールアドレス、カード番号（一部マス</text>
+<text class="t-small" x="36.0" y="160.0">キング済み）のいずれか</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="88.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="118.0">規模</text>
+<text class="t-small" x="466.0" y="142.0">約8万名（カード番号は約1,000名）</text>
+</svg>
+</div>
+<figcaption>規模：約8万名（カード番号は約1,000名）。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>11月2日に確認し、11月3日に外部からのアクセスを遮断した。保険契約や歩数などのデータは含まれない</li>
+</ul>
+</details>
+<h3>申し込みのサービスの影響を受けた会社</h3>
+<p class="slide-claim">委託元の住友生命の、Vitality を単独で使うサービスの利用者が対象になった。</p>
+<figure class="viz">
+<p class="viz-title">申し込みのサービスの影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 112" role="img" aria-label="申し込みのサービスの影響を受けた会社。住友生命（11月9日）：件数は約8万名、項目は「住友生命Vitality体験版・企業型」と「Vitalityスマート」の現在と過去の利用者。">
+<rect class="box-key" x="20" y="27.0" width="200" height="48.0" rx="6"><title>申し込みのサービス</title></rect>
+<text class="t-strong" x="120.0" y="53.0" text-anchor="middle">申し込みのサービス</text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="82.0" rx="6"><title>住友生命</title></rect>
+<text class="t-strong" x="296.0" y="34.0">住友生命<tspan class="t-small t-muted">　11月9日</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：約8万名</text>
+<text class="t-small" x="296.0" y="74.0">項目：「住友生命Vitality体験版・企業型」と「Vitalityスマート」の現在と過去の利用者</text>
+<path class="line-thin" d="M220 51.0 H250 V51.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>1組織が、申し込みのサービスを起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>不正利用は確認されていない</li>
+</ul>
+</details>
+<h2>ピックゴー（CBcloud）</h2>
+<h3>ピックゴーで起きたこと</h3>
+<p class="slide-claim">配送のマッチングサービスが不正アクセスを受け、配達を委託していた複数の事業者の利用者の情報が取得された。</p>
+<figure class="viz">
+<p class="viz-title">ピックゴーで起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 180" role="img" aria-label="ピックゴーで起きたことの要点。公表：11月3日（セブン‐イレブン・ジャパン）、11月5日（日本郵便）。原因（公表のとおり）：不正に使われたアカウントと、悪用された不具合。漏えいした情報：届け先の氏名（カナ）、一部は住所・電話番号、注文の情報。規模：委託元ごとに公表。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">11月3日（セブン‐イレブン・ジャパン）、11月5日（日本郵便）</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">不正に使われたアカウントと、悪用された不具合</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="70.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="142.0">届け先の氏名（カナ）、一部は住所・電話番号、注文の情報</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="70.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="118.0">規模</text>
+<text class="t-small" x="466.0" y="142.0">委託元ごとに公表</text>
+</svg>
+</div>
+<figcaption>規模：委託元ごとに公表。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>11月1日に不正アクセスを受けた。CBcloud は、通信の遮断、アカウントの停止、不具合の修正を行い、一部の機能と国外からのアクセスを制限している</li>
+</ul>
+</details>
+<h3>ピックゴーの影響を受けた会社</h3>
+<p class="slide-claim">デリバリーと郵便の配達を委託していた2社が、それぞれ自社の対象の件数と項目を公表した。</p>
+<figure class="viz">
+<p class="viz-title">ピックゴーの影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 206" role="img" aria-label="ピックゴーの影響を受けた会社。セブン‐イレブン・ジャパン（7NOW）（11月3日）：件数は氏名のみ164,180件ほか、項目は注文者（届け先）の氏名（カナ）。住所までが4,762件、電話番号・郵便番号までが209件。日本郵便（11月5日）：件数は氏名1,672件、姓のみ2,091件、項目は委託した荷物の一部の氏名。住所や電話番号は含まない。">
+<rect class="box-key" x="20" y="74.0" width="200" height="48.0" rx="6"><title>ピックゴー</title></rect>
+<text class="t-strong" x="120.0" y="100.0" text-anchor="middle">ピックゴー</text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="82.0" rx="6"><title>セブン‐イレブン・ジャパン（7NOW）</title></rect>
+<text class="t-strong" x="296.0" y="34.0">セブン‐イレブン・ジャパン（7NOW）<tspan class="t-small t-muted">　11月3日</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：氏名のみ164,180件ほか</text>
+<text class="t-small" x="296.0" y="74.0">項目：注文者（届け先）の氏名（カナ）。住所までが4,762件、電話番号・郵便番号までが209件</text>
+<rect class="box" x="280.0" y="104.0" width="580.0" height="82.0" rx="6"><title>日本郵便</title></rect>
+<text class="t-strong" x="296.0" y="128.0">日本郵便<tspan class="t-small t-muted">　11月5日</tspan></text>
+<text class="t-small" x="296.0" y="150.0">件数：氏名1,672件、姓のみ2,091件</text>
+<text class="t-small" x="296.0" y="168.0">項目：委託した荷物の一部の氏名。住所や電話番号は含まない</text>
+<path class="line-thin" d="M220 98.0 H250 V51.0 H280" fill="none"/>
+<path class="line-thin" d="M220 98.0 H250 V145.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>2組織が、ピックゴーを起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>7NOW では、クレジットカード情報と ID・パスワードは漏えいしていない。セブン‐イレブンの認証情報や連携設定の流出は確認されていない</li>
+</ul>
+</details>
+<h2>KARTE（プレイド）</h2>
+<h3>KARTE で起きたこと</h3>
+<p class="slide-claim">マーケティングのサービスの脆弱性から認証情報を盗まれ、データベースなどから企業の預けたデータが読み出されて、全サービスを止めた。</p>
+<figure class="viz">
+<p class="viz-title">KARTE で起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 198" role="img" aria-label="KARTE で起きたことの要点。公表：11月13日（第一報）、11月16日、11月20日（調査結果）。原因（公表のとおり）：サーバーの脆弱性の悪用と、盗んだ認証情報によるアカウントの乗っ取り。漏えいした情報：企業から預かった連携データ、解析データ、キャッシュデータ、外部サービスとの連携の認証情報の一部。規模：570社・487社・409社・754社（分類ごと。合算できない）。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">11月13日（第一報）、11月16日、11月20日（調査結果）</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">サーバーの脆弱性の悪用と、盗んだ認証情報によるアカウントの乗っ取り</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="88.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="142.0">企業から預かった連携データ、解析データ、キャッシュデータ、外部サービ</text>
+<text class="t-small" x="36.0" y="160.0">スとの連携の認証情報の一部</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="88.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="118.0">規模</text>
+<text class="t-small" x="466.0" y="142.0">570社・487社・409社・754社（分類ごと。合算できない）</text>
+</svg>
+</div>
+<figcaption>規模：570社・487社・409社・754社（分類ごと。合算できない）。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（2項目）を開く</summary>
+<ul>
+<li>11月13日8時59分に検知し、全サービスを止めた。契約が終わった企業の情報が、削除されないまま保管されていたことも認めた</li>
+<li>プレイド自身の保有分は、利用のためのメールアドレス79,249件と、営業やサポートの連絡先45,816件。段階的な再開の目標は2027年1月中旬</li>
+</ul>
+</details>
+<h3>KARTE の影響を受けた会社</h3>
+<p class="slide-claim">KARTE を使う企業が、それぞれ自社に関係する分を公表し、件数はプレイドが渡す詳細データで固まりつつある。</p>
+<figure class="viz">
+<p class="viz-title">KARTE の影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 488" role="img" aria-label="KARTE の影響を受けた会社。モリサワ（Morisawa Fonts）（11月17日）：件数は23,957件、項目は氏名、メールアドレス、ユーザー ID。オプテージ（mineo）（11月18日）：件数は最大142万件、項目はメールアドレス、性別、年代、郵便番号、都道府県、誕生日・記念日など。DHC（11月18日）：件数は約1,911万件、項目は氏名、メールアドレス、生年月日、年齢、性別、会員 ID、メールマガジンの配信設定。宝くじ公式サイト（11月19日）：件数は60,000件、項目はサイト内の行動を分析するための会員 ID（個人を特定できる情報は含まない）。八十二長野銀行（Mikatano）（11月20日）：件数は約3,400件、項目はマネーフォワードエックスのサービスの利用者のメールアドレス。">
+<rect class="box-key" x="20" y="215.0" width="200" height="48.0" rx="6"><title>KARTE </title></rect>
+<text class="t-strong" x="120.0" y="241.0" text-anchor="middle">KARTE </text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="82.0" rx="6"><title>モリサワ（Morisawa Fonts）</title></rect>
+<text class="t-strong" x="296.0" y="34.0">モリサワ（Morisawa Fonts）<tspan class="t-small t-muted">　11月17日</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：23,957件</text>
+<text class="t-small" x="296.0" y="74.0">項目：氏名、メールアドレス、ユーザー ID</text>
+<rect class="box" x="280.0" y="104.0" width="580.0" height="82.0" rx="6"><title>オプテージ（mineo）</title></rect>
+<text class="t-strong" x="296.0" y="128.0">オプテージ（mineo）<tspan class="t-small t-muted">　11月18日</tspan></text>
+<text class="t-small" x="296.0" y="150.0">件数：最大142万件</text>
+<text class="t-small" x="296.0" y="168.0">項目：メールアドレス、性別、年代、郵便番号、都道府県、誕生日・記念日など</text>
+<rect class="box" x="280.0" y="198.0" width="580.0" height="82.0" rx="6"><title>DHC</title></rect>
+<text class="t-strong" x="296.0" y="222.0">DHC<tspan class="t-small t-muted">　11月18日</tspan></text>
+<text class="t-small" x="296.0" y="244.0">件数：約1,911万件</text>
+<text class="t-small" x="296.0" y="262.0">項目：氏名、メールアドレス、生年月日、年齢、性別、会員 ID、メールマガジンの配信設定</text>
+<rect class="box" x="280.0" y="292.0" width="580.0" height="82.0" rx="6"><title>宝くじ公式サイト</title></rect>
+<text class="t-strong" x="296.0" y="316.0">宝くじ公式サイト<tspan class="t-small t-muted">　11月19日</tspan></text>
+<text class="t-small" x="296.0" y="338.0">件数：60,000件</text>
+<text class="t-small" x="296.0" y="356.0">項目：サイト内の行動を分析するための会員 ID（個人を特定できる情報は含まない）</text>
+<rect class="box" x="280.0" y="386.0" width="580.0" height="82.0" rx="6"><title>八十二長野銀行（Mikatano）</title></rect>
+<text class="t-strong" x="296.0" y="410.0">八十二長野銀行（Mikatano）<tspan class="t-small t-muted">　11月20日</tspan></text>
+<text class="t-small" x="296.0" y="432.0">件数：約3,400件</text>
+<text class="t-small" x="296.0" y="450.0">項目：マネーフォワードエックスのサービスの利用者のメールアドレス</text>
+<path class="line-thin" d="M220 239.0 H250 V51.0 H280" fill="none"/>
+<path class="line-thin" d="M220 239.0 H250 V145.0 H280" fill="none"/>
+<path class="line-thin" d="M220 239.0 H250 V239.0 H280" fill="none"/>
+<path class="line-thin" d="M220 239.0 H250 V333.0 H280" fill="none"/>
+<path class="line-thin" d="M220 239.0 H250 V427.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>5組織が、KARTE を起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（2項目）を開く</summary>
+<ul>
+<li>ログインパスワードと決済に必要なカード情報は、各社とも含まれないとしている（宝くじ公式サイトは、個人を特定できる情報を含まないとしている）</li>
+<li>宝くじ公式サイトでは、同じ時期にリスト型攻撃とみられる不正ログインも起きていて、自社のシステムで起きた漏えいのまとめに載せている</li>
+</ul>
+</details>
+<h2>JP労組のメールマガジン配信の委託業者</h2>
+<h3>配信システムで起きたこと</h3>
+<p class="slide-claim">運用を委託していた業者のメールマガジン配信システムが不正アクセスを受け、保存されていた組合員の情報が漏えいした。</p>
+<figure class="viz">
+<p class="viz-title">配信システムで起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 180" role="img" aria-label="配信システムで起きたことの要点。公表：11月6日（更新）。原因（公表のとおり）：委託業者の配信システムへの不正アクセス（詳細は公表なし）。漏えいした情報：地方本部名、組合員の氏名、組合員番号、性別、生年月日、メールアドレス。規模：27,139名。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">11月6日（更新）</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">委託業者の配信システムへの不正アクセス（詳細は公表なし）</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="70.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="142.0">地方本部名、組合員の氏名、組合員番号、性別、生年月日、メールアドレス</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="70.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="118.0">規模</text>
+<text class="t-small" x="466.0" y="142.0">27,139名</text>
+</svg>
+</div>
+<figcaption>規模：27,139名。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>委託業者の名前は書かれていない。住所、電話番号、パスワード、口座情報は含まれない</li>
+</ul>
+</details>
+<h3>配信システムの影響を受けた会社</h3>
+<p class="slide-claim">日本郵政グループ労働組合が、組合員27,139名の情報の漏えいを公表した。</p>
+<figure class="viz">
+<p class="viz-title">配信システムの影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 112" role="img" aria-label="配信システムの影響を受けた会社。日本郵政グループ労働組合（JP労組）（11月6日）：件数は27,139名、項目は組合員の氏名、番号、性別、生年月日、メールアドレスなど。">
+<rect class="box-key" x="20" y="27.0" width="200" height="48.0" rx="6"><title>配信システム</title></rect>
+<text class="t-strong" x="120.0" y="53.0" text-anchor="middle">配信システム</text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="82.0" rx="6"><title>日本郵政グループ労働組合（JP労組）</title></rect>
+<text class="t-strong" x="296.0" y="34.0">日本郵政グループ労働組合（JP労組）<tspan class="t-small t-muted">　11月6日</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：27,139名</text>
+<text class="t-small" x="296.0" y="74.0">項目：組合員の氏名、番号、性別、生年月日、メールアドレスなど</text>
+<path class="line-thin" d="M220 51.0 H250 V51.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>1組織が、配信システムを起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>10月29日に個人情報保護委員会へ報告した。組合を装った不審なメールへの注意を呼びかけている</li>
+</ul>
+</details>
+<h2>e-Venue（JETRO の委託先が運用）</h2>
+<h3>e-Venue で起きたこと</h3>
+<p class="slide-claim">委託先が外部のシステム環境で構築・運用するビジネスマッチングのシステムに、3回の不正アクセスがあった。</p>
+<figure class="viz">
+<p class="viz-title">e-Venue で起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 180" role="img" aria-label="e-Venue で起きたことの要点。公表：10月27日（JETRO）。原因（公表のとおり）：公表なし。漏えいした情報：氏名、メールアドレス、電話番号、携帯番号、FAX 番号。規模：最大133件。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">10月27日（JETRO）</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">公表なし</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="70.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="142.0">氏名、メールアドレス、電話番号、携帯番号、FAX 番号</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="70.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="118.0">規模</text>
+<text class="t-small" x="466.0" y="142.0">最大133件</text>
+</svg>
+</div>
+<figcaption>規模：最大133件。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>不正アクセスは9月24日、9月25日、10月14日。安全性が確かめられるまで、サービスを止める</li>
+</ul>
+</details>
+<h3>e-Venue の影響を受けた会社</h3>
+<p class="slide-claim">ビジネスマッチングを提供する JETRO で、利用者の連絡先の情報が漏れた可能性がある。</p>
+<figure class="viz">
+<p class="viz-title">e-Venue の影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 112" role="img" aria-label="e-Venue の影響を受けた会社。日本貿易振興機構（JETRO）（10月27日）：件数は最大133件、項目はビジネスマッチングの利用者の連絡先。">
+<rect class="box-key" x="20" y="27.0" width="200" height="48.0" rx="6"><title>e-Venue </title></rect>
+<text class="t-strong" x="120.0" y="53.0" text-anchor="middle">e-Venue </text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="82.0" rx="6"><title>日本貿易振興機構（JETRO）</title></rect>
+<text class="t-strong" x="296.0" y="34.0">日本貿易振興機構（JETRO）<tspan class="t-small t-muted">　10月27日</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：最大133件</text>
+<text class="t-small" x="296.0" y="74.0">項目：ビジネスマッチングの利用者の連絡先</text>
+<path class="line-thin" d="M220 51.0 H250 V51.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>1組織が、e-Venue を起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>JETRO のウェブサイトそのものへの不正アクセスは、自社のシステムで起きた漏えいのまとめに載せている</li>
+</ul>
+</details>
+<h2>GoQSystem（受注・発送の管理サービス）</h2>
+<h3>GoQSystem で起きたこと</h3>
+<p class="slide-claim">受注・発送の管理に使うサービスの問い合わせフォームの脆弱性を突かれ、利用する店舗の注文情報の一部が流出した。</p>
+<figure class="viz">
+<p class="viz-title">GoQSystem で起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 180" role="img" aria-label="GoQSystem で起きたことの要点。公表：11月17日（ソフト99）。原因（公表のとおり）：問い合わせフォームの脆弱性。漏えいした情報：注文者の氏名、住所、電話番号、メールアドレス、注文内容など。規模：利用する店舗ごとに公表。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">11月17日（ソフト99）</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">問い合わせフォームの脆弱性</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="70.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="142.0">注文者の氏名、住所、電話番号、メールアドレス、注文内容など</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="70.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="118.0">規模</text>
+<text class="t-small" x="466.0" y="142.0">利用する店舗ごとに公表</text>
+</svg>
+</div>
+<figcaption>規模：利用する店舗ごとに公表。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>カード情報は含まれない</li>
+</ul>
+</details>
+<h3>GoQSystem の影響を受けた会社</h3>
+<p class="slide-claim">カー用品のソフト99が、運営する2つのオンラインショップの注文情報の流出を公表した。</p>
+<figure class="viz">
+<p class="viz-title">GoQSystem の影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 206" role="img" aria-label="GoQSystem の影響を受けた会社。ソフト99（ソフト99 e-mono）（11月17日）：件数は3,475件（3,573人）、項目は氏名、住所、電話番号、メールアドレス、注文内容など。ソフト99（カー雑貨のお店 ココトリコ）（11月17日）：件数は253件（240人）、項目は同じ。">
+<rect class="box-key" x="20" y="74.0" width="200" height="48.0" rx="6"><title>GoQSystem </title></rect>
+<text class="t-strong" x="120.0" y="100.0" text-anchor="middle">GoQSystem </text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="82.0" rx="6"><title>ソフト99（ソフト99 e-mono）</title></rect>
+<text class="t-strong" x="296.0" y="34.0">ソフト99（ソフト99 e-mono）<tspan class="t-small t-muted">　11月17日</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：3,475件（3,573人）</text>
+<text class="t-small" x="296.0" y="74.0">項目：氏名、住所、電話番号、メールアドレス、注文内容など</text>
+<rect class="box" x="280.0" y="104.0" width="580.0" height="82.0" rx="6"><title>ソフト99（カー雑貨のお店 ココトリコ）</title></rect>
+<text class="t-strong" x="296.0" y="128.0">ソフト99（カー雑貨のお店 ココトリコ）<tspan class="t-small t-muted">　11月17日</tspan></text>
+<text class="t-small" x="296.0" y="150.0">件数：253件（240人）</text>
+<text class="t-small" x="296.0" y="168.0">項目：同じ</text>
+<path class="line-thin" d="M220 98.0 H250 V51.0 H280" fill="none"/>
+<path class="line-thin" d="M220 98.0 H250 V145.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>2組織が、GoQSystem を起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>運営する全オンラインショップを一時閉店した。公式オンラインショップそのものへの不正アクセスは、自社のシステムで起きた漏えいのまとめに載せている</li>
+</ul>
+</details>
+<h2>赤ちゃんファースト事業のポイント交換サイト（東京都の委託事業者）</h2>
+<h3>ポイント交換サイトで起きたこと</h3>
+<p class="slide-claim">委託事業者のサーバーに外部から不正アクセスがあり、子育て支援の QUOカードPay が使えない、残高が減るという事象が起きた。</p>
+<figure class="viz">
+<p class="viz-title">ポイント交換サイトで起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 180" role="img" aria-label="ポイント交換サイトで起きたことの要点。公表：11月19日、11月25日（東京都）。原因（公表のとおり）：委託事業者のサーバーへの不正アクセス（影響は調査中）。漏えいした情報：個人情報の不正な閲覧・漏えいは確認されていない。規模：公表なし。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">11月19日、11月25日（東京都）</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">委託事業者のサーバーへの不正アクセス（影響は調査中）</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="70.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="142.0">個人情報の不正な閲覧・漏えいは確認されていない</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="70.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="118.0">規模</text>
+<text class="t-small" x="466.0" y="142.0">公表なし</text>
+</svg>
+</div>
+<figcaption>規模：公表なし。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>11月17日21時にサイトを止めた</li>
+</ul>
+</details>
+<h3>ポイント交換サイトの影響を受けた会社</h3>
+<p class="slide-claim">東京都は、使えなくなった金額分の QUOカードPay を再発行する。</p>
+<figure class="viz">
+<p class="viz-title">ポイント交換サイトの影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 112" role="img" aria-label="ポイント交換サイトの影響を受けた会社。東京都（11月19日・25日）：件数は公表なし、項目は2025年12月1日以降にコードを取得した子育て支援専用の QUOカードPay。">
+<rect class="box-key" x="20" y="27.0" width="200" height="48.0" rx="6"><title>ポイント交換サイト</title></rect>
+<text class="t-strong" x="120.0" y="53.0" text-anchor="middle">ポイント交換サイト</text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="82.0" rx="6"><title>東京都</title></rect>
+<text class="t-strong" x="296.0" y="34.0">東京都<tspan class="t-small t-muted">　11月19日・25日</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：公表なし</text>
+<text class="t-small" x="296.0" y="74.0">項目：2025年12月1日以降にコードを取得した子育て支援専用の QUOカードPay</text>
+<path class="line-thin" d="M220 51.0 H250 V51.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>1組織が、ポイント交換サイトを起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>個人情報の漏えいではなく、金銭に近い価値が損なわれた例</li>
+</ul>
+</details>
+<h2>サツドラのアプリの開発・運用の委託先（サイバーエージェント）</h2>
+<h3>委託先の開発環境で起きたこと</h3>
+<p class="slide-claim">委託先が、顧客の情報を含むファイルを開発環境の公開設定の保管領域に誤って置き、約1年4か月公開されて、第三者に9回取得された。</p>
+<figure class="viz">
+<p class="viz-title">委託先の開発環境で起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 198" role="img" aria-label="委託先の開発環境で起きたことの要点。公表：11月25日（サツドラ）。原因（公表のとおり）：開発環境の公開設定の保管領域への誤った配置（システムへの侵入ではない）。漏えいした情報：メールアドレス、性別、生年月日、名、お客様番号、店舗での購入金額の合計など。規模：229,026件（アカウント数）。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">11月25日（サツドラ）</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">開発環境の公開設定の保管領域への誤った配置（システムへの侵入ではない）</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="88.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="142.0">メールアドレス、性別、生年月日、名、お客様番号、店舗での購入金額の合</text>
+<text class="t-small" x="36.0" y="160.0">計など</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="88.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="118.0">規模</text>
+<text class="t-small" x="466.0" y="142.0">229,026件（アカウント数）</text>
+</svg>
+</div>
+<figcaption>規模：229,026件（アカウント数）。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>公開されていたのは2025年7月16日から2026年11月18日まで。2026年1月3日から10月31日に、第三者の取得を9回確認した</li>
+</ul>
+</details>
+<h3>委託先の開発環境の影響を受けた会社</h3>
+<p class="slide-claim">アプリの開発を委託していたサツドラで、アプリの利用者の情報が流出した。</p>
+<figure class="viz">
+<p class="viz-title">委託先の開発環境の影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 112" role="img" aria-label="委託先の開発環境の影響を受けた会社。サツドラ（11月25日）：件数は229,026件、項目はアプリの利用者のメールアドレス、性別、生年月日、名、購入金額の合計など。">
+<rect class="box-key" x="20" y="27.0" width="200" height="48.0" rx="6"><title>委託先の開発環境</title></rect>
+<text class="t-strong" x="120.0" y="53.0" text-anchor="middle">委託先の開発環境</text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="82.0" rx="6"><title>サツドラ</title></rect>
+<text class="t-strong" x="296.0" y="34.0">サツドラ<tspan class="t-small t-muted">　11月25日</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：229,026件</text>
+<text class="t-small" x="296.0" y="74.0">項目：アプリの利用者のメールアドレス、性別、生年月日、名、購入金額の合計など</text>
+<path class="line-thin" d="M220 51.0 H250 V51.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>1組織が、委託先の開発環境を起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>設定の誤りによる公開でも、第三者に取得されれば、侵入と同じように情報が出る</li>
+</ul>
+</details>
+<h2>メール商人（イー・エム・ズィー）</h2>
+<h3>メール商人で起きたこと</h3>
+<p class="slide-claim">メール配信の委託先のサービス「メール商人」が不正アクセスを受け、委託元の個人情報が漏えいした。</p>
+<figure class="viz">
+<p class="viz-title">メール商人で起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 180" role="img" aria-label="メール商人で起きたことの要点。公表：11月25日（アディーレ法律事務所）。原因（公表のとおり）：委託先のサービスへの不正アクセス（詳細は公表なし）。漏えいした情報：委託元が預けていた個人情報。規模：アディーレ法律事務所で約1,828件。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">11月25日（アディーレ法律事務所）</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">委託先のサービスへの不正アクセス（詳細は公表なし）</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="70.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="142.0">委託元が預けていた個人情報</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="70.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="118.0">規模</text>
+<text class="t-small" x="466.0" y="142.0">アディーレ法律事務所で約1,828件</text>
+</svg>
+</div>
+<figcaption>規模：アディーレ法律事務所で約1,828件。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>委託元の発表から整理した。サービスの運営会社の発表は読めていない</li>
+</ul>
+</details>
+<h3>メール商人の影響を受けた会社</h3>
+<p class="slide-claim">法律事務所が、メール配信の委託先の不正アクセスで、約1,828件の個人情報の漏えいを公表した。</p>
+<figure class="viz">
+<p class="viz-title">メール商人の影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 112" role="img" aria-label="メール商人の影響を受けた会社。アディーレ法律事務所（11月25日）：件数は約1,828件、項目はメール配信のために預けていた個人情報。">
+<rect class="box-key" x="20" y="27.0" width="200" height="48.0" rx="6"><title>メール商人</title></rect>
+<text class="t-strong" x="120.0" y="53.0" text-anchor="middle">メール商人</text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="82.0" rx="6"><title>アディーレ法律事務所</title></rect>
+<text class="t-strong" x="296.0" y="34.0">アディーレ法律事務所<tspan class="t-small t-muted">　11月25日</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：約1,828件</text>
+<text class="t-small" x="296.0" y="74.0">項目：メール配信のために預けていた個人情報</text>
+<path class="line-thin" d="M220 51.0 H250 V51.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>1組織が、メール商人を起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（1項目）を開く</summary>
+<ul>
+<li>お知らせによると、委託先への不正アクセスは11月12日。カード情報と口座情報は含まれない</li>
+</ul>
+</details>
+<h2>読むときの注意</h2>
+<p class="slide-claim">件数はサービスと委託元で数え方が違い、最初の「影響なし」もあとで変わるので、発表の時点の数字として読む。</p>
+<figure class="viz">
+<p class="viz-title">読むときの注意</p>
+<p class="viz-sub">公式発表と注意喚起より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 216" role="img" aria-label="読むときの注意。件数の単位：サービス側の件数はメールアドレスやシステムの延べ数で、人数ではない。委託元の件数は、自社に関係する分だけ。調査の段階：ユミルリンクは第一報の延べ約900万件から第三報の延べ47,864,147件へ、アララは第1報の約301万件から第2報の約77百万件へ動いた。最初の連絡：JR の3社とワークマンは、最初に「影響なし」と連絡を受けたあと、含まれていたと知らされた。契約後のデータ：プレイドは、契約が終わった企業の情報を削除しないまま保管していた。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="88.0" rx="6"><title>件数の単位</title></rect>
+<text class="t-strong" x="36.0" y="36.0">件数の単位</text>
+<text class="t-small" x="36.0" y="60.0">サービス側の件数はメールアドレスやシステムの延べ数で、人数ではない。</text>
+<text class="t-small" x="36.0" y="78.0">委託元の件数は、自社に関係する分だけ</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="88.0" rx="6"><title>調査の段階</title></rect>
+<text class="t-strong" x="466.0" y="36.0">調査の段階</text>
+<text class="t-small" x="466.0" y="60.0">ユミルリンクは第一報の延べ約900万件から第三報の延べ47,864,147件へ、</text>
+<text class="t-small" x="466.0" y="78.0">アララは第1報の約301万件から第2報の約77百万件へ動いた</text>
+<rect class="box" x="20.0" y="110.0" width="410.0" height="88.0" rx="6"><title>最初の連絡</title></rect>
+<text class="t-strong" x="36.0" y="136.0">最初の連絡</text>
+<text class="t-small" x="36.0" y="160.0">JR の3社とワークマンは、最初に「影響なし」と連絡を受けたあと、含ま</text>
+<text class="t-small" x="36.0" y="178.0">れていたと知らされた</text>
+<rect class="box" x="450.0" y="110.0" width="410.0" height="88.0" rx="6"><title>契約後のデータ</title></rect>
+<text class="t-strong" x="466.0" y="136.0">契約後のデータ</text>
+<text class="t-small" x="466.0" y="160.0">プレイドは、契約が終わった企業の情報を削除しないまま保管していた</text>
+</svg>
+</div>
+<figcaption>件数はサービスと委託元で数え方が違い、最初の「影響なし」もあとで変わるので、発表の時点の数字として読む。</figcaption>
+</figure>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>委託先</dt><dd>組織が業務の一部を任せる外部の事業者。預けた情報は、委託先のシステムに置かれる。</dd>
+<dt>SaaS</dt><dd>インターネット経由で使うソフトウェアのサービス。多くの会社が同じ仕組みを共有する。</dd>
+<dt>メール配信サービス</dt><dd>会員へのお知らせやメールマガジンを一斉に送るためのサービス。配信先のメールアドレスと会員情報を預ける。</dd>
+<dt>セッション情報</dt><dd>ログインしている状態を保つための一時的な情報。盗まれると、その人になりすまして操作される。</dd>
+<dt>ディレクトリトラバーサル</dt><dd>ファイルの場所の指定を細工して、公開していないはずのファイルを読み出す攻撃。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月7日時点の情報です。</p>
+<p>2026年12月7日に、国内の情報漏えいのまとめから、委託先や外部のサービスで起きた事例を移して作った</p>
+<p>起点のサービスの事象は、サービスの運営会社の発表と、委託元の発表から整理した。運営会社の発表を読めていないサービスは、委託元の発表から書いた</p>
+<p>各組織の公式発表（2026年10月〜11月25日付）をもとに、独自に整理した。数字は発表の時点のもので、続報で変わりうる。公表している組織は、ここに挙げたものだけではない</p>
+<p>事例は、何が起きているかを知るためのもので、特定の組織を評価するものではない</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>初回公開。国内の情報漏えいのまとめから、委託先・外部のサービスで起きた20のサービスの事例を移し、アディーレ法律事務所（メール商人経由）を加えた</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>
