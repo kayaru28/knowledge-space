@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Databricks の利用者のための AI の機能の一族 Genie について、Genie One から Genie App Builder までの7つを、使う人、何をするか、扱うもの、提供の状態で、公式の資料から比べる。">
+<title>Databricks Genie：7つの機能の使う人・扱うもの・提供の状態の比較 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+/* トップページの種類ごとのタブ。JavaScript を使わず、隠したラジオボタンの :checked で切り替える。
+   ラジオボタン・ラベル・中身は、同じ順に並ぶ（publish/src/index_page_render_utils.py）。n 番目のラジオボタンが、n 番目のラベルと中身に対応する */
+.index-tabs { margin-top: 48px; }
+.index-tab-input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.index-tab-labels { display: flex; flex-wrap: wrap; gap: 4px 8px; border-bottom: 1px solid var(--border); }
+.index-tab-label { display: inline-block; padding: 10px 14px 8px; border-bottom: 3px solid transparent; margin-bottom: -1px; color: var(--ink-2); font-size: 16px; cursor: pointer; }
+.index-tab-label:hover { color: var(--ink); }
+.index-tab-label .count { margin-left: 8px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.index-tab-panel { display: none; }
+.index-tab-panel > .index-section:first-child > h2 { margin-top: 32px; }
+.index-tab-input:nth-of-type(1):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(1) { display: block; }
+.index-tab-input:nth-of-type(1):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(1) { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.index-tab-input:nth-of-type(1):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(1) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(2):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(2) { display: block; }
+.index-tab-input:nth-of-type(2):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(2) { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.index-tab-input:nth-of-type(2):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(2) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(3):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(3) { display: block; }
+.index-tab-input:nth-of-type(3):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(3) { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.index-tab-input:nth-of-type(3):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(3) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(4):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(4) { display: block; }
+.index-tab-input:nth-of-type(4):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(4) { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.index-tab-input:nth-of-type(4):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(4) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(5):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(5) { display: block; }
+.index-tab-input:nth-of-type(5):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(5) { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.index-tab-input:nth-of-type(5):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(5) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(6):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(6) { display: block; }
+.index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">開発</p><h1>Databricks Genie：7つの機能の使う人・扱うもの・提供の状態の比較</h1><p class="summary">Databricks の利用者のための AI の機能の一族 Genie について、Genie One から Genie App Builder までの7つを、使う人、何をするか、扱うもの、提供の状態で、公式の資料から比べる。</p><p class="meta">初回公開 2026-12-08 ／ 更新日 2026-12-08</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p><strong>Genie</strong> は、Databricks Data + AI Platform の、利用者のための AI の機能の一族です。自然言語でデータを聞き、ダッシュボードやアプリを使う1つの場所で、どの機能も、同じ管理されたデータの土台の上で動く点が特徴です。</p>
+</section>
+<h2>含まれるもの</h2>
+<p class="slide-claim">7つは、入り口の Genie One、作るための3つ、裏で支える3つに分けて見られます（分け方は、筆者の整理）。</p>
+<figure class="viz">
+<p class="viz-title">Genie の7つの機能</p>
+<p class="viz-sub">分け方は筆者の整理。ドキュメントが一族として挙げるのは One・Agents・Code の3つ</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="Genie の7つの機能を3つに分けた図。入り口は Genie One。作るものは Genie Agents、Genie Code、Genie App Builder。裏で支えるものは Genie Ontology、Genie Search、Genie ZeroOps。分け方は筆者の整理。">
+<rect class="box-key" x="20" y="10" width="150" height="52" rx="6"><title>入り口</title></rect>
+<text class="t-strong" x="95" y="41" text-anchor="middle">入り口</text>
+<rect class="box" x="190" y="10" width="670" height="52" rx="6"><title>Genie One</title></rect>
+<text class="t-strong" x="525" y="32" text-anchor="middle">Genie One</text>
+<text class="t-small" x="525" y="50" text-anchor="middle">業務の利用者の画面</text>
+<rect class="box-key" x="20" y="72" width="150" height="52" rx="6"><title>作る</title></rect>
+<text class="t-strong" x="95" y="103" text-anchor="middle">作る</text>
+<rect class="box" x="190" y="72" width="216" height="52" rx="6"><title>Genie Agents</title></rect>
+<text class="t-strong" x="298" y="94" text-anchor="middle">Genie Agents</text>
+<text class="t-small" x="298" y="112" text-anchor="middle">領域ごとの会話を整える</text>
+<rect class="box" x="417" y="72" width="216" height="52" rx="6"><title>Genie Code</title></rect>
+<text class="t-strong" x="525" y="94" text-anchor="middle">Genie Code</text>
+<text class="t-small" x="525" y="112" text-anchor="middle">開発者の AI の助手</text>
+<rect class="box" x="644" y="72" width="216" height="52" rx="6"><title>Genie App Builder</title></rect>
+<text class="t-strong" x="752" y="94" text-anchor="middle">Genie App Builder</text>
+<text class="t-small" x="752" y="112" text-anchor="middle">説明からアプリを作る</text>
+<rect class="box-key" x="20" y="134" width="150" height="52" rx="6"><title>裏で支える</title></rect>
+<text class="t-strong" x="95" y="165" text-anchor="middle">裏で支える</text>
+<rect class="box" x="190" y="134" width="216" height="52" rx="6"><title>Genie Ontology</title></rect>
+<text class="t-strong" x="298" y="156" text-anchor="middle">Genie Ontology</text>
+<text class="t-small" x="298" y="174" text-anchor="middle">業務の意味の地図</text>
+<rect class="box" x="417" y="134" width="216" height="52" rx="6"><title>Genie Search</title></rect>
+<text class="t-strong" x="525" y="156" text-anchor="middle">Genie Search</text>
+<text class="t-small" x="525" y="174" text-anchor="middle">外部の資料を探す</text>
+<rect class="box" x="644" y="134" width="216" height="52" rx="6"><title>Genie ZeroOps</title></rect>
+<text class="t-strong" x="752" y="156" text-anchor="middle">Genie ZeroOps</text>
+<text class="t-small" x="752" y="174" text-anchor="middle">見張って原因を探す</text>
+</svg>
+</div>
+<figcaption>利用者の入り口は Genie One で、ほかの6つは、作るものと裏で支えるものに分かれます。</figcaption>
+</figure>
+<details class="slide-detail"><summary>7つの1行の説明と、機能どうしのつながり（資料に書かれたもの）を開く</summary>
+<ul>
+<li><strong>Genie One</strong>：業務の利用者のための、データと AI にふれる1つの入り口になる画面。旧名は Databricks One。</li>
+<li><strong>Genie Agents</strong>：領域ごとの会話の画面。データアナリストがデータと業務の決まりを整え、質問に SQL・表・グラフで答える。旧名は Genie Spaces。</li>
+<li><strong>Genie Code</strong>：ワークスペースの中で、開発者と技術者のためにコードを作って動かす、AI の助手。</li>
+<li><strong>Genie Ontology</strong>：AI のエージェントに、組織の業務を理解した地図を与える、文脈の層。</li>
+<li><strong>Genie Search</strong>：管理者がつないだ外部の資料（Google Drive、Jira など）を、Genie One から探せるようにする仕組み。</li>
+<li><strong>Genie ZeroOps</strong>：ジョブ・パイプライン・表を見張り、失敗の原因を見つけて直し方を提案する、裏で動くエージェント。</li>
+<li><strong>Genie App Builder</strong>：自然言語で説明して、Databricks のアプリを作る仕組み。</li>
+</ul>
+<p>ドキュメントが一族として挙げるのは、Genie One・Genie Agents・Genie Code の3つです。ほかの4つは、ドキュメントで節を持つものと、アプリを作る機能を足したものです（筆者の整理）。</p>
+<p>Genie Agents は、Genie One の答えを支えます。Genie は、整えられた Genie Agents を、確かな情報源として優先します。</p>
+<p>Genie One と Genie Code は、同じ Genie Ontology を検索します。Genie Search は Ontology を広げる手段で、Genie One は使いますが、Genie Code は使いません。</p>
+<p>Genie ZeroOps は、呼びかけ（プロンプト）なしで常に動く点で、呼びかけに応える Genie Code と違います。Genie App Builder のページは、ほかの Genie の機能に触れていません。</p>
+</details>
+<h2>項目の比較</h2>
+<p class="slide-claim">一般提供と書かれているのは One・Agents・Code の3つだけで、ZeroOps と App Builder はベータ、Ontology と Search は状態が書かれていません。</p>
+<figure class="viz">
+<p class="viz-title">7つの機能の提供の状態</p>
+<p class="viz-sub">塗りの点は資料に書かれた状態。白抜きの輪は、状態が書かれていない機能</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 264" role="img" aria-label="7つの機能の提供の状態。一般提供は Genie One、Genie Agents、Genie Code。ベータは Genie ZeroOps と Genie App Builder。Genie Ontology と Genie Search は、状態が書かれていない。">
+<text class="t-small" x="405" y="28" text-anchor="middle">一般提供</text>
+<line class="grid" x1="405" y1="40" x2="405" y2="258"/>
+<text class="t-small" x="575" y="28" text-anchor="middle">ベータ</text>
+<line class="grid" x1="575" y1="40" x2="575" y2="258"/>
+<text class="t-small" x="745" y="28" text-anchor="middle">書かれていない</text>
+<line class="grid" x1="745" y1="40" x2="745" y2="258"/>
+<line class="grid" x1="20" y1="58" x2="840" y2="58"/>
+<text class="t-strong" x="20" y="63">Genie One</text>
+<circle class="dot-new" cx="405" cy="58" r="7"><title>Genie One：一般提供</title></circle>
+<line class="grid" x1="20" y1="89" x2="840" y2="89"/>
+<text class="t-strong" x="20" y="94">Genie Agents</text>
+<circle class="dot-new" cx="405" cy="89" r="7"><title>Genie Agents：一般提供</title></circle>
+<line class="grid" x1="20" y1="120" x2="840" y2="120"/>
+<text class="t-strong" x="20" y="125">Genie Code</text>
+<circle class="dot-new" cx="405" cy="120" r="7"><title>Genie Code：一般提供</title></circle>
+<line class="grid" x1="20" y1="151" x2="840" y2="151"/>
+<text class="t-strong" x="20" y="156">Genie Ontology</text>
+<circle class="dot-ring" cx="745" cy="151" r="7"><title>Genie Ontology：書かれていない</title></circle>
+<line class="grid" x1="20" y1="182" x2="840" y2="182"/>
+<text class="t-strong" x="20" y="187">Genie Search</text>
+<circle class="dot-ring" cx="745" cy="182" r="7"><title>Genie Search：書かれていない</title></circle>
+<line class="grid" x1="20" y1="213" x2="840" y2="213"/>
+<text class="t-strong" x="20" y="218">Genie ZeroOps</text>
+<circle class="dot-new" cx="575" cy="213" r="7"><title>Genie ZeroOps：ベータ</title></circle>
+<line class="grid" x1="20" y1="244" x2="840" y2="244"/>
+<text class="t-strong" x="20" y="249">Genie App Builder</text>
+<circle class="dot-new" cx="575" cy="244" r="7"><title>Genie App Builder：ベータ</title></circle>
+</svg>
+</div>
+<figcaption>一般提供は、ドキュメントが一族として挙げる3つと重なります。</figcaption>
+</figure>
+<details class="slide-detail"><summary>比較表（7つの機能。使う人・何をするか・扱うもの・提供の状態。軸は筆者の整理）を開く</summary>
+<p>比べる軸は、筆者の整理です。各欄の事実は、各資料によります。</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>機能</th><th>使う人</th><th>何をするか</th><th>扱うもの</th><th>提供の状態</th></tr></thead>
+<tbody>
+<tr><td>Genie One</td><td>業務の利用者</td><td>会話でデータを聞き、ダッシュボードやアプリを使う</td><td>会話、ダッシュボード、アプリ</td><td>一般提供（2026年6月の発表）</td></tr>
+<tr><td>Genie Agents</td><td>データアナリストが整え、利用者が使う</td><td>領域ごとの質問に、SQL・表・グラフで答える</td><td>Unity Catalog のデータ、SQL の例、業務の意味の式、指示</td><td>一般提供（2026年6月の発表）</td></tr>
+<tr><td>Genie Code</td><td>開発者と技術者</td><td>呼びかけに応えて、コードやパイプラインを作り、エラーを直す</td><td>ノートブック、SQL、パイプライン、ダッシュボード、MLflow</td><td>一般提供（2026年6月の発表）</td></tr>
+<tr><td>Genie Ontology</td><td>未確認</td><td>業務の意味の地図を、One と Code に与える</td><td>定義した知識と、学んだ知識</td><td>未確認</td></tr>
+<tr><td>Genie Search</td><td>利用者が使い、管理者が設定する</td><td>つないだ外部の資料から、答えを探す</td><td>Google Drive、Jira などの文書と課題</td><td>未確認</td></tr>
+<tr><td>Genie ZeroOps</td><td>未確認</td><td>常に見張り、原因を見つけ、直し方を提案する</td><td>ジョブ、パイプライン、表</td><td>ベータ</td></tr>
+<tr><td>Genie App Builder</td><td>未確認</td><td>自然言語の説明から、アプリを作る</td><td>App Space の中の Databricks のアプリ</td><td>ベータ（2026年9月のリリースノート）</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<h2>読むときの注意</h2>
+<ul>
+<li>2026年12月8日時点で読んだ、Databricks の公式の資料にもとづきます。名前と中身は、よく変わります（2026年に、Databricks One は Genie One に、Genie Spaces は Genie Agents になりました）。</li>
+<li>項目の選び方、分け方、比較の軸は、筆者の整理です。</li>
+<li>「未確認」は、読んだ資料に書かれていなかったものです。</li>
+<li>Genie ZeroOps と Genie App Builder は、2026年6月の発表では「限定プレビューに入る予定」とされ、今のドキュメントではベータです。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>オントロジー</dt><dd>ある分野の物事と、その関係を整理した地図。ここでは、業務の用語・指標・表の関係を指す。</dd>
+<dt>セマンティクス</dt><dd>データに付ける、業務の上での意味（指標の定義など）。</dd>
+<dt>プロンプト</dt><dd>AI に渡す、指示や質問の文。</dd>
+<dt>ベータ</dt><dd>正式な提供の前に、試しに使える段階。</dd>
+<dt>App Space</dt><dd>管理者が、アプリを作れる人・使える人・権限・費用を決める範囲。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月8日時点の情報です。内容は、Databricks のドキュメント、リリースノート、公式のブログをもとに、独自に整理したものです。</p>
+<p>この記事をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-08</span>初回公開</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

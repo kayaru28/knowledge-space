@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Databricks のガバナンスと共有を受け持つ、Unity Catalog、Unity Gateway、OpenSharing、Marketplace の4つを、管理・共有するもの、関わる人、Unity Catalog との関係、提供の状態で、公式の資料から比べる。">
+<title>Databricks のガバナンスと共有：4つの項目の管理するもの・関わる人・Unity Catalog との関係の比較 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+/* トップページの種類ごとのタブ。JavaScript を使わず、隠したラジオボタンの :checked で切り替える。
+   ラジオボタン・ラベル・中身は、同じ順に並ぶ（publish/src/index_page_render_utils.py）。n 番目のラジオボタンが、n 番目のラベルと中身に対応する */
+.index-tabs { margin-top: 48px; }
+.index-tab-input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.index-tab-labels { display: flex; flex-wrap: wrap; gap: 4px 8px; border-bottom: 1px solid var(--border); }
+.index-tab-label { display: inline-block; padding: 10px 14px 8px; border-bottom: 3px solid transparent; margin-bottom: -1px; color: var(--ink-2); font-size: 16px; cursor: pointer; }
+.index-tab-label:hover { color: var(--ink); }
+.index-tab-label .count { margin-left: 8px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.index-tab-panel { display: none; }
+.index-tab-panel > .index-section:first-child > h2 { margin-top: 32px; }
+.index-tab-input:nth-of-type(1):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(1) { display: block; }
+.index-tab-input:nth-of-type(1):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(1) { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.index-tab-input:nth-of-type(1):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(1) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(2):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(2) { display: block; }
+.index-tab-input:nth-of-type(2):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(2) { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.index-tab-input:nth-of-type(2):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(2) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(3):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(3) { display: block; }
+.index-tab-input:nth-of-type(3):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(3) { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.index-tab-input:nth-of-type(3):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(3) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(4):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(4) { display: block; }
+.index-tab-input:nth-of-type(4):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(4) { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.index-tab-input:nth-of-type(4):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(4) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(5):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(5) { display: block; }
+.index-tab-input:nth-of-type(5):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(5) { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.index-tab-input:nth-of-type(5):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(5) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(6):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(6) { display: block; }
+.index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">開発</p><h1>Databricks のガバナンスと共有：4つの項目の管理するもの・関わる人・Unity Catalog との関係の比較</h1><p class="summary">Databricks のガバナンスと共有を受け持つ、Unity Catalog、Unity Gateway、OpenSharing、Marketplace の4つを、管理・共有するもの、関わる人、Unity Catalog との関係、提供の状態で、公式の資料から比べる。</p><p class="meta">初回公開 2026-12-08 ／ 更新日 2026-12-08</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p>Databricks のガバナンスと共有は、<strong>Unity Catalog</strong> を中心にした仕組みです。データと AI の資産の権限・系譜・監査を Unity Catalog で一か所にまとめ、AI のやり取りの管理（Unity Gateway）と、組織の外との共有（OpenSharing と Marketplace）が、それにつながる点が特徴です。</p>
+</section>
+<h2>含まれるもの</h2>
+<p class="slide-claim">4つは、中心の Unity Catalog、AI のやり取りを管理する Unity Gateway、組織の外と共有する OpenSharing と Marketplace に分けて見られます（分け方は、筆者の整理）。</p>
+<figure class="viz">
+<p class="viz-title">ガバナンスと共有の4つの項目</p>
+<p class="viz-sub">分け方は筆者の整理</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 196" role="img" aria-label="ガバナンスと共有の4つの項目を3つに分けた図。中心は Unity Catalog。AI のやり取りは Unity Gateway。組織の外へは OpenSharing と Marketplace。分け方は筆者の整理。">
+<rect class="box-key" x="20" y="10" width="150" height="52" rx="6"><title>中心</title></rect>
+<text class="t-strong" x="95" y="41" text-anchor="middle">中心</text>
+<rect class="box" x="190" y="10" width="670" height="52" rx="6"><title>Unity Catalog</title></rect>
+<text class="t-strong" x="525" y="32" text-anchor="middle">Unity Catalog</text>
+<text class="t-small" x="525" y="50" text-anchor="middle">データと AI の権限・系譜・監査</text>
+<rect class="box-key" x="20" y="72" width="150" height="52" rx="6"><title>AI のやり取り</title></rect>
+<text class="t-strong" x="95" y="103" text-anchor="middle">AI のやり取り</text>
+<rect class="box" x="190" y="72" width="670" height="52" rx="6"><title>Unity Gateway</title></rect>
+<text class="t-strong" x="525" y="94" text-anchor="middle">Unity Gateway</text>
+<text class="t-small" x="525" y="112" text-anchor="middle">モデル・エージェント・MCP の実行時を管理</text>
+<rect class="box-key" x="20" y="134" width="150" height="52" rx="6"><title>組織の外へ</title></rect>
+<text class="t-strong" x="95" y="165" text-anchor="middle">組織の外へ</text>
+<rect class="box" x="190" y="134" width="329.5" height="52" rx="6"><title>OpenSharing</title></rect>
+<text class="t-strong" x="354.75" y="156" text-anchor="middle">OpenSharing</text>
+<text class="t-small" x="354.75" y="174" text-anchor="middle">外の相手と共有するオープンな決まり</text>
+<rect class="box" x="530.5" y="134" width="329.5" height="52" rx="6"><title>Marketplace</title></rect>
+<text class="t-strong" x="695.25" y="156" text-anchor="middle">Marketplace</text>
+<text class="t-small" x="695.25" y="174" text-anchor="middle">提供者が出品し、利用者が探す場</text>
+</svg>
+</div>
+<figcaption>Unity Gateway は Unity Catalog の上に作られ、Marketplace は OpenSharing を土台にします。</figcaption>
+</figure>
+<details class="slide-detail"><summary>4つの1行の説明と、Unity Catalog の対象の並び、Unity Gateway の機能、OpenSharing の共有の型を開く</summary>
+<ul>
+<li><strong>Unity Catalog</strong>：Databricks に組み込まれた、データと AI の統合ガバナンスの層。権限・系譜・監査を受け持つ。</li>
+<li><strong>Unity Gateway</strong>：Unity Catalog の上に作られ、モデル・エージェント・MCP のサーバー・ツールの、実行時のやり取りを管理する仕組み。</li>
+<li><strong>OpenSharing</strong>：組織の外の相手と、相手が Databricks を使うかどうかにかかわらず、データと AI の資産を共有する仕組み。Databricks が作ったオープンな決まり。</li>
+<li><strong>Marketplace</strong>：データの提供者やソフトウェアの会社が出品し、Databricks の利用者が探して使える、開かれた交換の場。</li>
+</ul>
+<p>Unity Catalog で管理するものは、権限を与えられる「対象」として表されます。いちばん上がメタストア（1つのクラウドの地域の、すべての対象を持つ）で、その下にカタログ、スキーマと続きます。表・ビュー・ボリューム・関数・モデルは「カタログ.スキーマ.名前」の3段の名前を持ちます。2023年11月8日より後に作られたワークスペースでは、自動で有効になります。オープンソースの実装もあります。</p>
+<p>Unity Gateway は、利用の制限、通信の振り分けと切り替え、予算、ガードレール、利用と費用の記録、要求と応答の記録を持ちます。Databricks が動かすモデルと、外部の提供元（OpenAI、Anthropic など）のモデルを、同じ権限と通信の管理のもとで使えます。</p>
+<p>OpenSharing には、Databricks 同士の共有、Databricks を使わない相手への共有、自分で動かすオープンソースのサーバーからの共有があります。共有の単位（シェア）は、Unity Catalog の対象として登録されます。ただし、共有するだけなら、Unity Catalog は必須ではありません。</p>
+</details>
+<h2>項目の比較</h2>
+<p class="slide-claim">Databricks を使わない相手と共有できるのは、図の5つのうち表だけで、ボリューム・モデル・ノートブック・エージェントのスキルは、相手も Databricks を使うときに限られます。</p>
+<figure class="viz">
+<p class="viz-title">共有の型と、共有・出品できるもの</p>
+<p class="viz-sub">塗りの点はできる、白抜きの輪はできない（資料による）</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 176" role="img" aria-label="共有の型ごとに、共有や出品ができるものを示した図。Databricks 同士の OpenSharing では、表、ボリューム、モデル、ノートブック、エージェントのスキルのすべてを共有できる。Databricks を使わない相手への OpenSharing では、表だけを共有できる。Marketplace には、5つすべてを出品できる。">
+<text class="t-small" x="440" y="22" text-anchor="middle">表</text>
+<line class="grid" x1="440" y1="50" x2="440" y2="170"/>
+<text class="t-small" x="530" y="22" text-anchor="middle">ボリューム</text>
+<line class="grid" x1="530" y1="50" x2="530" y2="170"/>
+<text class="t-small" x="620" y="22" text-anchor="middle">モデル</text>
+<line class="grid" x1="620" y1="50" x2="620" y2="170"/>
+<text class="t-small" x="710" y="22" text-anchor="middle">ノートブック</text>
+<line class="grid" x1="710" y1="50" x2="710" y2="170"/>
+<text class="t-small" x="800" y="22" text-anchor="middle">エージェント</text>
+<text class="t-small" x="800" y="38" text-anchor="middle">のスキル</text>
+<line class="grid" x1="800" y1="50" x2="800" y2="170"/>
+<line class="grid" x1="20" y1="72" x2="840" y2="72"/>
+<text class="t-strong" x="20" y="77">OpenSharing（Databricks 同士）</text>
+<circle class="dot-new" cx="440" cy="72" r="7"><title>OpenSharing（Databricks 同士）：表（あり）</title></circle>
+<circle class="dot-new" cx="530" cy="72" r="7"><title>OpenSharing（Databricks 同士）：ボリューム（あり）</title></circle>
+<circle class="dot-new" cx="620" cy="72" r="7"><title>OpenSharing（Databricks 同士）：モデル（あり）</title></circle>
+<circle class="dot-new" cx="710" cy="72" r="7"><title>OpenSharing（Databricks 同士）：ノートブック（あり）</title></circle>
+<circle class="dot-new" cx="800" cy="72" r="7"><title>OpenSharing（Databricks 同士）：エージェントのスキル（あり）</title></circle>
+<line class="grid" x1="20" y1="112" x2="840" y2="112"/>
+<text class="t-strong" x="20" y="117">OpenSharing（Databricks を使わない相手）</text>
+<circle class="dot-new" cx="440" cy="112" r="7"><title>OpenSharing（Databricks を使わない相手）：表（あり）</title></circle>
+<circle class="dot-ring" cx="530" cy="112" r="7"><title>OpenSharing（Databricks を使わない相手）：ボリューム（なし）</title></circle>
+<circle class="dot-ring" cx="620" cy="112" r="7"><title>OpenSharing（Databricks を使わない相手）：モデル（なし）</title></circle>
+<circle class="dot-ring" cx="710" cy="112" r="7"><title>OpenSharing（Databricks を使わない相手）：ノートブック（なし）</title></circle>
+<circle class="dot-ring" cx="800" cy="112" r="7"><title>OpenSharing（Databricks を使わない相手）：エージェントのスキル（なし）</title></circle>
+<line class="grid" x1="20" y1="152" x2="840" y2="152"/>
+<text class="t-strong" x="20" y="157">Marketplace の出品</text>
+<circle class="dot-new" cx="440" cy="152" r="7"><title>Marketplace の出品：表（あり）</title></circle>
+<circle class="dot-new" cx="530" cy="152" r="7"><title>Marketplace の出品：ボリューム（あり）</title></circle>
+<circle class="dot-new" cx="620" cy="152" r="7"><title>Marketplace の出品：モデル（あり）</title></circle>
+<circle class="dot-new" cx="710" cy="152" r="7"><title>Marketplace の出品：ノートブック（あり）</title></circle>
+<circle class="dot-new" cx="800" cy="152" r="7"><title>Marketplace の出品：エージェントのスキル（あり）</title></circle>
+</svg>
+</div>
+<figcaption>表以外を共有するには、相手も Unity Catalog を使う Databricks のワークスペースを持つ必要があります。</figcaption>
+</figure>
+<details class="slide-detail"><summary>比較表（4つの項目。管理・共有するもの・関わる人・Unity Catalog との関係・提供の状態。軸は筆者の整理）を開く</summary>
+<p>比べる軸は、筆者の整理です。各欄の事実は、各資料によります。</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>項目</th><th>管理・共有するもの</th><th>関わる人</th><th>Unity Catalog との関係</th><th>提供の状態</th></tr></thead>
+<tbody>
+<tr><td>Unity Catalog</td><td>表・ビュー・ボリューム・関数・モデルなどの権限、系譜、監査、データの分類、品質の監視</td><td>アカウントの管理者が、メタストアの管理者を決める。権限は、利用者・サービスプリンシパル・グループに与える</td><td>本体。オープンソースの実装もある</td><td>書かれていない（一部の対象はベータ）</td></tr>
+<tr><td>Unity Gateway</td><td>モデル・エージェント・MCP のサーバー・ツールの、実行時のやり取り</td><td>既定では、メタストアの管理者が、用意されたモデルのサービスを変えられる</td><td>Unity Catalog の上に作られ、AI の資産を Unity Catalog の対象として登録する</td><td>書かれていない（モデルや MCP のサービスは、Unity Catalog の側でベータ）</td></tr>
+<tr><td>OpenSharing</td><td>組織の外の相手と共有する、データと AI の資産</td><td>提供者と受け手</td><td>共有の単位を、Unity Catalog の対象として登録する。共有するだけなら必須ではない</td><td>書かれていない（メールでの共有はベータ）</td></tr>
+<tr><td>Marketplace</td><td>データセット、AI のモデル、ノートブック、アプリ、MCP のサーバー、エージェントのスキル</td><td>提供者と利用者</td><td>提供者は、Unity Catalog を有効にしたワークスペースが必要。共有には OpenSharing を使う</td><td>書かれていない</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<h2>読むときの注意</h2>
+<ul>
+<li>2026年12月8日時点で読んだ、Databricks の公式のドキュメントにもとづきます。</li>
+<li>項目の選び方、分け方、比較の軸は、筆者の整理です。</li>
+<li>4つとも、読んだページに、全体としての提供の状態は書かれていません。表には、状態が書かれていた一部の機能を添えました。</li>
+<li>OpenSharing と Unity Gateway の旧い名前は、読んだページに書かれていなかったため、扱っていません。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>ガバナンス</dt><dd>データや AI を、だれが・何に・どう使えるかを決めて守る仕組み。</dd>
+<dt>系譜（リネージ）</dt><dd>データがどこから来て、どこに使われたかのつながり。</dd>
+<dt>メタストア</dt><dd>Unity Catalog の、いちばん上の入れ物。1つのクラウドの地域の対象をまとめて持つ。</dd>
+<dt>サービスプリンシパル</dt><dd>人ではなく、プログラムが使うための利用者の名前。</dd>
+<dt>ガードレール</dt><dd>AI の入力や出力を確かめ、決めた範囲を外れたものを止める仕組み。</dd>
+<dt>MCP</dt><dd>AI のモデルが、外部の道具やデータにつなぐための決まり（Model Context Protocol）。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月8日時点の情報です。内容は、Databricks のドキュメントをもとに、独自に整理したものです。</p>
+<p>この記事をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-08</span>初回公開</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

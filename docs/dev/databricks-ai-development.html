@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Databricks の AI の開発を受け持つ、Agent Bricks、MLflow、AI Functions の3つを、何をするか、使う形、他との関係、提供の状態と使う人で、公式の資料から比べる。">
+<title>Databricks の AI の開発：3つの項目の役割・形・他との関係・使う人の比較 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
+.index-list li { max-width: none; margin: 0; }
+.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
+.index-card:hover { border-color: var(--accent); }
+.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
+.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.theme-nav li { max-width: none; margin: 0; }
+.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.theme-nav a:hover { border-color: var(--accent); }
+.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
+.history.recent li { margin: 10px 0; }
+
+/* トップページの種類ごとのタブ。JavaScript を使わず、隠したラジオボタンの :checked で切り替える。
+   ラジオボタン・ラベル・中身は、同じ順に並ぶ（publish/src/index_page_render_utils.py）。n 番目のラジオボタンが、n 番目のラベルと中身に対応する */
+.index-tabs { margin-top: 48px; }
+.index-tab-input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.index-tab-labels { display: flex; flex-wrap: wrap; gap: 4px 8px; border-bottom: 1px solid var(--border); }
+.index-tab-label { display: inline-block; padding: 10px 14px 8px; border-bottom: 3px solid transparent; margin-bottom: -1px; color: var(--ink-2); font-size: 16px; cursor: pointer; }
+.index-tab-label:hover { color: var(--ink); }
+.index-tab-label .count { margin-left: 8px; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.index-tab-panel { display: none; }
+.index-tab-panel > .index-section:first-child > h2 { margin-top: 32px; }
+.index-tab-input:nth-of-type(1):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(1) { display: block; }
+.index-tab-input:nth-of-type(1):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(1) { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.index-tab-input:nth-of-type(1):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(1) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(2):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(2) { display: block; }
+.index-tab-input:nth-of-type(2):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(2) { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.index-tab-input:nth-of-type(2):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(2) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(3):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(3) { display: block; }
+.index-tab-input:nth-of-type(3):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(3) { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.index-tab-input:nth-of-type(3):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(3) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(4):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(4) { display: block; }
+.index-tab-input:nth-of-type(4):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(4) { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.index-tab-input:nth-of-type(4):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(4) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(5):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(5) { display: block; }
+.index-tab-input:nth-of-type(5):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(5) { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.index-tab-input:nth-of-type(5):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(5) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(6):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(6) { display: block; }
+.index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+.index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">開発</p><h1>Databricks の AI の開発：3つの項目の役割・形・他との関係・使う人の比較</h1><p class="summary">Databricks の AI の開発を受け持つ、Agent Bricks、MLflow、AI Functions の3つを、何をするか、使う形、他との関係、提供の状態と使う人で、公式の資料から比べる。</p><p class="meta">初回公開 2026-12-08 ／ 更新日 2026-12-08</p></header><section class="lede">
+<h2>一言で言うと</h2>
+<p>Databricks の AI の開発は、コードでエージェントを作る <strong>Agent Bricks</strong>、品質を測って記録する <strong>MLflow</strong>、SQL などから大規模言語モデルを使う <strong>AI Functions</strong> で組み立てます。Agent Bricks の観測と評価に MLflow を使う点が、つながりの中心です。</p>
+</section>
+<h2>含まれるもの</h2>
+<p class="slide-claim">3つは、作るもの（Agent Bricks、AI Functions）と、測って管理するもの（MLflow）に分けて見られます（分け方は、筆者の整理）。</p>
+<figure class="viz">
+<p class="viz-title">AI の開発の3つの項目</p>
+<p class="viz-sub">分け方は筆者の整理</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 134" role="img" aria-label="AI の開発の3つの項目を2つに分けた図。作るは Agent Bricks と AI Functions。測る・管理するは MLflow。分け方は筆者の整理。">
+<rect class="box-key" x="20" y="10" width="150" height="52" rx="6"><title>作る</title></rect>
+<text class="t-strong" x="95" y="41" text-anchor="middle">作る</text>
+<rect class="box" x="190" y="10" width="329.5" height="52" rx="6"><title>Agent Bricks</title></rect>
+<text class="t-strong" x="354.75" y="32" text-anchor="middle">Agent Bricks</text>
+<text class="t-small" x="354.75" y="50" text-anchor="middle">コードでエージェントを作る</text>
+<rect class="box" x="530.5" y="10" width="329.5" height="52" rx="6"><title>AI Functions</title></rect>
+<text class="t-strong" x="695.25" y="32" text-anchor="middle">AI Functions</text>
+<text class="t-small" x="695.25" y="50" text-anchor="middle">SQL などから LLM を使う</text>
+<rect class="box-key" x="20" y="72" width="150" height="52" rx="6"><title>測る・管理する</title></rect>
+<text class="t-strong" x="95" y="103" text-anchor="middle">測る・管理する</text>
+<rect class="box" x="190" y="72" width="670" height="52" rx="6"><title>MLflow</title></rect>
+<text class="t-strong" x="525" y="94" text-anchor="middle">MLflow</text>
+<text class="t-small" x="525" y="112" text-anchor="middle">追跡・トレース・評価・モデルの登録</text>
+</svg>
+</div>
+<figcaption>Agent Bricks で作ったエージェントの観測と評価は、Databricks が管理する MLflow が受け持ちます。</figcaption>
+</figure>
+<details class="slide-detail"><summary>3つの1行の説明と、Agent Bricks のつながり、旧い型の扱いを開く</summary>
+<ul>
+<li><strong>Agent Bricks</strong>：Databricks のエージェントの開発の基盤。コードを書く開発者が、好きな仕組みとモデルでエージェントを作る。</li>
+<li><strong>MLflow</strong>：エージェント・LLM・機械学習のモデルのための、オープンソースの AI の開発の基盤。Databricks は管理された版を提供する。</li>
+<li><strong>AI Functions</strong>：Databricks にあるデータに、LLM を使って変換や分析をする、組み込みの関数。</li>
+</ul>
+<p>Agent Bricks では、モデルへのつなぎを Unity Gateway が、データ・道具・モデル・エージェントの管理を Unity Catalog が受け持ちます。Genie Agents は、コードなしでエージェントを作るためのもので、Agent Bricks で作ったエージェントから道具として呼べます。</p>
+<p>Knowledge Assistant や Supervisor Agent などの以前の製品は、新しいエージェントには勧められなくなっています。</p>
+<p>AI Functions には、用途を決めた関数（文書の解析、抽出、分類、要約、翻訳、予測など）と、好きなモデルと指示で使う汎用の ai_query があります。</p>
+</details>
+<h2>項目の比較</h2>
+<p class="slide-claim">使う人がはっきり書かれているのは Agent Bricks と AI Functions で、Agent Bricks はコードを書く開発者、AI Functions はアナリストから機械学習のエンジニアまでです。</p>
+<figure class="viz">
+<p class="viz-title">3つの項目と、資料に書かれた使う人</p>
+<p class="viz-sub">塗りの点は、資料に使う人として書かれた役割</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 176" role="img" aria-label="3つの項目と、資料に書かれた使う人の図。Agent Bricks はコードを書く開発者。MLflow は、使う人の役割が書かれていない。AI Functions は、アナリスト、データエンジニア、データサイエンティスト、機械学習のエンジニア。">
+<text class="t-small" x="300" y="22" text-anchor="middle">開発者</text>
+<line class="grid" x1="300" y1="50" x2="300" y2="170"/>
+<text class="t-small" x="425" y="22" text-anchor="middle">アナリスト</text>
+<line class="grid" x1="425" y1="50" x2="425" y2="170"/>
+<text class="t-small" x="550" y="22" text-anchor="middle">データ</text>
+<text class="t-small" x="550" y="38" text-anchor="middle">エンジニア</text>
+<line class="grid" x1="550" y1="50" x2="550" y2="170"/>
+<text class="t-small" x="675" y="22" text-anchor="middle">データ</text>
+<text class="t-small" x="675" y="38" text-anchor="middle">サイエンティスト</text>
+<line class="grid" x1="675" y1="50" x2="675" y2="170"/>
+<text class="t-small" x="800" y="22" text-anchor="middle">機械学習の</text>
+<text class="t-small" x="800" y="38" text-anchor="middle">エンジニア</text>
+<line class="grid" x1="800" y1="50" x2="800" y2="170"/>
+<line class="grid" x1="20" y1="72" x2="840" y2="72"/>
+<text class="t-strong" x="20" y="77">Agent Bricks</text>
+<circle class="dot-new" cx="300" cy="72" r="7"><title>Agent Bricks：開発者（あり）</title></circle>
+<line class="grid" x1="20" y1="112" x2="230" y2="112"/>
+<text class="t-strong" x="20" y="117">MLflow</text>
+<text class="t-small" x="550" y="116" text-anchor="middle">使う人の役割は書かれていない</text>
+<line class="grid" x1="20" y1="152" x2="840" y2="152"/>
+<text class="t-strong" x="20" y="157">AI Functions</text>
+<circle class="dot-new" cx="425" cy="152" r="7"><title>AI Functions：アナリスト（あり）</title></circle>
+<circle class="dot-new" cx="550" cy="152" r="7"><title>AI Functions：データエンジニア（あり）</title></circle>
+<circle class="dot-new" cx="675" cy="152" r="7"><title>AI Functions：データサイエンティスト（あり）</title></circle>
+<circle class="dot-new" cx="800" cy="152" r="7"><title>AI Functions：機械学習のエンジニア（あり）</title></circle>
+</svg>
+</div>
+<figcaption>Agent Bricks と AI Functions では、書かれた使う人が重なりません。</figcaption>
+</figure>
+<details class="slide-detail"><summary>比較表（3つの項目。何をするか・使う形・他との関係・提供の状態。軸は筆者の整理）を開く</summary>
+<p>比べる軸は、筆者の整理です。各欄の事実は、各資料によります。</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>項目</th><th>何をするか</th><th>使う形</th><th>他との関係</th><th>提供の状態</th></tr></thead>
+<tbody>
+<tr><td>Agent Bricks</td><td>エージェントを作り、評価し、配備し、監視する</td><td>コードを書く。どの仕組み（LangGraph など）とモデルでもよい。コードなしで作るときは Genie Agents</td><td>観測と評価は MLflow、モデルへのつなぎは Unity Gateway、管理は Unity Catalog</td><td>書かれていない</td></tr>
+<tr><td>MLflow</td><td>実験の追跡、トレース、評価（LLM の審査員、独自の採点、専門家の意見）、プロンプトの管理、モデルの登録と配備</td><td>オープンソースの MLflow を、Databricks が管理して提供する（セキュリティと Unity Catalog との統合を足す）</td><td>モデルの登録は Unity Catalog と統合</td><td>書かれていない</td></tr>
+<tr><td>AI Functions</td><td>LLM で、文書の解析・抽出・分類・要約・翻訳・予測などをする</td><td>SQL の関数（用途別の関数と ai_query）</td><td>Databricks SQL、ノートブック、Lakeflow のパイプライン、ジョブから使う。クラシックの SQL ウェアハウスでは使えない</td><td>書かれていない（8つの関数などはベータ）</td></tr>
+</tbody>
+</table>
+</div>
+<p>AI Functions でベータと書かれている関数は、ai_prep_search、ai_search、ai_enrich、ai_transcribe、ai_predict_class、ai_predict_value、ai_detect_anomalies、ai_top_drivers の8つです。ジョブの AI Function のタスクと、非同期の API もベータです。</p>
+</details>
+<h2>読むときの注意</h2>
+<ul>
+<li>2026年12月8日時点で読んだ、Databricks の公式のドキュメントにもとづきます。</li>
+<li>項目の選び方、分け方、比較の軸は、筆者の整理です。</li>
+<li>3つとも、読んだページに、全体としての提供の状態は書かれていません。</li>
+<li>MLflow を誰が作り、誰が運営しているかは、読んだページに書かれていなかったため、扱っていません。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>エージェント</dt><dd>目的に向けて、道具を呼びながら自分で手順を進める AI のプログラム。</dd>
+<dt>LLM</dt><dd>大量の文章で学んだ、大規模言語モデル。</dd>
+<dt>トレース</dt><dd>エージェントが動いたときの、各段階の入力・出力・情報の記録。</dd>
+<dt>LLM の審査員</dt><dd>LLM に、出力の良し悪しを判定させる評価のやり方。</dd>
+<dt>プロンプト</dt><dd>AI に渡す、指示や質問の文。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月8日時点の情報です。内容は、Databricks のドキュメントをもとに、独自に整理したものです。</p>
+<p>この記事をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-08</span>初回公開</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>
