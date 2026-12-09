@@ -194,12 +194,6 @@ dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
 /* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
 main.wrap { padding-top: 32px; }
 
-.index-list { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 12px; }
-.index-list li { max-width: none; margin: 0; }
-.index-card { display: block; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
-.index-card:hover { border-color: var(--accent); }
-.index-card h3 { margin: 4px 0 6px; padding-left: 0; border-left: 0; font-size: 18px; }
-.index-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
 
 /* 学習テーマの索引ページの、入れ子の一覧 */
 .study-tree, .study-tree ul { list-style: none; }
@@ -215,49 +209,63 @@ main.wrap { padding-top: 32px; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-.theme-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
-.theme-nav li { max-width: none; margin: 0; }
-.theme-nav a { display: inline-block; padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; color: var(--ink); font-size: 14px; text-decoration: none; }
-.theme-nav a:hover { border-color: var(--accent); }
-.theme-nav .count { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
-.index-section .theme-desc { margin: 0 0 4px; color: var(--ink-2); font-size: 14px; }
-.history.recent li { margin: 10px 0; }
 
 /* トップページの種類ごとのタブ。JavaScript を使わず、隠したラジオボタンの :checked で切り替える。
    ラジオボタン・ラベル・中身は、同じ順に並ぶ（publish/src/index_page_render_utils.py）。n 番目のラジオボタンが、n 番目のラベルと中身に対応する */
 .index-tabs { margin-top: 48px; }
 .index-tab-input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
-.index-tab-labels { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; }
-.index-tab-label { flex: 1 1 auto; padding: 12px 20px; border-radius: 8px; color: var(--ink); font-size: 18px; font-weight: 600; text-align: center; cursor: pointer; }
+.index-tab-labels { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 2px solid var(--accent); }
+.index-tab-label { padding: 11px 22px; border: 1px solid var(--border); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--surface-2); color: var(--ink-2); font-size: 17px; font-weight: 600; cursor: pointer; }
 .index-tab-label:hover { background: var(--callout); }
-.index-tab-label .count { margin-left: 8px; color: var(--muted); font-size: 15px; font-weight: 400; font-variant-numeric: tabular-nums; }
-.index-tab-panel { display: none; }
-.index-tab-panel > .index-section:first-child > h2 { margin-top: 32px; }
+.index-tab-label .count { margin-left: 8px; color: var(--muted); font-size: 14px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.index-tab-panel { display: none; padding-top: 12px; }
 .index-tab-input:nth-of-type(1):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(1) { display: block; }
-.index-tab-input:nth-of-type(1):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(1) { background: var(--accent); color: var(--page); font-weight: 700; }
+.index-tab-input:nth-of-type(1):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(1) { background: var(--accent); border-color: var(--accent); color: var(--page); font-weight: 700; margin-bottom: -2px; padding-bottom: 13px; }
 .index-tab-input:nth-of-type(1):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(1) .count { color: var(--page); }
 .index-tab-input:nth-of-type(1):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(1) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .index-tab-input:nth-of-type(2):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(2) { display: block; }
-.index-tab-input:nth-of-type(2):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(2) { background: var(--accent); color: var(--page); font-weight: 700; }
+.index-tab-input:nth-of-type(2):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(2) { background: var(--accent); border-color: var(--accent); color: var(--page); font-weight: 700; margin-bottom: -2px; padding-bottom: 13px; }
 .index-tab-input:nth-of-type(2):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(2) .count { color: var(--page); }
 .index-tab-input:nth-of-type(2):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(2) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .index-tab-input:nth-of-type(3):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(3) { display: block; }
-.index-tab-input:nth-of-type(3):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(3) { background: var(--accent); color: var(--page); font-weight: 700; }
+.index-tab-input:nth-of-type(3):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(3) { background: var(--accent); border-color: var(--accent); color: var(--page); font-weight: 700; margin-bottom: -2px; padding-bottom: 13px; }
 .index-tab-input:nth-of-type(3):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(3) .count { color: var(--page); }
 .index-tab-input:nth-of-type(3):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(3) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .index-tab-input:nth-of-type(4):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(4) { display: block; }
-.index-tab-input:nth-of-type(4):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(4) { background: var(--accent); color: var(--page); font-weight: 700; }
+.index-tab-input:nth-of-type(4):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(4) { background: var(--accent); border-color: var(--accent); color: var(--page); font-weight: 700; margin-bottom: -2px; padding-bottom: 13px; }
 .index-tab-input:nth-of-type(4):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(4) .count { color: var(--page); }
 .index-tab-input:nth-of-type(4):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(4) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .index-tab-input:nth-of-type(5):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(5) { display: block; }
-.index-tab-input:nth-of-type(5):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(5) { background: var(--accent); color: var(--page); font-weight: 700; }
+.index-tab-input:nth-of-type(5):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(5) { background: var(--accent); border-color: var(--accent); color: var(--page); font-weight: 700; margin-bottom: -2px; padding-bottom: 13px; }
 .index-tab-input:nth-of-type(5):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(5) .count { color: var(--page); }
 .index-tab-input:nth-of-type(5):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(5) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(6) { display: block; }
-.index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { background: var(--accent); color: var(--page); font-weight: 700; }
+.index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { background: var(--accent); border-color: var(--accent); color: var(--page); font-weight: 700; margin-bottom: -2px; padding-bottom: 13px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
+.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+
+/* 一覧の1行（日付と題名）と、開閉できる節 */
+.index-rows { list-style: none; margin: 0; padding: 0; }
+.index-rows li { max-width: none; margin: 0; }
+.index-row { display: flex; gap: 18px; align-items: baseline; padding: 11px 4px; border-top: 1px solid var(--border); color: inherit; text-decoration: none; }
+.index-row:hover .row-title { color: var(--accent); }
+.row-date { flex: none; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.row-title { font-size: 16px; font-weight: 600; line-height: 1.6; }
+.index-fold { border-bottom: 1px solid var(--border); }
+.index-fold[open] { padding-bottom: 8px; }
+.index-fold > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 16px 4px; cursor: pointer; list-style: none; }
+.index-fold > summary::-webkit-details-marker { display: none; }
+.index-fold > summary::before { content: "▸"; flex: none; width: 14px; color: var(--accent); }
+.index-fold[open] > summary::before { content: "▾"; }
+.fold-name { font-size: 20px; font-weight: 700; }
+.fold-count { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.fold-desc { color: var(--ink-2); font-size: 14px; }
+.index-fold .row-date { padding-left: 28px; }
 
 </style>
 </head>
@@ -275,9 +283,9 @@ main.wrap { padding-top: 32px; }
 <p class="viz-title">数字で見る</p>
 <p class="viz-sub">各組織の公式発表と注意喚起より</p>
 <div class="viz-scroll">
-<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。25サービス：このまとめで取り上げた、起点の委託先・外部のサービス。約77百万件：アララメッセージから持ち出されたメールアドレス（精査中）。延べ47,864,147件：ユミルリンクの Cuenote FC から漏えいした配信先の情報。754社：KARTE で、外部サービスとの連携の認証情報が対象になった企業。">
-<rect class="box" x="20.0" y="10.0" width="195.0" height="124.0" rx="6"><title>25サービス</title></rect>
-<text class="t-number" x="36.0" y="46.0">25<tspan class="t-small">サービス</tspan></text>
+<svg class="viz-wide" viewBox="0 0 880 144" role="img" aria-label="数字で見る。26サービス：このまとめで取り上げた、起点の委託先・外部のサービス。約77百万件：アララメッセージから持ち出されたメールアドレス（精査中）。延べ47,864,147件：ユミルリンクの Cuenote FC から漏えいした配信先の情報。754社：KARTE で、外部サービスとの連携の認証情報が対象になった企業。">
+<rect class="box" x="20.0" y="10.0" width="195.0" height="124.0" rx="6"><title>26サービス</title></rect>
+<text class="t-number" x="36.0" y="46.0">26<tspan class="t-small">サービス</tspan></text>
 <text class="t-small" x="36.0" y="72.0">このまとめで取り上げた、起点</text>
 <text class="t-small" x="36.0" y="90.0">の委託先・外部のサービス</text>
 <rect class="box" x="235.0" y="10.0" width="195.0" height="124.0" rx="6"><title>約77百万件</title></rect>
@@ -313,8 +321,8 @@ main.wrap { padding-top: 32px; }
 <text class="t-small" x="466.0" y="60.0">一部機能の脆弱性の悪用</text>
 <rect class="box" x="20.0" y="92.0" width="410.0" height="88.0" rx="6"><title>漏えいした情報</title></rect>
 <text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
-<text class="t-small" x="36.0" y="142.0">アカウント情報、サイトのフォームに送信された内容、外部サービスの AP</text>
-<text class="t-small" x="36.0" y="160.0">I キーなどの認証情報</text>
+<text class="t-small" x="36.0" y="142.0">アカウント情報、サイトのフォームに送信された内容、外部サービスの </text>
+<text class="t-small" x="36.0" y="160.0">API キーなどの認証情報</text>
 <rect class="box" x="450.0" y="92.0" width="410.0" height="88.0" rx="6"><title>規模</title></rect>
 <text class="t-strong" x="466.0" y="118.0">規模</text>
 <text class="t-small" x="466.0" y="142.0">全顧客が対象の可能性</text>
@@ -1722,6 +1730,72 @@ main.wrap { padding-top: 32px; }
 <li>協会は、12月1日に一部の Web サービスを止め、12月2日以降、順に再開している</li>
 </ul>
 </details>
+<h2>アクルの不正ログイン対策サービス「ASUKA Account Protection」</h2>
+<h3>ASUKA Account Protection で起きたこと</h3>
+<p class="slide-claim">通販サイトなどの不正ログイン対策サービスで、データの分析に使うシステムが不正アクセスを受け、利用企業の会員の情報が漏えいしたおそれがある。</p>
+<figure class="viz">
+<p class="viz-title">ASUKA Account Protection で起きたことの要点</p>
+<p class="viz-sub">公式発表より。数字は発表の時点のもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 198" role="img" aria-label="ASUKA Account Protection で起きたことの要点。公表：12月3日（アクル）。原因（公表のとおり）：データ分析システムへの不正アクセス（侵入経路と根本原因は調査中）。漏えいした情報：メールアドレスや氏名などの情報（項目は、利用したサービスと契約の形で異なる）。規模：公表なし。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>公表</title></rect>
+<text class="t-strong" x="36.0" y="36.0">公表</text>
+<text class="t-small" x="36.0" y="60.0">12月3日（アクル）</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>原因（公表のとおり）</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因（公表のとおり）</text>
+<text class="t-small" x="466.0" y="60.0">データ分析システムへの不正アクセス（侵入経路と根本原因は調査中）</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="88.0" rx="6"><title>漏えいした情報</title></rect>
+<text class="t-strong" x="36.0" y="118.0">漏えいした情報</text>
+<text class="t-small" x="36.0" y="142.0">メールアドレスや氏名などの情報（項目は、利用したサービスと契約の形で</text>
+<text class="t-small" x="36.0" y="160.0">異なる）</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="88.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="466.0" y="118.0">規模</text>
+<text class="t-small" x="466.0" y="142.0">公表なし</text>
+</svg>
+</div>
+<figcaption>規模：公表なし。数字は、発表の時点のもの。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（2項目）を開く</summary>
+<ul>
+<li>アクルは、11月19日に漏えいのおそれを認識した。対象のシステムは、不正ログイン対策の「ASUKA Account Protection」と、転売防止の「Chant」のデータ分析に使っていた</li>
+<li>持ち出された事実や痕跡は確認されていない。ただし、一部のデータの保管場所でアクセスログを取っていなかったため、持ち出しを完全には否定できないとしている</li>
+</ul>
+</details>
+<h3>ASUKA Account Protection の影響を受けた会社</h3>
+<p class="slide-claim">航空会社、紳士服、ベビー用品の3社が、会員の情報が漏えいしたおそれを公表した。件数は、どの社も確認中か、示していない。</p>
+<figure class="viz">
+<p class="viz-title">ASUKA Account Protection の影響を受けた会社</p>
+<p class="viz-sub">各組織の公式発表より。件数は、各組織が自社の分として公表したもの</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 300" role="img" aria-label="ASUKA Account Protection の影響を受けた会社。フジドリームエアラインズ（FDAメンバーズ）（11月30日）：件数は確認中、項目は会員ID、メールアドレス、IP アドレス。AOKI（AOKI・ORIHICA の公式オンラインショップ）（12月2日）：件数は確認中、項目は会員ID、メールアドレス、氏名（カナを含む）、電話番号、郵便番号、住所、IP アドレス。赤ちゃん本舗（公式アプリ・EC サイト）（12月3日）：件数は公表なし、項目はユーザーID、メールアドレス、氏名（カナを含む）、電話番号、郵便番号、住所、IP アドレス。">
+<rect class="box-key" x="20" y="111.0" width="200" height="68.0" rx="6"><title>ASUKA Account Protection </title></rect>
+<text class="t-strong" x="120.0" y="137.0" text-anchor="middle">ASUKA Account </text>
+<text class="t-strong" x="120.0" y="157.0" text-anchor="middle">Protection </text>
+<rect class="box" x="280.0" y="10.0" width="580.0" height="82.0" rx="6"><title>フジドリームエアラインズ（FDAメンバーズ）</title></rect>
+<text class="t-strong" x="296.0" y="34.0">フジドリームエアラインズ（FDAメンバーズ）<tspan class="t-small t-muted">　11月30日</tspan></text>
+<text class="t-small" x="296.0" y="56.0">件数：確認中</text>
+<text class="t-small" x="296.0" y="74.0">項目：会員ID、メールアドレス、IP アドレス</text>
+<rect class="box" x="280.0" y="104.0" width="580.0" height="82.0" rx="6"><title>AOKI（AOKI・ORIHICA の公式オンラインショップ）</title></rect>
+<text class="t-strong" x="296.0" y="128.0">AOKI（AOKI・ORIHICA の公式オンラインショップ）<tspan class="t-small t-muted">　12月2日</tspan></text>
+<text class="t-small" x="296.0" y="150.0">件数：確認中</text>
+<text class="t-small" x="296.0" y="168.0">項目：会員ID、メールアドレス、氏名（カナを含む）、電話番号、郵便番号、住所、IP アドレス</text>
+<rect class="box" x="280.0" y="198.0" width="580.0" height="82.0" rx="6"><title>赤ちゃん本舗（公式アプリ・EC サイト）</title></rect>
+<text class="t-strong" x="296.0" y="222.0">赤ちゃん本舗（公式アプリ・EC サイト）<tspan class="t-small t-muted">　12月3日</tspan></text>
+<text class="t-small" x="296.0" y="244.0">件数：公表なし</text>
+<text class="t-small" x="296.0" y="262.0">項目：ユーザーID、メールアドレス、氏名（カナを含む）、電話番号、郵便番号、住所、IP アドレス</text>
+<path class="line-thin" d="M220 145.0 H250 V51.0 H280" fill="none"/>
+<path class="line-thin" d="M220 145.0 H250 V145.0 H280" fill="none"/>
+<path class="line-thin" d="M220 145.0 H250 V239.0 H280" fill="none"/>
+</svg>
+</div>
+<figcaption>3組織が、ASUKA Account Protection を起点にした漏えいを公表した。</figcaption>
+</figure>
+<details class="slide-detail"><summary>経緯と補足（2項目）を開く</summary>
+<ul>
+<li>AOKI は、サービスの運用を任せているダイアモンドヘッドの再委託先として、アクルを挙げている</li>
+<li>3社とも、クレジットカード情報は含まれないとしている。AOKI と赤ちゃん本舗は、パスワードも含まれないとしている</li>
+</ul>
+</details>
 <h2>読むときの注意</h2>
 <p class="slide-claim">件数はサービスと委託元で数え方が違い、最初の「影響なし」もあとで変わるので、発表の時点の数字として読む。</p>
 <figure class="viz">
@@ -1758,13 +1832,13 @@ main.wrap { padding-top: 32px; }
 </dl>
 <div class="note">
 <p><strong>この記事について</strong>：2026年12月8日時点の情報です。</p>
-<p>2026年12月8日に、IIJ、NTTデータ、プレステージ・コアソリューション、ジョーシス、漢検の委託先の5つのサービスと、KARTE の影響を受けた日本経済新聞社を足した</p>
+<p>2026年12月8日に、IIJ、NTTデータ、プレステージ・コアソリューション、ジョーシス、漢検の委託先、アクルの6つのサービスと、KARTE の影響を受けた日本経済新聞社を足した</p>
 <p>2026年12月7日に、国内の情報漏えいのまとめから、委託先や外部のサービスで起きた事例を移して作った</p>
 <p>起点のサービスの事象は、サービスの運営会社の発表と、委託元の発表から整理した。運営会社の発表を読めていないサービスは、委託元の発表から書いた</p>
 <p>各組織の公式発表（2026年10月〜12月4日付）をもとに、独自に整理した。数字は発表の時点のもので、続報で変わりうる。公表している組織は、ここに挙げたものだけではない</p>
 <p>事例は、何が起きているかを知るためのもので、特定の組織を評価するものではない</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-08</span>IIJ の ISP 向けメールサービス、NTTデータのローンデジタルプラットフォーム、プレステージ・コアソリューションの業務システム、ジョーシス、漢検の委託先の団体向け Web 書籍注文サイトを追加。KARTE の影響を受けた会社に日本経済新聞社を追加</li><li><span class="date">2026-12-07</span>初回公開。国内の情報漏えいのまとめから、委託先・外部のサービスで起きた20のサービスの事例を移し、アディーレ法律事務所（メール商人経由）を加えた</li></ul>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-08</span>IIJ の ISP 向けメールサービス、NTTデータのローンデジタルプラットフォーム、プレステージ・コアソリューションの業務システム、ジョーシス、漢検の委託先の団体向け Web 書籍注文サイトを追加。KARTE の影響を受けた会社に日本経済新聞社を追加</li><li><span class="date">2026-12-08</span>アクルの不正ログイン対策サービス（ASUKA Account Protection）と、影響を受けたフジドリームエアラインズ、AOKI、赤ちゃん本舗を追加</li><li><span class="date">2026-12-07</span>初回公開。国内の情報漏えいのまとめから、委託先・外部のサービスで起きた20のサービスの事例を移し、アディーレ法律事務所（メール商人経由）を加えた</li></ul>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
