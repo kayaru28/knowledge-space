@@ -274,11 +274,12 @@ main.wrap { padding-top: 32px; }
 <div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
 </header>
 <main class="wrap">
-<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>AI で暗号が破られる？：米政府は「差し迫った脅威ではない」としつつ、耐量子暗号への移行を急がせた</h1><p class="summary">Anthropic の暗号解析の研究（7月）、米国家サイバー長官室・NSA・CISA の共同声明（12月2日）、Cloudflare の全面移行の前倒し（12月3日）を、原本から整理する。何が書かれ、何が書かれていないかを分けて示す。</p><p class="meta">初回公開 2026-12-07 ／ 更新日 2026-12-07</p></header><section class="lede">
+<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>AI で暗号が破られる？：米政府は「差し迫った脅威ではない」としつつ、耐量子暗号への移行を急がせた</h1><p class="summary">Anthropic の暗号解析の研究（7月）、米国家サイバー長官室・NSA・CISA の共同声明（12月2日）、Cloudflare の全面移行の前倒し（12月3日）を、原本から整理する。何が書かれ、何が書かれていないかを分けて示す。</p><p class="meta">初回公開 2026-12-07 ／ 更新日 2026-12-10</p></header><section class="lede">
 <h2>ひとことで言うと</h2>
 <p>米国家サイバー長官室（ONCD）、NSA、CISA は12月2日の共同声明で、<strong>米国の AI 企業が「一部の暗号の安全性に影響する発見」を公表した</strong>と述べました。同時に、現時点の評価は「<strong>差し迫った広範な脅威ではない</strong>」で、官民で「速やかに」基盤を更新する必要がある、と書いています。</p>
 <p>声明は、企業名も、発見の中身も、影響を受ける暗号の名前も書いていません。具体的な研究は、Anthropic が7月に公表した2件（耐量子の署名方式 HAWK への攻撃と、縮約版 AES への攻撃）が読めます。どちらも、<strong>実際のシステムを変える必要はない</strong>と Anthropic は書いています。12月3日には Cloudflare が、全面的な耐量子化を2029年から<strong>2027年に前倒し</strong>しました。</p>
 </section>
+<p class="update-note">最新の更新：2026年12月10日。Chrome の P-256 の認証局を信頼しない方針と、Mozilla の移行の前倒し（12月3日）を足した。</p>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -452,6 +453,36 @@ main.wrap { padding-top: 32px; }
 <li>耐量子の更新は追加の費用を取らない、と書いています。最初の証明書の発行は2027年の初めの予定です。</li>
 </ul>
 </details>
+<h2>ブラウザの対応：Chrome と Firefox（12月3日）</h2>
+<p class="slide-claim">Chrome は2027年3月15日から、ECDSA P-256 の鍵を使う認証局を信頼しない方針を示し、Mozilla も移行を早めると発表しました。</p>
+<figure class="viz">
+<p class="viz-title">2つのブラウザの発表</p>
+<p class="viz-sub">Google と Mozilla の公式ブログ（12月3日）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 180" role="img" aria-label="2つのブラウザの発表の要点。Chrome の方針：2027年3月15日から、ECDSA P-256 の認証局の鍵を信頼しない。サイト運営者がすること：証明書の連なりに P-256 の認証局があれば、期日までに入れ替える。Firefox の対応：耐量子暗号が使えない接続では、より強い P-384 を優先する。その先：耐量子の認証は Merkle Tree Certificates（MTC）で対応する。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>Chrome の方針</title></rect>
+<text class="t-strong" x="36.0" y="36.0">Chrome の方針</text>
+<text class="t-small" x="36.0" y="60.0">2027年3月15日から、ECDSA P-256 の認証局の鍵を信頼しない</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>サイト運営者がすること</title></rect>
+<text class="t-strong" x="466.0" y="36.0">サイト運営者がすること</text>
+<text class="t-small" x="466.0" y="60.0">証明書の連なりに P-256 の認証局があれば、期日までに入れ替える</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="70.0" rx="6"><title>Firefox の対応</title></rect>
+<text class="t-strong" x="36.0" y="118.0">Firefox の対応</text>
+<text class="t-small" x="36.0" y="142.0">耐量子暗号が使えない接続では、より強い P-384 を優先する</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="70.0" rx="6"><title>その先</title></rect>
+<text class="t-strong" x="466.0" y="118.0">その先</text>
+<text class="t-small" x="466.0" y="142.0">耐量子の認証は Merkle Tree Certificates（MTC）で対応する</text>
+</svg>
+</div>
+<figcaption>Chrome は、期日のあと、該当する証明書のサイトで全画面の警告を出すとしています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>補足（3項目）を開く</summary>
+<ul>
+<li>Chrome は、サイト自身の鍵も P-256 から移すことと、鍵の合意に X25519MLKEM768 を使うことを強く勧めている</li>
+<li>Mozilla は、広く使われる公開鍵暗号の少なくとも1つが、資金力のある国家の手の届く範囲に入った可能性を想定すると書いている。発見の中身は、Mozilla にも開示されていない</li>
+<li>Firefox が開始する TLS の接続の52%は、すでに耐量子の暗号化で保護されている</li>
+</ul>
+</details>
 <h2>読むときの注意</h2>
 <ul>
 <li>この記事は、読めた原本の範囲で書いています。共同声明は企業名や暗号の名前を書いていないため、「どの暗号が危ないのか」は、公式の資料からは分かりません。</li>
@@ -473,7 +504,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年12月7日時点の情報です。内容は、米国家サイバー長官室・NSA・CISA の共同声明、Anthropic の7月の記事、Cloudflare のブログをもとに、独自に整理したものです。</p>
 <p>NSA の勧告、8社の共同声明、Anthropic の11月の論文、Coinbase の動きは、原本を読めていません。続報や原本が読めたときに見直します。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>初回公開（共同声明、Anthropic の研究、Cloudflare の前倒し）</li></ul>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-10</span>ブラウザ（Chrome、Firefox）の対応を追記</li><li><span class="date">2026-12-07</span>初回公開（共同声明、Anthropic の研究、Cloudflare の前倒し）</li></ul>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

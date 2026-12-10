@@ -274,11 +274,12 @@ main.wrap { padding-top: 32px; }
 <div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
 </header>
 <main class="wrap">
-<header class="page-head"><p class="eyebrow">開発</p><h1>開発ツールの更新を整理する（2026年11〜12月）：jQuery 4.1、Next.js 16.5、Ladybird のアルファ版</h1><p class="summary">2026年11月から12月にかけて公式に発表された、jQuery 4.1.0（と3.8.0）、Next.js 16.5、ブラウザ Ladybird のアルファ版の3件を、公式のリリース情報から整理する。それぞれ別の製品で、共通の原因はなく、更新の事実だけを並べる。</p><p class="meta">初回公開 2026-12-07 ／ 更新日 2026-12-07</p></header><section class="lede">
+<header class="page-head"><p class="eyebrow">開発</p><h1>開発ツールの更新を整理する（2026年11〜12月）：jQuery 4.1、Next.js 16.5、Ladybird のアルファ版</h1><p class="summary">2026年11月から12月にかけて公式に発表された、jQuery 4.1.0（と3.8.0）、Next.js 16.5、ブラウザ Ladybird のアルファ版の3件を、公式のリリース情報から整理する。それぞれ別の製品で、共通の原因はなく、更新の事実だけを並べる。</p><p class="meta">初回公開 2026-12-07 ／ 更新日 2026-12-10</p></header><section class="lede">
 <h2>ひとことで言うと</h2>
 <p>この2か月に公式が発表した更新のうち、<strong>jQuery 4.1.0</strong>、<strong>Next.js 16.5</strong>、ブラウザ <strong>Ladybird のアルファ版</strong>を整理します。製品どうしに共通の原因はなく、更新の事実を並べたものです。</p>
 <p>目立つのは、Next.js 16.5 の <strong>Turbopack の高速化</strong>（コールドスタートのコンパイルが約4.2倍）と、実験的な <strong>Go のルートハンドラー</strong>です。jQuery は、内部の探索を querySelectorAll に統一し、セレクターの ReDoS の修正を含みます。</p>
 </section>
+<p class="update-note">最新の更新：2026年12月10日。KubeVirt の CNCF 卒業と、Datadog の PG Proxy の公開を足した。</p>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -388,6 +389,62 @@ main.wrap { padding-top: 32px; }
 <li>確かめていないこと：アルファ版の公開の日付、機能の範囲、互換性の水準は、公式サイトのトップの記述の範囲では確かめていません。</li>
 </ul>
 </details>
+<h2>KubeVirt が CNCF の卒業プロジェクトに（11月10日）</h2>
+<p class="slide-claim">Kubernetes で仮想マシンを動かす KubeVirt が、成熟したプロジェクトとして CNCF を卒業しました。</p>
+<figure class="viz">
+<p class="viz-title">KubeVirt の卒業</p>
+<p class="viz-sub">CNCF の発表（11月10日）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 180" role="img" aria-label="KubeVirt の卒業の要点。できること：Kubernetes の上で、仮想マシンをコンテナと並べて管理する。経緯：2016年に始まり、2019年に Sandbox、2022年に Incubating へ。規模：貢献者2,088人、520組織。本番の利用者：ByteDance、Cloudflare、CoreWeave、NVIDIA など。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>できること</title></rect>
+<text class="t-strong" x="36.0" y="36.0">できること</text>
+<text class="t-small" x="36.0" y="60.0">Kubernetes の上で、仮想マシンをコンテナと並べて管理する</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>経緯</title></rect>
+<text class="t-strong" x="466.0" y="36.0">経緯</text>
+<text class="t-small" x="466.0" y="60.0">2016年に始まり、2019年に Sandbox、2022年に Incubating へ</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="70.0" rx="6"><title>規模</title></rect>
+<text class="t-strong" x="36.0" y="118.0">規模</text>
+<text class="t-small" x="36.0" y="142.0">貢献者2,088人、520組織</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="70.0" rx="6"><title>本番の利用者</title></rect>
+<text class="t-strong" x="466.0" y="118.0">本番の利用者</text>
+<text class="t-small" x="466.0" y="142.0">ByteDance、Cloudflare、CoreWeave、NVIDIA など</text>
+</svg>
+</div>
+<figcaption>貢献者などの数字は、CNCF の発表のものです。</figcaption>
+</figure>
+<details class="slide-detail"><summary>補足（1項目）を開く</summary>
+<ul>
+<li>CNCF は、仮想マシン、コンテナ、AI の作業を1つの管理の仕組みにまとめられる点を挙げている</li>
+</ul>
+</details>
+<h2>Datadog が PostgreSQL のプロキシ「PG Proxy」を公開（12月1日）</h2>
+<p class="slide-claim">Datadog は、社内で使ってきた Go 製の PostgreSQL のプロキシを、オープンソースとして公開しました。</p>
+<figure class="viz">
+<p class="viz-title">PG Proxy の要点</p>
+<p class="viz-sub">Datadog の公式ブログより</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 180" role="img" aria-label="PG Proxy の要点の要点。中身：接続のプール、通信の振り分け、認証や設定の接続口をまとめる。方式：トランザクション単位で、少ない接続を多くの利用者で共有する。使い方：単体で動かすか、Go のライブラリとして組み込む。公開しないもの：社内の過負荷時の制御と自動の増減の仕組み。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>中身</title></rect>
+<text class="t-strong" x="36.0" y="36.0">中身</text>
+<text class="t-small" x="36.0" y="60.0">接続のプール、通信の振り分け、認証や設定の接続口をまとめる</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>方式</title></rect>
+<text class="t-strong" x="466.0" y="36.0">方式</text>
+<text class="t-small" x="466.0" y="60.0">トランザクション単位で、少ない接続を多くの利用者で共有する</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="70.0" rx="6"><title>使い方</title></rect>
+<text class="t-strong" x="36.0" y="118.0">使い方</text>
+<text class="t-small" x="36.0" y="142.0">単体で動かすか、Go のライブラリとして組み込む</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="70.0" rx="6"><title>公開しないもの</title></rect>
+<text class="t-strong" x="466.0" y="118.0">公開しないもの</text>
+<text class="t-small" x="466.0" y="142.0">社内の過負荷時の制御と自動の増減の仕組み</text>
+</svg>
+</div>
+<figcaption>Datadog は、過負荷の制御などを今後の版で足す予定としています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>補足（1項目）を開く</summary>
+<ul>
+<li>これまでは PgBouncer、HAProxy、Envoy を組み合わせていて、設定と監視が分かれていたことが開発の理由</li>
+</ul>
+</details>
 <h2>読むときの注意</h2>
 <ul>
 <li>Next.js の性能の数字は、Vercel 自身が自社のダッシュボードで測ったものです。ほかのアプリでは、メモリの減少が6〜27%、ディスクのキャッシュの減少が最大23%と、ブログは書いています。</li>
@@ -408,7 +465,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年12月7日時点の情報です。内容は、各製品の公式のリリース情報をもとに、独自に整理したものです。</p>
 <p>各製品の続報が出たときに見直します。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>初回公開（jQuery 4.1.0、Next.js 16.5、Ladybird アルファ版）</li></ul>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-10</span>KubeVirt の卒業と PG Proxy の公開を追記</li><li><span class="date">2026-12-07</span>初回公開（jQuery 4.1.0、Next.js 16.5、Ladybird アルファ版）</li></ul>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="2026年12月初めの時点で、悪用が確認された脆弱性（CISA のカタログ）、JPCERT/CC の週報12月2日号、Hex.pm の侵害事案、Joomla の修正を、公式の資料から整理する。開発元の勧告を読んでいないものは、読んでいないと区別して書く。">
-<title>今月の重要な脆弱性（2026年12月・4日まで）：GeoServer と Drupal の悪用、Hex.pm への侵入、Joomla の修正、週報の15項目 | Knowledge Space</title>
+<meta name="description" content="2026年12月9日までに公式が示した重要な脆弱性のうち、悪用が確認されたものを中心に整理する。CISA の悪用確認カタログの追加、マイクロソフトとアドビの月例の修正、JPCERT/CC の週報を扱う。開発元の勧告を読んでいないものは、読んでいないと区別して書く。">
+<title>今月の重要な脆弱性（2026年12月・9日まで）：Exchange と Movable Type などの悪用、Adobe の修正、週報の2号分 | Knowledge Space</title>
 <link rel="icon" href="data:,">
 <style>
 /* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
@@ -274,11 +274,13 @@ main.wrap { padding-top: 32px; }
 <div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
 </header>
 <main class="wrap">
-<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>今月の重要な脆弱性（2026年12月・4日まで）：GeoServer と Drupal の悪用、Hex.pm への侵入、Joomla の修正、週報の15項目</h1><p class="summary">2026年12月初めの時点で、悪用が確認された脆弱性（CISA のカタログ）、JPCERT/CC の週報12月2日号、Hex.pm の侵害事案、Joomla の修正を、公式の資料から整理する。開発元の勧告を読んでいないものは、読んでいないと区別して書く。</p><p class="meta">初回公開 2026-12-07 ／ 更新日 2026-12-07</p></header><section class="lede">
+<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>今月の重要な脆弱性（2026年12月・9日まで）：Exchange と Movable Type などの悪用、Adobe の修正、週報の2号分</h1><p class="summary">2026年12月9日までに公式が示した重要な脆弱性のうち、悪用が確認されたものを中心に整理する。CISA の悪用確認カタログの追加、マイクロソフトとアドビの月例の修正、JPCERT/CC の週報を扱う。開発元の勧告を読んでいないものは、読んでいないと区別して書く。</p><p class="meta">初回公開 2026-12-07 ／ 更新日 2026-12-10</p></header><section class="lede">
 <h2>ひとことで言うと</h2>
 <p>12月の初めに公式が示した重要な脆弱性のうち、<strong>悪用が確認されたもの</strong>を中心に整理します。CISA の悪用確認カタログには、11月27日から12月4日に<strong>9件</strong>が加わりました。11月27日の GeoServer 2件と Drupal 1件は、期限が3日後の11月30日でした。</p>
 <p>別の事案として、パッケージ管理のサイト <strong>hex.pm</strong> が11月23日に、認証のない要求で任意のコマンドを実行される攻撃を受けました。運営は<strong>20分で修正を配備</strong>しましたが、データベースの読み取りを否定できないとして、利用者にパスワードと2要素認証の再設定を求めています。</p>
+<p>12月7日と9日には<strong>7件</strong>が加わり、11月27日からの合計は<strong>16件</strong>です。Exchange Server の脆弱性は、JPCERT/CC の12月の注意喚起の時点で修正がまだ公開されておらず、<strong>緩和策の実施</strong>が求められています。</p>
 </section>
+<p class="update-note">最新の更新：2026年12月10日。12月5日〜9日にカタログへ加わった7件、マイクロソフトとアドビの月例の修正、週報12月9日号を足した。</p>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -447,9 +449,74 @@ main.wrap { padding-top: 32px; }
 <li>週報が「悪用を確認」と書くのは、GeoServer（CISA による）、Drupal core（開発者による）、Hex.pm（運営による）の3件です。ほかの項目は、更新で解決するという案内で、各勧告は読んでいません。</li>
 </ul>
 </details>
+<h2>12月5日〜9日の追加（カタログと月例の修正）</h2>
+<p class="slide-claim">12月7日と9日に、Exchange Server、Linux カーネル、.NET Framework、F5、Cisco、WhatsApp の7件が加わりました。</p>
+<figure class="viz">
+<p class="viz-title">カタログに加わった件数（12月5日以降）</p>
+<p class="viz-sub">CISA のカタログの公開データ（2026.12.09 版）より。単位は件</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 130" role="img" aria-label="12月5日以降にカタログに加わった件数。12月7日は1件、12月9日は6件。">
+<text class="t-strong" x="20" y="26">12月7日</text>
+<rect class="bar" x="20" y="35" width="100" height="22" rx="4"><title>12月7日：1件</title></rect>
+<text class="t-strong" x="130" y="52">1件</text>
+<text class="t-strong" x="20" y="84">12月9日</text>
+<rect class="bar" x="20" y="93" width="600" height="22" rx="4"><title>12月9日：6件</title></rect>
+<text class="t-strong" x="630" y="110">6件</text>
+</svg>
+</div>
+<figcaption>Exchange Server は、修正の公開前です。JPCERT/CC の注意喚起は、緩和策の実施を求めています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>月例の修正（マイクロソフト、アドビ）と、7件の表を開く</summary>
+<ul>
+<li><strong>マイクロソフトの月例（12月）</strong>：JPCERT/CC が注意喚起を出しました。月例とは別に、悪用が確認されている Azure API Management と Exchange Server の脆弱性も示されています。</li>
+<li><strong>Exchange Server（CVE-2026-145693）</strong>：修正は今後公開される予定で、それまでは緩和策の実施が求められています。</li>
+<li><strong>Adobe Acrobat と Reader（APSB26-204）</strong>：開いたコンテンツで任意のコードが実行されるおそれがあります。Continuous 版は 26.003.22210、2024 Classic は 24.001.30529 が修正版です。</li>
+</ul>
+<div class="table-wrap">
+<table>
+<caption>12月7日・9日にカタログに加わった脆弱性（CISA の公開データ。期限は連邦機関の修正の期限）</caption>
+<thead><tr><th>追加日</th><th>CVE</th><th>製品</th><th>種類</th><th>期限</th></tr></thead>
+<tbody>
+<tr><td>12月7日</td><td>CVE-2026-145693</td><td>Microsoft Exchange Server</td><td>クロスサイトスクリプティング</td><td>12月10日</td></tr>
+<tr><td>12月9日</td><td>CVE-2026-52910</td><td>Linux Kernel</td><td>競合状態（BPF）</td><td>12月12日</td></tr>
+<tr><td>12月9日</td><td>CVE-2026-142748</td><td>Microsoft .NET Framework</td><td>コードインジェクション</td><td>12月12日</td></tr>
+<tr><td>12月9日</td><td>CVE-2026-145717</td><td>F5 BIG-IP APM</td><td>コードインジェクション（eval）</td><td>12月12日</td></tr>
+<tr><td>12月9日</td><td>CVE-2026-131530</td><td>Cisco Secure Email Gateway</td><td>コードインジェクション</td><td>12月12日</td></tr>
+<tr><td>12月9日</td><td>CVE-2026-144435</td><td>F5 AI Guardrails and Red Team</td><td>サーバーサイドリクエストフォージェリ</td><td>12月23日</td></tr>
+<tr><td>12月9日</td><td>CVE-2026-23871</td><td>Meta WhatsApp</td><td>不適切な入力検証</td><td>12月23日</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<h2>JPCERT/CC の週報（12月9日号）の項目</h2>
+<p class="slide-claim">週報12月9日号の脆弱性10項目のうち、4項目に、悪用または悪用を試みる通信の記述があります。</p>
+<figure class="viz">
+<p class="viz-title">週報の脆弱性10項目の内訳</p>
+<p class="viz-sub">JPCERT/CC の週報12月9日号（11月29日〜12月5日分）より。単位は項目</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 150" role="img" aria-label="週報12月9日号の脆弱性10項目の内訳。悪用の記述ありは4項目、更新で解決の案内は6項目。">
+<rect class="bar-3" x="20" y="40" width="336" height="40"><title>悪用の記述あり：4項目</title></rect>
+<text class="t-strong" x="188" y="108" text-anchor="middle">悪用の記述あり</text>
+<text class="t-small" x="188" y="128" text-anchor="middle">4項目</text>
+<rect class="gray" x="356" y="40" width="504" height="40"><title>更新で解決の案内：6項目</title></rect>
+<text class="t-strong" x="608" y="108" text-anchor="middle">更新で解決の案内</text>
+<text class="t-small" x="608" y="128" text-anchor="middle">6項目</text>
+</svg>
+</div>
+<figcaption>悪用の記述があるのは、TeamCity、Acronis の拡張、WP Rocket、Movable Type です。</figcaption>
+</figure>
+<details class="slide-detail"><summary>悪用の記述がある4件と、そのほかの項目を開く</summary>
+<ul>
+<li><strong>JetBrains TeamCity（オンプレミス版）</strong>：認証回避。悪用を試みる通信が観測されたとする情報を、JPCERT/CC が確認しています。</li>
+<li><strong>Acronis の cPanel・Plesk 向け拡張</strong>：不適切な認可。開発者が、悪用した攻撃を確認しています。</li>
+<li><strong>WordPress のプラグイン WP Rocket</strong>：ディレクトリトラバーサル。開発者が、悪用を試みる動きを確認しています。</li>
+<li><strong>Movable Type</strong>：OS コマンドインジェクション。シックス・アパートが、悪用した攻撃を確認しています。</li>
+<li>残る6項目（Microsoft Edge、SHIRASAGI、OpenSSL、Android 17 QPR2、HPE 製品、Apache Struts 2）は、更新で解決するという案内です。ほかに、Linux 向けバックドア「CJDoor」の分析が載っています。各社の勧告は読んでいません。</li>
+</ul>
+</details>
 <h2>読むときの注意</h2>
 <ul>
-<li>このまとめは、12月4日の CISA のカタログのデータ、週報12月2日号、Hex.pm と Joomla の公表の本文にもとづきます。週報が示すそのほかの勧告は読んでいません。</li>
+<li>このまとめは、CISA のカタログの公開データ（12月9日版）、JPCERT/CC の週報12月2日号・9日号と12月の注意喚起、Hex.pm と Joomla の公表の本文にもとづきます。週報が示すそのほかの勧告は読んでいません。</li>
 <li>Chrome の修正（報道では229件、うち21件がクリティカル）、Cacti、Exim の脆弱性は、開発元の勧告を読んでいないため、載せていません。</li>
 <li>カタログの期限は、米国の連邦機関に課される修正の期限で、一般の組織の対応の期限ではありません。</li>
 <li>「悪用が確認された」は、カタログの掲載と、各社・運営の記述にもとづきます。被害の規模は示されていません。</li>
@@ -463,10 +530,10 @@ main.wrap { padding-top: 32px; }
 <dt>JPCERT/CC</dt><dd>日本のコンピュータセキュリティ情報の連絡や調整を行う団体。週報で、脆弱性の情報を伝える。</dd>
 </dl>
 <div class="note">
-<p><strong>この記事について</strong>：2026年12月7日時点の情報です。内容は、CISA の公開データ、JPCERT/CC の週報、Hex.pm と Joomla の公表をもとに、独自に整理したものです。</p>
-<p>続報や、週報12月9日号以降の情報が出たときに追記します。</p>
+<p><strong>この記事について</strong>：2026年12月10日時点の情報です。内容は、CISA の公開データ、JPCERT/CC の週報、Hex.pm と Joomla の公表をもとに、独自に整理したものです。</p>
+<p>続報や、週報12月16日号以降の情報が出たときに追記します。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>初回公開（12月4日までの CISA のカタログの追加、週報12月2日号、Hex.pm、Joomla）</li></ul>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-10</span>12月5日〜9日のカタログの追加7件、月例の修正、週報12月9日号を追記</li><li><span class="date">2026-12-07</span>初回公開（12月4日までの CISA のカタログの追加、週報12月2日号、Hex.pm、Joomla）</li></ul>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

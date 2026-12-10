@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="NHN テコラスの管理サーバーへの不正アクセス（2026年12月）と、影響を受けた Cygames のゲームの対応を、2社の公表から整理する。">
+<title>NHN テコラスの管理サーバーへの不正アクセス：「ウマ娘」などの緊急メンテナンスと、AWS への移行 | Knowledge Space</title>
+<link rel="icon" href="data:,">
+<style>
+/* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f1;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #6b6a65;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.12);
+  --link: #006300;
+  --series-1: #008300;
+  --series-2: #6250d6;
+  --series-3: #eda100;
+  --callout: #e8f3e8;
+  --accent: #008300; /* 見出し・罫線・強調の共通色（図の色とは別の役割） */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+
+main { padding-top: 32px; }
+.page-head { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 13px; letter-spacing: 0.04em; }
+h1 { margin: 0 0 12px; font-size: clamp(24px, 4.5vw, 34px); line-height: 1.4; }
+main { counter-reset: section; }
+main > h2 {
+  counter-increment: section;
+  margin: 80px 0 20px;
+  padding-top: 20px;
+  border-top: 3px solid var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+main > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+h3 {
+  margin: 40px 0 10px;
+  padding-left: 12px;
+  border-left: 4px solid var(--accent);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.summary { margin: 0 0 8px; color: var(--ink-2); max-width: 44rem; }
+.meta { margin: 0; color: var(--muted); font-size: 13px; }
+p, li { max-width: 44rem; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+
+.lede {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background: var(--callout);
+  border-radius: 8px;
+}
+.lede h2 { margin: 0 0 8px; font-size: 17px; }
+.lede p { margin: 8px 0 0; }
+
+figure.viz { margin: 28px 0; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.viz-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.viz-sub { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; }
+.viz-scroll { overflow-x: auto; }
+.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figcaption { margin-top: 12px; color: var(--ink-2); font-size: 13px; line-height: 1.7; max-width: none; }
+
+.viz svg text { fill: var(--ink-2); font-size: 12px; }
+.viz svg .t-ink { fill: var(--ink); }
+.viz svg .t-strong { fill: var(--ink); font-weight: 700; font-size: 13px; }
+.viz svg .t-muted { fill: var(--muted); }
+.viz svg .t-small { font-size: 11px; }
+.viz svg .grid { stroke: var(--grid); stroke-width: 1; }
+.viz svg .axis { stroke: var(--axis); stroke-width: 1.5; }
+.viz svg .arrow { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.viz svg .arrowhead { fill: var(--ink-2); }
+.viz svg .mask { fill: var(--surface); }
+.viz svg .box { fill: var(--surface-2); stroke: var(--axis); stroke-width: 1; }
+.viz svg .box-key { fill: var(--surface-2); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .mk-period { fill: var(--series-1); }
+.viz svg .mk-found { fill: var(--series-2); }
+.viz svg .mk-announce { fill: var(--ink); }
+.viz svg .mk-advisory { fill: var(--series-3); }
+.viz svg .bar { fill: var(--series-1); }
+.viz svg .dot-case { fill: var(--series-2); }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.7; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+caption { caption-side: bottom; padding-top: 8px; color: var(--muted); font-size: 12px; text-align: left; }
+
+.tag { display: inline-block; margin-right: 6px; padding: 0 8px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; color: var(--ink-2); font-size: 12px; }
+.note { padding: 12px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; }
+.note p { margin: 4px 0; }
+
+details { margin: 12px 0; }
+summary { cursor: pointer; color: var(--link); font-size: 14px; }
+.slide-claim { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+details.slide-detail { margin-top: 16px; padding: 10px 16px; background: var(--surface-2); border-radius: 8px; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+details.slide-detail summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details.slide-detail p { margin: 6px 0; }
+details.slide-detail ul { margin: 6px 0; padding-left: 1.2em; }
+@media print { details.slide-detail::details-content { content-visibility: visible; } }
+dl.terms { margin: 12px 0; }
+dl.terms dt { margin-top: 12px; font-weight: 700; }
+dl.terms dd { margin: 2px 0 0; color: var(--ink-2); max-width: 44rem; }
+
+
+
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  main > h2 { margin-top: 56px; font-size: 22px; }
+  figure.viz { padding: 12px; }
+  .viz-wide { min-width: 640px; }
+  .viz-mid { min-width: 560px; }
+}
+
+.viz svg .bar-old { fill: var(--axis); }
+.viz svg .bar-2 { fill: var(--series-2); }
+.viz svg .dot-old { fill: var(--axis); }
+.viz svg .dot-new { fill: var(--series-1); }
+.viz svg .line-main { stroke: var(--series-1); stroke-width: 3; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-limit { stroke: var(--series-2); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+.viz svg .t-number { fill: var(--ink); font-weight: 700; font-size: 24px; }
+.viz svg .dashed { stroke-dasharray: 4 4; }
+
+/* 取り込んだ見本（20以降）が使うクラス。色は3色（緑・紫・黄）の濃淡だけ */
+.viz svg .bar-3 { fill: var(--series-3); }
+.viz svg .tint-1 { fill: color-mix(in srgb, var(--series-1) 16%, white); stroke: var(--series-1); stroke-width: 1; }
+.viz svg .tint-2 { fill: color-mix(in srgb, var(--series-2) 16%, white); stroke: var(--series-2); stroke-width: 1; }
+.viz svg .tint-3 { fill: color-mix(in srgb, var(--series-3) 22%, white); stroke: var(--series-3); stroke-width: 1; }
+.viz svg .cell-1 { fill: color-mix(in srgb, var(--series-1) 14%, white); }
+.viz svg .cell-2 { fill: color-mix(in srgb, var(--series-1) 34%, white); }
+.viz svg .cell-3 { fill: color-mix(in srgb, var(--series-1) 60%, white); }
+.viz svg .cell-4 { fill: color-mix(in srgb, var(--series-1) 85%, white); }
+.viz svg .t-on-dark { fill: #fff; }
+.viz svg .line-3 { stroke: var(--series-3); stroke-width: 2.5; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.viz svg .line-thin { stroke: var(--axis); stroke-width: 1.5; fill: none; }
+.viz svg .band { fill: color-mix(in srgb, var(--series-1) 14%, white); stroke: none; }
+.viz svg .band-2 { fill: color-mix(in srgb, var(--series-1) 26%, white); stroke: none; }
+.viz svg .dot-ring { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
+.viz svg .bubble { fill: color-mix(in srgb, var(--series-1) 45%, transparent); stroke: var(--series-1); stroke-width: 1.5; }
+.viz svg .bubble-2 { fill: color-mix(in srgb, var(--series-2) 45%, transparent); stroke: var(--series-2); stroke-width: 1.5; }
+.viz svg .gray { fill: var(--grid); }
+.viz svg .gray-2 { fill: var(--axis); }
+.viz svg .gray-3 { fill: var(--surface-2); }
+.viz svg .tick { stroke: var(--ink); stroke-width: 3; }
+.viz svg .flow-1 { stroke: color-mix(in srgb, var(--series-1) 40%, white); fill: none; }
+.viz svg .flow-2 { stroke: color-mix(in srgb, var(--series-2) 40%, white); fill: none; }
+.viz svg .flow-3 { stroke: color-mix(in srgb, var(--series-3) 45%, white); fill: none; }
+.viz svg .node { fill: var(--ink-2); }
+.viz svg .seg-line { stroke: var(--surface); stroke-width: 2; }
+
+/* サイト用のスタイル（ヘッダー・フッター、一覧、学習索引、更新履歴）。
+   図と部品のスタイル（色の変数、本文の基本、図のクラス）は、Skill の viz_parts.css が原本。
+   公開HTMLには、viz_parts.css のあとにこのファイルをつなげて埋め込む（publish/src/stylesheet_utils.py）。 */
+.site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
+.site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+.site-name { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: 0.02em; }
+.site-footer { margin-top: 64px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-top: 20px; padding-bottom: 40px; }
+/* Skill の .wrap（padding: 0 16px）は main の上の余白（viz_parts.css の main { padding-top: 32px }）を 0 にするため、本文の枠の上の余白をここで戻す */
+main.wrap { padding-top: 32px; }
+
+
+/* 学習テーマの索引ページの、入れ子の一覧 */
+.study-tree, .study-tree ul { list-style: none; }
+.study-tree { margin: 20px 0; padding: 0; }
+.study-tree ul { margin: 6px 0 0 4px; padding-left: 16px; border-left: 2px solid var(--grid); }
+.study-tree li { max-width: none; margin: 12px 0; }
+.study-tree p { margin: 0; }
+.study-name { font-weight: 700; }
+.study-tree .tag { margin: 0 0 0 8px; }
+.study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
+
+.history { list-style: none; padding: 0; }
+.history li { max-width: none; font-size: 14px; }
+.history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.index-section > h2 { margin: 56px 0 8px; padding-top: 16px; border-top: 3px solid var(--accent); font-size: 22px; line-height: 1.5; }
+
+/* トップページの種類ごとのタブ。JavaScript を使わず、隠したラジオボタンの :checked で切り替える。
+   ラジオボタン・ラベル・中身は、同じ順に並ぶ（publish/src/index_page_render_utils.py）。n 番目のラジオボタンが、n 番目のラベルと中身に対応する */
+.index-tabs { margin-top: 48px; }
+.index-tab-input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.index-tab-labels { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 2px solid var(--accent); }
+.index-tab-label { padding: 11px 22px; border: 1px solid var(--border); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--surface-2); color: var(--ink-2); font-size: 17px; font-weight: 600; cursor: pointer; }
+.index-tab-label:hover { background: var(--callout); }
+.index-tab-label .count { margin-left: 8px; color: var(--muted); font-size: 14px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.index-tab-panel { display: none; padding-top: 12px; }
+.index-tab-input:nth-of-type(1):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(1) { display: block; }
+.index-tab-input:nth-of-type(1):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(1) { background: var(--accent); border-color: var(--accent); color: var(--page); font-weight: 700; margin-bottom: -2px; padding-bottom: 13px; }
+.index-tab-input:nth-of-type(1):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(1) .count { color: var(--page); }
+.index-tab-input:nth-of-type(1):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(1) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(2):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(2) { display: block; }
+.index-tab-input:nth-of-type(2):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(2) { background: var(--accent); border-color: var(--accent); color: var(--page); font-weight: 700; margin-bottom: -2px; padding-bottom: 13px; }
+.index-tab-input:nth-of-type(2):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(2) .count { color: var(--page); }
+.index-tab-input:nth-of-type(2):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(2) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(3):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(3) { display: block; }
+.index-tab-input:nth-of-type(3):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(3) { background: var(--accent); border-color: var(--accent); color: var(--page); font-weight: 700; margin-bottom: -2px; padding-bottom: 13px; }
+.index-tab-input:nth-of-type(3):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(3) .count { color: var(--page); }
+.index-tab-input:nth-of-type(3):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(3) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(4):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(4) { display: block; }
+.index-tab-input:nth-of-type(4):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(4) { background: var(--accent); border-color: var(--accent); color: var(--page); font-weight: 700; margin-bottom: -2px; padding-bottom: 13px; }
+.index-tab-input:nth-of-type(4):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(4) .count { color: var(--page); }
+.index-tab-input:nth-of-type(4):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(4) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(5):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(5) { display: block; }
+.index-tab-input:nth-of-type(5):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(5) { background: var(--accent); border-color: var(--accent); color: var(--page); font-weight: 700; margin-bottom: -2px; padding-bottom: 13px; }
+.index-tab-input:nth-of-type(5):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(5) .count { color: var(--page); }
+.index-tab-input:nth-of-type(5):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(5) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.index-tab-input:nth-of-type(6):checked ~ .index-tab-panels > .index-tab-panel:nth-of-type(6) { display: block; }
+.index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { background: var(--accent); border-color: var(--accent); color: var(--page); font-weight: 700; margin-bottom: -2px; padding-bottom: 13px; }
+.index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
+.index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
+.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+
+/* 一覧の1行（日付と題名）と、開閉できる節 */
+.index-rows { list-style: none; margin: 0; padding: 0; }
+.index-rows li { max-width: none; margin: 0; }
+.index-row { display: flex; gap: 18px; align-items: baseline; padding: 11px 4px; border-top: 1px solid var(--border); color: inherit; text-decoration: none; }
+.index-row:hover .row-title { color: var(--accent); }
+.row-date { flex: none; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.row-title { font-size: 16px; font-weight: 600; line-height: 1.6; }
+.index-fold { border-bottom: 1px solid var(--border); }
+.index-fold[open] { padding-bottom: 8px; }
+.index-fold > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 16px 4px; cursor: pointer; list-style: none; }
+.index-fold > summary::-webkit-details-marker { display: none; }
+.index-fold > summary::before { content: "▸"; flex: none; width: 14px; color: var(--accent); }
+.index-fold[open] > summary::before { content: "▾"; }
+.fold-name { font-size: 20px; font-weight: 700; }
+.fold-count { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.fold-desc { color: var(--ink-2); font-size: 14px; }
+.index-fold .row-date { padding-left: 28px; }
+
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
+</header>
+<main class="wrap">
+<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>NHN テコラスの管理サーバーへの不正アクセス：「ウマ娘」などの緊急メンテナンスと、AWS への移行</h1><p class="summary">NHN テコラスの管理サーバーへの不正アクセス（2026年12月）と、影響を受けた Cygames のゲームの対応を、2社の公表から整理する。</p><p class="meta">初回公開 2026-12-10 ／ 更新日 2026-12-10</p></header><section class="lede">
+<h2>ひとことで言うと</h2>
+<p>NHN テコラスは、データセンターの<strong>管理サーバーに不正アクセスの痕跡</strong>を確認し、一部の顧客向けの監視や通信のサービスを止めました。12月8日には、一部の顧客環境で<strong>別の経路の侵入</strong>も確認したと公表しています。</p>
+<p>影響を受けた Cygames は5つのゲームを緊急メンテナンスにし、<strong>ゲームの利用に関するデータの一部の漏えい</strong>を確認して、運用環境を AWS に移すと発表しました。</p>
+</section>
+
+<figure class="viz">
+<p class="viz-title">数字で見る</p>
+<p class="viz-sub">NHN テコラスと Cygames の公表より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 160" role="img" aria-label="数字で見る。5タイトル：緊急メンテナンスの対象になった Cygames 関係のゲーム。2報：NHN テコラスの公表（12月7日、8日）。19時間ほど：発生（6日18時5分）から対応開始（7日13時19分）まで。">
+<rect class="box" x="20" y="10" width="268" height="140" rx="6"><title>5タイトル</title></rect>
+<text class="t-number" x="36" y="46">5<tspan class="t-small">タイトル</tspan></text>
+<text class="t-small" x="36" y="74">緊急メンテナンスの対象になった </text>
+<text class="t-small" x="36" y="92">Cygames 関係のゲーム</text>
+<rect class="box" x="306" y="10" width="268" height="140" rx="6"><title>2報</title></rect>
+<text class="t-number" x="322" y="46">2<tspan class="t-small">報</tspan></text>
+<text class="t-small" x="322" y="74">NHN テコラスの公表（12月7日、8日）</text>
+<rect class="box" x="592" y="10" width="268" height="140" rx="6"><title>19時間ほど</title></rect>
+<text class="t-number" x="608" y="46">19<tspan class="t-small">時間ほど</tspan></text>
+<text class="t-small" x="608" y="74">発生（6日18時5分）から対応開始（7日</text>
+<text class="t-small" x="608" y="92">13時19分）まで</text>
+</svg>
+</div>
+<figcaption>数字は、各資料の時点のものです。</figcaption>
+</figure>
+
+<h2>NHN テコラスで起きたこと</h2>
+<p class="slide-claim">管理サーバーへの不正アクセスに加え、一部の顧客環境で、当初とは別の経路の侵入が確認されました。</p>
+<figure class="viz">
+<p class="viz-title">NHN テコラスの公表の要点</p>
+<p class="viz-sub">第1報（12月7日）と第2報（12月8日）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 198" role="img" aria-label="NHN テコラスの公表の要点の要点。発生と対応：12月6日18時5分に発生し、7日13時19分に対応を始めた。第2報の内容：一部の顧客環境で、当初と異なる侵入経路を確認し、封じ込めを継続。対象外：AWS と Google Cloud の再販サービスなどは別の環境で、影響の対象外。情報漏えい：精査中で、確認できた対象の顧客に個別に連絡。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="70.0" rx="6"><title>発生と対応</title></rect>
+<text class="t-strong" x="36.0" y="36.0">発生と対応</text>
+<text class="t-small" x="36.0" y="60.0">12月6日18時5分に発生し、7日13時19分に対応を始めた</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="70.0" rx="6"><title>第2報の内容</title></rect>
+<text class="t-strong" x="466.0" y="36.0">第2報の内容</text>
+<text class="t-small" x="466.0" y="60.0">一部の顧客環境で、当初と異なる侵入経路を確認し、封じ込めを継続</text>
+<rect class="box" x="20.0" y="92.0" width="410.0" height="88.0" rx="6"><title>対象外</title></rect>
+<text class="t-strong" x="36.0" y="118.0">対象外</text>
+<text class="t-small" x="36.0" y="142.0">AWS と Google Cloud の再販サービスなどは別の環境で、影響の対象</text>
+<text class="t-small" x="36.0" y="160.0">外</text>
+<rect class="box" x="450.0" y="92.0" width="410.0" height="88.0" rx="6"><title>情報漏えい</title></rect>
+<text class="t-strong" x="466.0" y="118.0">情報漏えい</text>
+<text class="t-small" x="466.0" y="142.0">精査中で、確認できた対象の顧客に個別に連絡</text>
+</svg>
+</div>
+<figcaption>止まったのは、一部の顧客向けのサービスです。</figcaption>
+</figure>
+<details class="slide-detail"><summary>補足（2項目）を開く</summary>
+<ul>
+<li>監視サービスは順次復旧している。メール配信システム（MMDS）は停止している</li>
+<li>管理情報を預かっている SaaS 事業者への影響も確認している</li>
+</ul>
+</details>
+<h2>Cygames の対応（12月10日）</h2>
+<p class="slide-claim">一部のゲームでデータの漏えいが確認されましたが、氏名や住所などの個人情報は影響を受けていないとされています。</p>
+<figure class="viz">
+<p class="viz-title">Cygames の公表の要点</p>
+<p class="viz-sub">Cygames の公表（12月10日）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 198" role="img" aria-label="Cygames の公表の要点の要点。止めたもの：ウマ娘、グランブルーファンタジー、プリコネR、神撃のバハムート、デレステ。漏えい：ゲームの利用に関するデータの一部。影響なし：氏名、住所、電話番号、連絡先のメールアドレスなど。今後：5タイトルの運用環境を AWS に移す。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="88.0" rx="6"><title>止めたもの</title></rect>
+<text class="t-strong" x="36.0" y="36.0">止めたもの</text>
+<text class="t-small" x="36.0" y="60.0">ウマ娘、グランブルーファンタジー、プリコネR、神撃のバハムート、</text>
+<text class="t-small" x="36.0" y="78.0">デレステ</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="88.0" rx="6"><title>漏えい</title></rect>
+<text class="t-strong" x="466.0" y="36.0">漏えい</text>
+<text class="t-small" x="466.0" y="60.0">ゲームの利用に関するデータの一部</text>
+<rect class="box" x="20.0" y="110.0" width="410.0" height="70.0" rx="6"><title>影響なし</title></rect>
+<text class="t-strong" x="36.0" y="136.0">影響なし</text>
+<text class="t-small" x="36.0" y="160.0">氏名、住所、電話番号、連絡先のメールアドレスなど</text>
+<rect class="box" x="450.0" y="110.0" width="410.0" height="70.0" rx="6"><title>今後</title></rect>
+<text class="t-strong" x="466.0" y="136.0">今後</text>
+<text class="t-small" x="466.0" y="160.0">5タイトルの運用環境を AWS に移す</text>
+</svg>
+</div>
+<figcaption>再開の時期は、各タイトルの公式サイトなどで知らせるとしています。</figcaption>
+</figure>
+<details class="slide-detail"><summary>補足（2項目）を開く</summary>
+<ul>
+<li>Shadowverse: Worlds Beyond は当該のサーバーを使っておらず、影響はないとしている</li>
+<li>Cygames は、警察などの関係機関に相談し、漏えいの範囲の調査を続けている</li>
+</ul>
+</details>
+<h2>読むときの注意</h2>
+<ul>
+<li>漏えいの範囲、侵入の手口、原因は、調査中です。</li>
+<li>同じ事業者を使うほかの顧客の影響は、公表されていません。</li>
+</ul>
+<h2>用語メモ</h2>
+<dl class="terms">
+<dt>ホスティング</dt><dd>サーバーを預かり、利用者に代わって運用するサービス。</dd>
+<dt>封じ込め</dt><dd>被害が広がらないように、対象を切り離すこと。</dd>
+<dt>MMDS</dt><dd>NHN テコラスのメール配信システム。</dd>
+</dl>
+<div class="note">
+<p><strong>この記事について</strong>：2026年12月10日時点の情報です。内容は、NHN テコラスと Cygames の公表をもとに、独自に整理したものです。</p>
+</div>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-10</span>初回公開</li></ul>
+</main>
+<footer class="site-footer">
+<div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
+</footer>
+</body>
+</html>

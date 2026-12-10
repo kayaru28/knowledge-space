@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="2026年10月から11月に続いた、クラウドが止まる出来事を整理する。Google Cloud（ロンドンの1つのゾーンの電源障害）、IDCFクラウド（ランサムウェア）、裁判所の mints、Microsoft 365（11月12〜13日。7月の更新に潜んだ欠陥が連鎖）を、各社の公式の資料と、事後報告を伝える複数の報道から比べる。">
-<title>クラウドが止まると何が止まるか：Google Cloud の電源障害、IDCFクラウドのランサムウェア被害、Microsoft 365 の大規模障害 | Knowledge Space</title>
+<title>クラウドが止まると何が止まるか：Google Cloud と KAGOYA の電源障害、IDCFクラウドのランサムウェア被害、Microsoft 365 の大規模障害 | Knowledge Space</title>
 <link rel="icon" href="data:,">
 <style>
 /* 配色は役割名で定義し、本文と図は役割名だけを参照する。白背景のライト固定 */
@@ -274,11 +274,12 @@ main.wrap { padding-top: 32px; }
 <div class="wrap"><a class="site-name" href="../index.html">Knowledge Space</a></div>
 </header>
 <main class="wrap">
-<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>クラウドが止まると何が止まるか：Google Cloud の電源障害、IDCFクラウドのランサムウェア被害、Microsoft 365 の大規模障害</h1><p class="summary">2026年10月から11月に続いた、クラウドが止まる出来事を整理する。Google Cloud（ロンドンの1つのゾーンの電源障害）、IDCFクラウド（ランサムウェア）、裁判所の mints、Microsoft 365（11月12〜13日。7月の更新に潜んだ欠陥が連鎖）を、各社の公式の資料と、事後報告を伝える複数の報道から比べる。</p><p class="meta">初回公開 2026-10-22 ／ 更新日 2026-12-07</p></header><section class="lede">
+<header class="page-head"><p class="eyebrow">セキュリティ</p><h1>クラウドが止まると何が止まるか：Google Cloud と KAGOYA の電源障害、IDCFクラウドのランサムウェア被害、Microsoft 365 の大規模障害</h1><p class="summary">2026年10月から11月に続いた、クラウドが止まる出来事を整理する。Google Cloud（ロンドンの1つのゾーンの電源障害）、IDCFクラウド（ランサムウェア）、裁判所の mints、Microsoft 365（11月12〜13日。7月の更新に潜んだ欠陥が連鎖）を、各社の公式の資料と、事後報告を伝える複数の報道から比べる。</p><p class="meta">初回公開 2026-10-22 ／ 更新日 2026-12-10</p></header><section class="lede">
 <h2>ひとことで言うと</h2>
 <p>2026年10月から11月に、クラウドが止まる出来事が続きました。止まり方は3種類あります。Google Cloud（10月20日）は、ロンドンの1つのゾーンの<strong>電源障害</strong>。IDCFクラウド（10月7日〜）は、東日本リージョン1の4つのゾーンへの<strong>ランサムウェア攻撃</strong>。Microsoft 365（11月12〜13日）は、7月の更新に潜んでいた<strong>欠陥が、通信の増加と容量の減少で引き出されて世界に広がった</strong>障害です。</p>
 <p>前の2つは、備え方の違いで取り戻せるものが変わりました。Microsoft 365 は、事業者自身の更新と、障害が広がらないようにする歯止めの失敗で、利用者側にできる備えが限られた例です。</p>
 </section>
+<p class="update-note">最新の更新：2026年12月10日。KAGOYA の電源設備の障害（11月28日）と、データの消失を足した。</p>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -500,6 +501,36 @@ main.wrap { padding-top: 32px; }
 </table>
 </div>
 </details>
+<h2>KAGOYA：電源設備の障害で、データが失われた（11月28日）</h2>
+<p class="slide-claim">落雷による瞬時の電圧低下からの復旧で安全装置が動作して停電し、一部の利用者のデータが復旧できなくなりました。</p>
+<figure class="viz">
+<p class="viz-title">KAGOYA の電源設備の障害</p>
+<p class="viz-sub">カゴヤ・ジャパンの公表（第2報、第3報）より</p>
+<div class="viz-scroll">
+<svg class="viz-wide" viewBox="0 0 880 198" role="img" aria-label="KAGOYA の電源設備の障害の要点。停電の時刻：11月28日15時16分に発生し、17時36分に電源の供給を再開。原因：過去の設備の増設のときに、安全装置の動作基準の確認と設定の変更が適切でなかった。影響：一部のサーバーはデータを復旧できず、復旧は困難との結論。否定された原因：設備の不具合や、不正アクセスではない。">
+<rect class="box" x="20.0" y="10.0" width="410.0" height="88.0" rx="6"><title>停電の時刻</title></rect>
+<text class="t-strong" x="36.0" y="36.0">停電の時刻</text>
+<text class="t-small" x="36.0" y="60.0">11月28日15時16分に発生し、17時36分に電源の供給を再開</text>
+<rect class="box" x="450.0" y="10.0" width="410.0" height="88.0" rx="6"><title>原因</title></rect>
+<text class="t-strong" x="466.0" y="36.0">原因</text>
+<text class="t-small" x="466.0" y="60.0">過去の設備の増設のときに、安全装置の動作基準の確認と設定の変更が</text>
+<text class="t-small" x="466.0" y="78.0">適切でなかった</text>
+<rect class="box" x="20.0" y="110.0" width="410.0" height="70.0" rx="6"><title>影響</title></rect>
+<text class="t-strong" x="36.0" y="136.0">影響</text>
+<text class="t-small" x="36.0" y="160.0">一部のサーバーはデータを復旧できず、復旧は困難との結論</text>
+<rect class="box" x="450.0" y="110.0" width="410.0" height="70.0" rx="6"><title>否定された原因</title></rect>
+<text class="t-strong" x="466.0" y="136.0">否定された原因</text>
+<text class="t-small" x="466.0" y="160.0">設備の不具合や、不正アクセスではない</text>
+</svg>
+</div>
+<figcaption>電源は同日に戻りましたが、失われたデータは戻っていません。</figcaption>
+</figure>
+<details class="slide-detail"><summary>補足（2項目）を開く</summary>
+<ul>
+<li>同社は、RAID の故障やファイルシステムの破損の切り分け、第三者によるデータの回収の検討まで試みたとしている</li>
+<li>同社のバックアップサービスを使っている利用者には、取得済みのデータからの復元を進めている。データを失わない備えとして、別の場所のバックアップが要ることを示す例といえる（筆者の整理）</li>
+</ul>
+</details>
 <h2>読むときの注意</h2>
 <ul>
 <li>Google の障害で影響を受けたと報じられた個別の会社は、各社の公式の発表で、Google の障害との関係を確認できなかったため、扱っていません。</li>
@@ -522,7 +553,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年12月7日時点の情報です（10月22日に初回公開、10月30日に10月27日の公表を反映、11月28日に政府への影響を追記、12月7日に Microsoft 365 の原因を追加）。</p>
 <p>Google Cloud、IDCフロンティア、裁判所、デジタル庁の公開資料と、Microsoft 365 の事後報告を伝える報道をもとに、独自に整理しました。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-07</span>Microsoft 365 の障害（11月12〜13日）の原因を追加（7月の更新に潜んだ欠陥、Teams の切り替えによる通信の増加、容量の減少が重なり、連鎖した）。表示をスライドモードに改めた</li><li><span class="date">2026-11-28</span>11月13日の Microsoft 365 の障害について、デジタル庁の公開資料で確認できた政府の業務への影響を追記</li><li><span class="date">2026-10-30</span>10月27日の公表を反映。Google Cloud の詳細分析（影響製品が38から40、障害は6時間8分、原因は外部の停電と、発電機が起動しなかった制御の設定ミス、再発防止策）と、IDCフロンティアの第7報（侵入の原因は認証システムのオープンソースソフトウェアの脆弱性、ポータルの不正照会は最大71社、取り出し可能は206、再発防止策、ポータル再開の3段階）</li><li><span class="date">2026-10-22</span>初回公開（リージョンとゾーン、Google Cloud の電源障害、IDCFクラウドのランサムウェア被害、mints の不調、3件の比較、備えの整理）</li></ul>
+<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-12-10</span>KAGOYA の電源障害とデータ消失を追記</li><li><span class="date">2026-12-07</span>Microsoft 365 の障害（11月12〜13日）の原因を追加（7月の更新に潜んだ欠陥、Teams の切り替えによる通信の増加、容量の減少が重なり、連鎖した）。表示をスライドモードに改めた</li><li><span class="date">2026-11-28</span>11月13日の Microsoft 365 の障害について、デジタル庁の公開資料で確認できた政府の業務への影響を追記</li><li><span class="date">2026-10-30</span>10月27日の公表を反映。Google Cloud の詳細分析（影響製品が38から40、障害は6時間8分、原因は外部の停電と、発電機が起動しなかった制御の設定ミス、再発防止策）と、IDCフロンティアの第7報（侵入の原因は認証システムのオープンソースソフトウェアの脆弱性、ポータルの不正照会は最大71社、取り出し可能は206、再発防止策、ポータル再開の3段階）</li><li><span class="date">2026-10-22</span>初回公開（リージョンとゾーン、Google Cloud の電源障害、IDCFクラウドのランサムウェア被害、mints の不調、3件の比較、備えの整理）</li></ul>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
