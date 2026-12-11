@@ -205,6 +205,7 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
+.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -616,7 +617,7 @@ main.wrap { padding-top: 32px; }
 <p>Apple と Microsoft の対応は、公式の発表を確認できていないため扱っていません（10月31日の追記は、コミュニティの指摘として載せたものです）。悪用の有無は、確認した資料に記載がありませんでした。鍵を割り出す方法の詳細は載せていません。</p>
 <p>内容は、Mozilla、Chrome、Go、Let's Encrypt などの公開資料をもとに、独自に整理したものです。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-11-06</span>Android 版 Firefox 158.0.2 の修正に、Mozilla の勧告（MFSA 2026-116、CVE-2026-113470）を追記</li><li><span class="date">2026-10-31</span>Apple が同梱する開発ツール（git、curl、python3）が、侵害された証明書をまだ信頼しているというコミュニティの指摘（10月28日）を追加。Apple の公式の発表は確認できていない</li><li><span class="date">2026-10-23</span>その後の動き（Go の修正の CVE 登録、mitmproxy への鍵の組み込み、eMudhra の世界向け TLS 証明書からの撤退）を追加</li><li><span class="date">2026-10-22</span>初回公開（信頼の鎖と破られた場所、4日間の対応、原因、遮断が届く3つの道筋、Let&#x27;s Encrypt の確認拠点の追加）</li></ul>
+<h2>更新履歴</h2><details class="history-fold"><summary>4件の履歴を表示</summary><ul class="history"><li><span class="date">2026-11-06</span>Android 版 Firefox 158.0.2 の修正に、Mozilla の勧告（MFSA 2026-116、CVE-2026-113470）を追記</li><li><span class="date">2026-10-31</span>Apple が同梱する開発ツール（git、curl、python3）が、侵害された証明書をまだ信頼しているというコミュニティの指摘（10月28日）を追加。Apple の公式の発表は確認できていない</li><li><span class="date">2026-10-23</span>その後の動き（Go の修正の CVE 登録、mitmproxy への鍵の組み込み、eMudhra の世界向け TLS 証明書からの撤退）を追加</li><li><span class="date">2026-10-22</span>初回公開（信頼の鎖と破られた場所、4日間の対応、原因、遮断が届く3つの道筋、Let&#x27;s Encrypt の確認拠点の追加）</li></ul></details>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

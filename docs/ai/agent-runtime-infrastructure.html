@@ -205,6 +205,7 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
+.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -652,7 +653,7 @@ main.wrap { padding-top: 32px; }
 <p>起動時間などの数字は、各社の公式発表にある値で、独自に検証したものではありません。</p>
 <p>内容は、各社の公式発表をもとに、独自に整理したものです。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-11-14</span>続報として、Google の Agent Substrate と gVisor の CNCF への寄贈（11月5日）、AWS の Nitro Sandboxes を、表と文で追加</li><li><span class="date">2026-10-21</span>使う側の設計例として、デジタル庁の「源内」の AIエージェント利用環境と源内基準（外への送信の遮断、取得の記録、権限と承認）を、図と表で追加</li><li><span class="date">2026-10-19</span>初回公開（5件の発表、層ごとの整理、起動速度の比較、移行の期限）</li></ul>
+<h2>更新履歴</h2><details class="history-fold"><summary>3件の履歴を表示</summary><ul class="history"><li><span class="date">2026-11-14</span>続報として、Google の Agent Substrate と gVisor の CNCF への寄贈（11月5日）、AWS の Nitro Sandboxes を、表と文で追加</li><li><span class="date">2026-10-21</span>使う側の設計例として、デジタル庁の「源内」の AIエージェント利用環境と源内基準（外への送信の遮断、取得の記録、権限と承認）を、図と表で追加</li><li><span class="date">2026-10-19</span>初回公開（5件の発表、層ごとの整理、起動速度の比較、移行の期限）</li></ul></details>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

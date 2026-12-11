@@ -205,6 +205,7 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
+.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -459,7 +460,7 @@ main.wrap { padding-top: 32px; }
 <div class="note">
 <p><strong>この記事について</strong>：2026年10月31日時点の情報です（10月31日に、Claude Code の VS Code 拡張の件を追加。10月27日に、開発元が10月23日に公開した正式な記録を反映）。内容は変わりえます。時刻は UTC です。マルウェアが集める情報の細かい一覧は、第三者の分析のため扱っていません。10月22日付の版にあった、侵入の経路（公開されていた社内の LiteLLM のログ）と Claude Code についての記述は、開発元が10月23日に訂正したため、削除しました。攻撃者の通信元などの技術的な詳細と、個人名は、扱っていません。なお、この記事をまとめた筆者の道具には、Claude Code を含む Anthropic の AI が含まれます。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-10-31</span>関連する動きとして、Cursor のマーケットプレイスで配布された Claude Code for VS Code の拡張（2.1.312、2.1.313）の侵害（Phorion の報告）を追加</li><li><span class="date">2026-10-27</span>訂正：認証情報の出どころ（社内の LiteLLM のログ、Claude Code）を、開発元が10月23日に公開した正式な記録（5月27日の鍵の誤公開と失効漏れ、10月10日の侵入）に差し替え</li><li><span class="date">2026-10-22</span>初回公開（公開されていた時間、対処、崩された守りの連鎖）</li></ul>
+<h2>更新履歴</h2><details class="history-fold"><summary>3件の履歴を表示</summary><ul class="history"><li><span class="date">2026-10-31</span>関連する動きとして、Cursor のマーケットプレイスで配布された Claude Code for VS Code の拡張（2.1.312、2.1.313）の侵害（Phorion の報告）を追加</li><li><span class="date">2026-10-27</span>訂正：認証情報の出どころ（社内の LiteLLM のログ、Claude Code）を、開発元が10月23日に公開した正式な記録（5月27日の鍵の誤公開と失効漏れ、10月10日の侵入）に差し替え</li><li><span class="date">2026-10-22</span>初回公開（公開されていた時間、対処、崩された守りの連鎖）</li></ul></details>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

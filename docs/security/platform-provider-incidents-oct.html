@@ -205,6 +205,7 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
+.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -443,7 +444,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年11月6日時点の情報です（11月6日に PingCAP を追加。10月28〜31日の Northflank と bunny.net を追加）。内容は、Railway の「Security Disclosure: Wednesday October 21st」（10月21日）と、同社の別のブログ記事（10月23日）、Dreamhost のステータスページ（10月23日〜26日）、Cloudflare のブログ「Cross-request KV cache exposure in the GLM-5.3 Workers AI model, and our remediation with SGLang」（10月26日）をもとに、独自に整理したものです。</p>
 <p>数字は各社が示したもので、再現していません。進行中の事案は、続報で変わる可能性があります。個人名は載せていません。</p>
 </div>
-<h2>更新履歴</h2><ul class="history"><li><span class="date">2026-11-06</span>PingCAP（TiDB Cloud）の不正アクセスを追加。社内の分析・保管・サポートの環境から顧客の情報がコピーされた事案を、同社の英語版・日本語版の発表と CEO の文書から整理</li><li><span class="date">2026-11-05</span>Cloudflare の節に、詳細なまとめ（別ページ）への案内を追加</li><li><span class="date">2026-10-31</span>Northflank（すべての環境変数が復号されたと仮定した更新の案内、AI キーの無断利用）と bunny.net（インフラ提供元のサーバー管理ソフトウェアへの不正アクセス、証明書の再発行）を追加</li><li><span class="date">2026-10-27</span>初回公開（3事案の概要、各社の経緯と対応、読むときの注意）</li></ul>
+<h2>更新履歴</h2><details class="history-fold"><summary>4件の履歴を表示</summary><ul class="history"><li><span class="date">2026-11-06</span>PingCAP（TiDB Cloud）の不正アクセスを追加。社内の分析・保管・サポートの環境から顧客の情報がコピーされた事案を、同社の英語版・日本語版の発表と CEO の文書から整理</li><li><span class="date">2026-11-05</span>Cloudflare の節に、詳細なまとめ（別ページ）への案内を追加</li><li><span class="date">2026-10-31</span>Northflank（すべての環境変数が復号されたと仮定した更新の案内、AI キーの無断利用）と bunny.net（インフラ提供元のサーバー管理ソフトウェアへの不正アクセス、証明書の再発行）を追加</li><li><span class="date">2026-10-27</span>初回公開（3事案の概要、各社の経緯と対応、読むときの注意）</li></ul></details>
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
