@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>OpenAI は10月6日、社内の未公開のモデルが出した数学の結果を、GitHub でまとめて公開しました。モデルに<strong>約4,000問</strong>を出し、意味のある結果としてまとめたものが<strong>719本の原稿</strong>（372のまとまり）になりました。主な結果がコンピュータで検証できる形（Lean）になっているのは、そのうち173本です（10月22日時点の一覧）。OpenAI 自身も、形式化されていない結果には問題があるかもしれないと書いています。</p>
 <p>数学の世界では、大量の結果をどう確かめ、理解し、評価するかが問われています。10月15日には Simons 財団が、Anthropic と OpenAI とともに、数学者が AI の結果を検証し使いこなすための1,500万ドルの取り組みを始めました。10月18日には、著名な数学者のブログに、AI が数学に「黄金時代」と「暗黒時代」のどちらをもたらすかを問う寄稿が載りました。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-10-22・1件）</summary><ul class="history"><li><span class="date">2026-10-22</span>初回公開（OpenAI の公開の数、Simons 財団の取り組み、黄金時代か暗黒時代かの寄稿）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -402,7 +401,7 @@ main.wrap { padding-top: 32px; }
 <div class="note">
 <p><strong>この記事について</strong>：2026年10月22日時点の情報です。OpenAI の結果の正しさは、筆者は評価していません。Lean の形式化の数は、10月22日に見たリポジトリの一覧によります。報道に出ている数学者たちの個別の批判は、本人の発表を確かめられなかったため扱っていません。なお、この記事をまとめた筆者の道具には、Simons 財団の取り組みに加わっている Anthropic の AI が含まれます。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-10-22</span>初回公開（OpenAI の公開の数、Simons 財団の取り組み、黄金時代か暗黒時代かの寄稿）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

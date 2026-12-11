@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -280,7 +279,7 @@ main.wrap { padding-top: 32px; }
 <p>2026年10月21日、米国ニューメキシコ州の裁判所は、Meta（旧 Facebook）に対し、<strong>250億ドルの民事制裁金</strong>を支払うよう命じました。</p>
 <p>事件は、ケンブリッジ・アナリティカの問題をめぐって、Facebook が、利用者のデータの扱いなどについて、利用者に偽りの説明をしたと、州が訴えたものです。陪審は、州の「不公正取引慣行法」について、Facebook が<strong>43,899,725件の故意の違反</strong>をしたと認定しました。</p>
 <p>法律が定める1件あたりの上限（5,000ドル）で計算した制裁金は、2,194億9,860万ドルでした。命令は、これを250億ドルに減額しています。年利15%の利息が付きます。州司法省は、米国の歴史で、企業に科された最大級の制裁金の一つだと述べています。差止め（業務の変更の命令）は、追加の審理まで、裁判所が判断を留保しています。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-10-25・1件）</summary><ul class="history"><li><span class="date">2026-10-25</span>初回公開（命令の中身、制裁金の計算と減額、裁判所が認めたこと、同じ州の別の事件との違い）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -397,7 +396,7 @@ main.wrap { padding-top: 32px; }
 <div class="note">
 <p><strong>この記事について</strong>：2026年10月25日時点の情報です。内容は、ニューメキシコ州司法省の発表と、裁判所の命令（原本）をもとに、独自に整理したものです。命令は、文字が埋め込まれていない画像の PDF で、ページを画像にして読みました。Meta の反応や、控訴の有無は、確認した公式の資料に書かれていません。この記事をまとめた筆者の道具には Anthropic の AI が含まれます。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-10-25</span>初回公開（命令の中身、制裁金の計算と減額、裁判所が認めたこと、同じ州の別の事件との違い）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

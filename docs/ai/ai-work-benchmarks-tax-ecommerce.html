@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -278,7 +277,7 @@ main.wrap { padding-top: 32px; }
 <header class="page-head"><p class="eyebrow">AI</p><h1>AI に仕事を任せたら、どこまでできるか：税務の50課題で合格率は最高10.8%、1年間の店舗運営では元手が最大14.3倍、ただし詐欺の回避は16位</h1><p class="summary">2026年10月に公開された、AI エージェントに専門の仕事を任せる2つの評価（Surge AI の DAYJOB: Tax と、Alibaba の Qwen チームの E-Commerce Bench）の公開資料から、何を測っているか、結果、読むときの注意を整理する。</p><p class="meta">初回公開 2026-10-31 ／ 更新日 2026-10-31</p></header><section class="lede">
 <h2>ひとことで言うと</h2>
 <p>2026年10月に、AI のエージェントに、<strong>専門の仕事を任せる</strong>2つの評価が出ました。Surge AI の DAYJOB: Tax は、税務の専門家の仕事を50課題で試し、<strong>最高の合格率が10.8%</strong>でした。Alibaba の Qwen チームの E-Commerce Bench は、1年間のネットショップの運営を任せ、最も稼いだモデルは元手を約14.3倍にしましたが、<strong>詐欺の回避は18モデル中16位</strong>でした。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-10-31・1件）</summary><ul class="history"><li><span class="date">2026-10-31</span>初回公開（DAYJOB: Tax と E-Commerce Bench の2つの評価、結果、読むときの注意）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -393,7 +392,7 @@ main.wrap { padding-top: 32px; }
 <p>DAYJOB: Tax の上位3つは、Anthropic の Claude のモデルで、E-Commerce Bench にも Anthropic のモデルが含まれる。この記事をまとめた筆者の道具には、Anthropic の AI が含まれる。</p>
 <p>個人名（著者）は載せていない。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-10-31</span>初回公開（DAYJOB: Tax と E-Commerce Bench の2つの評価、結果、読むときの注意）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

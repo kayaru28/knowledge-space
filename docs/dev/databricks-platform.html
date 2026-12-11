@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -278,7 +277,7 @@ main.wrap { padding-top: 32px; }
 <header class="page-head"><p class="eyebrow">開発</p><h1>Databricks Data + AI Platform：主な12の製品の層・扱うもの・利用者の比較</h1><p class="summary">Databricks Data + AI Platform の主な12の製品を、土台から業務向けまでの層、扱うもの、主な利用者で、公式の資料から比べる。</p><p class="meta">初回公開 2026-12-07 ／ 更新日 2026-12-08</p></header><section class="lede">
 <h2>一言で言うと</h2>
 <p><strong>Databricks Data + AI Platform</strong> は、データ・分析・AI の解決策を作り、配備し、共有し、保守するための、統合されたオープンな分析の基盤です。データを1か所に置いたまま、管理・処理・分析・AI・アプリの製品を、その上に重ねる点が特徴です（後半の言い方は、筆者の整理）。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-12-08・2件）</summary><ul class="history"><li><span class="date">2026-12-08</span>Lakehouse//RT の提供の状態（ベータ）を、読むときの注意に足した</li><li><span class="date">2026-12-07</span>初回公開</li></ul></details>
 <h2>含まれるもの</h2>
 <p class="slide-claim">主な製品は12あり、土台から業務向けまで、7つの層に分けて見られます（層の分け方は、筆者の整理）。</p>
 <figure class="viz">
@@ -466,7 +465,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年12月7日時点の情報です。内容は、Databricks のドキュメント、製品ページ、公式のブログとプレスリリースをもとに、独自に整理したものです。</p>
 <p>この記事をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>2件の履歴を表示</summary><ul class="history"><li><span class="date">2026-12-08</span>Lakehouse//RT の提供の状態（ベータ）を、読むときの注意に足した</li><li><span class="date">2026-12-07</span>初回公開</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

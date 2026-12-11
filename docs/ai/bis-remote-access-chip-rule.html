@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>米商務省の産業安全保障局（BIS）は、AI 向けの先端半導体を、<strong>第三国のデータセンターから遠隔で使う</strong>形で、規制を回避できないようにする暫定最終規則（IFR）を出しました。BIS の発表は、財務省と国家安全保障会議が書き、その指示のもとで出したと書いています。</p>
 <p>規則の柱は4つです。(1) 国別グループ D:5 かマカオに本社を持つ企業に、<strong>大量の計算能力を出すデータセンター</strong>への輸出に、許可を求める。(2) インドネシア、マレーシア、シンガポール、タイ、ブラジルへの輸出にも、許可を求める。(3) 先端のロジックチップの製造・パッケージの側の確認を厳しくする。(4) <strong>バイデン政権の AI 拡散規則を、正式に廃止</strong>する。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-11-28・2件）</summary><ul class="history"><li><span class="date">2026-11-28</span>題名を短くした（内容は変えていない）</li><li><span class="date">2026-11-20</span>初回公開（BIS の暫定最終規則の4つの柱、対象の条件、意見募集、書かれていないこと）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -401,7 +400,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年11月20日時点の情報です。内容は、BIS の発表（2026年11月16日）と、BIS が公開した規則の文書の前半をもとに、独自に整理したものです。</p>
 <p>規則の後半と、官報の掲載日は、読めていません。読めた範囲に限って書いています。続報や官報の掲載を確認できたときに見直します。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>2件の履歴を表示</summary><ul class="history"><li><span class="date">2026-11-28</span>題名を短くした（内容は変えていない）</li><li><span class="date">2026-11-20</span>初回公開（BIS の暫定最終規則の4つの柱、対象の条件、意見募集、書かれていないこと）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

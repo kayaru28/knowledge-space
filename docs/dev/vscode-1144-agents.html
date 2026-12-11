@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>2026年10月28日に公開された VS Code 1.144 のリリースノートによると、エージェントの既定は GitHub Copilot の<strong>「ハーネス」</strong>になりました。ハーネスは、AI のモデルを使ってエージェントを動かす土台のことです。Anthropic の Claude Code や OpenAI Codex のハーネスに切り替えて、<strong>Copilot の契約のまま</strong>使うこともできます。</p>
 <p>あわせて、同じ指示を複数のモデルに試させる<strong>比較</strong>、Copilot がモデルを選んで組み合わせる<strong>Fusion</strong>、リスク評価つきの<strong>承認の自動化</strong>、<strong>クラウドでの実行</strong>が入りました。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-10-29・1件）</summary><ul class="history"><li><span class="date">2026-10-29</span>初回公開（1.144の要点、ハーネス、モデルの比較、承認、クラウド、規格、読むときの注意）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -386,7 +385,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年10月29日時点の情報です。内容は、Visual Studio Code 1.144 の公式リリースノート（2026年10月28日）をもとに、独自に整理したものです。</p>
 <p>筆者の道具には Anthropic の AI が含まれます。この記事には、Claude Code のハーネスへの切り替えの記述が含まれます。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-10-29</span>初回公開（1.144の要点、ハーネス、モデルの比較、承認、クラウド、規格、読むときの注意）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

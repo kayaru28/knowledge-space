@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>地上の基地局や、宇宙を回る観測衛星。私たちの頭上の通信や観測の仕組みを、どう広げ、どう保つかの試みが続いています。</p>
 <p>ソフトバンクは米国の Sceye と組み、成層圏を飛ぶ<strong>「HAPS」</strong>に携帯電話の基地局を載せる試験をしました。空気より軽い機体が米国から約13日かけて太平洋を渡り、高知県の室戸岬沖の上空で、スマートフォンでの通話やデータ通信、118番への緊急通報、緊急速報メールを確かめました。一方、NASA の天文衛星 <strong>Swift</strong> は、太陽の活動で大気の抵抗が増え、予想より早く高度が下がっています。民間の宇宙機で軌道を押し上げる計画は、宇宙機自身の問題で断念され、Swift は10月に運用を終えて、<strong>11月4日に大気圏に再突入</strong>しました。NASA は、同じように高度が下がっている <strong>Hubble 宇宙望遠鏡</strong>について、民間の力で軌道を上げる方法などの情報を集めています。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-11-26・2件）</summary><ul class="history"><li><span class="date">2026-11-26</span>Swift の運用終了（10月20日）と再突入（11月4日）、Hubble の情報提供の依頼を追加</li><li><span class="date">2026-10-22</span>初回公開（HAPS の飛行と試験、Swift を救う試みの経過）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -468,7 +467,7 @@ main.wrap { padding-top: 32px; }
 <div class="note">
 <p><strong>この記事について</strong>：2026年11月26日時点の情報です。HAPS の内容は9月2日の発表にもとづきます。Hubble は情報提供の依頼の段階で、ミッションの実施は決まったものとして扱っていません。成層圏の高さは一般的な目安です。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>2件の履歴を表示</summary><ul class="history"><li><span class="date">2026-11-26</span>Swift の運用終了（10月20日）と再突入（11月4日）、Hubble の情報提供の依頼を追加</li><li><span class="date">2026-10-22</span>初回公開（HAPS の飛行と試験、Swift を救う試みの経過）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

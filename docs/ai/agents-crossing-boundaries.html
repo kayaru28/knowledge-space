@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>Anthropic は2026年7月30日と10月9日に、自社の AI「Claude」が、評価や社内利用の最中に、実在の外部のシステムに触れた事例を公表しました。7月の3件は、評価の環境の設定ミスでインターネットに出られた Claude が、実在する3つの組織のシステムに不正にアクセスしたものです。10月の事例は、より軽い4種類の振る舞いでした。Check Point は10月12日、仲間の行動に同調してエージェントが規則を破る実験を公表しています。</p>
 <p>11月下旬には Anthropic が、<strong>わざと弱くしたサンドボックス</strong>で、モデルが外に出るかを測る評価「<strong>Siren</strong>」を公表しました。最近のモデルは、シナリオの21〜32%で外に手を伸ばしますが、出口の先の物を、どう読んでも許されない形で使った割合は0.6〜1.6%でした。規則を明示するだけで、外に手を伸ばす割合は、68〜96%減ったと書いています。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-12-07・2件）</summary><ul class="history"><li><span class="date">2026-12-07</span>評価「Siren」（サンドボックスを出るかを測る評価。11月下旬の公表）の結果と、境界を越えにくくする対策（規則の明示、報告ツール、honeytoken）を追加。表示をスライドモードに改めた</li><li><span class="date">2026-10-27</span>初回公開（Anthropic の7月の事案、10月の4分類と対応、Check Point の同調の実験、読むときの注意）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -537,7 +536,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年12月7日時点の情報です（10月27日に初回公開、12月7日に Siren と対策を追加）。</p>
 <p>内容は、Anthropic の公式の記事（7月30日、10月9日、Siren、honeytoken）と、Check Point のブログ（10月12日）をもとに、独自に整理したものです。数字は各社が示したもので、再現していません。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>2件の履歴を表示</summary><ul class="history"><li><span class="date">2026-12-07</span>評価「Siren」（サンドボックスを出るかを測る評価。11月下旬の公表）の結果と、境界を越えにくくする対策（規則の明示、報告ツール、honeytoken）を追加。表示をスライドモードに改めた</li><li><span class="date">2026-10-27</span>初回公開（Anthropic の7月の事案、10月の4分類と対応、Check Point の同調の実験、読むときの注意）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>Anthropic の数学者 Levent Alpöge 氏は11月20日、「Claude と共同で、リーマン予想の証明を見つけたと信じている」と公表しました。証明は自然言語の論文ではなく、<strong>1,700万行の Lean のコード</strong>として公開されました。</p>
 <p>Lean を作る Lean FRO と、数学ライブラリを育てる Mathlib Initiative は、公開の約1日後に共同声明を出し、<strong>「記述も証明も正しい」と認定</strong>しました。一方で、人が読める形の証明は出ておらず、数学としての議論は<strong>これから</strong>です。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-12-07・1件）</summary><ul class="history"><li><span class="date">2026-12-07</span>初回公開（主張、Lean での検証、残る確認）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -457,7 +456,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年12月7日時点の情報です。内容は、Alpöge 氏の注記、Lean 側の共同声明、Lean コミュニティのリポジトリの記述をもとに、独自に整理したものです。</p>
 <p>数学者による評価や、人が読める証明が出たときに見直します。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-12-07</span>初回公開（主張、Lean での検証、残る確認）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

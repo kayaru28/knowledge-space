@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -280,7 +279,7 @@ main.wrap { padding-top: 32px; }
 <p>Google は、Android で、<strong>アプリの開発者に、Google への身元の確認とアプリの登録を求める「開発者認証」</strong>を始めます。登録されていないアプリは、対象のストアから、認定済みの Android 端末に入れられなくなります。</p>
 <p>最初の開始日は2026年9月30日で、ブラジル、インドネシア、シンガポール、タイの利用者が対象です。7つのストア（Google Play、HONOR、OPPO、Samsung Galaxy Store、Transsion の Palm Store、vivo、Xiaomi）で、登録が必須になります。2027年には、全世界の、認定済みの端末（Android 7 以降）の、すべてのアプリに広げる予定です。</p>
 <p>例外もあります。開発者が ADB で入れる場合や、利用者が「高度なフロー」を設定した場合は、未登録のアプリも入れられます。学生や趣味の開発者向けに、政府の身分証明書と登録料が不要の「限定配信アカウント」もあります。一方で、反対する側は、開発者の自由が失われ、F-Droid のような配布の仕組みが成り立たなくなると主張しています。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-10-25・1件）</summary><ul class="history"><li><span class="date">2026-10-25</span>初回公開（開始日と対象、2027年の世界展開、例外の道、反対する側の主張）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -455,7 +454,7 @@ main.wrap { padding-top: 32px; }
 <div class="note">
 <p><strong>この記事について</strong>：2026年10月25日時点の情報です。Google の資料は、2026年6月18日（7月15日の追記を含む）の時点のもので、9月30日の開始後の続報は確認していません。登録の料金の額は、公式の資料で確認できなかったため載せていません。「批判する側の主張」は、Keep Android Open のページの記述で、Google の説明ではありません。内容は、Google の公式の資料をもとに、独自に整理したものです。この記事をまとめた筆者の道具には Anthropic の AI が含まれます。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-10-25</span>初回公開（開始日と対象、2027年の世界展開、例外の道、反対する側の主張）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

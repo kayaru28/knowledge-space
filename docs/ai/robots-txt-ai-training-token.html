@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>IETF の Internet-Draft「Machine-Readable Training Preference Signal」（2026年10月30日、著者は Anthropic 所属の K. Kelley）は、サイトの運営者が、<strong>「AI の学習に使わないでほしい」という希望</strong>を、普通の robots.txt に書いて伝える方法を示しています。新しい指示の名前も、新しい文法も作らず、User-Agent の行に、目的ごとの<strong>ポリシートークン「__usage_ai-training」</strong>を書くだけです。</p>
 <p>これは<strong>標準になる前の作業中のドラフト</strong>で、IETF の文書の規則どおり、「作業中のもの」としてしか引用してはならず、2027年5月3日に失効します。<strong>各社が対応するかどうかは、読んだ IETF の資料からは分かりません</strong>。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-11-20・1件）</summary><ul class="history"><li><span class="date">2026-11-20</span>初回公開（ドラフトの仕組み、読み方の規則、限界、各社の対応の未確認）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -367,7 +366,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年11月20日時点の情報です。内容は、IETF の Internet-Draft（2026年10月30日）と、IETF のブログ（2025年6月29日）をもとに、独自に整理したものです。</p>
 <p>各社の公式の発表は、確認できていません。確認できたときに追記します。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-11-20</span>初回公開（ドラフトの仕組み、読み方の規則、限界、各社の対応の未確認）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

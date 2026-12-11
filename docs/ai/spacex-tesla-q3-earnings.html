@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -280,7 +279,7 @@ main.wrap { padding-top: 32px; }
 <p>SpaceX は10月20日、7〜9月期の<strong>売上が146億ドル</strong>（前年同期の56億ドルの約2.6倍、+161%）、<strong>純利益が44億ドル</strong>（前年同期は11億ドルの赤字）だったと発表しました。伸びを引っ張ったのは、AI 事業を含む「SI」部門（売上76億ドル、前年同期比+830%）です。一方で設備投資は196億ドル（前年同期の約2.8倍）に膨らみ、その大半（164億ドル）が SI でした。</p>
 <p>Tesla は10月21日、7〜9月期の<strong>売上が280億ドル</strong>（前年同期とほぼ同じ）、<strong>営業利益が7.18億ドル</strong>（前年同期は16.2億ドルで、約56%減）と発表しました。研究開発費が約1.7倍の27.6億ドルになっています。</p>
 <p>Tesla の10-Qには、取締役会が、利害関係のない取締役による<strong>特別委員会</strong>を設置し、SpaceX との関係を深めること（企業結合を含む）を検討していると書かれています。成立の保証はなく、特別委員会の推薦と、必要な株主の承認が条件です。Tesla は SpaceX に蓄電池「Megapack」を売っていて、SpaceX の株式にも20億ドルを投資しています。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-11-04・1件）</summary><ul class="history"><li><span class="date">2026-11-04</span>初回公開（SpaceX と Tesla の7〜9月期の決算、2社の取引と資本関係、Tesla の特別委員会、分かっていないこと）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -388,7 +387,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年11月4日時点の情報です。内容は、SpaceX の決算の発表資料（10月20日）と、Tesla の SEC への提出書類（10月21日、22日）をもとに、独自に整理したものです。</p>
 <p>数字は各社の資料のままで、再計算や検証はしていません。約2.6倍、約2.8倍、約56%減、Tesla の営業利益率は筆者の計算です。この記事をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-11-04</span>初回公開（SpaceX と Tesla の7〜9月期の決算、2社の取引と資本関係、Tesla の特別委員会、分かっていないこと）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

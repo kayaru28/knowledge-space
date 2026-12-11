@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,9 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>この2か月に公式が発表した更新のうち、<strong>jQuery 4.1.0</strong>、<strong>Next.js 16.5</strong>、ブラウザ <strong>Ladybird のアルファ版</strong>を整理します。製品どうしに共通の原因はなく、更新の事実を並べたものです。</p>
 <p>目立つのは、Next.js 16.5 の <strong>Turbopack の高速化</strong>（コールドスタートのコンパイルが約4.2倍）と、実験的な <strong>Go のルートハンドラー</strong>です。jQuery は、内部の探索を querySelectorAll に統一し、セレクターの ReDoS の修正を含みます。</p>
-</section>
-<p class="update-note">最新の更新：2026年12月10日。KubeVirt の CNCF 卒業と、Datadog の PG Proxy の公開を足した。</p>
-
+</section><details class="update-history"><summary>更新履歴（最新 2026-12-10・2件）</summary><ul class="history"><li><span class="date">2026-12-10</span>KubeVirt の卒業と PG Proxy の公開を追記</li><li><span class="date">2026-12-07</span>初回公開（jQuery 4.1.0、Next.js 16.5、Ladybird アルファ版）</li></ul></details>
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
 <p class="viz-sub">Next.js のブログより</p>
@@ -466,7 +463,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年12月7日時点の情報です。内容は、各製品の公式のリリース情報をもとに、独自に整理したものです。</p>
 <p>各製品の続報が出たときに見直します。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>2件の履歴を表示</summary><ul class="history"><li><span class="date">2026-12-10</span>KubeVirt の卒業と PG Proxy の公開を追記</li><li><span class="date">2026-12-07</span>初回公開（jQuery 4.1.0、Next.js 16.5、Ladybird アルファ版）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

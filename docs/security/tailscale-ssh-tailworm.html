@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>VPN サービス Tailscale の組み込み SSH サーバー（Tailscale SSH）などで、<strong>接続が認められたあとに、与えられた権限の範囲を超えた操作ができる</strong>欠陥が見つかりました。2026年10月26日に4件の勧告が出て、修正は <strong>v1.104.4</strong> に入っています。</p>
 <p>公式の説明では、これは「誰が接続できるか」を決める認証や方針の確認が破られたものではなく、<strong>接続が認められたあとの権限の境界</strong>の問題です。認証されていない攻撃者が任意のサーバーに入れるものではなく、「ワーム」でもない、と説明しています。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-10-29・1件）</summary><ul class="history"><li><span class="date">2026-10-29</span>初回公開（4件の勧告、調査ブログの説明、修正、軽減策、読むときの注意）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -402,7 +401,7 @@ main.wrap { padding-top: 32px; }
 <p>筆者の道具には Anthropic の AI が含まれます。この記事の本題とは関係ありませんが、Tailscale の過去の勧告には Anthropic が報告者として挙がっているものがあります。</p>
 <p>外部の研究者の報告そのものは読んでいません。公式の資料にない点は、確認できていないものとして扱っています。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-10-29</span>初回公開（4件の勧告、調査ブログの説明、修正、軽減策、読むときの注意）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

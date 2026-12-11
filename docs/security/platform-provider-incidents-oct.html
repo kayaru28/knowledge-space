@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -280,7 +279,7 @@ main.wrap { padding-top: 32px; }
 <p>2026年10月下旬、開発者やサイト運営者が預けるサービスを提供する<strong>プラットフォーム事業者</strong>で、利用者の情報や認証情報に関わる事案が公表されました。Railway は、顧客の環境変数に第三者がアクセスした可能性を公表し（10月21日）、Dreamhost は、メールと FTP/SFTP の利用者のパスワードを予防として初期化しました（10月23日から）。Cloudflare は、AI モデルの基盤で、他の顧客の要求のデータが応答に混ざった問題の報告を公表しました（10月26日）。</p>
 <p>3件は、原因も性質も違います。<strong>Railway は不正アクセス、Cloudflare はソフトウェアの不具合と設定のミス、Dreamhost は原因が公表されていません</strong>。この記事は、各社の公式の発表を並べて、何が分かっていて、何が分かっていないかを整理します。</p>
 <p>10月28日から31日にかけて、Northflank が「すべての環境変数が復号されたと仮定して更新する」よう利用者に案内し（10月30日）、bunny.net が、インフラ提供元のサーバー管理ソフトウェアへの不正アクセスを受けて TLS 証明書を新しい鍵で再発行しました（10月28日）（10月31日追記）。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-11-06・4件）</summary><ul class="history"><li><span class="date">2026-11-06</span>PingCAP（TiDB Cloud）の不正アクセスを追加。社内の分析・保管・サポートの環境から顧客の情報がコピーされた事案を、同社の英語版・日本語版の発表と CEO の文書から整理</li><li><span class="date">2026-11-05</span>Cloudflare の節に、詳細なまとめ（別ページ）への案内を追加</li><li><span class="date">2026-10-31</span>Northflank（すべての環境変数が復号されたと仮定した更新の案内、AI キーの無断利用）と bunny.net（インフラ提供元のサーバー管理ソフトウェアへの不正アクセス、証明書の再発行）を追加</li><li><span class="date">2026-10-27</span>初回公開（3事案の概要、各社の経緯と対応、読むときの注意）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -444,7 +443,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年11月6日時点の情報です（11月6日に PingCAP を追加。10月28〜31日の Northflank と bunny.net を追加）。内容は、Railway の「Security Disclosure: Wednesday October 21st」（10月21日）と、同社の別のブログ記事（10月23日）、Dreamhost のステータスページ（10月23日〜26日）、Cloudflare のブログ「Cross-request KV cache exposure in the GLM-5.3 Workers AI model, and our remediation with SGLang」（10月26日）をもとに、独自に整理したものです。</p>
 <p>数字は各社が示したもので、再現していません。進行中の事案は、続報で変わる可能性があります。個人名は載せていません。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>4件の履歴を表示</summary><ul class="history"><li><span class="date">2026-11-06</span>PingCAP（TiDB Cloud）の不正アクセスを追加。社内の分析・保管・サポートの環境から顧客の情報がコピーされた事案を、同社の英語版・日本語版の発表と CEO の文書から整理</li><li><span class="date">2026-11-05</span>Cloudflare の節に、詳細なまとめ（別ページ）への案内を追加</li><li><span class="date">2026-10-31</span>Northflank（すべての環境変数が復号されたと仮定した更新の案内、AI キーの無断利用）と bunny.net（インフラ提供元のサーバー管理ソフトウェアへの不正アクセス、証明書の再発行）を追加</li><li><span class="date">2026-10-27</span>初回公開（3事案の概要、各社の経緯と対応、読むときの注意）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>2026年10月、利用者に代わって<strong>自分で作業を進める AI エージェントのアプリ</strong>が続けて出ました。Anthropic の「Claude Duet」（10月21日、米国で研究プレビュー）と、Meta の「Muse」（9月に北米で開始、10月23日に日本で提供開始）です。OpenAI は10月26日に、画面操作が得意で安い「GPT-6.1 Terra」を出しました。</p>
 <p>どれも、メールの送信や買い物のような<strong>重要な操作の前に、本人の承認を求める</strong>と説明し、パスワードや支払い情報をモデルに見せない設計を挙げています。この記事は、各社の公式資料から、何ができて、どこで人が判断するのかを並べます。評価はすべて各社自身のもので、独立した検証は確認していません。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-10-27・1件）</summary><ul class="history"><li><span class="date">2026-10-27</span>初回公開（Claude Duet と Muse の比較、GPT-6.1 Terra、読むときの注意）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -388,7 +387,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年10月27日時点の情報です。内容は、Anthropic の Claude Duet の製品ページと発表記事（10月21日）、安全性・プライバシー・セキュリティの記事（10月23日）、Meta の Muse の日本での提供開始の発表（10月23日）と第3四半期決算のリリース（10月21日）、OpenAI の GPT-6.1 Terra の記事（10月26日）をもとに、独自に整理したものです。</p>
 <p>数字や評価は各社が示したもので、再現していません。Muse の利用者数などの、決算の電話会見で語られたとされる内容は、原本の資料で確認できなかったため載せていません。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-10-27</span>初回公開（Claude Duet と Muse の比較、GPT-6.1 Terra、読むときの注意）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

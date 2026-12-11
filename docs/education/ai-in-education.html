@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>2026年10月13日から15日の3日間に、教育の3つの場面で、AIの導入が発表されました。<strong>校務</strong>（小中学校の先生の事務。NTT西日本と茨木市）、<strong>大学</strong>（学生と教職員の全員。デジタルハリウッド大学）、<strong>受験</strong>（大学受験生の数学の記述答案。DeNA の子会社 BAKERU の SIRUS）です。</p>
 <p>使う人も、動かす場所も、段階も違います。校務AIは実証が始まったところで、効果の数字はまだ公表されていません。大学の導入は11月から。受験アプリはすでに無料で公開されています。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-10-19・1件）</summary><ul class="history"><li><span class="date">2026-10-19</span>初回公開（校務AI、大学の全学導入、数学記述の添削アプリの整理）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -560,7 +559,7 @@ main.wrap { padding-top: 32px; }
 <p>大学の利用上限や料金、SIRUS が使う AI の種類、対応 OS のバージョンは、発表に記載がなかったため、扱っていません。</p>
 <p>内容は、各組織の公式発表をもとに、独自に整理したものです。関連する話題として、<a href="../ai/latest-ai-models.html">10月の最新AIモデル3つを比べる</a>があります。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-10-19</span>初回公開（校務AI、大学の全学導入、数学記述の添削アプリの整理）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

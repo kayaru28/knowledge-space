@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -278,7 +277,7 @@ main.wrap { padding-top: 32px; }
 <header class="page-head"><p class="eyebrow">開発</p><h1>開発の進め方：ウォーターフォール、スパイラルモデル、スクラム、カンバンの比較</h1><p class="summary">ウォーターフォール、スパイラルモデル、スクラム、カンバンについて、何か、繰り返し方、区切りと確認、役割、向く場面と注意を、原典の論文と公式のガイドから比べる。</p><p class="meta">初回公開 2026-12-01 ／ 更新日 2026-12-01</p></header><section class="lede">
 <h2>一言で言うと</h2>
 <p><strong>開発の進め方</strong>は、ソフトウェアを作る仕事を、どんな順番と区切りで進めるかを決めた型のまとまりです。ここでは、順に進めるもの、周回を重ねるもの、固定の期間を繰り返すもの、仕事の流れを管理するものを比べます（このまとめ方は、筆者の整理）。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-12-01・2件）</summary><ul class="history"><li><span class="date">2026-12-01</span>初回公開</li><li><span class="date">2026-12-01</span>「スクラム」から、個別のまとめへのリンクを追加</li></ul></details>
 <h2>含まれるもの</h2>
 <ul>
 <li><strong>ウォーターフォール</strong>：要件から運用までの段階を順に進め、戻りはなるべく隣の段階に抑えるモデル。</li>
@@ -430,7 +429,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年12月1日時点の情報です。内容は、ウォーターフォールの元とされる1970年の論文、スパイラルモデルの1988年の論文と2000年の報告、スクラムガイド、カンバンガイド、アジャイルソフトウェア開発宣言をもとに、独自に整理したものです。</p>
 <p>数字は資料のままで、再計算や検証はしていません。この記事をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>2件の履歴を表示</summary><ul class="history"><li><span class="date">2026-12-01</span>初回公開</li><li><span class="date">2026-12-01</span>「スクラム」から、個別のまとめへのリンクを追加</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

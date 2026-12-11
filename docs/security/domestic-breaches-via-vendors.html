@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,8 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>2026年秋の国内の情報漏えいでは、組織が自分のシステムを直接侵入されなくても、メール配信、マーケティング、予約、配送、開発などを任せた外部のサービスや委託先が侵入され、預けていた情報が漏れる例が続いた。</p>
 <p>1つのサービスに多くの会社の情報が集まっていると、一度の侵入で多くの会社に波及する。このまとめは、起点になったサービスごとに、そこで何が起きたかと、影響を受けた会社が公表した件数と項目を並べる。</p>
-</section>
-<p class="update-note">最新の更新：2026年12月10日。厚生労働省の委託事業「共育プロジェクト」のサイトと、ミズノの施設管理システムの2件を足した。</p>
+</section><details class="update-history"><summary>更新履歴（最新 2026-12-10・5件）</summary><ul class="history"><li><span class="date">2026-12-10</span>共育プロジェクトのサイト（厚生労働省の委託先）の件を追加</li><li><span class="date">2026-12-10</span>ミズノの施設運営管理システム（BIZ MANAGER）の件を追加</li><li><span class="date">2026-12-08</span>IIJ の ISP 向けメールサービス、NTTデータのローンデジタルプラットフォーム、プレステージ・コアソリューションの業務システム、ジョーシス、漢検の委託先の団体向け Web 書籍注文サイトを追加。KARTE の影響を受けた会社に日本経済新聞社を追加</li><li><span class="date">2026-12-08</span>アクルの不正ログイン対策サービス（ASUKA Account Protection）と、影響を受けたフジドリームエアラインズ、AOKI、赤ちゃん本舗を追加</li><li><span class="date">2026-12-07</span>初回公開。国内の情報漏えいのまとめから、委託先・外部のサービスで起きた20のサービスの事例を移し、アディーレ法律事務所（メール商人経由）を加えた</li></ul></details>
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
 <p class="viz-sub">各組織の公式発表と注意喚起より</p>
@@ -1953,7 +1951,7 @@ main.wrap { padding-top: 32px; }
 <p>各組織の公式発表（2026年10月〜12月4日付）をもとに、独自に整理した。数字は発表の時点のもので、続報で変わりうる。公表している組織は、ここに挙げたものだけではない</p>
 <p>事例は、何が起きているかを知るためのもので、特定の組織を評価するものではない</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>5件の履歴を表示</summary><ul class="history"><li><span class="date">2026-12-10</span>共育プロジェクトのサイト（厚生労働省の委託先）の件を追加</li><li><span class="date">2026-12-10</span>ミズノの施設運営管理システム（BIZ MANAGER）の件を追加</li><li><span class="date">2026-12-08</span>IIJ の ISP 向けメールサービス、NTTデータのローンデジタルプラットフォーム、プレステージ・コアソリューションの業務システム、ジョーシス、漢検の委託先の団体向け Web 書籍注文サイトを追加。KARTE の影響を受けた会社に日本経済新聞社を追加</li><li><span class="date">2026-12-08</span>アクルの不正ログイン対策サービス（ASUKA Account Protection）と、影響を受けたフジドリームエアラインズ、AOKI、赤ちゃん本舗を追加</li><li><span class="date">2026-12-07</span>初回公開。国内の情報漏えいのまとめから、委託先・外部のサービスで起きた20のサービスの事例を移し、アディーレ法律事務所（メール商人経由）を加えた</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

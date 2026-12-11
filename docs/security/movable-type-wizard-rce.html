@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -280,7 +279,7 @@ main.wrap { padding-top: 32px; }
 <p>2026年12月1日、シックス・アパートは、ブログなどの運営に使う「Movable Type」に、<strong>インストールウィザード（mt-wizard.cgi）に細工したリクエストを送ると、遠隔の第三者が任意の OS コマンドを実行できる脆弱性</strong>（CVE-2026-125615）があるとして、修正版を出しました。</p>
 <p>開発元は、<strong>すでに攻撃を観測している</strong>と書いています。JPCERT/CC は同じ日に注意喚起（JPCERT-AT-2026-0036）を出し、IPA と JVN も情報を公表しました。</p>
 <p>修正版は、Movable Type 9.3.2、9.0.12、8.8.8 と、Movable Type Premium 9.3.2、9.0.12、2.20 です。クラウド版は、12月1日のメンテナンスで修正済みです。すぐに更新できないときの回避策は、<strong>mt-wizard.cgi を削除する</strong>ことです。サポートが終わった Movable Type 3.3 以降のすべてのバージョンも、この脆弱性の影響を受けます。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-12-03・1件）</summary><ul class="history"><li><span class="date">2026-12-03</span>初回公開（脆弱性の中身、影響を受ける版と直った版、開発元が観測した攻撃、開発元が示す対応）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -450,7 +449,7 @@ main.wrap { padding-top: 32px; }
 <div class="note">
 <p><strong>この記事について</strong>：2026年12月3日時点の情報です（12月1日の公表。12月1日22時の追記まで）。内容は、シックス・アパート、JPCERT/CC、IPA、JVN の公式の発表をもとに、独自に整理したものです。攻撃の件数や被害、開発元が公開した侵害調査の詳細、修正版のリリースノートは、確認できていません。この記事をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-12-03</span>初回公開（脆弱性の中身、影響を受ける版と直った版、開発元が観測した攻撃、開発元が示す対応）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

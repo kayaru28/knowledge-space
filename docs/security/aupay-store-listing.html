@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -280,7 +279,7 @@ main.wrap { padding-top: 32px; }
 <p>2026年10月20日、KDDI は、決済サービス「au PAY」の、利用できる店舗を探せるウェブサイト「au PAYの使えるお店」に、<strong>店舗の情報を載せていることを、加盟店が明確に認識していないまま、掲載していた可能性がある</strong>と発表しました。</p>
 <p>対象は、包括代理加盟店（複数の決済手段をまとめて契約できるサービスを提供する事業者）を経由して加盟した、個人事業主の一部です。影響は最大458,508名で、そのうち、店舗名に個人の氏名と推測される名称が載っていたのは、最大4,417名です。掲載されていたのは、店舗名、連絡先、所在地などです。</p>
 <p>KDDI は、規約を直し、サイトへの掲載を明記する方向です。個人事業主の店舗は、掲載を明確に認識してもらった場合だけ載せる予定です。サイトは、2026年8月下旬からメンテナンス中で、再開の時期は未定です。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-10-25・1件）</summary><ul class="history"><li><span class="date">2026-10-25</span>初回公開（掲載の経緯、対象と影響の数、KDDIの今後の対応）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -372,7 +371,7 @@ main.wrap { padding-top: 32px; }
 <div class="note">
 <p><strong>この記事について</strong>：2026年10月25日時点の情報です。数字は、KDDI の発表時点のものです。個人情報保護委員会への報告の有無や、対象者への個別の連絡は、KDDI の発表に書かれていません。内容は、KDDI の発表をもとに、独自に整理したものです。この記事をまとめた筆者の道具には Anthropic の AI が含まれます。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-10-25</span>初回公開（掲載の経緯、対象と影響の数、KDDIの今後の対応）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

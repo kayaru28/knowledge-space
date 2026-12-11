@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -280,7 +279,7 @@ main.wrap { padding-top: 32px; }
 <p>2026年10月21日、Node.js は、同梱している圧縮の部品「Brotli」のデコーダー（圧縮データを元に戻す部分）に、<strong>細工されたデータを読み込ませると、メモリを壊され、最悪の場合は遠隔からコードを実行されるおそれがある欠陥</strong>（CVE-2026-111497）があるとして、修正版を出しました。</p>
 <p>欠陥は、Node.js 自身ではなく、Google の Brotli のデコーダーにあります。影響を受けるのは Brotli 1.0.3〜1.2.0 で、同じ部品を同梱するソフトウェアは、それぞれ更新が必要です。Node.js のあとに、Bun（10月23日）や、Python のパッケージ（10月22日）も新しい版を出しました。10月27日には、米国の CISA が<strong>この欠陥を「悪用が確認された脆弱性のカタログ」に加えました</strong>（10月28日追記）。</p>
 <p>中身は、不正なデータを「形式の誤り」として拒否せず、「入力がまだ足りない」と扱ったため、デコーダーが8バイトの内部の領域に、入力を書き足し続けてしまうことです。Node.js は、報告者として「OpenAI Codex Security」（AI を使った脆弱性の調査道具）を挙げています。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-11-04・5件）</summary><ul class="history"><li><span class="date">2026-11-04</span>NVD の深刻度の数値を追加（CVSS v4.0 は 9.2、v3.1 は 9.8）</li><li><span class="date">2026-11-04</span>Broadcom の勧告 VMSA-2026-0008（VMware Cloud Foundation の SDDC Manager。修正版は準備中）を追加</li><li><span class="date">2026-10-29</span>CISA の KEV への追加（10月27日）と、PowerShell の更新（10月25日）を追加</li><li><span class="date">2026-10-27</span>JPCERT/CC の注意喚起（10月26日）、Microsoft の .NET の定例外更新（10月25日）、PHP の Windows 版の再ビルド（10月26日）を追加</li><li><span class="date">2026-10-25</span>初回公開（欠陥の中身、影響を受ける版と直った版、Node.js・Bun・Python への広がり、備え方）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -497,7 +496,7 @@ main.wrap { padding-top: 32px; }
 <div class="note">
 <p><strong>この記事について</strong>：2026年11月4日時点の情報です（11月4日に NVD の深刻度の数値を追加。10月27日に、10月26日までの JPCERT/CC、Microsoft、PHP の発表を追加）。内容は、Node.js、Google の Brotli、Bun、JPCERT/CC、Microsoft、PHP の公式の発表と、PyPI の公開情報をもとに、独自に整理したものです。実際の悪用や被害の報告は、公式の発表に書かれていません。深刻度の数値（CVSS）や、一部のソフトウェアの修正状況は、公式の発表で確認できていないため載せていません。この記事をまとめた筆者の道具には Anthropic の AI が含まれます。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>5件の履歴を表示</summary><ul class="history"><li><span class="date">2026-11-04</span>NVD の深刻度の数値を追加（CVSS v4.0 は 9.2、v3.1 は 9.8）</li><li><span class="date">2026-11-04</span>Broadcom の勧告 VMSA-2026-0008（VMware Cloud Foundation の SDDC Manager。修正版は準備中）を追加</li><li><span class="date">2026-10-29</span>CISA の KEV への追加（10月27日）と、PowerShell の更新（10月25日）を追加</li><li><span class="date">2026-10-27</span>JPCERT/CC の注意喚起（10月26日）、Microsoft の .NET の定例外更新（10月25日）、PHP の Windows 版の再ビルド（10月26日）を追加</li><li><span class="date">2026-10-25</span>初回公開（欠陥の中身、影響を受ける版と直った版、Node.js・Bun・Python への広がり、備え方）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

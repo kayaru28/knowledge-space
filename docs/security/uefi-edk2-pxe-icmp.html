@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>パソコンやサーバーの起動を担う UEFI ファームウェアの共通の部品「EDK II」の、ネットワーク起動（PXE）のドライバに欠陥が見つかりました（CVE-2026-97631）。<strong>ネットワーク起動の最中にICMPのエラーメッセージを受けると、メモリが破壊され</strong>、条件がそろえば、<strong>OSが起動する前に</strong>攻撃者のコードが動く可能性があります。評価は CVSS v4 で <strong>9.5（Critical）</strong>です。</p>
 <p>ただし、起きるのは PXE で起動している最中だけです。公式の勧告に書かれているのは EDK II の部品の欠陥で、<strong>どの機器が実際に影響を受けるかは、機器メーカーごとの確認が必要</strong>です。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-10-29・1件）</summary><ul class="history"><li><span class="date">2026-10-29</span>初回公開（欠陥の仕組み、攻撃の条件、影響、修正の状況、読むときの注意）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -366,7 +365,7 @@ main.wrap { padding-top: 32px; }
 <p>筆者の道具には Anthropic の AI が含まれます。この欠陥の発見者に、Anthropic の研究者が挙がっています。</p>
 <p>機器メーカーの対応の状況は確認していません。続報や修正版が出たときに見直します。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-10-29</span>初回公開（欠陥の仕組み、攻撃の条件、影響、修正の状況、読むときの注意）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

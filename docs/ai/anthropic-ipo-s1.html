@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>Anthropic は2026年11月18日、Class A 普通株を<strong>1株83ドル</strong>で売り出すと発表しました。事前の価格帯（70〜78ドル）を上回る価格です。株は11月19日に Nasdaq で、「ANT」の記号で取引が始まり、報道によれば、初値は111.50ドル（公開価格の約34%高）、終値は97.17ドル（約17%高）でした。</p>
 <p>公式発表では、追加枠を含め、<strong>1,127百万株</strong>を売り、売り出しの総額は約935億ドル（うち Anthropic に入った分は約916億ドル）。同時の私募260億ドルを合わせると約1,195億ドルです。S-1 の提出書類からは、2026年上半期の売上163億ドル、赤字の大半が会計上の項目であること、創業者の1株が議決権の50.1%を持つことが読めます。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-12-07・4件）</summary><ul class="history"><li><span class="date">2026-12-07</span>公開価格の決定（11月18日。83ドルで、価格帯の70〜78ドルを上回った）、上場（11月19日）、IPO の完了（追加枠を含め1,127百万株、同時の私募260億ドル）、上場初日の取引を追加。表示をスライドモードに改めた</li><li><span class="date">2026-11-13</span>修正第2号 S-1/A（11月10日）を追記。価格帯70〜78ドル、8億2,500万株、同時の私募260億ドル、年換算の売上約810億ドルなど。題名・要約を更新</li><li><span class="date">2026-11-04</span>修正版 S-1/A（11月2日）を追記。1〜9月の売上332億ドル、営業損益、購入契約の総額約8,954億ドルなど</li><li><span class="date">2026-10-29</span>初回公開（提出の経緯、売上と費用、赤字の内訳、顧客数、ガバナンス、リスク要因の書き方、空欄の項目、読むときの注意）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -469,7 +468,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年12月7日時点の情報です（10月29日に初回公開、11月に修正版を追記、12月7日に価格決定と上場を追加）。</p>
 <p>内容は、SEC への提出書類（S-1、修正第1・第2号）、Anthropic の公式発表（6月1日、11月18日、完了）、上場初日の報道2本をもとに、独自に整理したものです。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>4件の履歴を表示</summary><ul class="history"><li><span class="date">2026-12-07</span>公開価格の決定（11月18日。83ドルで、価格帯の70〜78ドルを上回った）、上場（11月19日）、IPO の完了（追加枠を含め1,127百万株、同時の私募260億ドル）、上場初日の取引を追加。表示をスライドモードに改めた</li><li><span class="date">2026-11-13</span>修正第2号 S-1/A（11月10日）を追記。価格帯70〜78ドル、8億2,500万株、同時の私募260億ドル、年換算の売上約810億ドルなど。題名・要約を更新</li><li><span class="date">2026-11-04</span>修正版 S-1/A（11月2日）を追記。1〜9月の売上332億ドル、営業損益、購入契約の総額約8,954億ドルなど</li><li><span class="date">2026-10-29</span>初回公開（提出の経緯、売上と費用、赤字の内訳、顧客数、ガバナンス、リスク要因の書き方、空欄の項目、読むときの注意）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

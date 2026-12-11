@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>中国の Moonshot AI は、3兆パラメータ級のオープンウェイトモデル「Kimi K3.1 Pro」を、2026年10月下旬に発表しました。100万トークンの文脈に対応し、コーディングや金融の調査などの作業を得意とする、と公式のブログは述べています。</p>
 <p>注目点は2つあります。1つは、<strong>モデルの重みの公開は、まだ</strong>だということです。公式ブログは「11月4日までに公開する」と書いていて、今はサービスとAPIで使える段階です。もう1つは、<strong>サイバー攻撃に関する能力を抑えるため、学習データから攻撃関連の内容を取り除いた</strong>と、数字つきで説明していることです。ただし、すべて自社の評価です。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-10-27・1件）</summary><ul class="history"><li><span class="date">2026-10-27</span>初回公開（発表内容、性能の報告、サイバー攻撃の能力の扱い、重みが未公開である点、読むときの注意）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -378,7 +377,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年10月27日時点の情報です。内容は、Moonshot AI の公式ブログ「Kimi K3.1 Pro Tech Blog」をもとに、独自に整理したものです。</p>
 <p>数字は公式ブログが示したもので、再現していません。重みが公開される前の情報なので、公開後に見直します。この記事をまとめた筆者の道具には、比較対象に挙がる Claude と同じ会社（Anthropic）の AI が含まれます。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-10-27</span>初回公開（発表内容、性能の報告、サイバー攻撃の能力の扱い、重みが未公開である点、読むときの注意）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

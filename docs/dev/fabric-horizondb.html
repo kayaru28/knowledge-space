@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>Fabric HorizonDB は、Microsoft Fabric の中で提供される、PostgreSQL のマネージドサービスです。1つ1つのデータベースは、Fabric の部品（アイテム）で、アプリは PostgreSQL のプロトコルで接続し、計算、保存、保守、分析との連携は、Fabric が管理します。<strong>現在はパブリックプレビュー</strong>で、機能や制限は、一般提供の前に変わりうる、と Microsoft は書いています。</p>
 <p>現時点の大きな制限は、<strong>データベースを作った Microsoft Entra の ID だけが接続できる</strong>ことです。ほかのユーザー、サービスプリンシパル、マネージド ID は接続できず、Fabric のアイテムを共有しても、解除されません。Microsoft は、開発・テスト用のワークスペースと、機微でない合成データを使うよう求めています。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-11-20・1件）</summary><ul class="history"><li><span class="date">2026-11-20</span>初回公開（Fabric HorizonDB の仕組み、連携の3経路、プレビューの制限）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -391,7 +390,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年11月20日時点の情報です。内容は、Microsoft Learn の概要ページと制限のページ（どちらも2026年11月17日に更新）の本文をもとに、独自に整理したものです。</p>
 <p>Microsoft の技術ブログは、自動取得を断られたため読んでいません。一般提供や、料金が公表されたときに見直します。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-11-20</span>初回公開（Fabric HorizonDB の仕組み、連携の3経路、プレビューの制限）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

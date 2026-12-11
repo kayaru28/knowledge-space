@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -278,7 +277,7 @@ main.wrap { padding-top: 32px; }
 <header class="page-head"><p class="eyebrow">AI</p><h1>データセンターと地域社会：Google はワイオミングで電力費を全額負担、OpenAI は「地域との約束」を全施設に</h1><p class="summary">2026年11月5日に Google（ワイオミング州に170億ドル）と OpenAI（National Community Compact と政策提言）が出した、データセンター立地地域への約束を、各社の発表から整理する。</p><p class="meta">初回公開 2026-11-06 ／ 更新日 2026-11-28</p></header><section class="lede">
 <h2>ひとことで言うと</h2>
 <p>米国で AI 向けのデータセンターが急増するなか、電気料金や水への住民の心配が強まっている。11月5日、Google は米ワイオミング州に初のデータセンターを建てると発表し（長期で170億ドル）、使う電力の費用を100%負担すると約束した。同じ日、OpenAI も、自社が持つ全施設に地域ごとの「約束」を設け、電力費の全額負担や公職者との秘密保持契約（NDA）を原則結ばないことなどを示した。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-11-28・2件）</summary><ul class="history"><li><span class="date">2026-11-28</span>選挙と住民投票に関する報道の節を外した（掲載の条件を満たしていなかったため）。題名と要約から、選挙の記述を外した</li><li><span class="date">2026-11-06</span>初回公開（Google のワイオミング、OpenAI の National Community Compact と政策提言、選挙の報道）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -360,7 +359,7 @@ main.wrap { padding-top: 32px; }
 <div class="note">
 <p><strong>この記事について</strong>：2026年11月6日時点の情報です（11月28日に、選挙に関する報道の節を外しました）。内容は、Google と OpenAI の発表（11月5日）をもとに、独自に整理したものです。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>2件の履歴を表示</summary><ul class="history"><li><span class="date">2026-11-28</span>選挙と住民投票に関する報道の節を外した（掲載の条件を満たしていなかったため）。題名と要約から、選挙の記述を外した</li><li><span class="date">2026-11-06</span>初回公開（Google のワイオミング、OpenAI の National Community Compact と政策提言、選挙の報道）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

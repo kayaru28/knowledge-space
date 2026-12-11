@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -280,7 +279,7 @@ main.wrap { padding-top: 32px; }
 <p>9月30日から10月15日までに、5つの開発ツールの更新が公開されました。<strong>提供状況はそれぞれ違います</strong>。Aurora の DuckDB 統合は一般提供、SvelteKit 3 は正式版、bun check はリリース済み、dotnetup はパブリックプレビュー、HydraFusion は研究プレビューです。</p>
 <p>自分のプロジェクトで手を動かす必要があるのは、<strong>SvelteKit 3</strong>（設定の場所、<code>$lib</code>、最低バージョンなど、破壊的変更が多い）です。ほかは、使うかどうかを選べる新機能です。数字（速度やコストの削減）は、いずれも開発元の自己申告です。</p>
 <p>10月21日には、DuckDB 2.0.0（長期サポート版）と、TypeScript のコンパイラを Rust に移した tsrs の実験版も公開されました（10月23日追記）。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-10-31・3件）</summary><ul class="history"><li><span class="date">2026-10-31</span>止まる動きを追加（Python の JIT の PEP 836 の撤回、Pico CSS の保守終了）</li><li><span class="date">2026-10-23</span>10月21日に公開された DuckDB 2.0.0（長期サポート版）と tsrs（TypeScript の Rust への移植の実験版）を追加</li><li><span class="date">2026-10-19</span>初回公開（5つの開発ツールの更新、提供状況、SvelteKit 3 の移行手順、bun check の速度）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -756,7 +755,7 @@ main.wrap { padding-top: 32px; }
 <p>HydraFusion の評価は、GitHub 自身のオフライン評価の結果で、実際の開発での効果は未検証と、GitHub が述べています。</p>
 <p>内容は、各社の公式ページをもとに、独自に整理したものです。関連する話題として、<a href="../ai/ai-coding-productivity.html">AIコーディングで生産性は上がったか</a>があります。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>3件の履歴を表示</summary><ul class="history"><li><span class="date">2026-10-31</span>止まる動きを追加（Python の JIT の PEP 836 の撤回、Pico CSS の保守終了）</li><li><span class="date">2026-10-23</span>10月21日に公開された DuckDB 2.0.0（長期サポート版）と tsrs（TypeScript の Rust への移植の実験版）を追加</li><li><span class="date">2026-10-19</span>初回公開（5つの開発ツールの更新、提供状況、SvelteKit 3 の移行手順、bun check の速度）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

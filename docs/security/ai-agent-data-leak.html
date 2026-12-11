@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>AI に Web ページを読ませたり、作業を任せたり、相談を打ち明けたりすると、これまでの仕組みでは守られていた情報が漏れる道ができます。2026年の調査から、<strong>5つの入り口</strong>を取り上げます。ブラウザの AI、AI だけが読む隠し文、モデルそのものの裏口、広告のトラッカー、GitHub 上の隠しテキストです。</p>
 <p>42の AI チャットの調査では、<strong>21のサービス</strong>が会話の題名を、9つがユーザーの入力そのままを、第三者のトラッカーに送っていました。GitHub の約1.45億件の調査では、AI 向けの隠しテキストが2,281件見つかり、他人のエージェントを狙う攻撃は約330万件に1件でした。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-12-07・2件）</summary><ul class="history"><li><span class="date">2026-12-07</span>AI チャットが会話の題名や入力をトラッカーへ送る調査（42サービス。論文）と、GitHub 上の AI 向け隠しテキストの調査（約1.45億件。論文）を追加。表示をスライドモードに改めた</li><li><span class="date">2026-10-22</span>初回公開（AI ブラウザと同一オリジンポリシー、AI だけが読む文章、モデルの裏口、3つの入り口の比較）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -517,7 +516,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年12月7日時点の情報です（10月22日に初回公開、12月7日に広告のトラッカーと GitHub の調査を追加）。</p>
 <p>内容は、ワシントン大学の論文、Redact と ProjectDiscovery の調査、arXiv の論文2本をもとに、独自に整理しました。数字は各原本が示したもので、再現していません。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>2件の履歴を表示</summary><ul class="history"><li><span class="date">2026-12-07</span>AI チャットが会話の題名や入力をトラッカーへ送る調査（42サービス。論文）と、GitHub 上の AI 向け隠しテキストの調査（約1.45億件。論文）を追加。表示をスライドモードに改めた</li><li><span class="date">2026-10-22</span>初回公開（AI ブラウザと同一オリジンポリシー、AI だけが読む文章、モデルの裏口、3つの入り口の比較）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>2026年の論文「Keys on Doormats」は、1,000万の公開 Web サイトを調べ、<strong>使える状態の API キー（外部のサービスを使うための認証情報）が、サイトの上にそのまま露出していた</strong>ことを示しました。14のサービスで、有効な認証情報1,748件が確認され、露出の84%は JavaScript のファイルにありました。うち62%は、ビルドで作られたファイルの中にだけあり、ソースコードの検査では見つかりません。</p>
 <p>同じ問題が、AI コーディング支援ツールの設定ファイルにも出ています。Claude Code で「今後確認しない」を選ぶと、承認したコマンドそのものが `.claude/settings.local.json` に保存され、コマンドに含まれる鍵やパスワードも一緒に残ります。GitGuardian は、公開の GitHub で、このファイルから<strong>31,088件の秘密情報（検出時に有効だったのは5,343件）</strong>を確認しました。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-12-07・2件）</summary><ul class="history"><li><span class="date">2026-12-07</span>AI コーディング支援ツールの設定ファイル（Claude Code の settings.local.json）に残る認証情報を、GitGuardian と Apiiro の調査から追加。表示をスライドモードに改めた</li><li><span class="date">2026-10-25</span>初回公開（調査の方法、見つかった認証情報、見落とされる理由、露出が残る期間と通知の効果、勧められる対策）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -493,7 +492,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年12月7日時点の情報です（10月25日に初回公開、12月7日に設定ファイルの露出を追加）。論文は、2026年9月14日の第3版によります。</p>
 <p>内容は、論文、GitGuardian のブログ、Anthropic の公式文書をもとに、独自に整理しました。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>2件の履歴を表示</summary><ul class="history"><li><span class="date">2026-12-07</span>AI コーディング支援ツールの設定ファイル（Claude Code の settings.local.json）に残る認証情報を、GitGuardian と Apiiro の調査から追加。表示をスライドモードに改めた</li><li><span class="date">2026-10-25</span>初回公開（調査の方法、見つかった認証情報、見落とされる理由、露出が残る期間と通知の効果、勧められる対策）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

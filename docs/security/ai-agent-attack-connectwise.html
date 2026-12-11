@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -280,7 +279,7 @@ main.wrap { padding-top: 32px; }
 <p>Microsoft は2026年10月21日、<strong>中国の国家と連携した攻撃者「Storm-0940」が、AI エージェントの攻撃用の道具「ARTEX」で、攻撃を自動化していた</strong>と公表しました。</p>
 <p>2026年9月ごろから、世界の数百の組織を、さまざまな業種にわたって狙い、複数の例で、狙ってからクラウドの特権のアクセスを得るまでが<strong>3時間未満</strong>でした。Microsoft は、10月に公表された ConnectWise の Cloud Backup（旧 SkyKick）への侵害も、この攻撃者によるものと評価しています。侵害のあと、攻撃者は、ARTEX で、2,250を超えるテナントにサインインを試みました。</p>
 <p>Microsoft は、これは、Microsoft 自身の製品やシステムの脆弱性によるものではないと述べています。大半の標的は失敗しましたが、短い時間で、特権を持つクラウドへの永続的なアクセスを得た組織が、多くあったとしています。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-10-25・1件）</summary><ul class="history"><li><span class="date">2026-10-25</span>初回公開（AIエージェントによる攻撃の自動化、ConnectWiseの件の時系列、攻撃の流れ、Microsoftの対策の案内）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -442,7 +441,7 @@ main.wrap { padding-top: 32px; }
 <div class="note">
 <p><strong>この記事について</strong>：2026年10月25日時点の情報です。攻撃者の評価（中国の国家と連携）と、ConnectWise の件との関係は、Microsoft の評価によります。攻撃者を特定する情報（IP アドレスなど）や、検知の方法は、載せていません。内容は、Microsoft と ConnectWise の公式の資料をもとに、独自に整理したものです。この記事をまとめた筆者の道具には Anthropic の AI が含まれます。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-10-25</span>初回公開（AIエージェントによる攻撃の自動化、ConnectWiseの件の時系列、攻撃の流れ、Microsoftの対策の案内）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

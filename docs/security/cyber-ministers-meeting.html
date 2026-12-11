@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>2026年10月26日、政府は、第1回の「サイバーセキュリティに関する関係閣僚会議」を首相官邸で開きました。首相は、相次ぐサイバー攻撃で大規模な情報漏えいが多数起きていて、漏えいした情報を悪用した二次被害への不安が高まっているとして、<strong>来週中を目途に、政府として「緊急対策パッケージ」を取りまとめる</strong>方針を示しました。各大臣には、財政措置を含めて、必要な対策の検討と調整を急ぐよう指示しました。</p>
 <p>2026年11月6日、第2回の関係閣僚会議で、「サイバーセキュリティ緊急対策パッケージ」が決定された。パッケージは、AIも活用した基本的な対策の徹底、情報収集・集約と捜査・分析体制の強化、サイバー攻撃への対処の戦略的な実施、被害者支援・被害拡大防止策の強化の4つの柱からなる。首相は、同日朝の閣議で、直ちに必要となる約100億円の予備費を措置したと述べた。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-11-13・2件）</summary><ul class="history"><li><span class="date">2026-11-13</span>11月6日の第2回会議を追記。緊急対策パッケージの決定（4つの柱）、予備費約100億円、首相の追加の指示。題名・要約を更新</li><li><span class="date">2026-10-31</span>初回公開（第1回の関係閣僚会議での首相の指示、5つの柱）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -444,7 +443,7 @@ main.wrap { padding-top: 32px; }
 <p>パッケージ本文と予備費の内訳は読んでいない。次の動き（法改正の検討、チームの立ち上げなど）があったときに、見直す。</p>
 <p>関連する話題として、国内の情報漏えいの状況は<a href="domestic-data-breaches.html">国内で相次ぐ不正アクセスによる情報漏えい</a>、経済産業省の取り組みは<a href="white-hacker-team-ipa.html">経産省が、AI を使った防御のために、IPA にホワイトハッカーチームを置く</a>を参照してください。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>2件の履歴を表示</summary><ul class="history"><li><span class="date">2026-11-13</span>11月6日の第2回会議を追記。緊急対策パッケージの決定（4つの柱）、予備費約100億円、首相の追加の指示。題名・要約を更新</li><li><span class="date">2026-10-31</span>初回公開（第1回の関係閣僚会議での首相の指示、5つの柱）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

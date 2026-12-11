@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -280,7 +279,7 @@ main.wrap { padding-top: 32px; }
 <p>2026年10月23日、経済産業大臣は、閣議後の記者会見で、<strong>2026年11月中に、独立行政法人情報処理推進機構（IPA）に「ホワイトハッカーチーム」を立ち上げる</strong>と述べました。</p>
 <p>背景は、最近の不正アクセスの事案で、攻撃者が AI を使い、幅広く脆弱性を探している可能性があることです。防御する側も AI を使い、先手で対処する必要があると、大臣は述べました。考え方は、攻撃者の視点に立ち、高性能な AI を防御にも使い、<strong>模擬の攻撃でシステムの弱点を確かめる試験（ペネトレーションテスト）を、徹底的に行う</strong>ことです。</p>
 <p>攻撃のことを念頭に置きながら、全体としての防御を成功させる人材を集め、人材の信頼性の確保にも配慮するとしています。チームの人数や予算は、会見の概要には書かれていません。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-10-25・1件）</summary><ul class="history"><li><span class="date">2026-10-25</span>初回公開（会見の冒頭発言、質疑応答で述べられたこと、見方）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -368,7 +367,7 @@ main.wrap { padding-top: 32px; }
 <div class="note">
 <p><strong>この記事について</strong>：2026年10月25日時点の情報です。内容は、経済産業省の会見の概要をもとに、独自に整理したものです。大臣の言葉は、概要の記載によります。チームの中身は、立ち上げの時点で、公式の発表で確認する必要があります。この記事をまとめた筆者の道具には Anthropic の AI が含まれます。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-10-25</span>初回公開（会見の冒頭発言、質疑応答で述べられたこと、見方）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

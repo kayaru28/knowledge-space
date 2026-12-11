@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>生成 AI で作られた曲が、音楽配信に大量に届いています。Deezer では2026年6月に、新しく届く曲の半分以上が AI で作られたものになり（1日約9万曲）、TIDAL は直近90日の配信曲の<strong>43%</strong>が AI 生成と検出したと発表しました。ただし再生は少なく、Deezer では1〜3%、TIDAL では AI の曲の96%が3か月間1回も再生されていません。</p>
 <p>各社の対応は、「知らせる」から「おすすめや報酬から外す」、さらに「受け付けない」へ進んでいます。Spotify は1年で5,000万曲以上をおすすめから外し、YouTube は12月4日、すべて AI で作られた曲を<strong>サブスクの収益の分配から外す</strong>と発表しました。TIDAL は、すべて AI で作られた曲を、<strong>12月9日から削除し、受け付けない</strong>と発表しています。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-12-07・2件）</summary><ul class="history"><li><span class="date">2026-12-07</span>TIDAL の全面的な禁止（11月24日の発表、12月9日から）と、YouTube の収益分配からの除外・歌声の検出ツール（12月4日）を追加。表示をスライドモードに改めた</li><li><span class="date">2026-10-22</span>初回公開（Deezer に届く AI の曲の推移、3社の対応の比較、各社の取り組み）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -561,7 +560,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年12月7日時点の情報です（10月22日に初回公開、12月7日に TIDAL と YouTube の新しい発表を追加）。</p>
 <p>Spotify、Deezer、YouTube は公式の発表を、TIDAL は報道を、それぞれ独自に整理しました。YouTube の分配除外の適用が始まったときに見直します。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>2件の履歴を表示</summary><ul class="history"><li><span class="date">2026-12-07</span>TIDAL の全面的な禁止（11月24日の発表、12月9日から）と、YouTube の収益分配からの除外・歌声の検出ツール（12月4日）を追加。表示をスライドモードに改めた</li><li><span class="date">2026-10-22</span>初回公開（Deezer に届く AI の曲の推移、3社の対応の比較、各社の取り組み）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

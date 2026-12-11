@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -282,7 +281,7 @@ main.wrap { padding-top: 32px; }
 <p>10月19〜20日には、米国土安全保障省（DHS）が、連邦の民間機関から DeepSeek の製品を取り除く命令を官報で公表しました。DeepSeek は、自社の推論フレームワーク「DeepInfer」をオープンソースで公開しました（10月21日追記）。</p>
 <p>10月28日には、Google が次のモデル「Gemini 4 Carbon」を発表しました。一部のサイバー防御者に限った段階的な提供で、開発者や一般の利用者への提供日は示されていません（10月31日追記）。</p>
 <p>11月12日には、Google が、速さと費用を重視する「Gemini 4 Hydrogen」を発表しました（11月28日追記）。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-12-03・6件）</summary><ul class="history"><li><span class="date">2026-12-03</span>12月3日の追記。Gemini 4 Neon（11/18。提供先、価格、コンテキスト、自社報告の評価）と、MAI Code 2・Code 2 Flash（11/17。位置づけ、自社報告の性能と費用、提供先）を追加。MAI Code 2 の未掲載の注記に、反映した旨を足した</li><li><span class="date">2026-11-28</span>11月12日に発表された Gemini 4 Hydrogen（提供先、価格、コンテキスト、自社報告の評価）を追記</li><li><span class="date">2026-11-20</span>11月20日の追記。Gemini 4 Carbon の一般提供（11/10。API は Argon と同じ導入価格、Ultra 契約者へ順次）、Meta の Muse Ember（入力0.10ドル・出力0.50ドル、自社の比較表）、OpenAI の GPT-6.2 Astra と Sol（11/17。価格、提供範囲、システムカードの区分）を追加。MAI Code 2 は公式のページを読めず未掲載として明記</li><li><span class="date">2026-10-31</span>10月28日に発表された Gemini 4 Carbon（段階的な提供、価格、自社報告の評価）を追記</li><li><span class="date">2026-10-21</span>米国土安全保障省の DeepSeek 排除の命令（図）、DeepInfer の公開、Meta の Muse Wonder を追加</li><li><span class="date">2026-10-19</span>初回公開（3つのモデルの提供形態・価格・ライセンス・日程の整理）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -672,7 +671,7 @@ main.wrap { padding-top: 32px; }
 <p>DeepSeek V4.1-Flash の具体的な単価、コンテキスト長、ライセンスは、確認できなかったため扱っていません。Google の発表にあるモデルカード（PDF）は読んでいません。</p>
 <p>内容は、各社の公式ページをもとに、独自に整理したものです。関連する話題として、<a href="ai-coding-productivity.html">AIコーディングで生産性は上がったか</a>があります。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>6件の履歴を表示</summary><ul class="history"><li><span class="date">2026-12-03</span>12月3日の追記。Gemini 4 Neon（11/18。提供先、価格、コンテキスト、自社報告の評価）と、MAI Code 2・Code 2 Flash（11/17。位置づけ、自社報告の性能と費用、提供先）を追加。MAI Code 2 の未掲載の注記に、反映した旨を足した</li><li><span class="date">2026-11-28</span>11月12日に発表された Gemini 4 Hydrogen（提供先、価格、コンテキスト、自社報告の評価）を追記</li><li><span class="date">2026-11-20</span>11月20日の追記。Gemini 4 Carbon の一般提供（11/10。API は Argon と同じ導入価格、Ultra 契約者へ順次）、Meta の Muse Ember（入力0.10ドル・出力0.50ドル、自社の比較表）、OpenAI の GPT-6.2 Astra と Sol（11/17。価格、提供範囲、システムカードの区分）を追加。MAI Code 2 は公式のページを読めず未掲載として明記</li><li><span class="date">2026-10-31</span>10月28日に発表された Gemini 4 Carbon（段階的な提供、価格、自社報告の評価）を追記</li><li><span class="date">2026-10-21</span>米国土安全保障省の DeepSeek 排除の命令（図）、DeepInfer の公開、Meta の Muse Wonder を追加</li><li><span class="date">2026-10-19</span>初回公開（3つのモデルの提供形態・価格・ライセンス・日程の整理）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

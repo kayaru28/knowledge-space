@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -280,7 +279,7 @@ main.wrap { padding-top: 32px; }
 <p>フランスで、<strong>店舗の冷蔵・冷凍設備を遠隔から管理する装置への侵害</strong>が相次ぎました。フランスの政府のセキュリティ機関 CERT-FR は、2026年10月12日に注意喚起を出し、Danfoss の AK-SM・AK-SC と、Copeland と Dixell の XWEB の侵害を「多数」把握しているとしました。管理の画面をインターネットに出すこと自体が良い慣行に反するとして、まずインターネットから外すよう求めています。</p>
 <p>IP アドレスのデータ会社 IPinfo の走査では、攻撃の5日前、Danfoss の管理画面がインターネットから開ける状態で世界に2,528台あり、その半分以上の1,331台がフランスにありました。その85%は、知られた弱点を抱えたままでした。</p>
 <p>2026年11月10日、フランス外務省は、この攻撃を、イスラム革命防衛隊に属するイランの攻撃的サイバー部隊「SHAHID KAVEH」によるものと発表した。10月11日から12日にかけての夜に、フランス国内の700以上の小売拠点のスーパーの冷蔵設備の制御が狙われ、火災と、数千万ユーロ相当と見積もられる食品の廃棄が起きた、としている。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-11-13・2件）</summary><ul class="history"><li><span class="date">2026-11-13</span>11月10日のフランス外務省の発表を追記。攻撃をイスラム革命防衛隊に属する部隊 SHAHID KAVEH によるものと帰属。700以上の拠点、数千万ユーロ相当の食品の廃棄。イラン大使の呼び出しと追加制裁の提案</li><li><span class="date">2026-10-23</span>初回公開（CERT-FR の手順、メーカーのお知らせ、攻撃の前後に開いていた管理画面の数）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -452,7 +451,7 @@ main.wrap { padding-top: 32px; }
 <div class="note">
 <p><strong>この記事について</strong>：2026年11月13日時点の情報です（11月10日のフランス外務省の発表を追記）。庫内の温度と小売各社の名前は、検察や各社の公式の発表で確かめられなかったため、載せていません。Danfoss の見解も、本人の発表を確かめられなかったため扱っていません。台数は IPinfo の走査の結果で、最小の見積もりです。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>2件の履歴を表示</summary><ul class="history"><li><span class="date">2026-11-13</span>11月10日のフランス外務省の発表を追記。攻撃をイスラム革命防衛隊に属する部隊 SHAHID KAVEH によるものと帰属。700以上の拠点、数千万ユーロ相当の食品の廃棄。イラン大使の呼び出しと追加制裁の提案</li><li><span class="date">2026-10-23</span>初回公開（CERT-FR の手順、メーカーのお知らせ、攻撃の前後に開いていた管理画面の数）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>Anthropic は11月9日、「Claude Fable 5.2」と「Claude Mythos 5.2」を発表した。2つは同じ基盤のモデルで、違いは安全装置。Fable はサイバーセキュリティと生物学の悪用を防ぐ保護を強めて、全利用者に提供する。Mythos は、その保護を弱めた版で、審査を通った組織だけが使える。</p>
 <p>Anthropic の説明では、5.1より出力が最大30%速く、価格は下がって、入力が100万トークンあたり8ドル、出力が40ドル。性能は、同社の評価のほとんどで、現在の標準の Opus 5.5 を上回る。一方、第三者の評価サイト Artificial Analysis は、知能指数は首位（65点）だが、費用と所要時間は評価した中で最も大きい側、と記録している。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-11-11・1件）</summary><ul class="history"><li><span class="date">2026-11-11</span>初回公開（発表、提供と価格、性能、事例、第三者の評価、安全性の説明）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -455,7 +454,7 @@ main.wrap { padding-top: 32px; }
 <div class="note">
 <p><strong>この記事について</strong>：2026年11月11日時点の情報です。内容は、Anthropic の発表（11月9日）と、Artificial Analysis のモデル評価のページをもとに、独自に整理したものです。筆者の道具には、このまとめで扱うモデルを出した Anthropic の AI が含まれます。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-11-11</span>初回公開（発表、提供と価格、性能、事例、第三者の評価、安全性の説明）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

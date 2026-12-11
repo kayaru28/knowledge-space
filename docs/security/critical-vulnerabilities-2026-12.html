@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -280,9 +279,7 @@ main.wrap { padding-top: 32px; }
 <p>12月の初めに公式が示した重要な脆弱性のうち、<strong>悪用が確認されたもの</strong>を中心に整理します。CISA の悪用確認カタログには、11月27日から12月4日に<strong>9件</strong>が加わりました。11月27日の GeoServer 2件と Drupal 1件は、期限が3日後の11月30日でした。</p>
 <p>別の事案として、パッケージ管理のサイト <strong>hex.pm</strong> が11月23日に、認証のない要求で任意のコマンドを実行される攻撃を受けました。運営は<strong>20分で修正を配備</strong>しましたが、データベースの読み取りを否定できないとして、利用者にパスワードと2要素認証の再設定を求めています。</p>
 <p>12月7日と9日には<strong>7件</strong>が加わり、11月27日からの合計は<strong>16件</strong>です。Exchange Server の脆弱性は、JPCERT/CC の12月の注意喚起の時点で修正がまだ公開されておらず、<strong>緩和策の実施</strong>が求められています。</p>
-</section>
-<p class="update-note">最新の更新：2026年12月10日。12月5日〜9日にカタログへ加わった7件、マイクロソフトとアドビの月例の修正、週報12月9日号を足した。</p>
-
+</section><details class="update-history"><summary>更新履歴（最新 2026-12-10・2件）</summary><ul class="history"><li><span class="date">2026-12-10</span>12月5日〜9日のカタログの追加7件、月例の修正、週報12月9日号を追記</li><li><span class="date">2026-12-07</span>初回公開（12月4日までの CISA のカタログの追加、週報12月2日号、Hex.pm、Joomla）</li></ul></details>
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
 <p class="viz-sub">CISA、JPCERT/CC、Hex の公表より</p>
@@ -534,7 +531,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年12月10日時点の情報です。内容は、CISA の公開データ、JPCERT/CC の週報、Hex.pm と Joomla の公表をもとに、独自に整理したものです。</p>
 <p>続報や、週報12月16日号以降の情報が出たときに追記します。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>2件の履歴を表示</summary><ul class="history"><li><span class="date">2026-12-10</span>12月5日〜9日のカタログの追加7件、月例の修正、週報12月9日号を追記</li><li><span class="date">2026-12-07</span>初回公開（12月4日までの CISA のカタログの追加、週報12月2日号、Hex.pm、Joomla）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

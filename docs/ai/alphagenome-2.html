@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>Google DeepMind は2026年11月11日、DNA の配列と、その変異が、<strong>特定の細胞の種類ごとに</strong>どう働くかを予測する次世代のモデル「AlphaGenome 2」を発表しました。前のモデルは、組織全体の平均的な活動を予測していましたが、今回は、心筋の細胞や免疫の細胞のような、細胞の種類と状態を単位にしています。</p>
 <p>DeepMind は、遺伝子の発現を変える変異を、前の最先端のモデルの<strong>ほぼ2倍</strong>見つけられると書いています。1億を超える個々の細胞のデータ（68の組織にわたる）で学習し、<strong>非商用の研究</strong>には API で、商用の研究には Google Cloud の限定プレビューで提供しています。これは DeepMind 自身の報告です。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-11-20・1件）</summary><ul class="history"><li><span class="date">2026-11-20</span>初回公開（AlphaGenome 2 の設計、公式が示す性能、提供の範囲、注意）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -399,7 +398,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年11月20日時点の情報です。内容は、Google DeepMind のブログ（2026年11月11日）の本文をもとに、独自に整理したものです。</p>
 <p>論文の本文は読んでいません。論文や、外部の検証を確認できたときに見直します。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-11-20</span>初回公開（AlphaGenome 2 の設計、公式が示す性能、提供の範囲、注意）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

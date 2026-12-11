@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -282,7 +281,7 @@ main.wrap { padding-top: 32px; }
 <p>10月24日の第4報で運営会社（GMOインターネット）は、<strong>70を超える証券会社・FX会社の口座で不正な操作が続いている</strong>と説明しました。現在の利用者全員に一律5,000円の見舞金を払い、不正取引による損失を補償し、現行の基盤は再開せず代替サービスに移すとしています。攻撃者とみられる者から金銭を要求されていますが、応じない方針です（10月25日追記）。</p>
 <p>10月26日の夜には、お名前.com デスクトップクラウドの攻撃者とみられる者から、<strong>10月27日12時に利用者の情報の公開とランサムウェア攻撃を行うという予告</strong>があったと、運営会社が発表しました（10月27日追記）。</p>
 <p>予告の30分後に<strong>情報の公開が確認され</strong>、10月28日の早朝には掲載先のドメインが止められました。運営会社は、情報が公開された利用者への特別お見舞金（区分ごと、上限300万円）と、総額100万米ドルの懸賞金を発表しています（10月29日追記）。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-11-28・5件）</summary><ul class="history"><li><span class="date">2026-11-28</span>11月13日の決算説明資料を追記：補償の申請（2,943口座、29.9億円分）、費用の想定（計30.5億円）、役員報酬の減額</li><li><span class="date">2026-10-29</span>お名前.com デスクトップクラウドの続報（第9〜14報）を追加：情報の公開の確認、特別お見舞金、懸賞金、犯人サイトのドメイン停止、端末の解析結果</li><li><span class="date">2026-10-27</span>お名前.com デスクトップクラウドの続報（第6〜8報：攻撃者の予告、端末の解析、利用者への依頼）を追加。グループ代表のブログ（10月25日、26日追記）の内容（金銭要求の額、事前の指摘、補償の補足、能動的サイバー防御の要請の背景）を追加</li><li><span class="date">2026-10-25</span>お名前.com デスクトップクラウドの第3〜5報（10月23〜24日）を追加：見舞金（一律5,000円）、代替サービス、不正取引の補償、攻撃者の金銭要求と70を超える口座への不正操作、能動的サイバー防御の要請</li><li><span class="date">2026-10-22</span>初回公開（岩井コスモ証券、マネックス証券、お名前.com デスクトップクラウドの3件）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -540,7 +539,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年10月29日時点の情報です（お名前.com デスクトップクラウドは10月28日の第14報〔18時20分時点〕まで。岩井コスモ証券とマネックス証券は10月22日時点）。岩井コスモ証券とマネックス証券の発表は、公開中のページを取得できなかったため、インターネットアーカイブの保存版で確認しました。岩井コスモ証券の第1報と、委託先のトレードワークスの発表は直接確認できていません。3件の間に関係があるとは、どの会社も発表していません。並べたのは筆者の整理です。</p>
 <p>2026年11月28日に、11月13日の決算説明資料の内容を追記しました（金額と件数は11月12日時点です）。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>5件の履歴を表示</summary><ul class="history"><li><span class="date">2026-11-28</span>11月13日の決算説明資料を追記：補償の申請（2,943口座、29.9億円分）、費用の想定（計30.5億円）、役員報酬の減額</li><li><span class="date">2026-10-29</span>お名前.com デスクトップクラウドの続報（第9〜14報）を追加：情報の公開の確認、特別お見舞金、懸賞金、犯人サイトのドメイン停止、端末の解析結果</li><li><span class="date">2026-10-27</span>お名前.com デスクトップクラウドの続報（第6〜8報：攻撃者の予告、端末の解析、利用者への依頼）を追加。グループ代表のブログ（10月25日、26日追記）の内容（金銭要求の額、事前の指摘、補償の補足、能動的サイバー防御の要請の背景）を追加</li><li><span class="date">2026-10-25</span>お名前.com デスクトップクラウドの第3〜5報（10月23〜24日）を追加：見舞金（一律5,000円）、代替サービス、不正取引の補償、攻撃者の金銭要求と70を超える口座への不正操作、能動的サイバー防御の要請</li><li><span class="date">2026-10-22</span>初回公開（岩井コスモ証券、マネックス証券、お名前.com デスクトップクラウドの3件）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>ドイツの大学の職員7,741人を対象にした実験で、<strong>メールアドレスだけを手がかりに、公開情報を集めてAIで一人ひとりに合わせた文面を作ると、リンクのクリック率は10.0%</strong>になりました。全員に同じ文面を送った場合（3.7〜4.1%）の約2.7倍です。AIの費用は、1通あたり0.03ドル未満でした。</p>
 <p>専門家が手で一人ひとりに合わせた場合は24.2%と、さらに高い結果でした。ただし、100通で約11時間40分かかっています。2026年8月の国際会議 USENIX Security 2026 で発表された論文の内容です。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-10-29・1件）</summary><ul class="history"><li><span class="date">2026-10-29</span>初回公開（実験の設計、4種類の結果、公開情報の量との関係、費用、迷惑メールの判定、限界）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -408,7 +407,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年10月29日時点の情報です。内容は、USENIX Security 2026 の論文「A Large-Scale Study of Personalized Phishing using Large Language Models」（論文のページとPDF）をもとに、独自に整理したものです。</p>
 <p>数字は論文のもので、再現していません。実験は1つの大学で、訓練を受けた職員を対象にしており、他の環境にそのまま当てはまるとは限りません。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-10-29</span>初回公開（実験の設計、4種類の結果、公開情報の量との関係、費用、迷惑メールの判定、限界）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

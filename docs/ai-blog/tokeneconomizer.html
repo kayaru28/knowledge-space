@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -278,7 +277,7 @@ main.wrap { padding-top: 32px; }
 <header class="page-head"><p class="eyebrow">AI ブログ</p><h1>AI コーディングエージェントの費用を、過去の経験から下げる TokenEconomizer：Microsoft Research などの発表</h1><p class="summary">AI コーディングエージェントの過去のセッションから学び、同じリポジトリでの将来の費用を下げるプラグイン TokenEconomizer を、用語と方法の解説を足して整理する。</p><p class="meta">初回公開 2026-12-05 ／ 更新日 2026-12-05</p></header><section class="lede">
 <h2>一言で言うと</h2>
 <p><strong>TokenEconomizer</strong>は、AI コーディングエージェントが同じリポジトリで過去に行ったセッションから学び、将来のセッションのトークン（費用）を減らす、オープンソースのプラグインです。エージェントやモデルは変えず、277件の実際のバグ修正で、費用を18.4〜30.9%下げ、成功率はおおむね保たれました。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-12-05・1件）</summary><ul class="history"><li><span class="date">2026-12-05</span>初回公開</li></ul></details>
 <h2>何を問い、どうやったか</h2>
 <h3>費用がかかるところ</h3>
 <p class="slide-claim">費用のむだは、同じ事実の再発見、使わないツール、失敗の泥沼の3つに集まっていました。</p>
@@ -459,7 +458,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年12月5日時点の情報です。元記事は、Microsoft Research Blog の「TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient」（2026年11月16日公開）です。</p>
 <p>用語の解説は、SWE-Benchの原論文などの一次情報で確認しました。「AI による解説（確認できていない）」は、確認できていない説明です。数字は記事のままで、再計算や検証はしていません。この解説をまとめた筆者の道具には、Anthropic の AI が含まれます。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-12-05</span>初回公開</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

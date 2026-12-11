@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -282,7 +281,7 @@ main.wrap { padding-top: 32px; }
 <p>11月21日〜25日分の追記では、<strong>VMware vCenter（IPA が悪用の情報を記載）と Drupal（開発元が悪用を記載）</strong>を加え、GitLab、WordPress、Roundcube、Chrome、Firefox の修正も11月10日以降の分を足しました。</p>
 <p>11月26日〜28日分の追記では、JPCERT/CC の週報（11月26日号、22項目）と、VMware、NetScaler、nginx、Node-RED、Ruby、Firefox、Jenkins、Oracle の公表を加えました。<strong>認証を設定していない Node-RED は、国内で稼働するホストが標的にされた</strong>との報告があります。</p>
 <p>あわせて、<strong>CISA の悪用確認カタログに11月に加わった42件</strong>（SonicOS、VMware vCenter、Check Point、Puppet Enterprise、Apache Axis など）と、開発元の勧告（Chrome の悪用コード、Firefox 160 の99件、Node.js、OpenSSL、Git など）を載せました。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-11-28・4件）</summary><ul class="history"><li><span class="date">2026-11-28</span>週報11月26日号の22項目、CISA のカタログの追加12件（計42件。Mitel MiCollab、Danfoss、Xen Orchestra、GeoServer、Drupal）、VMware の23件、NetScaler の28件、Node-RED への攻撃、nginx の概念実証コード、Ruby・Firefox・Jenkins・Oracle の公表を追加</li><li><span class="date">2026-11-26</span>VMware vCenter と Drupal の悪用、CISA のカタログの追加6件（計30件）、Chrome・Firefox・GitLab・WordPress・Roundcube の修正を追加</li><li><span class="date">2026-11-21</span>初回公開（2026年11月1〜20日の週報2号、注意喚起、IPA の重要なセキュリティ情報から。悪用の記述があるもの、nginx・Java・PHP の修正、週報の項目）</li><li><span class="date">2026-11-21</span>追記：CISA の悪用確認カタログに11月1〜20日に加わった24件（SonicOS、vCenter、Check Point、Puppet Enterprise、Apache Axis ほか）と、開発元の勧告（Chrome の悪用コード、Firefox 160、Ivanti、Fortinet、Node.js、OpenSSL、Git）を追加。CVE-2026-90436 の製品名の食い違いを明記</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -530,7 +529,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年11月28日時点の情報です。内容は、JPCERT/CC の週報（11月11日号・18日号・26日号）、JPCERT/CC の注意喚起、IPA の重要なセキュリティ情報（Microsoft、Java、NGINX、PHP の予告と修正の公表、VMware）と開発元の勧告の本文をもとに、独自に整理したものです。</p>
 <p>CISA のカタログは、2026年11月27日版の公開データです。読めなかった開発元の勧告があるため、影響範囲や深刻度の細部は、公開された資料をご確認ください。続報や新しい公表を確認できたときに、見直します。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>4件の履歴を表示</summary><ul class="history"><li><span class="date">2026-11-28</span>週報11月26日号の22項目、CISA のカタログの追加12件（計42件。Mitel MiCollab、Danfoss、Xen Orchestra、GeoServer、Drupal）、VMware の23件、NetScaler の28件、Node-RED への攻撃、nginx の概念実証コード、Ruby・Firefox・Jenkins・Oracle の公表を追加</li><li><span class="date">2026-11-26</span>VMware vCenter と Drupal の悪用、CISA のカタログの追加6件（計30件）、Chrome・Firefox・GitLab・WordPress・Roundcube の修正を追加</li><li><span class="date">2026-11-21</span>初回公開（2026年11月1〜20日の週報2号、注意喚起、IPA の重要なセキュリティ情報から。悪用の記述があるもの、nginx・Java・PHP の修正、週報の項目）</li><li><span class="date">2026-11-21</span>追記：CISA の悪用確認カタログに11月1〜20日に加わった24件（SonicOS、vCenter、Check Point、Puppet Enterprise、Apache Axis ほか）と、開発元の勧告（Chrome の悪用コード、Firefox 160、Ivanti、Fortinet、Node.js、OpenSSL、Git）を追加。CVE-2026-90436 の製品名の食い違いを明記</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

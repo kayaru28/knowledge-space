@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -280,7 +279,7 @@ main.wrap { padding-top: 32px; }
 <p>9月28日から10月9日までの間に、AIエージェントを動かす基盤に関する発表が5件ありました。隔離（Microsoft、gVisor）、起動と状態の保存（Cloudflare）、実行環境の統合（Deno が Cloudflare に合流）、データベース（Supabase が Turso を買収）と、層が違います。共通しているのは、「エージェントを安全に・速く・状態を持って動かす」ための部品が、次々に整ってきていることです。</p>
 <p>実務で気をつけたいのは、<strong>移行の期限が示されたものがある</strong>ことです。Cloudflare の旧 Container / Sandbox クラスの保守は2026年12月31日まで、Deno Deploy は約6か月後に終了、Deno ランタイムの開発は約1年後に終わります。</p>
 <p>10月21日追記：使う側の例として、デジタル庁が政府職員約18万人向けの「ガバメントAI 源内」で AIエージェントの利用環境を始め、外への送信を止めるなどの制限と、立場ごとの決まり（源内基準）を公表しました。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-11-14・3件）</summary><ul class="history"><li><span class="date">2026-11-14</span>続報として、Google の Agent Substrate と gVisor の CNCF への寄贈（11月5日）、AWS の Nitro Sandboxes を、表と文で追加</li><li><span class="date">2026-10-21</span>使う側の設計例として、デジタル庁の「源内」の AIエージェント利用環境と源内基準（外への送信の遮断、取得の記録、権限と承認）を、図と表で追加</li><li><span class="date">2026-10-19</span>初回公開（5件の発表、層ごとの整理、起動速度の比較、移行の期限）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -653,7 +652,7 @@ main.wrap { padding-top: 32px; }
 <p>起動時間などの数字は、各社の公式発表にある値で、独自に検証したものではありません。</p>
 <p>内容は、各社の公式発表をもとに、独自に整理したものです。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>3件の履歴を表示</summary><ul class="history"><li><span class="date">2026-11-14</span>続報として、Google の Agent Substrate と gVisor の CNCF への寄贈（11月5日）、AWS の Nitro Sandboxes を、表と文で追加</li><li><span class="date">2026-10-21</span>使う側の設計例として、デジタル庁の「源内」の AIエージェント利用環境と源内基準（外への送信の遮断、取得の記録、権限と承認）を、図と表で追加</li><li><span class="date">2026-10-19</span>初回公開（5件の発表、層ごとの整理、起動速度の比較、移行の期限）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>

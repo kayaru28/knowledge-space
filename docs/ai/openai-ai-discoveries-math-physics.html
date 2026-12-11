@@ -205,7 +205,6 @@ main.wrap { padding-top: 32px; }
 .study-tree .tag { margin: 0 0 0 8px; }
 .study-tree .study-desc { color: var(--ink-2); font-size: 14px; }
 
-.history-fold > summary { cursor: pointer; padding: 8px 0; color: var(--accent); font-size: 14px; }
 .history { list-style: none; padding: 0; }
 .history li { max-width: none; font-size: 14px; }
 .history .date { margin-right: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -246,9 +245,9 @@ main.wrap { padding-top: 32px; }
 .index-tab-input:nth-of-type(6):checked ~ .index-tab-labels > .index-tab-label:nth-of-type(6) .count { color: var(--page); }
 .index-tab-input:nth-of-type(6):focus-visible ~ .index-tab-labels > .index-tab-label:nth-of-type(6) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ニュースのまとめの最新の更新。冒頭の要点（.lede）のすぐ後に置く（publish/docs/design_guidelines.md の「最新の更新」） */
-.update-note { max-width: none; margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
-.update-note .update-date { margin-right: 10px; color: var(--ink); font-weight: 700; }
+/* 更新履歴の枠。冒頭の要点（.lede）のすぐ後に、閉じて置く */
+.update-history { margin: -12px 0 24px; padding: 10px 16px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); font-size: 14px; }
+.update-history > summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 
 /* 一覧の1行（日付と題名）と、開閉できる節 */
 .index-rows { list-style: none; margin: 0; padding: 0; }
@@ -279,7 +278,7 @@ main.wrap { padding-top: 32px; }
 <h2>ひとことで言うと</h2>
 <p>OpenAI は2026年10月26日、自社の AI モデルが<strong>数学・計算機科学・物理の3つの未解決の問題で成果を出した</strong>と公表しました。局所平滑化予想（これにより Kakeya 予想なども全次元で解決すると説明）、指数時間仮説（ETH）の反証、4次元の場の量子論（QCD を含む）の存在証明です。</p>
 <p>いずれも、これまでの専門家の見方からは大きな主張です。OpenAI は、AI の出力を Lean という検証ツールで形式化したと述べていますが、<strong>第三者による検証の結果は、ここでは確認できていません</strong>。この記事は、OpenAI が何を主張し、何を公開し、どう検証を進めようとしているかを、公式の資料の範囲で整理します。数学的な正しさの判断は、していません。</p>
-</section>
+</section><details class="update-history"><summary>更新履歴（最新 2026-10-27・1件）</summary><ul class="history"><li><span class="date">2026-10-27</span>初回公開（3件の主張、公開のしかた、経緯、検証の状況、読むときの注意）</li></ul></details>
 
 <figure class="viz">
 <p class="viz-title">数字で見る</p>
@@ -382,7 +381,7 @@ main.wrap { padding-top: 32px; }
 <p><strong>この記事について</strong>：2026年10月27日時点の情報です。内容は、OpenAI が2026年10月26日に公表した記事「Working with academic communities to build scientific understanding」、10月6日の記事「Sharing AI progress in mathematics」、ETH についての OpenAI の論文原稿（GitHub）、数学者のコミュニティが10月24日に告知した公開リポジトリの案内をもとに、独自に整理したものです。</p>
 <p>数学・物理の成果の正しさは、判断していません。主張と日付は OpenAI のもので、独立には確認していません。人名は載せていません。</p>
 </div>
-<h2>更新履歴</h2><details class="history-fold"><summary>1件の履歴を表示</summary><ul class="history"><li><span class="date">2026-10-27</span>初回公開（3件の主張、公開のしかた、経緯、検証の状況、読むときの注意）</li></ul></details>
+
 </main>
 <footer class="site-footer">
 <div class="wrap"><p>個人が調べた内容を整理したページです。内容は各ページに記載した時点のもので、最新の情報は各機関の公式発表などで確認してください。</p></div>
